@@ -1,9 +1,13 @@
 package net.winepicfin.extrabiomes.fabric.util;
 
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.world.level.block.Block;
 import net.winepicfin.extrabiomes.block.ModBlocks;
+import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
+
+import java.util.stream.Stream;
 
 // Fabric equivalent of forge/.../util/ModVanillaCompat.java + the axe-stripping half of
 // forge/.../block/custom/ModLogs.java's getToolModifiedState override. Neither needs a custom
@@ -14,6 +18,8 @@ import net.winepicfin.extrabiomes.block.ModBlocks;
 // log/stick-pile blocks are therefore plain vanilla RotatedPillarBlock (see
 // platform/fabric/ExtraBiomesExpectPlatformImpl).
 public class FabricVanillaCompat {
+    private static final float LEAVES_AND_SAPLING_COMPOST_CHANCE = 0.3F;
+
     public static void register() {
         registerFlammable(ModBlocks.STICK_PILE.get(), 50, 50);
         // Mystic Wood
@@ -104,6 +110,13 @@ public class FabricVanillaCompat {
         StrippableBlockRegistry.register(ModBlocks.PALM_WOOD.get(), ModBlocks.STRIPPED_PALM_WOOD.get());
         StrippableBlockRegistry.register(ModBlocks.LARCH_LOG.get(), ModBlocks.STRIPPED_LARCH_LOG.get());
         StrippableBlockRegistry.register(ModBlocks.LARCH_WOOD.get(), ModBlocks.STRIPPED_LARCH_WOOD.get());
+
+        registerCompostables();
+    }
+
+    private static void registerCompostables() {
+        Stream.concat(ModTagContents.LEAVES.stream(), ModTagContents.SAPLINGS.stream())
+                .forEach(block -> CompostingChanceRegistry.INSTANCE.add(block.get(), LEAVES_AND_SAPLING_COMPOST_CHANCE));
     }
 
     private static void registerFlammable(Block block, int burn, int spread) {
