@@ -4,8 +4,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.*;
 import net.winepicfin.extrabiomes.block.ModBlocks;
+import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
+
+import java.util.stream.Stream;
 
 public class ModVanillaCompat {
+    private static final float LEAVES_AND_SAPLING_COMPOST_CHANCE = 0.3F;
+
     public static void register(){
         registerFlammable(ModBlocks.STICK_PILE.get(),50,50);
         // Mystic Wood
@@ -84,6 +89,13 @@ public class ModVanillaCompat {
         registerFlammable(ModBlocks.STRIPPED_LARCH_WOOD.get(),5,20);
         registerFlammable(ModBlocks.LARCH_LEAVES.get(),30,60);
         registerFlammable(ModBlocks.LARCH_SAPLING.get(),5,20);
+
+        registerCompostables();
+    }
+
+    private static void registerCompostables() {
+        Stream.concat(ModTagContents.LEAVES.stream(), ModTagContents.SAPLINGS.stream())
+                .forEach(block -> ComposterBlock.COMPOSTABLES.put(block.get().asItem(), LEAVES_AND_SAPLING_COMPOST_CHANCE));
     }
 
     public static void registerFlammable(Block block, int probability, int flammability)
