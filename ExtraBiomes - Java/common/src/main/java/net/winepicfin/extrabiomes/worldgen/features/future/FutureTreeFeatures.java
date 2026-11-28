@@ -7,7 +7,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -51,17 +53,12 @@ import java.util.List;
  *       trunk/foliage placer shape to reproduce).</li>
  *   <li>No {@code facing_direction} is specified on either Bedrock feature -> random rotation
  *       ({@link SingleStructureConfiguration}'s default, {@code Optional.empty()}).</li>
- *   <li>{@code y = heightmap(worldx, worldz)} with no "-N" offset in Bedrock, but a small
- *       {@code GROUND_OFFSET} is applied here anyway so the base doesn't float just above the
- *       ground, plus {@link HeightmapPlacement#onHeightmap(Heightmap.Types)} on
- *       {@code OCEAN_FLOOR_WG} (ignores fluids, so this can't land on top of water) - together
- *       these also satisfy Bedrock's {@code grounded}/{@code unburied}/air-intersection
- *       constraints (placing on/into the actual ground is inherently grounded and unburied).</li>
+ *   <li>{@code y = heightmap(worldx, worldz)} -> {@link HeightmapPlacement#onHeightmap(Heightmap.Types)} on
+ *       {@code OCEAN_FLOOR_WG}; the air-only predicate covers Bedrock's air-intersection constraint, so a tree
+ *       can't land in water or cut into a circuit chip (which that heightmap doesn't see).</li>
  *   <li>{@code iterations: 1}, {@code x/z uniform [0,16]} -> {@link InSquarePlacement#spread()}
  *       (once per chunk, spread across it).</li>
- *   <li>{@code scatter_chance: 10} -> {@link RarityFilter#onAverageOnceEvery(int)} with 10, the
- *       same translation already used for this exact scatter_chance value elsewhere in this
- *       codebase (see BoulderFeatures' select_boulder / select_stick_pile).</li>
+ *   <li>{@code scatter_chance: 10} -> deliberately made a little more common than Bedrock's.</li>
  *   <li>{@code has_biome_tag "future"} -> intentionally NOT baked in here; per project convention
  *       the biome-wiring pass adds these PlacedFeatures to FutureDesert directly via
  *       {@code biomeBuilder.addFeature(...)}, and {@link BiomeFilter#biome()} (included below) is
@@ -80,17 +77,16 @@ public class FutureTreeFeatures {
     public static final ResourceKey<PlacedFeature> FUTURE_TREE_3_PLACED_KEY =
             ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future_tree_3"));
 
-    // Placed flush on the heightmap these small leaf clusters read as floating above the ground; sinking them in slightly keeps their base embedded.
-    private static final int GROUND_OFFSET = -1;
+    private static final int CHUNKS_PER_TREE = 7;
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         context.register(FUTURE_TREE_2_KEY, new ConfiguredFeature<>(
                 ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future/2_tall_white_tree"), GROUND_OFFSET)
+                new SingleStructureConfiguration(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future/2_tall_white_tree"))
         ));
         context.register(FUTURE_TREE_3_KEY, new ConfiguredFeature<>(
                 ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future/3_tall_white_tree"), GROUND_OFFSET)
+                new SingleStructureConfiguration(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future/3_tall_white_tree"))
         ));
     }
 
@@ -100,18 +96,20 @@ public class FutureTreeFeatures {
         context.register(FUTURE_TREE_2_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(FUTURE_TREE_2_KEY),
                 List.of(
-                        RarityFilter.onAverageOnceEvery(10),
+                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_TREE),
                         InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
                         BiomeFilter.biome()
                 )
         ));
         context.register(FUTURE_TREE_3_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(FUTURE_TREE_3_KEY),
                 List.of(
-                        RarityFilter.onAverageOnceEvery(10),
+                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_TREE),
                         InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
                         BiomeFilter.biome()
                 )
         ));
