@@ -102,6 +102,7 @@ public class MossFeatures {
     public static final ResourceKey<PlacedFeature> TALL_GRASS_INNER_PLACED_KEY = placedKey("tall_grass_inner");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_GRASS_PATCH_KEY = configuredKey("tall_grass_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERGROUND_TALL_GRASS_PATCH_KEY = configuredKey("underground_tall_grass_patch");
 
     /**
      * extrabiomes:moss/tall_grass_scatter - the moorland-style tall-grass scatter (30 tries,
@@ -128,6 +129,9 @@ public class MossFeatures {
         Holder<PlacedFeature> tallGrassInner = placedFeatures.getOrThrow(TALL_GRASS_INNER_PLACED_KEY);
         context.register(TALL_GRASS_PATCH_KEY, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
                 new RandomPatchConfiguration(30, 8, 3, tallGrassInner)));
+        // xz spread 7, not 8: added to the two enclosing patches' radii, 8 reaches past the readable chunks.
+        context.register(UNDERGROUND_TALL_GRASS_PATCH_KEY, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
+                new RandomPatchConfiguration(30, 7, 3, tallGrassInner)));
     }
 
     public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
