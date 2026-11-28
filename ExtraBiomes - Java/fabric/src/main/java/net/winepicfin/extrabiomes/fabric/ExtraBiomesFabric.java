@@ -32,6 +32,7 @@ import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import terrablender.api.SurfaceRuleManager;
 
 // Fabric bootstrap entry point - see forge/.../forge/ExtraBiomesForge.java for the Forge
@@ -67,6 +68,7 @@ public class ExtraBiomesFabric implements ModInitializer {
         ModBrycePillarsFeatures.register();
         MoorlandFeatures.register();
         LarchForestFeatures.register();
+        FutureDesertFeatures.register();
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();

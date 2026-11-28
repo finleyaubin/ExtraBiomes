@@ -5,6 +5,7 @@ import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.future.FutureTreeFeatures;
 
 public class FutureDesert {
@@ -20,7 +21,7 @@ public class FutureDesert {
         ModBiomes.globalOverworldGeneration(biomeBuilder);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
         BiomeDefaultFeatures.addDesertVegetation(biomeBuilder);
-        // Bedrock's top/mid material is an unspecified 'concretepowder' (defaults to white); the surface rule below assumes LIGHT_GRAY_CONCRETE_POWDER to match the RP's cool grey tint.
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, FutureDesertFeatures.CIRCUIT_BOARD_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FutureTreeFeatures.FUTURE_TREE_2_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, FutureTreeFeatures.FUTURE_TREE_3_PLACED_KEY);
 
