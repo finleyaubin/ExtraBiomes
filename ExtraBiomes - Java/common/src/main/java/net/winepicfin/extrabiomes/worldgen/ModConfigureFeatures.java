@@ -84,7 +84,7 @@ public class ModConfigureFeatures {
                 new StraightTrunkPlacer(6, 3, 0),
                 BlockStateProvider.simple(ModBlocks.SKY_LEAVES.get()),
                 new SpruceFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), UniformInt.of(3, 5)),
-                new TwoLayersFeatureSize(4, 10, 6)).build()
+                new TwoLayersFeatureSize(2, 0, 2)).build()
         );
         // Palm trees are no longer a procedural Feature.TREE - see PalmTreeFeatures.SELECT_PALM_KEY, which PalmTreeGrower/ModPlacedFeatures reference instead, since real palm trunks lean/kink and can't be reproduced by a TrunkPlacer/FoliagePlacer pair.
         register(context, CHARRED_KEY,Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
