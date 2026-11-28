@@ -35,7 +35,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
                         ModBiomes.JELLYFISH_FIELDS, ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.LARCH_FOREST, ModBiomes.LUSH_MESA,
                         ModBiomes.LUSH_MESA_BRYCE, ModBiomes.MOORLANDS, ModBiomes.MYSTIC_FOREST, ModBiomes.SHATTERED_SWAMP,
                         ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.THE_NETHERLANDS, ModBiomes.THE_NETHERLANDS_MUTATED,
-                        ModBiomes.TAIGA_SPIKES, ModBiomes.TROPICAL_ISLAND);
+                        ModBiomes.TAIGA_SPIKES, ModBiomes.TROPICAL_ISLAND, ModBiomes.VOLCANIC_MOSS_TUNDRA);
 
         this.tag(BiomeTags.IS_FOREST).add(ModBiomes.CHARRED_FOREST, ModBiomes.DEEP_DARK_FOREST, ModBiomes.LARCH_FOREST);
         this.tag(BiomeTags.IS_JUNGLE).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
@@ -51,11 +51,26 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
 
         // Lets vanilla village structure sets spawn in ExtraBiomes biomes whose climate/terrain reads as
         // that village type - only biomes with genuinely flat, open ground like their vanilla counterpart.
-        this.tag(BiomeTags.HAS_VILLAGE_PLAINS).add(ModBiomes.MOORLANDS);
+        this.tag(BiomeTags.HAS_VILLAGE_PLAINS).add(ModBiomes.MOORLANDS, ModBiomes.THE_NETHERLANDS, ModBiomes.THE_NETHERLANDS_MUTATED);
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.HAS_VILLAGE_SAVANNA).add(ModBiomes.GRAND_OASIS);
 
-        this.tag(BiomeTags.HAS_TRAIL_RUINS).add(ModBiomes.DEEP_DARK_FOREST);
+        this.tag(BiomeTags.HAS_TRAIL_RUINS).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.LARCH_FOREST);
+        this.tag(BiomeTags.HAS_TRIAL_CHAMBERS).add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
+                ModBiomes.COLD_MESA_PLATEAU, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
+                ModBiomes.FUTURE_DESERT, ModBiomes.GLACIER, ModBiomes.GRAND_OASIS, ModBiomes.JELLYFISH_FIELDS,
+                ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.LARCH_FOREST, ModBiomes.LUSH_MESA,
+                ModBiomes.LUSH_MESA_BRYCE, ModBiomes.MOORLANDS, ModBiomes.MYSTIC_FOREST, ModBiomes.SHATTERED_SWAMP,
+                ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.THE_NETHERLANDS, ModBiomes.THE_NETHERLANDS_MUTATED,
+                ModBiomes.TAIGA_SPIKES, ModBiomes.TROPICAL_ISLAND, ModBiomes.VOLCANIC_MOSS_TUNDRA);
+        this.tag(BiomeTags.HAS_ANCIENT_CITY).add(ModBiomes.DEEP_DARK_GREEN);
+        this.tag(BiomeTags.HAS_SWAMP_HUT).add(ModBiomes.SHATTERED_SWAMP, ModBiomes.MYSTIC_FOREST);
+        this.tag(BiomeTags.HAS_JUNGLE_TEMPLE).add(ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.FUNGLE_JUNGLE);
+        this.tag(BiomeTags.HAS_IGLOO).add(ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.GLACIER);
+        this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).add(ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
+        this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).add(ModBiomes.MOORLANDS, ModBiomes.LARCH_FOREST);
+        this.tag(BiomeTags.HAS_ABANDONED_CAMP_TAIGA).add(ModBiomes.LARCH_FOREST);
+        this.tag(BiomeTags.HAS_ABANDONED_CAMP_SWAMP).add(ModBiomes.SHATTERED_SWAMP);
         this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
 
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
