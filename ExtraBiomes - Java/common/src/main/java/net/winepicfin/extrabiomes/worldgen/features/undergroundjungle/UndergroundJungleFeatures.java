@@ -294,7 +294,8 @@ public class UndergroundJungleFeatures {
         context.register(MOSS_SELECT_TALL_GRASS_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(MossFeatures.TALL_GRASS_KEY),
                 List.of(
-                        CountPlacement.of(30), RandomOffsetPlacement.ofTriangle(8, 3),
+                        // 7, not 8: added to the two enclosing patches' radii, 8 reaches past the readable chunks.
+                        CountPlacement.of(30), RandomOffsetPlacement.ofTriangle(7, 3),
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.AIR))
                 )
         ));
