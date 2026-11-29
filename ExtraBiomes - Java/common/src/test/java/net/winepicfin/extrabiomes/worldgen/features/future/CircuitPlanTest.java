@@ -78,7 +78,7 @@ class CircuitPlanTest {
     void neighbouringChipsAreWiredPinToPin() {
         for (int seed = 0; seed < SEEDS; seed++) {
             CircuitPlan plan = CircuitPlan.plan(RandomSource.create(seed));
-            int pinsPerSide = (int) plan.chips().getFirst().stream().filter(cell -> plan.parts().get(cell) == CircuitPlan.Part.PIN).count() / 2;
+            int pinsPerSide = (int) plan.chips().get(0).stream().filter(cell -> plan.parts().get(cell) == CircuitPlan.Part.PIN).count() / 2;
             String context = "seed " + seed;
             long wiredPins = plan.parts().keySet().stream()
                     .filter(cell -> plan.parts().get(cell) == CircuitPlan.Part.PIN)
