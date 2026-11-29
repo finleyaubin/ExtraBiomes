@@ -5,7 +5,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -31,9 +31,9 @@ public class FutureDesertFeatures {
     private static final int CHUNKS_PER_CIRCUIT = 2;
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CIRCUIT_BOARD_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future_desert_circuit_board"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future_desert_circuit_board"));
     public static final ResourceKey<PlacedFeature> CIRCUIT_BOARD_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future_desert_circuit_board"));
+            ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "future_desert_circuit_board"));
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         context.register(CIRCUIT_BOARD_KEY, new ConfiguredFeature<>(CIRCUIT_BOARD_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));

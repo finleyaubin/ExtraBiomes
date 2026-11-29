@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.future;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,7 +28,7 @@ import java.util.Set;
  */
 public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
     // Must match the Future Desert surface rule's top blocks; anything else (water, structures, other biomes) is left alone.
-    private static final Set<Block> BOARD_BLOCKS = Set.of(Blocks.CONCRETE_POWDER.white(), Blocks.CONCRETE.white());
+    private static final Set<Block> BOARD_BLOCKS = Set.of(Blocks.WHITE_CONCRETE_POWDER, Blocks.WHITE_CONCRETE);
     private static final float GLOWING_PAD_CHANCE = 0.5F;
     private static final List<Block> CORE_BLOCKS = List.of(Blocks.REDSTONE_BLOCK, Blocks.GOLD_BLOCK, Blocks.HONEY_BLOCK,
             Blocks.GLOWSTONE, Blocks.SEA_LANTERN, Blocks.SLIME_BLOCK);
@@ -97,7 +97,7 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
         chipGround.forEach((cell, ground) -> {
             CircuitPlan.Part part = plan.parts().get(cell);
             BlockState footing = part == CircuitPlan.Part.PIN
-                    ? Blocks.COPPER_BLOCK.waxed().unaffected().defaultBlockState()
+                    ? Blocks.WAXED_COPPER_BLOCK.defaultBlockState()
                     : level.getBlockState(ground);
             // Filled down to the ground so the chip never floats where the dunes dip beneath it.
             for (int y = ground.getY(); y <= deckY; y++) {
@@ -124,9 +124,9 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private static BlockState inlayFor(CircuitPlan.Part part, RandomSource random) {
-        if (part == CircuitPlan.Part.TRACE) return Blocks.CUT_COPPER.waxed().unaffected().defaultBlockState();
+        if (part == CircuitPlan.Part.TRACE) return Blocks.WAXED_CUT_COPPER.defaultBlockState();
         return random.nextFloat() < GLOWING_PAD_CHANCE
                 ? Blocks.SEA_LANTERN.defaultBlockState()
-                : Blocks.COPPER_BLOCK.waxed().unaffected().defaultBlockState();
+                : Blocks.WAXED_COPPER_BLOCK.defaultBlockState();
     }
 }

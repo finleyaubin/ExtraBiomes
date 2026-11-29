@@ -144,7 +144,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         this.valueLookupBuilder(BlockTags.MINEABLE_WITH_SHOVEL).add(keys(
                 ModBlocks.BLACK_SAND.get()
         ));
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE);
+        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE).add(keys(ModTagContents.LEAVES));
 
         this.valueLookupBuilder(BlockTags.FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get(),
