@@ -6,77 +6,71 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "minecraft:archaeology/desert_pyramid",
+          "name": "minecraft:archaeology/desert_pyramid",
           "weight": 8
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:blackstone",
+          "name": "extrabiomes:palm_sapling",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:obsidian",
+          "name": "minecraft:melon_seeds",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "minecraft:sugar_cane",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
+          "name": "minecraft:cactus",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:magma_cream",
+          "name": "minecraft:lapis_lazuli",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:blaze_powder",
+          "name": "minecraft:lily_pad",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:fire_charge",
+          "name": "minecraft:pufferfish",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:moss_block",
+          "name": "minecraft:sea_pickle",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "extrabiomes:mossy_pebble",
+          "name": "minecraft:nautilus_shell",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "extrabiomes:pebble",
-          "weight": 1,
-          "functions": []
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "minecraft:heart_of_the_sea",
           "weight": 1,
           "functions": []
         }
       ]
     }
   ],
-  "random_sequence": "extrabiomes:archaeology/desert_temple_volcanic_moss_tundra"
+  "random_sequence": "extrabiomes:archaeology/desert_temple_grand_oasis"
 }
