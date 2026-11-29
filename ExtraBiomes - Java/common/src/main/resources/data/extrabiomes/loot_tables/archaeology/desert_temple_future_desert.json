@@ -6,71 +6,89 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "minecraft:archaeology/desert_pyramid",
+          "name": "minecraft:archaeology/desert_pyramid",
           "weight": 8
         },
         {
           "type": "minecraft:item",
-          "name": "extrabiomes:palm_sapling",
+          "name": "minecraft:redstone",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:melon_seeds",
+          "name": "minecraft:quartz",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sugar_cane",
+          "name": "minecraft:amethyst_shard",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:cactus",
+          "name": "minecraft:glowstone_dust",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:lapis_lazuli",
+          "name": "minecraft:copper_ingot",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:lily_pad",
+          "name": "minecraft:iron_nugget",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:pufferfish",
+          "name": "minecraft:repeater",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sea_pickle",
+          "name": "minecraft:comparator",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:nautilus_shell",
+          "name": "minecraft:clock",
           "weight": 1,
           "functions": []
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:heart_of_the_sea",
+          "name": "minecraft:spyglass",
+          "weight": 1,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "weight": 1,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
           "weight": 1,
           "functions": []
         }
       ]
     }
   ],
-  "random_sequence": "extrabiomes:archaeology/desert_temple_grand_oasis"
+  "random_sequence": "extrabiomes:archaeology/desert_temple_future_desert"
 }
