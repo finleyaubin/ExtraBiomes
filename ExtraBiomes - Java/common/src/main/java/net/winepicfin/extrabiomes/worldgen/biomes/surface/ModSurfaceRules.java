@@ -31,6 +31,7 @@ public class ModSurfaceRules {
     // Depth split for sand-topped biomes: top material for the shallow band, foundation for the deeper band below it, then normal stone resumes.
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
+    private static final int SEA_LEVEL = 63;
 
     private static final SurfaceRules.RuleSource DIRT = makeStateRule(Blocks.DIRT);
     private static final SurfaceRules.RuleSource GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
@@ -155,6 +156,10 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK),
                 NETHERRACK);
 
+        // Where this doesn't match, at sea level and below, the solid foundation rule takes the top blocks too.
+        SurfaceRules.RuleSource powderAboveSeaLevel = SurfaceRules.ifTrue(
+                SurfaceRules.yBlockCheck(VerticalAnchor.absolute(SEA_LEVEL), 0), WHITE_CONCRETE_POWDER);
+
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.CHARRED_FOREST),
                         SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
@@ -186,7 +191,7 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.TROPICAL_ISLAND), sandOverFoundation(SAND, SANDSTONE)),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.FUTURE_DESERT),
-                        sandOverFoundation(WHITE_CONCRETE_POWDER, WHITE_CONCRETE)),
+                        sandOverFoundation(powderAboveSeaLevel, WHITE_CONCRETE)),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.GLACIER),
                         SurfaceRules.sequence(
