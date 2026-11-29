@@ -19,14 +19,15 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
- * Builds a {@link CircuitPlan} on the Future Desert's concrete-powder ground: traces are inlaid following the dunes'
+ * Builds a {@link CircuitPlan} on the Future Desert's white concrete ground: traces are inlaid following the dunes'
  * height, while each chip stands level, one block proud of the ground, on copper pads.
  */
 public class CircuitBoardFeature implements Feature {
-    // Must match the Future Desert surface rule's top block; anything else (water, structures, other biomes) is left alone.
-    private static final Block BOARD = Blocks.CONCRETE_POWDER.white();
+    // Must match the Future Desert surface rule's top blocks; anything else (water, structures, other biomes) is left alone.
+    private static final Set<Block> BOARD_BLOCKS = Set.of(Blocks.CONCRETE_POWDER.white(), Blocks.CONCRETE.white());
     private static final float GLOWING_PAD_CHANCE = 0.5F;
     private static final List<Block> CORE_BLOCKS = List.of(Blocks.REDSTONE_BLOCK, Blocks.GOLD_BLOCK, Blocks.HONEY_BLOCK,
             Blocks.GLOWSTONE, Blocks.SEA_LANTERN, Blocks.SLIME_BLOCK);
@@ -66,7 +67,7 @@ public class CircuitBoardFeature implements Feature {
         for (CircuitPlan.Cell cell : chip) {
             BlockPos ground = surfaceAt(level, origin, cell);
             // An occupied space above means another circuit's chip is already standing here.
-            if (!level.getBlockState(ground).is(BOARD) || !level.isEmptyBlock(ground.above())) return Optional.empty();
+            if (!isBoard(level.getBlockState(ground)) || !level.isEmptyBlock(ground.above())) return Optional.empty();
             chipGround.put(cell, ground);
         }
         return Optional.of(chipGround);
@@ -76,8 +77,12 @@ public class CircuitBoardFeature implements Feature {
         plan.parts().forEach((cell, part) -> {
             if (part.isPartOfChip()) return;
             BlockPos ground = surfaceAt(level, origin, cell);
-            if (level.getBlockState(ground).is(BOARD)) level.setBlock(ground, inlayFor(part, random), 2);
+            if (isBoard(level.getBlockState(ground))) level.setBlock(ground, inlayFor(part, random), 2);
         });
+    }
+
+    private static boolean isBoard(BlockState state) {
+        return BOARD_BLOCKS.contains(state.getBlock());
     }
 
     private static BlockPos surfaceAt(WorldGenLevel level, BlockPos origin, CircuitPlan.Cell cell) {
@@ -92,7 +97,7 @@ public class CircuitBoardFeature implements Feature {
             CircuitPlan.Part part = plan.parts().get(cell);
             BlockState footing = part == CircuitPlan.Part.PIN
                     ? Blocks.COPPER_BLOCK.waxed().unaffected().defaultBlockState()
-                    : BOARD.defaultBlockState();
+                    : level.getBlockState(ground);
             // Filled down to the ground so the chip never floats where the dunes dip beneath it.
             for (int y = ground.getY(); y <= deckY; y++) {
                 level.setBlock(ground.atY(y), footing, 2);
