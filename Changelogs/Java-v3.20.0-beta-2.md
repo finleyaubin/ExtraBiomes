@@ -7,32 +7,38 @@ and adding some more vanilla features into the biomes added by the mod
 
 Each temple chest has the normal desert pyramid loot, plus 1-3 extra picks from that temple's own list. Suspicious sand also has each temple's themed finds.
 
+### Volcanic Moss Tundra temple
+<img width="100%" alt="Volcanic Moss Tundra temple" src="https://github.com/user-attachments/assets/f823dd9f-f126-4aba-aa15-24f5406517ac" />
+
+
+- The VMT gets a black sandstone and moss structure with a moss carpet on the floor inside.
+- Extra chest loot: blackstone, obsidian, flint, coal, magma cream, blaze powder, fire charges, moss blocks, pebbles, mossy pebbles, and rarely netherite scrap.
+  
 ### Desert Bryce temple 
-<image>
+<img width="100%" alt="Desert Bryce temple" src="https://github.com/user-attachments/assets/a61928ed-6d51-4deb-84a7-d3983164f908" />
+
 
 - The Desert Bryce temple has 4 towers as opposed to vanilla's 2, and is covered in dripstone spikes.
 - Extra chest loot: pointed dripstone, dripstone blocks, packed mud, mud bricks, clay balls, bricks, raw copper, amethyst shards, and Archer, Miner and Prize pottery sherds.
 
 ### Grand Oasis temple
-<Image>
+<img width="100%" alt="Grand Oasis temple" src="https://github.com/user-attachments/assets/89fac9a3-b582-41e3-8474-d55926751e2b" />
+
 
 - The grand oasis temple is made of red sandstone, on the inside is a water pool at the back.
 - Extra chest loot: palm saplings, melon seeds, sugar cane, cactus, lily pads, sea pickles, pufferfish, lapis lazuli, nautilus shells, and rarely a Heart of the Sea.
 
 ### Future Desert temple
-<Image>
+<img width="100%" alt="Future Desert temple" src="https://github.com/user-attachments/assets/c1d048d5-5159-4058-868b-e0cc2e61041c" />
+
 
 - The future desert has a quartz and light grey vibe, lit with sea lanterns.
 - Extra chest loot: redstone dust, repeaters, comparators, nether quartz, glowstone dust, copper ingots, iron nuggets, amethyst shards, clocks, spyglasses, Bottles o' Enchanting, ender pearls, and rarely netherite scrap.
 
-### Volcanic Moss Tundra temple
-<Image>
-
-- The VMT gets a black sandstone and moss structure with a moss carpet on the floor inside.
-- Extra chest loot: blackstone, obsidian, flint, coal, magma cream, blaze powder, fire charges, moss blocks, pebbles, mossy pebbles, and rarely netherite scrap.
 
 ## Vanilla Structure Placement 
 More vanilla structures can now generate in ExtraBiomes biomes:
+<img width="100%" alt="" src="https://github.com/user-attachments/assets/ab9110cb-caea-4266-82d6-2ed349661670" />
 
 - **Trial Chambers:** every ExtraBiomes biome except Deep Dark Forest and Deep Dark Green.
 - **Ancient Cities:** Deep Dark Green (this is a bug fix, but I hadn't caught it as the deep dark green often spawns next to the deep dark so ancient cities can spill into the deep dark green).
@@ -51,7 +57,8 @@ Windmills now keep clear of village spots, so the two don't overlap.
 ## Biomes
 ### The Future Desert
 The Future Desert has had some improvements to try make it more interesting.
-<Image>
+<img width="100%" alt="Future Desert Circuit Board" src="https://github.com/user-attachments/assets/dc2f8e2f-c9e6-431c-86a2-92b38b8056c1" />
+
 
 **Circuit Board**
 - The future desert now has a circuit board design on the surface.
@@ -71,7 +78,8 @@ The Future Desert has had some improvements to try make it more interesting.
 - Leaves and saplings can now be composted.
 
 ## Textures
-<Image>
+<img width="100%" alt="All blocks added by the mod with shaders" src="https://github.com/user-attachments/assets/80bdc6ab-e236-4059-ad84-fece110bf6f3" />
+
 
 - Improved Normal and height maps (the textures that shaders will use to determine material and height properties) by using a python script that called an ollama vision model for each texture and generated a json mapping file, then used the mappings to programmatically generate height and normal maps (I also did some cleanup by hand)
 - This also added support for entities too which were missing before.
