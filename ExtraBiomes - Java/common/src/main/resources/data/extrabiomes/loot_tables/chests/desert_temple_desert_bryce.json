@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:chests/desert_pyramid"
+          "value": "minecraft:chests/desert_pyramid"
         }
       ]
     },

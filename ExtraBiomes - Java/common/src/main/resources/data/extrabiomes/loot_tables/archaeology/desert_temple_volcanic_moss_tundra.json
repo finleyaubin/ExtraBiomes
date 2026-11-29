@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "name": "minecraft:archaeology/desert_pyramid",
+          "value": "minecraft:archaeology/desert_pyramid",
           "weight": 8
         },
         {

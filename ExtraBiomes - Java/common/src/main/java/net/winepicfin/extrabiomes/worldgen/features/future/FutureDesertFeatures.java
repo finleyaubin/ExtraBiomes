@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.future;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -35,11 +35,11 @@ public class FutureDesertFeatures {
     public static final ResourceKey<PlacedFeature> CIRCUIT_BOARD_PLACED_KEY =
             ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "future_desert_circuit_board"));
 
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
+    public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         context.register(CIRCUIT_BOARD_KEY, new ConfiguredFeature<>(CIRCUIT_BOARD_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
     }
 
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
+    public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
         context.register(CIRCUIT_BOARD_PLACED_KEY, new PlacedFeature(
                 context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(CIRCUIT_BOARD_KEY),
                 List.of(RarityFilter.onAverageOnceEvery(CHUNKS_PER_CIRCUIT), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome())));
