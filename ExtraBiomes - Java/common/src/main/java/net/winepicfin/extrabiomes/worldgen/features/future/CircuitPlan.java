@@ -115,8 +115,8 @@ public final class CircuitPlan {
             row.forEach(cell -> parts.put(cell, hasPins ? Part.HOUSING : Part.CORE));
             chip.addAll(row);
             if (hasPins) {
-                chip.add(layPin(row.getFirst(), outward.getOpposite()));
-                chip.add(layPin(row.getLast(), outward));
+                chip.add(layPin(row.get(0), outward.getOpposite()));
+                chip.add(layPin(row.get(row.size() - 1), outward));
             } else {
                 coreRows.add(List.copyOf(row));
             }
