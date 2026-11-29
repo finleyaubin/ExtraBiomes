@@ -76,8 +76,6 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.HAS_IGLOO).add(ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.GLACIER);
         this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).add(ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
         this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).add(ModBiomes.MOORLANDS, ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.HAS_ABANDONED_CAMP_TAIGA).add(ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.HAS_ABANDONED_CAMP_SWAMP).add(ModBiomes.SHATTERED_SWAMP);
         this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
 
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
