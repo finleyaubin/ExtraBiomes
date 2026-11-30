@@ -68,6 +68,9 @@ import java.util.function.Consumer;
  * from the primary region.
  */
 public class ModOverworldRegionRare extends Region {
+    // A fitness penalty: raising it shrinks a biome without reshaping its climate box.
+    private static final float THE_NETHERLANDS_SIZE_PENALTY = 0.003F;
+
     public ModOverworldRegionRare(ResourceLocation name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
@@ -82,7 +85,7 @@ public class ModOverworldRegionRare extends Region {
         // Mystic Forest - bedrock temp=0.95, downfall=0.9. Lowest replace_biomes amount (0.05) in the whole biome set. Beta 11: erosion trimmed EROSION_0-4 -> EROSION_0-3 (it was ~11x its Bedrock-intended share).
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.NEUTRAL)
-                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.HUMID, ParameterUtils.Humidity.WET))
+                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.WET, ParameterUtils.Humidity.HUMID))
                 .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.INLAND, ParameterUtils.Continentalness.FAR_INLAND))
                 .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_0, ParameterUtils.Erosion.EROSION_3))
                 .depth(ParameterUtils.Depth.FULL_RANGE)
@@ -117,6 +120,7 @@ public class ModOverworldRegionRare extends Region {
                 .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_3, ParameterUtils.Erosion.EROSION_4))
                 .depth(ParameterUtils.Depth.FULL_RANGE)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .offset(THE_NETHERLANDS_SIZE_PENALTY)
                 .build().forEach(point -> builder.add(point, ModBiomes.THE_NETHERLANDS));
 
         // The Netherlands Mutated - replace_biomes amount 0.1. Beta 11: swapped bands with the regular Netherlands: now EROSION_0-2 (was EROSION_3-4), temperature NEUTRAL..WARM, ~0.4% of the world, so the tulip version is the more common one.
@@ -163,6 +167,6 @@ public class ModOverworldRegionRare extends Region {
 
         // Glacier and Volcanic Moss Tundra live in ModOverworldRegionFrozen (beta 11).
 
-        builder.build().forEach(mapper::accept);
+        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
     }
 }

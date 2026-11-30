@@ -22,6 +22,8 @@ tasks.named("remapSourcesJar") { enabled = false }
 // directly - it's never actually packaged into the mod, so none of it exists at runtime.
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
+loom.createRemapConfigurations(sourceSets.test)
+
 dependencies {
     // Fabric loader is only needed on the common compile classpath for @Environment annotations
     // and mixin dependencies. No fabric module exists yet in this project — keep this even so,
@@ -42,6 +44,8 @@ dependencies {
     // TerraBlender-forge ${minecraft_version}-${terrablender_version}, since Modrinth's "version
     // number" alone is ambiguous between its forge and fabric/quilt uploads.
     modCompileOnly "maven.modrinth:terrablender:${terrablender_modrinth_id}"
+    // Unit tests run TerraBlender code, so unlike compilation they need the fabric jar, whose Minecraft names Loom remaps.
+    modTestImplementation "maven.modrinth:terrablender:${terrablender_fabric_modrinth_id}"
 
     // ModLeavesWithSupport is the last remaining common class with a direct net.minecraftforge
     // import (IForgeShearable, a marker interface with no vanilla/cross-loader equivalent) - see
