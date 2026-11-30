@@ -11,6 +11,7 @@ import terrablender.api.Region;
 import terrablender.api.RegionType;
 import terrablender.api.VanillaParameterOverlayBuilder;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -83,6 +84,20 @@ import java.util.function.Consumer;
  * Climate boxes themselves are otherwise unchanged from before the split.
  */
 public class ModOverworldRegion extends Region {
+    // A fitness penalty: raising it shrinks a biome without reshaping its climate box.
+    private static final float DEEP_DARK_FOREST_SIZE_PENALTY = 0.025F;
+
+    // Climate points that tie are resolved by whatever the previous chunk got, painting chunk-sized squares, so every
+    // biome gets its own rank: earlier ones win an overlap. Roughly smallest first, so big biomes don't swallow them.
+    private static final List<ResourceKey<Biome>> OVERLAP_PRIORITY = List.of(
+            ModBiomes.DEEP_DARK_GREEN, ModBiomes.DESERT_BRYCE, ModBiomes.CHARRED_FOREST, ModBiomes.FUTURE_DESERT,
+            ModBiomes.FLOATING_JUNGLE, ModBiomes.LUSH_MESA_BRYCE, ModBiomes.SHATTERED_TAIGA_SPIKES,
+            ModBiomes.COLD_MESA_BRYCE, ModBiomes.JUNGLE_PILLARS, ModBiomes.COLD_MESA_PLATEAU, ModBiomes.TAIGA_SPIKES,
+            ModBiomes.GRAND_OASIS, ModBiomes.LUSH_MESA, ModBiomes.FUNGLE_JUNGLE, ModBiomes.SHATTERED_SWAMP, ModBiomes.JUNGLE_MARSH,
+            ModBiomes.DEEP_DARK_FOREST, ModBiomes.THE_NETHERLANDS_MUTATED, ModBiomes.MYSTIC_FOREST,
+            ModBiomes.MOORLANDS, ModBiomes.VOLCANIC_MOSS_TUNDRA, ModBiomes.TROPICAL_ISLAND, ModBiomes.COLD_MESA,
+            ModBiomes.LARCH_FOREST, ModBiomes.JELLYFISH_FIELDS, ModBiomes.THE_NETHERLANDS, ModBiomes.GLACIER);
+
     public ModOverworldRegion(ResourceLocation name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
@@ -121,6 +136,7 @@ public class ModOverworldRegion extends Region {
                 .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_0, ParameterUtils.Erosion.EROSION_2))
                 .depth(Climate.Parameter.span(-30 / 128.0F, 0.0F))
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .offset(DEEP_DARK_FOREST_SIZE_PENALTY)
                 .build().forEach(point -> builder.add(point, ModBiomes.DEEP_DARK_FOREST));
 
         // Floating Jungle - bedrock temp=0.95, downfall=0.9 (replace_biomes amount 0.2). Beta 11: temperature widened WARM -> WARM..HOT and weirdness from PEAK_NORMAL alone to PEAK_NORMAL..HIGH_SLICE_NORMAL_DESCENDING plus a PEAK_VARIANT box, because the single narrow box made it ~0.007% of the world (about one patch per 200 km); this brings it to roughly its Bedrock-intended share. Placed on
@@ -172,7 +188,7 @@ public class ModOverworldRegion extends Region {
         // Lush Mesa - bedrock temp=2, downfall=0.7. Temperature is HOT, not WARM: as WARM its box was a strict superset of Jungle Marsh's, and ParameterList's tied-fitness tie-break always favored Lush Mesa, leaving Jungle Marsh unreachable.
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.HOT)
-                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.HUMID, ParameterUtils.Humidity.WET))
+                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.WET, ParameterUtils.Humidity.HUMID))
                 .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.COAST, ParameterUtils.Continentalness.INLAND))
                 .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_3, ParameterUtils.Erosion.EROSION_6))
                 .depth(ParameterUtils.Depth.FULL_RANGE)
@@ -180,7 +196,7 @@ public class ModOverworldRegion extends Region {
                 .build().forEach(point -> builder.add(point, ModBiomes.LUSH_MESA));
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.HOT)
-                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.HUMID, ParameterUtils.Humidity.WET))
+                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.WET, ParameterUtils.Humidity.HUMID))
                 .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.COAST, ParameterUtils.Continentalness.INLAND))
                 .erosion(lowErosion)
                 .depth(ParameterUtils.Depth.FULL_RANGE)
@@ -198,13 +214,12 @@ public class ModOverworldRegion extends Region {
                 .build().forEach(point -> builder.add(point, ModBiomes.TAIGA_SPIKES));
 
         // Tropical Island - bedrock temp=1, downfall=0.9, beach/ocean/warm tags.
-        // Widened from a single COAST point (vanilla's own beach-strip band) to COAST-NEAR_INLAND so
-        // the biome has real interior landmass instead of rendering as a thin shoreline; DEEP_OCEAN/OCEAN
-        // are left unclaimed so vanilla warm_ocean (same WARM temperature bucket) surrounds it as open water.
+        // Runs from the coast a little past NEAR_INLAND (0.03) so the biome has real interior landmass, even though
+        // Moorlands outranks it where they overlap. DEEP_OCEAN/OCEAN are left to vanilla so open water surrounds it.
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.WARM)
                 .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.NEUTRAL, ParameterUtils.Humidity.WET))
-                .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.COAST, ParameterUtils.Continentalness.NEAR_INLAND))
+                .continentalness(Climate.Parameter.span(-0.19F, 0.055F))
                 .erosion(ParameterUtils.Erosion.FULL_RANGE)
                 .depth(ParameterUtils.Depth.FULL_RANGE)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
@@ -222,6 +237,41 @@ public class ModOverworldRegion extends Region {
 
         // Volcanic Moss Tundra moved to ModOverworldRegionSecondary - its box overlapped Cold Mesa's above.
 
-        builder.build().forEach(mapper::accept);
+        mapRiversAndPriorities(builder.build(), mapper);
+    }
+
+    // Runs after build(), so TerraBlender's gap filling sees unchanged boxes. Splits the river band back to vanilla
+    // (Moorlands is left whole so it stays vast; Jellyfish Fields is ocean), then ranks every point.
+    static void mapRiversAndPriorities(List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points,
+                                       Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
+        Climate.Parameter valley = ParameterUtils.Weirdness.VALLEY.parameter();
+        for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> entry : points) {
+            Climate.ParameterPoint point = entry.getFirst();
+            ResourceKey<Biome> biome = entry.getSecond();
+            Climate.Parameter weirdness = point.weirdness();
+            boolean coversRivers = weirdness.min() < valley.min() && weirdness.max() > valley.max()
+                    && biome != DEFERRED_PLACEHOLDER && biome != ModBiomes.MOORLANDS && biome != ModBiomes.JELLYFISH_FIELDS;
+            if (!coversRivers) {
+                mapper.accept(ranked(point, weirdness, point.offset(), biome));
+                continue;
+            }
+            mapper.accept(ranked(point, new Climate.Parameter(weirdness.min(), valley.min()), point.offset(), biome));
+            mapper.accept(ranked(point, new Climate.Parameter(valley.max(), weirdness.max()), point.offset(), biome));
+            mapper.accept(ranked(point, valley, 0L, DEFERRED_PLACEHOLDER));
+        }
+    }
+
+    // The rank is added to the offset (a fitness penalty in 1/10000ths), too small to move a biome's edge visibly.
+    private static Pair<Climate.ParameterPoint, ResourceKey<Biome>> ranked(Climate.ParameterPoint point,
+            Climate.Parameter weirdness, long sizePenalty, ResourceKey<Biome> biome) {
+        return Pair.of(new Climate.ParameterPoint(point.temperature(), point.humidity(), point.continentalness(),
+                point.erosion(), point.depth(), weirdness, sizePenalty + overlapRank(biome)), biome);
+    }
+
+    private static int overlapRank(ResourceKey<Biome> biome) {
+        if (biome == DEFERRED_PLACEHOLDER) return OVERLAP_PRIORITY.size() + 1;
+        int index = OVERLAP_PRIORITY.indexOf(biome);
+        if (index < 0) throw new IllegalStateException(biome + " is missing from OVERLAP_PRIORITY");
+        return index + 1;
     }
 }

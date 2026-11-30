@@ -123,6 +123,6 @@ public class ModOverworldRegionSecondary extends Region {
 
         // Volcanic Moss Tundra moved to ModOverworldRegionFrozen in beta 11 (see there).
 
-        builder.build().forEach(mapper::accept);
+        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
     }
 }
