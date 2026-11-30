@@ -149,7 +149,8 @@ public final class PillarWeatheringProcessor extends StructureProcessor {
         for (BlockPos p : stonePositions) {
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos n = p.relative(dir);
-                if (!isOpen(level, n) || !isOpen(level, n.relative(dir)) || !isExteriorFace(level, n, dir)) continue;
+                // Two blocks past the template can be outside the chunks worldgen may read.
+                if (!isOpen(level, n) || (box.isInside(n) && !isOpen(level, n.relative(dir))) || !isExteriorFace(level, n, dir)) continue;
                 double density = vegetationDensity(n);
                 float chance = ((n.getY() - box.minY()) < sy * 0.45D ? VINE_CHANCE_LOW : VINE_CHANCE_HIGH) * (float) density;
                 if (random.nextFloat() >= chance) continue;
