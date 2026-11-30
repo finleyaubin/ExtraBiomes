@@ -52,8 +52,6 @@ More vanilla structures can now generate in ExtraBiomes biomes:
 - **Plains Villages:** The Netherlands and The Netherlands Mutated.
 - **Strongholds:** Volcanic Moss Tundra, which was missing them before.
 
-Windmills now keep clear of village spots, so the two don't overlap.
-
 ## Biomes
 ### Biome Placement
 Biome sizes and placement have been rebalanced. These changes only show up in newly generated chunks.
