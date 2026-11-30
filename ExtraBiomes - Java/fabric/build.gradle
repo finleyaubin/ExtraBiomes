@@ -39,6 +39,10 @@ loom {
             // classes themselves are discovered via the "fabric-gametest" entrypoint in
             // fabric.mod.json, not this property.
             vmArg "-Dfabric-api.gametest=true"
+            if (System.getenv("EXTRABIOMES_MAP_OUT")) {
+                // The other game tests expect the forced test weights, which seed map runs don't use.
+                vmArg "-Dfabric-api.gametest.filter=extrabiomes:biome_map*"
+            }
         }
         // Fabric datagen: Loom's data() run type is Forge-only, so Fabric API's own
         // fabricApi.configureDataGeneration() extension (below) provides the equivalent "runDatagen"
