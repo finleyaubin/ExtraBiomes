@@ -55,6 +55,7 @@ import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillars
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import org.slf4j.Logger;
 import terrablender.api.SurfaceRuleManager;
@@ -101,6 +102,7 @@ public class ExtraBiomesForge
         ModBrycePillarsFeatures.register();
         MoorlandFeatures.register();
         LarchForestFeatures.register();
+        FutureDesertFeatures.register();
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
