@@ -7,6 +7,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.TagFile;
 import net.minecraft.world.item.crafting.Recipe;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.winepicfin.extrabiomes.testutil.DatapackRegistries;
+import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -32,6 +34,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 // Validates every authored (src/main/resources) and generated (src/generated/resources, from
@@ -77,6 +80,21 @@ class DatapackSchemaTest {
             fail(failures.size() + " datapack file(s) failed Codec validation:\n"
                     + String.join("\n", failures));
         }
+    }
+
+    // A missing template is skipped silently in game, so nothing else catches a wrong id.
+    @Test
+    void everyScatteredStructureTemplateExists() {
+        List<String> missing = DatapackRegistries.get().lookupOrThrow(Registries.CONFIGURED_FEATURE).listElements()
+                .map(feature -> feature.value().config())
+                .filter(SingleStructureConfiguration.class::isInstance)
+                .map(config -> ((SingleStructureConfiguration) config).structure())
+                .filter(id -> getClass().getResource("/data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt") == null)
+                .map(Object::toString)
+                .sorted()
+                .toList();
+
+        assertEquals(List.of(), missing);
     }
 
     private static void decode(Path file, Codec<?> codec, RegistryOps<JsonElement> ops, List<String> failures) {
