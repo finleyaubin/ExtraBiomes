@@ -289,7 +289,7 @@ public class UndergroundJungleFeatures {
         registerNoModifiers(context, JUNGLE_TREE_WITH_COCOA_PLACED_KEY, configuredFeatures.getOrThrow(JUNGLE_TREE_NO_COCOA_KEY));
         registerNoModifiers(context, BAMBOO_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.BAMBOO_NO_PODZOL));
 
-        registerNoModifiers(context, MOSS_SELECT_TALL_GRASS_PLACED_KEY, configuredFeatures.getOrThrow(MossFeatures.TALL_GRASS_PATCH_KEY));
+        registerNoModifiers(context, MOSS_SELECT_TALL_GRASS_PLACED_KEY, configuredFeatures.getOrThrow(MossFeatures.UNDERGROUND_TALL_GRASS_PATCH_KEY));
         context.register(MOSS_SELECT_CARPET_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(MossFeatures.MOSS_CARPET_KEY),
                 List.<PlacementModifier>of(BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.AIR)))

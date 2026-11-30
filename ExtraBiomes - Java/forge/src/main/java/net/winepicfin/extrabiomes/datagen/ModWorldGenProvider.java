@@ -18,6 +18,7 @@ import net.winepicfin.extrabiomes.worldgen.features.boulder.BoulderFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moss.MossFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mystic.MysticFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.glacier.GlacierFeatures;
@@ -73,6 +74,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 UndergroundJungleFeatures.bootstrapConfigured(context);
                 CharredForestFeatures.bootstrapConfigured(context);
                 FutureTreeFeatures.bootstrapConfigured(context);
+                FutureDesertFeatures.bootstrapConfigured(context);
                 ShatteredSwampFeatures.bootstrapConfigured(context);
                 TropicalIslandFeatures.bootstrapConfigured(context);
                 BryceMesaPillarFeatures.bootstrapConfigured(context);
@@ -100,6 +102,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 UndergroundJungleFeatures.bootstrapPlaced(context);
                 CharredForestFeatures.bootstrapPlaced(context);
                 FutureTreeFeatures.bootstrapPlaced(context);
+                FutureDesertFeatures.bootstrapPlaced(context);
                 ShatteredSwampFeatures.bootstrapPlaced(context);
                 TropicalIslandFeatures.bootstrapPlaced(context);
                 BryceMesaPillarFeatures.bootstrapPlaced(context);
