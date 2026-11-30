@@ -33,6 +33,9 @@ import java.util.function.Consumer;
  * they never overlap, and by continentalness from Shattered Taiga Spikes (FAR_INLAND only).
  */
 public class ModOverworldRegionFrozen extends Region {
+    // A fitness penalty: raising it shrinks a biome without reshaping its climate box.
+    private static final float GLACIER_SIZE_PENALTY = 0.025F;
+
     public ModOverworldRegionFrozen(ResourceLocation name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
@@ -49,6 +52,7 @@ public class ModOverworldRegionFrozen extends Region {
                 .erosion(ParameterUtils.Erosion.FULL_RANGE)
                 .depth(ParameterUtils.Depth.FULL_RANGE)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .offset(GLACIER_SIZE_PENALTY)
                 .build().forEach(point -> builder.add(point, ModBiomes.GLACIER));
 
         // Volcanic Moss Tundra - replace_biomes amount 0.5; takes the drier half of the frozen humidity range.
@@ -63,7 +67,7 @@ public class ModOverworldRegionFrozen extends Region {
 
         addLarchForestOverGrove(builder);
 
-        builder.build().forEach(mapper::accept);
+        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
     }
 
     // Reuses vanilla Grove's own climate points so Larch Forest lands on exactly the slopes Grove would, but only the COOL band: FROZEN belongs to Glacier and Volcanic Moss Tundra here, and NEUTRAL is left to Grove so larch stays uncommon.
