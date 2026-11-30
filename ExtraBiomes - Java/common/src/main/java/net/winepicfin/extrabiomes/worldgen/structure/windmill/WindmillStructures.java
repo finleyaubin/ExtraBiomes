@@ -12,9 +12,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructureSets;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.ExclusionZone;
+import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.FrequencyReductionMethod;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.block.Blocks;
@@ -27,6 +30,7 @@ import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Converts the old {@code NetherlandsWindmillFeature} scatter-feature placement into a real jigsaw
@@ -62,6 +66,8 @@ public class WindmillStructures {
     // overwrite whatever terrain is already there instead of leaving it untouched.
     private static final Holder<StructureProcessorList> IGNORE_STRUCTURE_VOID =
             Holder.direct(new StructureProcessorList(List.of(new BlockIgnoreProcessor(List.of(Blocks.STRUCTURE_VOID)))));
+
+    private static final int VILLAGE_CLEARANCE_CHUNKS = 6;
 
     public static void bootstrapTemplatePool(BootstrapContext<StructureTemplatePool> context) {
         HolderGetter<StructureTemplatePool> poolLookup = context.lookup(net.minecraft.core.registries.Registries.TEMPLATE_POOL);
@@ -102,17 +108,24 @@ public class WindmillStructures {
 
     public static void bootstrapStructureSet(BootstrapContext<StructureSet> context) {
         HolderGetter<Structure> structureLookup = context.lookup(net.minecraft.core.registries.Registries.STRUCTURE);
+        Holder<StructureSet> villages = context.lookup(net.minecraft.core.registries.Registries.STRUCTURE_SET)
+                .getOrThrow(BuiltinStructureSets.VILLAGES);
         // spacing/separation is a chunk-grid average, not directly comparable to the old RarityFilter's
         // per-chunk-column odds - these are hand-picked to feel about as (in)frequent in-game as the old
         // onAverageOnceEvery(30)/(50) did, not a mathematical conversion of them.
         context.register(WINDMILL_NETHERLANDS_SET_KEY, new StructureSet(
                 structureLookup.getOrThrow(WINDMILL_NETHERLANDS_KEY),
-                new RandomSpreadStructurePlacement(24, 8, RandomSpreadType.LINEAR, 194772013)
+                windmillPlacement(24, 8, 194772013, villages)
         ));
         context.register(WINDMILL_PLAINS_SET_KEY, new StructureSet(
                 structureLookup.getOrThrow(WINDMILL_PLAINS_KEY),
-                new RandomSpreadStructurePlacement(32, 8, RandomSpreadType.LINEAR, 194772017)
+                windmillPlacement(32, 8, 194772017, villages)
         ));
+    }
+
+    private static RandomSpreadStructurePlacement windmillPlacement(int spacing, int separation, int salt, Holder<StructureSet> villages) {
+        return new RandomSpreadStructurePlacement(Vec3i.ZERO, FrequencyReductionMethod.DEFAULT, 1.0F, salt,
+                Optional.of(new ExclusionZone(villages, VILLAGE_CLEARANCE_CHUNKS)), spacing, separation, RandomSpreadType.LINEAR);
     }
 
     private static ResourceKey<StructureTemplatePool> poolKey(String name) {

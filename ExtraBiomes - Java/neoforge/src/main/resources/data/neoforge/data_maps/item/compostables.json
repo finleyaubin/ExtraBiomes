@@ -1,0 +1,28 @@
+{
+  "values": {
+    "extrabiomes:mystic_leaves": {
+      "chance": 0.3
+    },
+    "extrabiomes:sky_leaves": {
+      "chance": 0.3
+    },
+    "extrabiomes:larch_leaves": {
+      "chance": 0.3
+    },
+    "extrabiomes:palm_leaves": {
+      "chance": 0.3
+    },
+    "extrabiomes:mystic_sapling": {
+      "chance": 0.3
+    },
+    "extrabiomes:sky_sapling": {
+      "chance": 0.3
+    },
+    "extrabiomes:larch_sapling": {
+      "chance": 0.3
+    },
+    "extrabiomes:palm_sapling": {
+      "chance": 0.3
+    }
+  }
+}
