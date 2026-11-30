@@ -32,6 +32,11 @@ public class FabricConfig {
 
     public static void load() {
         boolean isGametest = Boolean.getBoolean("fabric-api.gametest");
+        // The seed map tool previews a fresh install: Config's defaults, not a saved file or the gametest override.
+        if (isGametest && System.getenv("EXTRABIOMES_MAP_OUT") != null) {
+            Config.load();
+            return;
+        }
         Properties properties = new Properties();
         if (Files.exists(CONFIG_PATH)) {
             try (InputStream in = Files.newInputStream(CONFIG_PATH)) {
