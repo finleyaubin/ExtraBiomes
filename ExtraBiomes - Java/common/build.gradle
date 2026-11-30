@@ -27,6 +27,7 @@ dependencies {
     // TerraBlender-forge ${minecraft_version}-${terrablender_version}, since Modrinth's "version
     // number" alone is ambiguous between its forge and fabric/quilt uploads.
     compileOnly "maven.modrinth:terrablender:${terrablender_modrinth_id}"
+    testImplementation "maven.modrinth:terrablender:${terrablender_modrinth_id}"
 
     // ModLeavesWithSupport is the last remaining common class with a direct net.minecraftforge
     // import (IForgeShearable, a marker interface with no vanilla/cross-loader equivalent) - see
