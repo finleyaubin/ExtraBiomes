@@ -33,6 +33,7 @@ public class ModSurfaceRules {
 
     private static final SurfaceRules.RuleSource DIRT = makeStateRule(Blocks.DIRT);
     private static final SurfaceRules.RuleSource GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
+    private static final SurfaceRules.RuleSource GRAVEL = makeStateRule(Blocks.GRAVEL);
     private static final SurfaceRules.RuleSource STONE = makeStateRule(Blocks.STONE);
     private static final SurfaceRules.RuleSource SAND = makeStateRule(Blocks.SAND);
     private static final SurfaceRules.RuleSource RED_SAND = makeStateRule(Blocks.RED_SAND);
@@ -147,6 +148,10 @@ public class ModSurfaceRules {
         SurfaceRules.RuleSource grassOverStone = SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
                 SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), STONE));
 
+        SurfaceRules.RuleSource lushMesaTop = SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
+                        SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), GRAVEL)));
+
         SurfaceRules.ConditionSource clearOfBedrock = clearOfBedrock();
         SurfaceRules.RuleSource depthBands = depthBands();
         // Our rules run before vanilla's bedrock rule, so it's repeated here (same gradient name = same bedrock pattern) or netherrack would replace it.
@@ -172,14 +177,12 @@ public class ModSurfaceRules {
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.LUSH_MESA),
                         SurfaceRules.ifTrue(clearOfBedrock, SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
-                                        SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), GRASS_BLOCK)),
+                                lushMesaTop,
                                 depthBands,
                                 SurfaceRules.bandlands()))),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.LUSH_MESA_BRYCE),
                         SurfaceRules.ifTrue(clearOfBedrock, SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
-                                        SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), GRASS_BLOCK)),
+                                lushMesaTop,
                                 depthBands,
                                 SurfaceRules.bandlands()))),
 
@@ -215,23 +218,26 @@ public class ModSurfaceRules {
                         SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                 SurfaceRules.sequence(
                                         SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
-                                                SurfaceRules.sequence(
-                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
-                                                        moorlandPodzol())),
+                                                SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
+                                                        SurfaceRules.sequence(
+                                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
+                                                                moorlandPodzol()))),
                                         grassOverStone))),
 
                 // No base rule needed (vanilla default grass/dirt); only brown heath patches are added. abovePreliminarySurface() keeps them off cave floors.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.LARCH_FOREST),
                         SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
-                                        SurfaceRules.sequence(
-                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
-                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT))))),
+                                        SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
+                                                SurfaceRules.sequence(
+                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
+                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
 
                 // No base rule needed (Bedrock top/mid already match vanilla default grass/dirt); only the mycelium noise patch is added.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.FUNGLE_JUNGLE),
                         SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM))),
+                                SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
+                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM)))),
 
                 // No base rule needed (top/mid already match vanilla default); two noise bands split nearly the whole range between packed_mud and mud.
                 // abovePreliminarySurface() keeps these off cave floors, since ON_FLOOR alone also matches underground cave floors.
