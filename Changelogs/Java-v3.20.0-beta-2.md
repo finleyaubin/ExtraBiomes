@@ -49,6 +49,16 @@ More vanilla structures can now generate in ExtraBiomes biomes:
 Windmills now keep clear of village spots, so the two don't overlap.
 
 ## Biomes
+### Biome Placement
+Biome sizes and placement have been rebalanced. These changes only show up in newly generated chunks.
+
+- Rivers now flow through ExtraBiomes biomes instead of being painted over. Moorlands is the exception, so it stays vast.
+- Fixed many biomes generating as blocky, chunk shaped patches, most noticeably Jellyfish Fields and Moorlands.
+- Fixed Lush Mesa and Mystic Forest barely generating, both are now much more common.
+- Glacier, The Netherlands, Tropical Island and Deep Dark Forest are about a quarter smaller.
+- Several biomes are bigger or easier to find, including Desert Bryce, Cold Mesa Bryce, Lush Mesa Bryce, Jungle Pillars, Shattered Swamp, Taiga Spikes, Fungle Jungle, Charred Forest, the Future Desert, Moorlands and Jellyfish Fields.
+- Grand Oasis, The Netherlands Mutated and Jungle Marsh are slightly smaller.
+
 ### The Future Desert
 The Future Desert has had some improvements to try make it more interesting.
 <Image>
@@ -82,3 +92,8 @@ The Future Desert has had some improvements to try make it more interesting.
 - Fixed leaves not being quicker to break with a hoe on 1.21.4 and older.
 - Grand Oasis bones generate again.
 - Fixed stone pillars, Bryce pillars and underground jungle grass reaching too far during world generation, which logged errors.
+- Fixed grass generating underwater at the edges of Lush Mesas, the floor there is now gravel.
+- Fixed podzol, mud, coarse dirt and mycelium patches generating underwater in Moorlands, Larch Forest and Fungle Jungle.
+
+## Development
+- The seed map tool now shows biomes using the mod's default weights.
