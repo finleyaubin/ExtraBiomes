@@ -72,7 +72,7 @@ public class OasisFossilFeatures {
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
 
         for (int i = 0; i < BONE_PIECES.length; i++) {
-            Identifier structure = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, BONE_PIECES[i]);
+            Identifier structure = Identifier.withDefaultNamespace(BONE_PIECES[i]);
             context.register(PIECE_KEYS.get(i), new SingleStructureFeature(structure, Optional.empty(), 0, true, List.of(Blocks.SAND, Blocks.RED_SAND)));
         }
 

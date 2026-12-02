@@ -5,6 +5,7 @@ Chunkbase only reproduces vanilla worldgen, so it can't show TerraBlender biomes
 real mod through Fabric's game-test server (BiomeMapGameTests), samples the real TerraBlender-patched
 overworld biome source for any seed, and renders the result as a PNG plus a self-contained HTML viewer, coloured with each biome's own grass/foliage (water for oceans and rivers)
 (hover for coordinates/biome, click a legend entry to highlight it, wheel to zoom, drag to pan).
+Biome weights are always the mod's defaults (Config.java), whatever fabric/run/config says.
 
   biome_map.py --seed 12345                          -> map of +-4000 blocks around 0,0
   biome_map.py --seed "my world" --radius 12000 --step 64 --center 2000,-3000
@@ -60,12 +61,9 @@ def run_game(args, out_json):
     print("running:", " ".join(cmd), "(env EXTRABIOMES_MAP_*)", flush=True)
     if out_json.exists():
         out_json.unlink()
-    # The game-test run also executes the other game tests; a failure there shouldn't hide the map.
     code = subprocess.call(cmd, cwd=JAVA_DIR, env=env)
-    if not out_json.exists():
-        sys.exit(f"gradle exited {code} and wrote no map; check the log above")
-    if code:
-        print(f"note: gradle exited {code} (other game tests?), but the map was written", file=sys.stderr)
+    if code or not out_json.exists():
+        sys.exit(f"gradle exited {code}, map written: {out_json.exists()}; check the log above")
 
 
 # ---- colours -------------------------------------------------------------------------------------
