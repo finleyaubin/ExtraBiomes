@@ -4,6 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.PackGenerator;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -19,25 +20,26 @@ import java.util.concurrent.CompletableFuture;
 //
 // As of 26.3, recipes/advancements/loot tables are themselves full BootstrapContext-backed
 // registries (Registries.RECIPE/ADVANCEMENT/LOOT_TABLE) rather than DataProviders, wired in via
-// event.createWorldRegistryObjects()/createReloadableRegistryObjects() instead of addProvider() -
+// the pack generator's createWorldRegistryObjects()/createReloadableRegistryObjects() instead of addProvider() -
 // see ModWorldGenProvider and ModRecipeProvider for the RegistrySetBuilders themselves.
 @EventBusSubscriber(modid = ExtraBiomes.MOD_ID)
 public class DataGenerators {
     @SubscribeEvent
     public static void gatherServerData(GatherDataEvent.Server event){
         // World registries (biomes, features, placed features, structures, noise, biome modifiers).
-        // This also patches event.getWorldLookupProvider() with our own entries, so the tag
+        // This also patches pack.getWorldLookupProvider() with our own entries, so the tag
         // providers below see our custom biomes without any manual RegistryPatchGenerator step.
-        event.createWorldRegistryObjects(ModWorldGenProvider.BUILDER);
+        PackGenerator pack = event.getDefaultPackGenerator();
+        pack.createWorldRegistryObjects(ModWorldGenProvider.BUILDER);
 
         // Reloadable registries: recipes + their unlock advancements (see ModRecipeProvider for why
         // they must share one MultiRegistryBootstrap) and loot tables.
         RegistrySetBuilder reloadableBuilder = new RegistrySetBuilder()
                 .add(ModRecipeProvider.BOOTSTRAP)
-                .add(Registries.LOOT_TABLE, ModLootTableProvider.create(event.getWorldLookupProvider()));
-        event.createReloadableRegistryObjects(reloadableBuilder);
+                .add(Registries.LOOT_TABLE, ModLootTableProvider.create(pack.getWorldLookupProvider()));
+        pack.createReloadableRegistryObjects(reloadableBuilder);
 
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = pack.getWorldLookupProvider();
         var packOutput = event.getGenerator().getPackOutput();
         event.addProvider(new ModBlockTagGenerator(packOutput, lookupProvider));
         event.addProvider(new ModBiomeTagProvider(packOutput, lookupProvider));

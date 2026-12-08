@@ -35,7 +35,7 @@ import net.winepicfin.extrabiomes.worldgen.features.brycepillars.BryceMesaPillar
 import net.winepicfin.extrabiomes.worldgen.features.palm.PalmTreeFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.VolcanicMossTundraFeatures;
 
-// event.createWorldRegistryObjects(BUILDER) (DataGenerators) wires this straight into NeoForge's
+// pack.createWorldRegistryObjects(BUILDER) (DataGenerators) wires this straight into NeoForge's
 // GatherDataEvent - no per-loader provider subclass needed any more (see DatapackBuiltinEntriesProvider.forWorldLayer).
 public class ModWorldGenProvider {
     // NOTE: RegistrySetBuilder.add() must only be called ONCE per registry - calling it repeatedly for
