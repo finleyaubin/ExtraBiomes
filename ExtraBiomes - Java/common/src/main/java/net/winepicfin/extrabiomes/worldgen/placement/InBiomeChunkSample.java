@@ -2,6 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.placement;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -21,11 +22,16 @@ public class InBiomeChunkSample implements PlacementModifier {
         PlacedFeature feature = context.topFeature().orElseThrow(() -> new IllegalStateException("InBiomeChunkSample needs a placed feature"));
         for (int i = 0; i < SAMPLES; i++) {
             BlockPos sample = pos.offset(random.nextInt(16), 0, random.nextInt(16));
-            if (context.generator().getBiomeGenerationSettings(context.getLevel().getBiome(sample)).hasFeature(feature)) {
+            if (context.generator().getBiomeGenerationSettings(context.level().getBiome(sample)).hasFeature(feature)) {
                 consumer.accept(sample);
                 return;
             }
         }
+    }
+
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+        return new InclusiveRange<>(inputDomain.minInclusive(), inputDomain.maxInclusive() + 16 - 1);
     }
 
     @Override

@@ -65,7 +65,7 @@ public class BaitRenderer extends EntityRenderer<BaitProjectileEntity, BaitProje
     }
 
     public @NotNull Identifier getTextureLocation(BaitProjectileRenderState state) {
-        int index = Mth.clamp(state.health * TEXTURES.length / state.maxHealth, 0, TEXTURES.length - 1);
+        int index = Math.clamp(state.health * TEXTURES.length / state.maxHealth, 0, TEXTURES.length - 1);
         return TEXTURES[index];
     }
 }
