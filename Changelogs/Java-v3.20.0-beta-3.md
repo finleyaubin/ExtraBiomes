@@ -21,6 +21,10 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 - Frog's legs and piranha (raw and cooked) are now tagged as raw/cooked meat and raw/cooked fish, so cooking mods and food mods treat them as such.
 - Piranha (raw and cooked) now also count as fish. Piranha and frog's legs (raw and cooked) now count as food for wolves and as animal food. Raw piranha is also a safe raw fish, since it has no bad effects.
 
+### Mob variants
+- Cows, pigs and chickens can now spawn with their cold coat in the cold ExtraBiomes biomes (Glacier, the Cold Mesas, the Taiga Spikes, Larch Forest and Volcanic Moss Tundra) and with their warm coat in the hot ones (the deserts, Grand Oasis, Charred Forest and the ocean and island biomes). The jungle and mesa biomes already got warm coats.
+- Gold rabbits now spawn in the three desert biomes, and the zombie nautilus gets its coral look in the warm ocean biomes.
+
 ## Notes
 - No gameplay changes in ExtraBiomes itself: these are tags other mods read.
 - Create and Farmer's Delight recipes (sawing, cutting board) aren't included yet because neither mod has a 26.4 release.
