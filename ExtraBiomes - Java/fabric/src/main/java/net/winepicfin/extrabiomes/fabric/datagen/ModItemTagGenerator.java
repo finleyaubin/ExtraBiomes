@@ -129,6 +129,10 @@ public class ModItemTagGenerator extends FabricTagsProvider.ItemTagsProvider {
         this.tag(ConventionalItemTags.STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
         this.tag(ConventionalItemTags.ORES).add(itemKeys(ModTagContents.ORES));
         this.tag(ConventionalItemTags.MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(itemKeys(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
     }
 
     @SuppressWarnings("unchecked")

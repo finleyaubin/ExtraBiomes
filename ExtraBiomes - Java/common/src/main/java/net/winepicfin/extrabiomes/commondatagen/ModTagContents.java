@@ -6,7 +6,13 @@ import net.minecraft.world.level.block.Block;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.item.ModItems;
 
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+
 import java.util.List;
+import java.util.Map;
 
 /**
  * Single source of truth for which of our blocks/items belong in the shared vanilla and convention
@@ -101,4 +107,30 @@ public final class ModTagContents {
             ModBlocks.GREEN_MUSHROOM, ModBlocks.ORANGE_MUSHROOM, ModBlocks.PURPLE_MUSHROOM,
             ModBlocks.WHITE_MUSHROOM, ModBlocks.YELLOW_MUSHROOM, ModBlocks.GLOW_MUSHROOM);
 
+    /** Finer-grained c: block tags (ore type, sandstone, sands) that other mods' recipes and machines key off; item tags of the same path hold the matching items. */
+    public static final Map<String, List<RegistrySupplier<Block>>> CONVENTIONAL_BLOCK_TAGS = Map.ofEntries(
+            Map.entry("ores/coal", List.of(ModBlocks.NETHER_COAL_ORE)),
+            Map.entry("ores/copper", List.of(ModBlocks.NETHER_COPPER_ORE)),
+            Map.entry("ores/diamond", List.of(ModBlocks.NETHER_DIAMOND_ORE)),
+            Map.entry("ores/emerald", List.of(ModBlocks.NETHER_EMERALD_ORE)),
+            Map.entry("ores/iron", List.of(ModBlocks.NETHER_IRON_ORE)),
+            Map.entry("ores/lapis", List.of(ModBlocks.NETHER_LAPIS_ORE)),
+            Map.entry("ores/redstone", List.of(ModBlocks.NETHER_REDSTONE_ORE)),
+            Map.entry("ores_in_ground/netherrack", ORES),
+            Map.entry("sands", SAND),
+            Map.entry("sandstone/blocks", List.of(ModBlocks.BLACK_SANDSTONE, ModBlocks.CHISELED_BLACK_SANDSTONE,
+                    ModBlocks.CUT_BLACK_SANDSTONE, ModBlocks.SMOOTH_BLACK_SANDSTONE)),
+            Map.entry("sandstone/slabs", List.of(ModBlocks.BLACK_SANDSTONE_SLAB, ModBlocks.CUT_BLACK_SANDSTONE_SLAB,
+                    ModBlocks.SMOOTH_BLACK_SANDSTONE_SLAB)),
+            Map.entry("sandstone/stairs", List.of(ModBlocks.BLACK_SANDSTONE_STAIRS, ModBlocks.SMOOTH_BLACK_SANDSTONE_STAIRS)));
+
+    public static final Map<String, List<RegistrySupplier<Item>>> CONVENTIONAL_FOOD_TAGS = Map.of(
+            "foods/raw_meat", List.of(ModItems.FROGS_LEGS),
+            "foods/cooked_meat", List.of(ModItems.COOKED_FROGS_LEGS),
+            "foods/raw_fish", List.of(ModItems.PIRANHA),
+            "foods/cooked_fish", List.of(ModItems.COOKED_PIRANHA));
+
+    public static <T> TagKey<T> conventionalTag(ResourceKey<? extends Registry<T>> registry, String path) {
+        return TagKey.create(registry, Identifier.fromNamespaceAndPath("c", path));
+    }
 }
