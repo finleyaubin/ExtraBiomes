@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
+import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
 import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 
@@ -105,5 +106,10 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(ModTags.Biomes.IS_WETLAND).addTag(ConventionalBiomeTags.IS_SWAMP).add(ModBiomes.MOORLANDS);
         this.tag(ModTags.Biomes.SPAWNS_HOPPLESHROOM).addTag(ConventionalBiomeTags.IS_MUSHROOM).add(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST);
         this.tag(ModTags.Biomes.SPAWNS_JELLYFISH).add(ModBiomes.JELLYFISH_FIELDS);
+
+        ConventionalBiomeTagContents.TAGS.forEach((path, biomes) -> {
+            var tag = this.tag(ConventionalBiomeTagContents.tagKey(path));
+            biomes.forEach(tag::add);
+        });
     }
 }
