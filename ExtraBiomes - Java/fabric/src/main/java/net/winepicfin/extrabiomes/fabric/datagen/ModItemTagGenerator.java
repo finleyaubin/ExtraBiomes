@@ -133,6 +133,8 @@ public class ModItemTagGenerator extends FabricTagsProvider.ItemTagsProvider {
                 this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(itemKeys(blocks)));
         ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
                 .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path)))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
     }
 
     @SuppressWarnings("unchecked")
