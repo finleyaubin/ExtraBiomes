@@ -24,6 +24,7 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 ### Mob variants
 - Cows, pigs and chickens can now spawn with their cold coat in the cold ExtraBiomes biomes (Glacier, the Cold Mesas, the Taiga Spikes, Larch Forest and Volcanic Moss Tundra) and with their warm coat in the hot ones (the deserts, Grand Oasis, Charred Forest and the ocean and island biomes). The jungle and mesa biomes already got warm coats.
 - Gold rabbits now spawn in the three desert biomes, and the zombie nautilus gets its coral look in the warm ocean biomes.
+- Wolves in the ExtraBiomes taiga biomes now get their own coats instead of all being the default pale wolf: chestnut wolves in the Taiga Spikes, ashen wolves in the Shattered Taiga Spikes and snowy wolves in the Larch Forest.
 
 ## Notes
 - No gameplay changes in ExtraBiomes itself: these are tags other mods read.
