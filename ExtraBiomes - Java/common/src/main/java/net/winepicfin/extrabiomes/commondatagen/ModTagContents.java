@@ -130,12 +130,12 @@ public final class ModTagContents {
             "foods/raw_fish", List.of(ModItems.PIRANHA),
             "foods/cooked_fish", List.of(ModItems.COOKED_PIRANHA),
             "foods/safe_raw_fish", List.of(ModItems.PIRANHA),
-            "animal_foods", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA));
+            "animal_foods", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA, ModItems.FROGS_LEGS, ModItems.COOKED_FROGS_LEGS));
 
     /** Vanilla item tags, by path under the minecraft namespace, that the mod's own items belong in. */
     public static final Map<String, List<RegistrySupplier<Item>>> VANILLA_ITEM_TAGS = Map.of(
             "fishes", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA),
-            "wolf_food", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA));
+            "wolf_food", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA, ModItems.FROGS_LEGS, ModItems.COOKED_FROGS_LEGS));
 
     public static <T> TagKey<T> conventionalTag(ResourceKey<? extends Registry<T>> registry, String path) {
         return TagKey.create(registry, Identifier.fromNamespaceAndPath("c", path));

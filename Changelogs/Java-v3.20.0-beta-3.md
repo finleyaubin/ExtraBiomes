@@ -19,7 +19,7 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 
 ### Food
 - Frog's legs and piranha (raw and cooked) are now tagged as raw/cooked meat and raw/cooked fish, so cooking mods and food mods treat them as such.
-- Piranha (raw and cooked) now also count as fish and as food for wolves, and as animal food. Raw piranha is also a safe raw fish, since it has no bad effects.
+- Piranha (raw and cooked) now also count as fish. Piranha and frog's legs (raw and cooked) now count as food for wolves and as animal food. Raw piranha is also a safe raw fish, since it has no bad effects.
 
 ## Notes
 - No gameplay changes in ExtraBiomes itself: these are tags other mods read.
