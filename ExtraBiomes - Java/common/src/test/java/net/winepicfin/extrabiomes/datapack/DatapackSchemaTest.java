@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.TagFile;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.entity.animal.wolf.WolfVariant;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -134,6 +135,7 @@ class DatapackSchemaTest {
         ADVANCEMENT(Advancement.CODEC, "advancement"),
         RECIPE(Recipe.CODEC, "recipe"),
         TAG(TagFile.CODEC, "tags"),
+        WOLF_VARIANT(WolfVariant.DIRECT_CODEC, "wolf_variant"),
         // Sentinels, never matched against a folder prefix directly.
         SKIP(null),
         UNKNOWN(null);
