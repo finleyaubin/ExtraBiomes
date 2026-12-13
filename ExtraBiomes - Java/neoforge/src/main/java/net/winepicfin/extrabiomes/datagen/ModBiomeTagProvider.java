@@ -3,13 +3,18 @@ package net.winepicfin.extrabiomes.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.common.Tags;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
 import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModBiomeTagProvider extends BiomeTagsProvider {
@@ -20,7 +25,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
     // Ports each ExtraBiomes biome's Bedrock "minecraft:tags" component onto its real vanilla
     // BiomeTags equivalent, where one exists (see the source Bedrock jsons under
     // ExtraBiomes - Bedrock/packs/BP/biomes/*.biome.json for the original tag lists). Bedrock tags with
-    // no vanilla concept (cave/rare/mutated/spawns_cold_variant_farm_animals/etc.) have no Java target
+    // no vanilla concept (cave/rare/mutated/etc.) have no Java target
     // and are intentionally left unmapped. TheNetherlands(_Mutated) carries bedrock's "nether"/
     // "nether_wastes" tags but is deliberately generated in the Overworld (see its own class), so
     // IS_NETHER is intentionally NOT applied here.
@@ -74,10 +79,12 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
 
         this.tag(BiomeTags.SPAWNS_COLD_VARIANTS_UNDERGROUND).add(ModBiomes.GLACIER);
-        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
-                ModBiomes.COLD_MESA_PLATEAU, ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.TAIGA_SPIKES, ModBiomes.VOLCANIC_MOSS_TUNDRA, ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).add(ModBiomes.CHARRED_FOREST, ModBiomes.DESERT_BRYCE, ModBiomes.FUTURE_DESERT,
-                ModBiomes.GRAND_OASIS, ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
+        addAll(BiomeTags.SPAWNS_COLD_VARIANT_FROGS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_WARM_VARIANT_FROGS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_WARM_VARIANT_FARM_ANIMALS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_CORAL_VARIANT_ZOMBIE_NAUTILUS, ConventionalBiomeTagContents.WARM_OCEAN_BIOMES);
+        addAll(BiomeTags.SPAWNS_GOLD_RABBITS, ConventionalBiomeTagContents.DESERT_BIOMES);
         this.tag(BiomeTags.SPAWNS_SNOW_FOXES).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
                 ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.SPAWNS_WHITE_RABBITS).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
@@ -98,5 +105,15 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(ModTags.Biomes.IS_WETLAND).addTag(Tags.Biomes.IS_SWAMP).add(ModBiomes.MOORLANDS);
         this.tag(ModTags.Biomes.SPAWNS_HOPPLESHROOM).addTag(Tags.Biomes.IS_MUSHROOM).add(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST);
         this.tag(ModTags.Biomes.SPAWNS_JELLYFISH).add(ModBiomes.JELLYFISH_FIELDS);
+
+        ConventionalBiomeTagContents.TAGS.forEach((path, biomes) -> {
+            var tag = this.tag(ConventionalBiomeTagContents.tagKey(path));
+            biomes.forEach(tag::add);
+        });
+    }
+
+    private void addAll(TagKey<Biome> key, List<ResourceKey<Biome>> biomes) {
+        var tag = this.tag(key);
+        biomes.forEach(tag::add);
     }
 }
