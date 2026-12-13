@@ -1,5 +1,10 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import java.util.List;
+import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.tags.TagKey;
+import net.minecraft.resources.ResourceKey;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import net.minecraft.core.HolderLookup;
@@ -72,10 +77,9 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
         this.tag(BiomeTags.WITHOUT_PATROL_SPAWNS).add(ModBiomes.FUNGLE_JUNGLE);
 
-        this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
-                ModBiomes.COLD_MESA_PLATEAU, ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.TAIGA_SPIKES, ModBiomes.VOLCANIC_MOSS_TUNDRA, ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).add(ModBiomes.CHARRED_FOREST, ModBiomes.DESERT_BRYCE, ModBiomes.FUTURE_DESERT,
-                ModBiomes.GRAND_OASIS, ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
+        addAll(BiomeTags.SPAWNS_COLD_VARIANT_FROGS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_WARM_VARIANT_FROGS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
+        addAll(BiomeTags.SPAWNS_GOLD_RABBITS, ConventionalBiomeTagContents.DESERT_BIOMES);
         this.tag(BiomeTags.SPAWNS_SNOW_FOXES).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
                 ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.SPAWNS_WHITE_RABBITS).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
@@ -96,5 +100,15 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(ModTags.Biomes.IS_WETLAND).addTag(ConventionalBiomeTags.SWAMP).add(ModBiomes.MOORLANDS);
         this.tag(ModTags.Biomes.SPAWNS_HOPPLESHROOM).addTag(ConventionalBiomeTags.MUSHROOM).add(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST);
         this.tag(ModTags.Biomes.SPAWNS_JELLYFISH).add(ModBiomes.JELLYFISH_FIELDS);
+
+        ConventionalBiomeTagContents.FABRIC_PATHS.forEach((path, loaderPath) -> {
+            var tag = this.tag(ConventionalBiomeTagContents.tagKey("c", loaderPath));
+            ConventionalBiomeTagContents.TAGS.get(path).forEach(tag::add);
+        });
+    }
+
+    private void addAll(TagKey<Biome> key, List<ResourceKey<Biome>> biomes) {
+        var tag = this.tag(key);
+        biomes.forEach(tag::add);
     }
 }
