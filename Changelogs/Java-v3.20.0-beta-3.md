@@ -1,7 +1,22 @@
 # ExtraBiomes for Java Edition v3.20.0 Beta 3
-This beta is all about playing nicely with other mods. ExtraBiomes' biomes, ores, sand and food now describe themselves in the shared "convention" tags that other mods read, so mobs, structures, machines and recipes from other mods treat them like the vanilla equivalents without needing any special support for ExtraBiomes.
+This beta adds Minecraft 26.4 support and is all about playing nicely with other mods. ExtraBiomes' biomes, ores, sand and food now describe themselves in the shared "convention" tags that other mods read, so mobs, structures, machines and recipes from other mods treat them like the vanilla equivalents without needing any special support for ExtraBiomes.
 
 # Changes
+
+## Minecraft 26.4
+ExtraBiomes now runs on Minecraft 26.4, on Fabric and NeoForge, and puts 26.4's new icy blocks and mob to use. These additions are for 26.4 only, and show up in newly generated chunks.
+
+### Taiga Spikes and Shattered Taiga Spikes
+- Single ice crystals are scattered across the ground, including on grass.
+- Now and then an icicle stands on the ground, between 1 and 5 blocks tall.
+- Icicles hang from packed ice overhangs.
+
+### Glacier
+- The glacier's caves now have large ice formations, clusters of icicles and ice crystals.
+- The frostbite now spawns in the Glacier, both on the surface and in its caves.
+
+### You will also need
+On 26.4 you will need TerraBlender 26.3.0.0.10, GeckoLib 5.6 (currently an alpha) and Architectury API 23.1.2.
 
 ## Mod Compatibility
 ### Biomes
@@ -27,5 +42,5 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 - Wolves in the ExtraBiomes taiga biomes now get their own coats instead of all being the default pale wolf: chestnut wolves in the Taiga Spikes, ashen wolves in the Shattered Taiga Spikes and snowy wolves in the Larch Forest.
 
 ## Notes
-- No gameplay changes in ExtraBiomes itself: these are tags other mods read.
+- The mod compatibility changes are tags other mods read; they change nothing in ExtraBiomes itself apart from the mob coats.
 - Create and Farmer's Delight recipes (sawing, cutting board) aren't included yet because neither mod has a 26.4 release.
