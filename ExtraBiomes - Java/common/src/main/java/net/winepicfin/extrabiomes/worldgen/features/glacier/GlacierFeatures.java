@@ -3,6 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.glacier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.feature.BlockBlobFeature;
 import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.core.Holder;
@@ -14,11 +15,13 @@ import net.minecraft.world.level.levelgen.placement.SurfaceRelativeThresholdFilt
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.features.CaveFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SpeleothemBlock;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -29,6 +32,7 @@ import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.feature.BlockReplacement;
 import net.minecraft.world.level.levelgen.feature.RandomSelectorFeature;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -95,6 +99,13 @@ public class GlacierFeatures {
             configuredKey("glacier_packed_ice");
     public static final ResourceKey<Feature> GLACIER_TOP_ICE_KEY =
             configuredKey("glacier_top_ice");
+
+    public static final ResourceKey<Feature> HANGING_ICICLE_KEY = configuredKey("hanging_icicle");
+    public static final ResourceKey<PlacedFeature> HANGING_ICICLE_PLACED_KEY = placedKey("hanging_icicle");
+    public static final ResourceKey<PlacedFeature> SURFACE_ICE_CRYSTAL_PLACED_KEY = placedKey("surface_ice_crystal");
+    public static final ResourceKey<PlacedFeature> GLACIER_LARGE_ICICLE_PLACED_KEY = placedKey("glacier_large_icicle");
+    public static final ResourceKey<PlacedFeature> GLACIER_ICICLE_CLUSTER_PLACED_KEY = placedKey("glacier_icicle_cluster");
+    public static final ResourceKey<PlacedFeature> GLACIER_ICE_CRYSTAL_PLACED_KEY = placedKey("glacier_ice_crystal");
 
     public static final ResourceKey<PlacedFeature> GLACIER_ICE_PLACED_KEY =
             placedKey("glacier_ice");
@@ -201,6 +212,9 @@ public class GlacierFeatures {
     }
 
     public static void bootstrapConfigured(BootstrapContext<Feature> context) {
+        context.register(HANGING_ICICLE_KEY, new SimpleBlockFeature(BlockStateProvider.holderOf(
+                Blocks.ICICLE.defaultBlockState().setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN))));
+
         // OreConfiguration's vein-size codec caps at 64, so the packed/top ice veins (90/110 in Bedrock) are clamped.
         context.register(GLACIER_ICE_KEY, new OreFeature(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F));
         context.register(GLACIER_PACKED_ICE_KEY, new OreFeature(iceTargets(Blocks.PACKED_ICE.defaultBlockState()), 64, 0.0F));
@@ -253,6 +267,61 @@ public class GlacierFeatures {
         HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
         // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; glacier_top_ice only spans 64..100 so it's wired at LOCAL_MODIFICATIONS instead.
+        // Vanilla's ice cave decoration, limited to the glacier's cave depths so none of it lands on the surface.
+        context.register(GLACIER_LARGE_ICICLE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(CaveFeatures.LARGE_ICICLE),
+                List.of(
+                        CountPlacement.of(UniformInt.of(48, 64)),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
+                        BiomeFilter.biome()
+                )));
+        context.register(GLACIER_ICICLE_CLUSTER_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(CaveFeatures.ICICLE_CLUSTER),
+                List.of(
+                        CountPlacement.of(UniformInt.of(24, 64)),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
+                        BiomeFilter.biome()
+                )));
+        context.register(GLACIER_ICE_CRYSTAL_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(CaveFeatures.ICE_CRYSTAL),
+                List.of(
+                        CountPlacement.of(UniformInt.of(96, 128)),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
+                        EnvironmentScanPlacement.scanningFor(Direction.DOWN,
+                                BlockPredicate.matchesBlocks(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.ICE),
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE, 32),
+                        OffsetPlacement.vertical(ConstantInt.of(1)),
+                        BiomeFilter.biome()
+                )));
+
+        // Vanilla's features only work in caves; these two reach the overhangs and tops of the taiga spikes.
+        context.register(HANGING_ICICLE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(HANGING_ICICLE_KEY),
+                List.of(
+                        CountPlacement.of(200),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(62), VerticalAnchor.absolute(200)),
+                        EnvironmentScanPlacement.scanningFor(Direction.UP,
+                                BlockPredicate.matchesBlocks(Blocks.PACKED_ICE, Blocks.BLUE_ICE), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                        OffsetPlacement.vertical(ConstantInt.of(-1)),
+                        BiomeFilter.biome()
+                )));
+        context.register(SURFACE_ICE_CRYSTAL_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(CaveFeatures.ICE_CRYSTAL),
+                List.of(
+                        CountPlacement.of(24),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(62), VerticalAnchor.absolute(200)),
+                        EnvironmentScanPlacement.scanningFor(Direction.DOWN,
+                                BlockPredicate.matchesBlocks(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK),
+                                BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.SNOW), 32),
+                        OffsetPlacement.vertical(ConstantInt.of(1)),
+                        BiomeFilter.biome()
+                )));
+
         context.register(GLACIER_ICE_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(GLACIER_ICE_KEY),
                 List.of(

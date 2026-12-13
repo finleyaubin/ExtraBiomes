@@ -61,6 +61,9 @@ public class Glacier {
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, GlacierFeatures.GLACIER_ICE_ENCASED_LOOT_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, GlacierFeatures.GLACIER_BASALT_PILLAR_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, GlacierFeatures.GLACIER_SNOW_PILLAR_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, GlacierFeatures.GLACIER_LARGE_ICICLE_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, GlacierFeatures.GLACIER_ICE_CRYSTAL_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, GlacierFeatures.GLACIER_ICICLE_CLUSTER_PLACED_KEY);
         // After the default lava springs so their lava gets a basalt rim, and before the meltwater pools so those stay liquid.
         biomeBuilder.addFeature(GenerationStep.Decoration.FLUID_SPRINGS, GlacierFeatures.GLACIER_FINISH_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, GlacierFeatures.GLACIER_MELTWATER_POOL_PLACED_KEY);
