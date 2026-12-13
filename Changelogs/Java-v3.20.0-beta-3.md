@@ -16,7 +16,7 @@ ExtraBiomes now runs on Minecraft 26.4, on Fabric and NeoForge, and puts 26.4's 
 - The frostbite now spawns in the Glacier, both on the surface and in its caves.
 
 ### You will also need
-On 26.4 you will need TerraBlender 26.3.0.0.10, GeckoLib 5.6 (currently an alpha) and Architectury API 23.1.2.
+On 26.4 you will need TerraBlender 26.3.0.0.10, GeckoLib 5.6 (currently an alpha) and Architectury API 23.1.2, plus Fabric API if you use Fabric.
 
 ## Mod Compatibility
 ### Biomes
@@ -37,8 +37,8 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 - Piranha (raw and cooked) now also count as fish. Piranha and frog's legs (raw and cooked) now count as food for wolves and as animal food. Raw piranha is also a safe raw fish, since it has no bad effects.
 
 ### Mob variants
-- Cows, pigs and chickens can now spawn with their cold coat in the cold ExtraBiomes biomes (Glacier, the Cold Mesas, the Taiga Spikes, Larch Forest and Volcanic Moss Tundra) and with their warm coat in the hot ones (the deserts, Grand Oasis, Charred Forest and the ocean and island biomes). The jungle and mesa biomes already got warm coats.
-- Gold rabbits now spawn in the three desert biomes, and the zombie nautilus gets its coral look in the warm ocean biomes.
+- Cows, pigs and chickens can now spawn with their cold coat in the cold ExtraBiomes biomes (Glacier, the Taiga Spikes, Larch Forest and Volcanic Moss Tundra) and with their warm coat in the hot ones (the deserts, Grand Oasis, Charred Forest and the ocean and island biomes). The jungle and mesa biomes already got warm coats, so the Cold Mesas and Deep Dark Green have a mix of cold and warm.
+- Gold rabbits now spawn in Desert Bryce, and the zombie nautilus gets its coral look in the warm ocean biomes.
 - Wolves in the ExtraBiomes taiga biomes now get their own coats instead of all being the default pale wolf: chestnut wolves in the Taiga Spikes, ashen wolves in the Shattered Taiga Spikes and snowy wolves in the Larch Forest.
 
 ## Notes
