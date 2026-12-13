@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -35,7 +36,7 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         this.tag(ItemTags.BOATS).add(keys(ModItems.BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
         this.tag(ItemTags.CHEST_BOATS).add(keys(ModItems.CHEST_BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
 
-        this.tag(ItemTags.FENCES).add(keys(
+        this.tag(ItemTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),
                 ModBlocks.SKY_FENCE.get().asItem(),
                 ModBlocks.LARCH_FENCE.get().asItem(),
@@ -127,6 +128,12 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         this.tag(STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
         this.tag(ORES).add(itemKeys(ModTagContents.ORES));
         this.tag(MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
+        ModTagContents.FABRIC_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, "c", path)).add(itemKeys(blocks)));
+        ModTagContents.FABRIC_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, "c", path))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", path)))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
     }
 
     private static final TagKey<Item> STRIPPED_LOGS = TagKey.create(Registries.ITEM, new ResourceLocation("c", "stripped_logs"));
