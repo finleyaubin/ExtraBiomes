@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.datapack;
 
+import net.minecraft.world.entity.animal.WolfVariant;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
@@ -132,6 +133,7 @@ class DatapackSchemaTest {
         ADVANCEMENT(Advancement.CODEC, "advancement"),
         RECIPE(Recipe.CODEC, "recipe"),
         TAG(TagFile.CODEC, "tags"),
+        WOLF_VARIANT(WolfVariant.DIRECT_CODEC, "wolf_variant"),
         // Sentinels, never matched against a folder prefix directly.
         SKIP(null),
         UNKNOWN(null);
@@ -154,6 +156,11 @@ class DatapackSchemaTest {
             // deliberately out of scope here (see DatapackRegistries).
             // The neoforge namespace's data_maps/* use NeoForge's own data map codecs, so they are skipped for the same reason.
             if (relativePath.getName(0).toString().equals("neoforge") || relativePath.getName(1).toString().equals("neoforge")) {
+                return SKIP;
+            }
+            // Sable's own formats; its codecs aren't on the test classpath.
+            String folder = relativePath.getName(1).toString();
+            if (folder.equals("floating_materials") || folder.equals("physics_block_properties")) {
                 return SKIP;
             }
             for (Route route : values()) {
