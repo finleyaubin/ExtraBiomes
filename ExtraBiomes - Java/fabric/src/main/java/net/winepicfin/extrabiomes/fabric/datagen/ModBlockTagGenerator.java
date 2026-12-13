@@ -155,7 +155,7 @@ public class ModBlockTagGenerator extends FabricTagsProvider.BlockTagsProvider {
         ));
         this.tag(BlockTags.MINEABLE_WITH_HOE).add(keys(ModTagContents.LEAVES));
 
-        this.tag(BlockTags.FENCES).add(keys(
+        this.tag(BlockTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get(),
                 ModBlocks.SKY_FENCE.get(),
                 ModBlocks.LARCH_FENCE.get(),
