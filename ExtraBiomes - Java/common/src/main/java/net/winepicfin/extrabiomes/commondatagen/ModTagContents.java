@@ -1,5 +1,10 @@
 package net.winepicfin.extrabiomes.commondatagen;
 
+import java.util.Map;
+import net.minecraft.tags.TagKey;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Registry;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -98,4 +103,45 @@ public final class ModTagContents {
             ModBlocks.GREEN_MUSHROOM, ModBlocks.ORANGE_MUSHROOM, ModBlocks.PURPLE_MUSHROOM,
             ModBlocks.WHITE_MUSHROOM, ModBlocks.YELLOW_MUSHROOM, ModBlocks.GLOW_MUSHROOM);
 
+    /** Finer-grained c: block tags (ore type, sandstone, sands) that other mods' recipes and machines key off; item tags of the same path hold the matching items. */
+    public static final Map<String, List<RegistrySupplier<Block>>> CONVENTIONAL_BLOCK_TAGS = Map.ofEntries(
+            Map.entry("ores/coal", List.of(ModBlocks.NETHER_COAL_ORE)),
+            Map.entry("ores/copper", List.of(ModBlocks.NETHER_COPPER_ORE)),
+            Map.entry("ores/diamond", List.of(ModBlocks.NETHER_DIAMOND_ORE)),
+            Map.entry("ores/emerald", List.of(ModBlocks.NETHER_EMERALD_ORE)),
+            Map.entry("ores/iron", List.of(ModBlocks.NETHER_IRON_ORE)),
+            Map.entry("ores/lapis", List.of(ModBlocks.NETHER_LAPIS_ORE)),
+            Map.entry("ores/redstone", List.of(ModBlocks.NETHER_REDSTONE_ORE)),
+            Map.entry("ores_in_ground/netherrack", ORES),
+            Map.entry("sands", SAND),
+            Map.entry("sandstone/blocks", List.of(ModBlocks.BLACK_SANDSTONE, ModBlocks.CHISELED_BLACK_SANDSTONE,
+                    ModBlocks.CUT_BLACK_SANDSTONE, ModBlocks.SMOOTH_BLACK_SANDSTONE)),
+            Map.entry("sandstone/slabs", List.of(ModBlocks.BLACK_SANDSTONE_SLAB, ModBlocks.CUT_BLACK_SANDSTONE_SLAB,
+                    ModBlocks.SMOOTH_BLACK_SANDSTONE_SLAB)),
+            Map.entry("sandstone/stairs", List.of(ModBlocks.BLACK_SANDSTONE_STAIRS, ModBlocks.SMOOTH_BLACK_SANDSTONE_STAIRS)));
+
+    public static final Map<String, List<RegistrySupplier<Item>>> CONVENTIONAL_FOOD_TAGS = Map.of(
+            "foods/raw_meats", List.of(ModItems.FROGS_LEGS),
+            "foods/cooked_meats", List.of(ModItems.COOKED_FROGS_LEGS),
+            "foods/raw_fishes", List.of(ModItems.PIRANHA),
+            "foods/cooked_fishes", List.of(ModItems.COOKED_PIRANHA),
+            "foods/safe_raw_fish", List.of(ModItems.PIRANHA),
+            "animal_foods", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA, ModItems.FROGS_LEGS, ModItems.COOKED_FROGS_LEGS));
+
+    /** Vanilla item tags, by path under the minecraft namespace, that the mod's own items belong in. */
+    public static final Map<String, List<RegistrySupplier<Item>>> VANILLA_ITEM_TAGS = Map.of(
+            "fishes", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA),
+            "wolf_food", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA, ModItems.FROGS_LEGS, ModItems.COOKED_FROGS_LEGS));
+
+    public static final Map<String, List<RegistrySupplier<Block>>> FARMERS_DELIGHT_BLOCK_TAGS = Map.of(
+            "compost_activators", MUSHROOMS,
+            "terrain", List.of(ModBlocks.GRASS_STONE));
+
+    public static <T> TagKey<T> farmersDelightTag(ResourceKey<? extends Registry<T>> registry, String path) {
+        return TagKey.create(registry, new ResourceLocation("farmersdelight", path));
+    }
+
+    public static <T> TagKey<T> conventionalTag(ResourceKey<? extends Registry<T>> registry, String path) {
+        return TagKey.create(registry, new ResourceLocation("c", path));
+    }
 }
