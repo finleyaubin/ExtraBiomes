@@ -1,22 +1,19 @@
 # ExtraBiomes for Java Edition v3.20.0 Beta 3
-This beta adds Minecraft 26.4 support and is all about playing nicely with other mods. ExtraBiomes' biomes, ores, sand and food now describe themselves in the shared "convention" tags that other mods read, so mobs, structures, machines and recipes from other mods treat them like the vanilla equivalents without needing any special support for ExtraBiomes.
+This beta adds Minecraft 26.4 support and is all about playing nicely with other mods in areas that it was previously lacking in. ExtraBiomes' biomes, ores, sand and food now describe themselves in more shared convention tags that other mods read, so mobs, structures, machines and recipes from other mods treat them like the vanilla equivalents without needing any special support for ExtraBiomes.
 
 # Changes
 
 ## Minecraft 26.4
 ExtraBiomes now runs on Minecraft 26.4, on Fabric and NeoForge, and puts 26.4's new icy blocks and mob to use. These additions are for 26.4 only, and show up in newly generated chunks.
 
-### Taiga Spikes and Shattered Taiga Spikes
-- Single ice crystals are scattered across the ground, including on grass.
-- Now and then an icicle stands on the ground, between 1 and 5 blocks tall.
-- Icicles hang from packed ice overhangs.
+### Taiga Spikes and Shattered Taiga Spikes (26.4 only)
+- ice crystals are scattered across the ground.
+- icicles between 1 and 5 blocks tall now generate on the surface.
+- Icicles now hang from overhangs.
 
-### Glacier
-- The glacier's caves now have large ice formations, clusters of icicles and ice crystals.
+### Glacier (26.4 only)
+- The glacier's caves now have clusters of icicles and ice crystals.
 - The frostbite now spawns in the Glacier, both on the surface and in its caves.
-
-### You will also need
-On 26.4 you will need TerraBlender 26.3.0.0.10, GeckoLib 5.6 (currently an alpha) and Architectury API 23.1.2, plus Fabric API if you use Fabric.
 
 ## Mod Compatibility
 ### Biomes
@@ -43,7 +40,3 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 
 ## Fixes
 - ExtraBiomes wooden fences are tagged as wooden fences again, so they connect to vanilla wooden fences.
-
-## Notes
-- The mod compatibility changes are tags other mods read; they change nothing in ExtraBiomes itself apart from the mob coats.
-- Create and Farmer's Delight recipes (sawing, cutting board) aren't included yet because neither mod has a 26.4 release.
