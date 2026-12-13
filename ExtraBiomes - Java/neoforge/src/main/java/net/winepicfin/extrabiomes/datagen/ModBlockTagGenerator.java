@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.datagen;
 
+import net.minecraft.core.registries.Registries;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
 import net.minecraft.core.HolderLookup;
@@ -145,7 +146,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.DENSE_CLOUD.get()
         );
 
-        this.tag(BlockTags.FENCES).add(
+        this.tag(BlockTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get(),
                 ModBlocks.SKY_FENCE.get(),
                 ModBlocks.LARCH_FENCE.get(),
@@ -258,6 +259,10 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(Tags.Blocks.ORES).add(blocks(ModTagContents.ORES));
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(blocks(ModTagContents.HUGE_MUSHROOM_BLOCKS));
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(blocks(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.BLOCK, path)).add(blocks(blocks)));
+        ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(blocks(blocks)));
     }
     private static Block[] blocks(List<RegistrySupplier<Block>> blocks) {
         return blocks.stream().map(RegistrySupplier::get).toArray(Block[]::new);
