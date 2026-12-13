@@ -137,6 +137,14 @@ public final class ModTagContents {
             "fishes", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA),
             "wolf_food", List.of(ModItems.PIRANHA, ModItems.COOKED_PIRANHA, ModItems.FROGS_LEGS, ModItems.COOKED_FROGS_LEGS));
 
+    public static final Map<String, List<RegistrySupplier<Block>>> FARMERS_DELIGHT_BLOCK_TAGS = Map.of(
+            "compost_activators", MUSHROOMS,
+            "terrain", List.of(ModBlocks.GRASS_STONE));
+
+    public static <T> TagKey<T> farmersDelightTag(ResourceKey<? extends Registry<T>> registry, String path) {
+        return TagKey.create(registry, Identifier.fromNamespaceAndPath("farmersdelight", path));
+    }
+
     public static <T> TagKey<T> conventionalTag(ResourceKey<? extends Registry<T>> registry, String path) {
         return TagKey.create(registry, Identifier.fromNamespaceAndPath("c", path));
     }

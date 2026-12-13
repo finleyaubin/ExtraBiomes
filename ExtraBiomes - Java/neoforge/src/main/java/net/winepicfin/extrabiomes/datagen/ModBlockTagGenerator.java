@@ -258,6 +258,8 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(keys(ModTagContents.MUSHROOMS));
         ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
                 this.tag(ModTagContents.conventionalTag(Registries.BLOCK, path)).add(keys(blocks)));
+        ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(keys(blocks)));
     }
 
     @SuppressWarnings("unchecked")
