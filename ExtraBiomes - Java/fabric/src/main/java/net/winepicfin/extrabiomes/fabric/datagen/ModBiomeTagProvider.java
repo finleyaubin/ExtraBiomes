@@ -80,6 +80,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.HAS_ABANDONED_CAMP_SWAMP).add(ModBiomes.SHATTERED_SWAMP);
         this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
 
+        this.tag(BiomeTags.SPAWNS_COLD_VARIANTS_UNDERGROUND).add(ModBiomes.GLACIER);
         this.tag(BiomeTags.SPAWNS_COLD_VARIANT_FROGS).add(ModBiomes.DEEP_DARK_GREEN, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
                 ModBiomes.COLD_MESA_PLATEAU, ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.TAIGA_SPIKES, ModBiomes.VOLCANIC_MOSS_TUNDRA, ModBiomes.LARCH_FOREST);
         this.tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS).add(ModBiomes.CHARRED_FOREST, ModBiomes.DESERT_BRYCE, ModBiomes.FUTURE_DESERT,

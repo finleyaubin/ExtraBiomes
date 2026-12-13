@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.levelgen.feature.BlockBlobFeature;
+import net.minecraft.world.level.levelgen.feature.BlockColumnFeature;
 import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
@@ -22,6 +23,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SpeleothemBlock;
+import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -101,6 +103,9 @@ public class GlacierFeatures {
             configuredKey("glacier_top_ice");
 
     public static final ResourceKey<Feature> HANGING_ICICLE_KEY = configuredKey("hanging_icicle");
+    public static final ResourceKey<Feature> STANDING_ICICLE_KEY = configuredKey("standing_icicle");
+    public static final ResourceKey<PlacedFeature> STANDING_ICICLE_PLACED_KEY = placedKey("standing_icicle");
+    private static final int TALLEST_STANDING_ICICLE = 5;
     public static final ResourceKey<PlacedFeature> HANGING_ICICLE_PLACED_KEY = placedKey("hanging_icicle");
     public static final ResourceKey<PlacedFeature> SURFACE_ICE_CRYSTAL_PLACED_KEY = placedKey("surface_ice_crystal");
     public static final ResourceKey<PlacedFeature> GLACIER_LARGE_ICICLE_PLACED_KEY = placedKey("glacier_large_icicle");
@@ -211,9 +216,57 @@ public class GlacierFeatures {
                 BiomeFilter.biome());
     }
 
+    private static RandomSelectorFeature standingIcicle() {
+        List<Holder<PlacedFeature>> columns = new ArrayList<>();
+        for (int height = 1; height <= TALLEST_STANDING_ICICLE; height++) {
+            columns.add(PlacementUtils.inlinePlaced(Holder.direct(icicleColumn(height))));
+        }
+        // Each entry's chance is its share of the heights not yet claimed, so all heights are equally likely.
+        List<WeightedPlacedFeature> entries = new ArrayList<>();
+        for (int i = 0; i < columns.size() - 1; i++) {
+            entries.add(new WeightedPlacedFeature(columns.get(i), 1.0F / (columns.size() - i)));
+        }
+        return new RandomSelectorFeature(entries, columns.getLast());
+    }
+
+    private static BlockColumnFeature icicleColumn(int height) {
+        List<BlockColumnFeature.Layer> layers = new ArrayList<>();
+        if (height >= 3) {
+            layers.add(icicleLayer(SpeleothemThickness.BASE, 1));
+        }
+        if (height >= 4) {
+            layers.add(icicleLayer(SpeleothemThickness.MIDDLE, height - 3));
+        }
+        if (height >= 2) {
+            layers.add(icicleLayer(SpeleothemThickness.FRUSTUM, 1));
+        }
+        layers.add(icicleLayer(SpeleothemThickness.TIP, 1));
+        return new BlockColumnFeature(layers, Direction.UP,
+                BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.SNOW), true);
+    }
+
+    private static BlockColumnFeature.Layer icicleLayer(SpeleothemThickness thickness, int height) {
+        return BlockColumnFeature.layer(ConstantInt.of(height), BlockStateProvider.holderOf(Blocks.ICICLE.defaultBlockState()
+                .setValue(SpeleothemBlock.TIP_DIRECTION, Direction.UP)
+                .setValue(SpeleothemBlock.THICKNESS, thickness)));
+    }
+
+    private static List<PlacementModifier> groundPlacement(int attemptsPerChunk) {
+        return List.of(
+                CountPlacement.of(attemptsPerChunk),
+                InSquarePlacement.spread(),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                        BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.SNOW),
+                        BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.PODZOL,
+                                Blocks.SNOW_BLOCK, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.STONE))),
+                BiomeFilter.biome());
+    }
+
     public static void bootstrapConfigured(BootstrapContext<Feature> context) {
         context.register(HANGING_ICICLE_KEY, new SimpleBlockFeature(BlockStateProvider.holderOf(
                 Blocks.ICICLE.defaultBlockState().setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN))));
+        context.register(STANDING_ICICLE_KEY, standingIcicle());
 
         // OreConfiguration's vein-size codec caps at 64, so the packed/top ice veins (90/110 in Bedrock) are clamped.
         context.register(GLACIER_ICE_KEY, new OreFeature(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F));
@@ -297,7 +350,7 @@ public class GlacierFeatures {
                         BiomeFilter.biome()
                 )));
 
-        // Vanilla's features only work in caves; these two reach the overhangs and tops of the taiga spikes.
+        // Vanilla's features only work in caves; these decorate the overhangs and ground of the taiga spikes.
         context.register(HANGING_ICICLE_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(HANGING_ICICLE_KEY),
                 List.of(
@@ -310,17 +363,9 @@ public class GlacierFeatures {
                         BiomeFilter.biome()
                 )));
         context.register(SURFACE_ICE_CRYSTAL_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(CaveFeatures.ICE_CRYSTAL),
-                List.of(
-                        CountPlacement.of(24),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(62), VerticalAnchor.absolute(200)),
-                        EnvironmentScanPlacement.scanningFor(Direction.DOWN,
-                                BlockPredicate.matchesBlocks(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK),
-                                BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.SNOW), 32),
-                        OffsetPlacement.vertical(ConstantInt.of(1)),
-                        BiomeFilter.biome()
-                )));
+                configuredFeatures.getOrThrow(CaveFeatures.ICE_CRYSTAL), groundPlacement(8)));
+        context.register(STANDING_ICICLE_PLACED_KEY, new PlacedFeature(
+                configuredFeatures.getOrThrow(STANDING_ICICLE_KEY), groundPlacement(2)));
 
         context.register(GLACIER_ICE_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(GLACIER_ICE_KEY),
