@@ -1,5 +1,8 @@
 package net.winepicfin.extrabiomes.datagen;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -27,7 +30,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //this.tag(ItemTags.TRIMMABLE_ARMOR).add(ModItems.FROG_HELMET.get()); does now work with the gecolib model
 
-        this.tag(ItemTags.FENCES).add(
+        this.tag(ItemTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),
                 ModBlocks.SKY_FENCE.get().asItem(),
                 ModBlocks.PALM_FENCE.get().asItem(),
@@ -123,6 +126,12 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(Tags.Items.STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
         this.tag(Tags.Items.ORES).add(itemKeys(ModTagContents.ORES));
         this.tag(Tags.Items.MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(itemKeys(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace(path)))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
     }
 
     private static Item[] itemKeys(List<RegistrySupplier<Block>> blocks) {
