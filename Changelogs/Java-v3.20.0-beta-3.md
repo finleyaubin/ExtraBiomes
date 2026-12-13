@@ -41,6 +41,9 @@ Mods that spawn mobs, place structures or change gameplay by biome type (for exa
 - Gold rabbits now spawn in Desert Bryce, and the zombie nautilus gets its coral look in the warm ocean biomes.
 - Wolves in the ExtraBiomes taiga biomes now get their own coats instead of all being the default pale wolf: chestnut wolves in the Taiga Spikes, ashen wolves in the Shattered Taiga Spikes and snowy wolves in the Larch Forest.
 
+## Fixes
+- ExtraBiomes wooden fences are tagged as wooden fences again, so they connect to vanilla wooden fences.
+
 ## Notes
 - The mod compatibility changes are tags other mods read; they change nothing in ExtraBiomes itself apart from the mob coats.
 - Create and Farmer's Delight recipes (sawing, cutting board) aren't included yet because neither mod has a 26.4 release.
