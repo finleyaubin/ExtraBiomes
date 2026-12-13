@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import dev.architectury.registry.registries.RegistrySupplier;
-import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -28,7 +27,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
     private static final TagKey<Item> ITEM_SLABS = TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace("slabs"));
 
     public ModItemTagGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider, ExtraBiomes.MOD_ID);
+        super(packOutput, lookupProvider);
     }
 
     @Override
@@ -127,9 +126,9 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.SAPLINGS).add(itemKeys(ModTagContents.SAPLINGS));
         this.tag(ItemTags.SAND).add(itemKeys(ModTagContents.SAND));
 
-        this.tag(Tags.Items.STRIPPED_LOGS).add(itemKeys(ModTagContents.STRIPPED_LOGS));
-        this.tag(Tags.Items.STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
-        this.tag(Tags.Items.ORES).add(itemKeys(ModTagContents.ORES));
+        this.tag(Tags.BlockItems.STRIPPED_LOGS.item()).add(itemKeys(ModTagContents.STRIPPED_LOGS));
+        this.tag(Tags.BlockItems.STRIPPED_WOODS.item()).add(itemKeys(ModTagContents.STRIPPED_WOODS));
+        this.tag(Tags.BlockItems.ORES.item()).add(itemKeys(ModTagContents.ORES));
         this.tag(Tags.Items.MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
     }
 

@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBiomeTagProvider extends BiomeTagsProvider {
     public ModBiomeTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider, ExtraBiomes.MOD_ID);
+        super(packOutput, lookupProvider);
     }
 
     // Ports each ExtraBiomes biome's Bedrock "minecraft:tags" component onto its real vanilla

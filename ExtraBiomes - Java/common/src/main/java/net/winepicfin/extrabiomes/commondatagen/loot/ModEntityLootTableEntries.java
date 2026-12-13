@@ -2,8 +2,6 @@ package net.winepicfin.extrabiomes.commondatagen.loot;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.Items;
@@ -22,8 +20,7 @@ import java.util.function.BiConsumer;
 
 // Entity loot tables ported from Bedrock BP/loot_tables/entities/*.json; shared body of both loaders' generators, which adapt their differently-shaped callbacks to this EntityType-keyed shape so the table contents only need to be written once.
 public class ModEntityLootTableEntries {
-    public static void populate(HolderLookup.Provider registries, BiConsumer<EntityType<?>, LootTable.Builder> add) {
-        HolderGetter<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+    public static void populate(HolderGetter<Enchantment> enchantments, BiConsumer<EntityType<?>, LootTable.Builder> add) {
 
         add.accept(ModEntities.GIANT_TORTOISE.get(), LootTable.lootTable().withPool(
                 LootPool.lootPool().setRolls(exactlyInt(1))
