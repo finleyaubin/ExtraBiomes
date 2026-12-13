@@ -2,7 +2,7 @@
 
 Want another mod added to this grid? [Request it in an issue](https://github.com/finleyaubin/ExtraBiomes/issues). If your mod list hits a feature order cycle that isn't listed here, [Feature Recycler](https://www.curseforge.com/minecraft/mc-mods/feature-recycler) can fix it.
 
-Generated 2026-10-02 by the Compat Grid (dev) workflow. Each cell boots a real server with the jar CI built from the tip of each branch (unreleased code) and one other mod, generates a world, and stops it. A run of only some branches updates just those rows, so the Tested column shows when each row was last run.
+Generated 2026-12-13 by the Compat Grid (dev) workflow. Each cell boots a real server with the jar CI built from the tip of each branch (unreleased code) and one other mod, generates a world, and stops it. A run of only some branches or versions updates just those rows, so the Tested column shows when each row was last run.
 
 ✅ works · ❌ feature order cycle · 💥 crash on startup · ⏱ didn't finish · ⚠️ the other mod fails even without ExtraBiomes · ➖ that mod (or a dependency) has no build for this version
 
@@ -39,6 +39,8 @@ Generated 2026-10-02 by the Compat Grid (dev) workflow. Each cell boots a real s
 | 26.3 | neoforge | 26.3@b88fedd | 2026-10-02 | 💥 crash | ⚠️ fails without ExtraBiomes too | ⚠️ fails without ExtraBiomes too | ➖ | ➖ | 💥 crash | ⚠️ fails without ExtraBiomes too | 💥 crash | 💥 crash | ➖ | ➖ | ➖ | ➖ | ⚠️ fails without ExtraBiomes too |
 | 26.3 | fabric | Java-Dev@a1ced97 | 2026-09-29 | ✅ | ✅ | ✅ | ➖ | ➖ | ✅ | ✅ | ✅ | ✅ | ➖ | ➖ | ➖ | ➖ | ✅ |
 | 26.3 | neoforge | Java-Dev@a1ced97 | 2026-09-29 | ✅ | ⚠️ fails without ExtraBiomes too | ✅ | ➖ | ➖ | ✅ | ⚠️ fails without ExtraBiomes too | ✅ | ✅ | ➖ | ➖ | ➖ | ➖ | ⚠️ fails without ExtraBiomes too |
+| 26.4 | fabric | 26.4@7e90495 (tip 7182438 not built) | 2026-12-13 | ✅ | ➖ | ✅ | ➖ | ➖ | ➖ | ➖ | ➖ | ✅ | ➖ | ➖ | ➖ | ➖ | ➖ |
+| 26.4 | neoforge | 26.4@7e90495 (tip 7182438 not built) | 2026-12-13 | ✅ | ➖ | ✅ | ➖ | ➖ | ➖ | ➖ | ➖ | ✅ | ➖ | ➖ | ➖ | ➖ | ➖ |
 
 ## Failures
 

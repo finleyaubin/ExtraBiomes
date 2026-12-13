@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-02",
+  "generated": "2026-12-13",
   "rows": [
     {
       "mc": "1.20.1",
@@ -2480,6 +2480,166 @@
       "branch": "Java-Dev",
       "tested": "2026-09-29",
       "loader_version": "26.3.0.19-beta"
+    },
+    {
+      "mc": "26.4",
+      "loader": "fabric",
+      "results": {
+        "ExtraBiomes alone": {
+          "status": "pass",
+          "version": "",
+          "reason": ""
+        },
+        "Terralith": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Biomes O' Plenty": {
+          "status": "pass",
+          "version": "26.3.0.0.31",
+          "reason": ""
+        },
+        "Oh The Biomes We've Gone": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Regions Unexplored": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "WWOO": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Wilder Wild": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Geophilic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Ecologics": {
+          "status": "pass",
+          "version": "2.8.0-NeoFab",
+          "reason": ""
+        },
+        "Terrestria": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Traverse": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Nature's Spirit": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Dynamic Trees": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Tectonic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        }
+      },
+      "extrabiomes": "26.4@7e90495 (tip 7182438 not built)",
+      "branch": "26.4",
+      "tested": "2026-12-13",
+      "loader_version": "0.20.1"
+    },
+    {
+      "mc": "26.4",
+      "loader": "neoforge",
+      "results": {
+        "ExtraBiomes alone": {
+          "status": "pass",
+          "version": "",
+          "reason": ""
+        },
+        "Terralith": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Biomes O' Plenty": {
+          "status": "pass",
+          "version": "26.3.0.0.31",
+          "reason": ""
+        },
+        "Oh The Biomes We've Gone": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Regions Unexplored": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "WWOO": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Wilder Wild": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Geophilic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Ecologics": {
+          "status": "pass",
+          "version": "2.8.0-NeoFab",
+          "reason": ""
+        },
+        "Terrestria": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Traverse": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Nature's Spirit": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Dynamic Trees": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Tectonic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        }
+      },
+      "extrabiomes": "26.4@7e90495 (tip 7182438 not built)",
+      "branch": "26.4",
+      "tested": "2026-12-13",
+      "loader_version": "26.4.0.31-beta"
     }
   ]
 }
