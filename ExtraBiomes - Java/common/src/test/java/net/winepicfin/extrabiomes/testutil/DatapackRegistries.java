@@ -179,6 +179,7 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "bryce_pillars", BrycePillarsFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "moorland_double_tall_grass", DoubleTallGrassFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "moorland_waterlily_fixup", WaterLilyFixupFeature.CODEC);
+        register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "circuit_board", net.winepicfin.extrabiomes.worldgen.features.future.CircuitBoardFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "snow_patch", net.winepicfin.extrabiomes.worldgen.features.larchforest.SnowPatchFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "mystic_goo_conversion", GooConversionFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "netherlands_wheat_field", NetherlandsWheatFieldFeature.CODEC);
