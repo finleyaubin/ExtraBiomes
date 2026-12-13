@@ -160,6 +160,11 @@ class DatapackSchemaTest {
             if (relativePath.getName(0).toString().equals("neoforge") || relativePath.getName(1).toString().equals("neoforge")) {
                 return SKIP;
             }
+            // Sable's own formats; its codecs aren't on the test classpath.
+            String folder = relativePath.getName(1).toString();
+            if (folder.equals("floating_materials") || folder.equals("physics_block_properties")) {
+                return SKIP;
+            }
             for (Route route : values()) {
                 if (route.codec == null) {
                     continue;
