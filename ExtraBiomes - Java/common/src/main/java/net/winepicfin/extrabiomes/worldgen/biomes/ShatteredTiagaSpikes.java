@@ -37,6 +37,9 @@ public class ShatteredTiagaSpikes {
         BiomeDefaultFeatures.addDefaultFlowers(biomeBuilder);
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
         BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder, true);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, GlacierFeatures.HANGING_ICICLE_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, GlacierFeatures.SURFACE_ICE_CRYSTAL_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, GlacierFeatures.STANDING_ICICLE_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, TaigaSpikeFeatures.TAIGA_SPIKE_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, GlacierFeatures.SELECT_SNOW_DRIFT_PLACED_KEY);
         // Reconstructs the pre-1.18 mesa surface builder's noise-gated pillar bumps - the "spikes" this biome is named for, separate from the taiga_spike structure feature above.

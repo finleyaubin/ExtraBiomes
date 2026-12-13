@@ -42,7 +42,7 @@ public class SkyCityStructureEditGameTests {
         int maxDepth = 0;
         for (String name : names) {
             Identifier id = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "sky_city/" + subfolder + "/" + name);
-            StructureTemplate template = templates.getOrCreate(id);
+            StructureTemplate template = templates.get(id).orElseThrow(() -> new IllegalStateException("Missing structure " + id));
             Vec3i size = template.getSize();
 
             BlockPos origin = new BlockPos(xCursor, 1, zStart);

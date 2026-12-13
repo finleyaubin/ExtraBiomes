@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.client.color;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
@@ -37,7 +36,7 @@ public class LarchLeavesTintSource implements BlockTintSource {
 
     private static float greennessAt(BlockPos pos) {
         float noise = GREENNESS_NOISE.get(pos.getX() * GREENNESS_NOISE_FREQUENCY, pos.getZ() * GREENNESS_NOISE_FREQUENCY);
-        return Mth.clamp(TYPICAL_GREENNESS + noise * GREENNESS_SPREAD, 0.0F, 1.0F);
+        return Math.clamp(TYPICAL_GREENNESS + noise * GREENNESS_SPREAD, 0.0F, 1.0F);
     }
 
     private static float shadeAt(BlockPos pos) {

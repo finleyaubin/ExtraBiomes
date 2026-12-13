@@ -77,8 +77,8 @@ public class PuckooModel<T extends LivingEntityRenderState> extends EntityModel<
 		this.leg1.xRot = Mth.cos(state.walkAnimationPos * 0.6662F + (float)Math.PI) * 1.4F * state.walkAnimationSpeed;
 	}
 	private void applyHeadRotation(float pNetHeadYaw, float pHeadPitch) {
-		pNetHeadYaw = Mth.clamp(pNetHeadYaw, -30.0F, 30.0F);
-		pHeadPitch = Mth.clamp(pHeadPitch, -25.0F, 45.0F);
+		pNetHeadYaw = Math.clamp(pNetHeadYaw, -30.0F, 30.0F);
+		pHeadPitch = Math.clamp(pHeadPitch, -25.0F, 45.0F);
 
 		this.head.yRot = pNetHeadYaw * ((float)Math.PI / 180F);
 		this.head.xRot = pHeadPitch * ((float)Math.PI / 180F);

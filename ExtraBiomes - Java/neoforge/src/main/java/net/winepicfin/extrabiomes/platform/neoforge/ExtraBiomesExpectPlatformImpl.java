@@ -1,6 +1,7 @@
 package net.winepicfin.extrabiomes.platform.neoforge;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.BucketItem;
@@ -44,7 +45,7 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static WoodType registerWoodType(WoodType woodType) {
-        return WoodType.register(woodType);
+        return woodType;
     }
 
     // TreeDecoratorType/TrunkPlacerType's constructors are private in vanilla 1.20.6, and NeoForge
@@ -100,11 +101,11 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static LiquidBlock createGooLiquidBlock(BlockBehaviour.Properties properties) {
-        return new LiquidBlock(ModFluids.SOURCE_GOO.get(), properties);
+        return new LiquidBlock(ModFluids.GOO.get(), properties);
     }
 
     public static Item createBucketOfGooItem(Item.Properties properties) {
-        return new BucketItem(ModFluids.SOURCE_GOO.get(), properties);
+        return new BucketItem(ModFluids.GOO.get(), properties);
     }
 
     public static Item createFrogHelmetItem(ArmorMaterial material, ArmorType type, Item.Properties properties) {
@@ -119,7 +120,7 @@ public class ExtraBiomesExpectPlatformImpl {
         if (type == null) {
             throw new IllegalStateException("EntityType for spawn egg was null - registration order issue? ModEntities.register() must be called before ModItems.register()");
         }
-        return new SpawnEggItem(properties.spawnEgg(type));
+        return new SpawnEggItem(properties.spawns(type).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     }
 
     public static boolean isCreateLoaded() {

@@ -295,7 +295,7 @@ public final class DatapackRegistries {
             return new SlabBlock(properties);
         }
         if (id.endsWith("_door")) {
-            return new DoorBlock(BlockSetType.OAK, properties);
+            return new DoorBlock(BlockSetType.DEFAULT_WOOD, properties);
         }
         return new Block(properties);
     }

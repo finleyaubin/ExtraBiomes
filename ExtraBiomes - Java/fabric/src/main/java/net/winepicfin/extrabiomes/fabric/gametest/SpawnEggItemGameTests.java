@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.ModEntities;
 import net.winepicfin.extrabiomes.item.ModItems;
@@ -61,9 +62,9 @@ public class SpawnEggItemGameTests {
             item.requiredFeatures();
 
             // Placing an egg goes through vanilla's static getType, which only reads ENTITY_DATA.
-            EntityType<?> resolvedType = SpawnEggItem.getType(new ItemStack(item));
+            EntityType<?> resolvedType = TypedEntityData.getType(new ItemStack(item));
             helper.assertTrue(resolvedType == expectedType,
-                    Component.literal(item + ": SpawnEggItem.getType(new ItemStack) returned " + resolvedType + ", expected " + expectedType));
+                    Component.literal(item + ": TypedEntityData.getType(new ItemStack) returned " + resolvedType + ", expected " + expectedType));
             helper.assertTrue(SpawnEggItem.byId(expectedType).map(Holder::value).orElse(null) == item,
                     Component.literal("SpawnEggItem.byId(" + expectedType + ") did not resolve back to " + item));
 

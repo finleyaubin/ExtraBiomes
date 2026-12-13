@@ -191,7 +191,7 @@ public class BaitModel<T extends BaitProjectileRenderState> extends EntityModel<
 	public void setupAnim(T state) {
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		// Worms fall off one at a time as the bait is bitten down, instead of just fading the shared texture.
-		int visibleWorms = Mth.clamp(Mth.ceil(9f * state.health / (float) state.maxHealth), 0, 9);
+		int visibleWorms = Math.clamp(Mth.ceil(9f * state.health / (float) state.maxHealth), 0, 9);
 		this.worm1.visible = visibleWorms >= 1;
 		this.worm2.visible = visibleWorms >= 2;
 		this.worm3.visible = visibleWorms >= 3;

@@ -1,6 +1,5 @@
 package net.winepicfin.extrabiomes.item;
 
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -30,7 +29,7 @@ public class ModItemMaterials {
                 5,
                 defense,
                 15,
-                Holder.direct(SoundEvents.FROGLIGHT_PLACE),
+                SoundEvents.FROGLIGHT.placeSound().orElseThrow(),
                 0f,
                 0f,
                 ModTags.Items.REPAIRS_FROG_ARMOR,

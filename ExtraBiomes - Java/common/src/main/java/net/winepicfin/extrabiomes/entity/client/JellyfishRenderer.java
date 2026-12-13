@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.client.state.JellyfishRenderState;
 import net.winepicfin.extrabiomes.entity.custom.JellyfishEntity;
@@ -34,7 +33,7 @@ public class JellyfishRenderer extends MobRenderer<JellyfishEntity, JellyfishRen
         super.extractRenderState(entity, state, partialTick);
         state.bodyScaleY = entity.getBodyScaleY();
         state.grayAmount = entity.getGrayAmount();
-        state.variant = Mth.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
+        state.variant = Math.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
     }
 
     @Override

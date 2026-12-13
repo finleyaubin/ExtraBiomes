@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "extrabiomes:source_goo",
-    "extrabiomes:flowing_goo"
+    "extrabiomes:source_goo"
   ]
 }

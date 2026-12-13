@@ -79,7 +79,7 @@ public class TreefrogEntity extends Animal {
 
         boolean swimming = this.isInWater() && !this.onGround();
         this.lastSwimAmount = this.swimAmount;
-        this.swimAmount = Mth.clamp(this.swimAmount + (swimming ? SWIM_POSE_BLEND_PER_TICK : -SWIM_POSE_BLEND_PER_TICK), 0.0F, 1.0F);
+        this.swimAmount = Math.clamp(this.swimAmount + (swimming ? SWIM_POSE_BLEND_PER_TICK : -SWIM_POSE_BLEND_PER_TICK), 0.0F, 1.0F);
     }
 
     public float getVerticalSpeedInBlocksPerSecond(float partialTick) {

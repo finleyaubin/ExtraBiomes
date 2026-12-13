@@ -1,7 +1,6 @@
 package net.winepicfin.extrabiomes.event;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +39,7 @@ public class DenseCloudSlowFallingHandler {
         double fallSpeed = -player.getDeltaMovement().y;
         if (fallSpeed <= MIN_FALL_SPEED) return;
 
-        int scanDistance = Mth.clamp((int) Math.floor(fallSpeed * 3), MIN_SCAN_DISTANCE, MAX_SCAN_DISTANCE);
+        int scanDistance = Math.clamp((int) Math.floor(fallSpeed * 3), MIN_SCAN_DISTANCE, MAX_SCAN_DISTANCE);
         BlockPos playerPos = player.blockPosition();
         int lowestY = Math.max(level.getMinY(), playerPos.getY() - scanDistance);
 
