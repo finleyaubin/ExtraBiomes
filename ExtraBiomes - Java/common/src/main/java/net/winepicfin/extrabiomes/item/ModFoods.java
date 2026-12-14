@@ -9,8 +9,8 @@ import net.minecraft.world.food.FoodProperties;
 public class ModFoods {
     public static final FoodProperties FROGS_LEGS = new FoodProperties.Builder().nutrition(2).saturationMod(0.2f).meat().effect(new MobEffectInstance(MobEffects.JUMP,600,1),0.8F).build();
     public static final FoodProperties COOKED_FROGS_LEGS = new FoodProperties.Builder().nutrition(6).saturationMod(0.7f).meat().build();
-    public static final FoodProperties PIRANHA = new FoodProperties.Builder().nutrition(4).saturationMod(0.3f).build();
-    public static final FoodProperties COOKED_PIRANHA = new FoodProperties.Builder().nutrition(8).saturationMod(0.7f).build();
+    public static final FoodProperties PIRANHA = new FoodProperties.Builder().nutrition(4).saturationMod(0.3f).meat().build();
+    public static final FoodProperties COOKED_PIRANHA = new FoodProperties.Builder().nutrition(8).saturationMod(0.7f).meat().build();
     public static final FoodProperties JELLYFISH_JAM = new FoodProperties.Builder().nutrition(8).saturationMod(0.8f).build();
 
 }
