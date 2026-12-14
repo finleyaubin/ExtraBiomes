@@ -38,7 +38,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.BOATS).add(ModItems.BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(Item[]::new));
         this.tag(ItemTags.CHEST_BOATS).add(ModItems.CHEST_BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(Item[]::new));
 
-        this.tag(ItemTags.FENCES).add(
+        this.tag(ItemTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),
                 ModBlocks.SKY_FENCE.get().asItem(),
                 ModBlocks.LARCH_FENCE.get().asItem(),
@@ -130,6 +130,12 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(STRIPPED_WOODS).add(items(ModTagContents.STRIPPED_WOODS));
         this.tag(Tags.Items.ORES).add(items(ModTagContents.ORES));
         this.tag(Tags.Items.MUSHROOMS).add(items(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(items(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", path)))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
     }
 
     private static Item[] items(List<RegistrySupplier<Block>> blocks) {
