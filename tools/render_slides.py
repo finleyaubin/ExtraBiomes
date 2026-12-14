@@ -134,7 +134,7 @@ def draw_text(draw, position, text, regular, bold, fill):
 
 
 def parse(markdown):
-    """-> [(section heading, [("sub"|"label"|"bullet"|"image", text)])] - the "# " title is dropped as it only
+    """-> [(section heading, [("sub"|"label"|"bullet"|"text"|"image", text)])] - the "# " title is dropped as it only
     restates the version the slide chrome already shows."""
     sections = []
     for raw in markdown.splitlines():
@@ -151,6 +151,10 @@ def parse(markdown):
             body = clean(line[2:])
             if body:
                 sections[-1][1].append(("bullet", body))
+        elif sections and not line.startswith("#"):
+            body = clean(IMAGE_SRC.sub("", line) if line.startswith("!") else line)
+            if any(character.isalnum() for character in body):
+                sections[-1][1].append(("text", body))
     return [s for s in sections if s[1]]
 
 
@@ -186,12 +190,12 @@ def wrap(draw, text, fnt, width, bold=None):
 
 
 def heading_layout(draw, heading, size=108, smallest=32):
-    """-> (font, lines). Wraps on word boundaries; if a single word is still wider than the text
-    column the point size shrinks until it fits, so a long heading can never run off the slide."""
+    """-> (font, lines). The point size shrinks until the heading fits one line; it only wraps if even
+    the smallest size is too wide."""
     width = W - 2 * MARGIN
     for pt in range(size, smallest - 1, -4):
         fnt = font("bold", pt)
-        if all(draw.textlength(word, font=fnt) <= width for word in heading.split()):
+        if draw.textlength(heading, font=fnt) <= width:
             break
     return fnt, wrap(draw, heading, fnt, width)
 
@@ -290,6 +294,7 @@ def cover_slide(sections, version, footer, intro=()):
 def section_slides(heading, entries, version, footer):
     """One slide per screenful of entries - long sections continue onto further slides."""
     sub_font, body_font, bold_font = font("bold", 46), font("regular", 44), font("bold", 44)
+    text_font, text_bold_font = font("regular", 38), font("bold", 38)
     scratch = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     heading_font, heading_lines = heading_layout(scratch, heading)
     # Every extra heading line pushes the rule and the body down by one line pitch.
@@ -300,14 +305,17 @@ def section_slides(heading, entries, version, footer):
         photo = fetch(text) if kind == "image" else None
         if kind == "image" and photo is None:
             continue
-        entry_font = sub_font if kind == "sub" else body_font
+        entry_font, bold, pitch, fill = {
+            "sub": (sub_font, bold_font, 58, THEME["accent"]),
+            "text": (text_font, text_bold_font, 50, THEME["muted"]),
+        }.get(kind, (body_font, bold_font, 58, THEME["ink"]))
         indent = 46 if kind == "bullet" else 0
-        lines = [] if kind == "image" else wrap(scratch, text, entry_font, W - 2 * MARGIN - indent, bold_font)
-        needed = image_box(photo)[1] + 48 if kind == "image" else len(lines) * 58 + (46 if kind == "sub" else 34)
-        # A subheading alone at the foot of a slide reads as an orphan, so it has to fit
+        lines = [] if kind == "image" else wrap(scratch, text, entry_font, W - 2 * MARGIN - indent, bold)
+        needed = image_box(photo)[1] + 48 if kind == "image" else len(lines) * pitch + (46 if kind == "sub" else 34)
+        # A subheading or lead-in sentence alone at the foot of a slide reads as an orphan, so it has to fit
         # whatever follows it too - that only affects the fit test, never the cursor.
         required = needed
-        if kind in ("sub", "label") and index + 1 < len(entries):
+        if (kind in ("sub", "label") or text.endswith(":")) and index + 1 < len(entries):
             following = entries[index + 1]
             next_photo = fetch(following[1]) if following[0] == "image" else None
             required += image_box(next_photo)[1] + 48 if next_photo is not None else 120
@@ -329,8 +337,7 @@ def section_slides(heading, entries, version, footer):
         if kind == "bullet":
             draw.ellipse([MARGIN, y + 20, MARGIN + 12, y + 32], fill=THEME["accent"])
         for offset, line in enumerate(lines):
-            draw_text(draw, (MARGIN + indent, y + offset * 58), line, entry_font, bold_font,
-                      THEME["accent"] if kind == "sub" else THEME["ink"])
+            draw_text(draw, (MARGIN + indent, y + offset * pitch), line, entry_font, bold, fill)
         y += needed
     return slides
 
@@ -363,6 +370,8 @@ def selftest():
                      "**Towers**\n- made **bigger** and *taller*\n\n## Empty\n")
     assert sections == [("Structures", [("sub", "Sky City"), ("image", "x.png"), ("label", "**Towers**"),
                                         ("bullet", "made **bigger** and taller")])], sections
+    assert parse("## A\nProse [linked](u).\n![shot](s.png)\n---\n") == [
+        ("A", [("text", "Prose linked."), ("image", "s.png")])]
     assert intro_paragraphs("# Title\nA **bold** intro.\n\n<img src=\"x.png\" />\nSecond line\n# Changes\nnot intro\n") == \
         ["A **bold** intro.", "Second line"]
     assert intro_paragraphs("# Title\n# Changes\n## Biomes\n- x\n") == []
@@ -391,7 +400,7 @@ def selftest():
         fnt, lines = heading_layout(draw, heading)
         assert " ".join(lines) == heading, (heading, lines)
         assert all(draw.textlength(line, font=fnt) <= W - 2 * MARGIN for line in lines), (heading, lines)
-    assert len(heading_layout(draw, "World Generation")[1]) == 2
+    assert len(heading_layout(draw, "World Generation")[1]) == 1
     print("ok")
 
 

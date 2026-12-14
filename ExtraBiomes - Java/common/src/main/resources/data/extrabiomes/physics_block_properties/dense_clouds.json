@@ -1,0 +1,6 @@
+{
+  "selector": "#extrabiomes:dense_clouds",
+  "properties": {
+    "sable:floating_material": "extrabiomes:dense_cloud"
+  }
+}
