@@ -1,5 +1,9 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -30,7 +34,7 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //this.tag(ItemTags.TRIMMABLE_ARMOR).add(ModItems.FROG_HELMET.get()); does now work with the gecolib model
 
-        this.tag(ItemTags.FENCES).add(keys(
+        this.tag(ItemTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),
                 ModBlocks.SKY_FENCE.get().asItem(),
                 ModBlocks.LARCH_FENCE.get().asItem(),
@@ -125,6 +129,12 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         this.tag(ConventionalItemTags.STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
         this.tag(ConventionalItemTags.ORES).add(itemKeys(ModTagContents.ORES));
         this.tag(ConventionalItemTags.MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(itemKeys(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, ResourceLocation.withDefaultNamespace(path)))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
     }
 
     private static net.minecraft.resources.ResourceKey<Item>[] itemKeys(List<RegistrySupplier<Block>> blocks) {

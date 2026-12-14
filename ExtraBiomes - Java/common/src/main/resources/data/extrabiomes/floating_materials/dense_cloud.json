@@ -1,0 +1,10 @@
+{
+  "prevent_self_lift": true,
+  "scale_friction_with_gravity": true,
+  "lift_strength": 5,
+  "transition_speed": 1.5,
+  "slow_vertical_friction": 1,
+  "fast_vertical_friction": 0.05,
+  "slow_horizontal_friction": 0.75,
+  "fast_horizontal_friction": 0.025
+}
