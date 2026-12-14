@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.core.registries.Registries;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
@@ -153,7 +154,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         ));
         this.valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE).add(blocks(ModTagContents.LEAVES));
 
-        this.valueLookupBuilder(BlockTags.FENCES).add(keys(
+        this.valueLookupBuilder(BlockTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get(),
                 ModBlocks.SKY_FENCE.get(),
                 ModBlocks.LARCH_FENCE.get(),
@@ -252,6 +253,10 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         this.valueLookupBuilder(ConventionalBlockTags.ORES).add(blocks(ModTagContents.ORES));
         this.valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE).add(blocks(ModTagContents.HUGE_MUSHROOM_BLOCKS));
         this.valueLookupBuilder(BlockTags.ENDERMAN_HOLDABLE).add(blocks(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.valueLookupBuilder(ModTagContents.conventionalTag(Registries.BLOCK, path)).add(blocks(blocks)));
+        ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
+                this.valueLookupBuilder(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(blocks(blocks)));
 
         // Vanilla's #minecraft:terracotta (part of overworld_carver_replaceables) covers every
         // plain/colored terracotta block, which is why cave carvers cut through ModSurfaceRules'

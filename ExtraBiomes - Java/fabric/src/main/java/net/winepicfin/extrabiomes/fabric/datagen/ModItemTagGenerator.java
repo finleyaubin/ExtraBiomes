@@ -1,5 +1,8 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -29,7 +32,7 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         //this.valueLookupBuilder(ItemTags.TRIMMABLE_ARMOR).add(ModItems.FROG_HELMET.get()); does now work with the gecolib model
 
-        this.valueLookupBuilder(ItemTags.FENCES).add(keys(
+        this.valueLookupBuilder(ItemTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),
                 ModBlocks.SKY_FENCE.get().asItem(),
                 ModBlocks.LARCH_FENCE.get().asItem(),
@@ -125,6 +128,12 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         this.valueLookupBuilder(ConventionalItemTags.STRIPPED_WOODS).add(items(ModTagContents.STRIPPED_WOODS));
         this.valueLookupBuilder(ConventionalItemTags.ORES).add(items(ModTagContents.ORES));
         this.valueLookupBuilder(ConventionalItemTags.MUSHROOMS).add(items(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.valueLookupBuilder(ModTagContents.conventionalTag(Registries.ITEM, path)).add(items(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.valueLookupBuilder(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.valueLookupBuilder(TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path)))
+                .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
     }
 
     // valueLookupBuilder()'s TagAppender takes Item directly (Fabric API 1.21.6+), so this is now an identity passthrough.
