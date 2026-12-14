@@ -106,6 +106,8 @@ jobs:
           # Tags pushed with GITHUB_TOKEN don't trigger workflows, so the release is started by hand.
           run_url=$(gh workflow run java-release.yml --ref "$tag")
           next=$(( $(date +%s) + INTERVAL_HOURS * 3600 ))
+          # GitHub answers 404 for a run it has only just created.
+          sleep 60
           gh run watch "${run_url##*/}" --exit-status --interval 30
           if (( ${#pending[@]} > 1 )); then
             redispatch "$next"
