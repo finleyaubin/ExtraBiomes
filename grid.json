@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-21",
+  "generated": "2026-12-15",
   "rows": [
     {
       "mc": "1.20.1",
@@ -22,7 +22,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "1.8.2-Fabric",
+          "version": "1.8.3-Fabric",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -36,9 +36,9 @@
           "reason": ""
         },
         "Wilder Wild": {
-          "status": "pass",
-          "version": "3.0.7-mc1.20.1",
-          "reason": ""
+          "status": "partner-broken",
+          "version": "3.0.7.1-mc1.20.1",
+          "reason": "java.lang.RuntimeException: An exception occurred when launching the server!"
         },
         "Geophilic": {
           "status": "pass",
@@ -76,9 +76,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.20.1",
@@ -101,7 +101,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "1.8.2-Forge",
+          "version": "1.8.3-Forge",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -146,7 +146,7 @@
         },
         "Dynamic Trees": {
           "status": "pass",
-          "version": "1.20.1-1.4.11",
+          "version": "1.20.1-1.4.12",
           "reason": ""
         },
         "Tectonic": {
@@ -155,9 +155,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "47.4.28"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "47.4.29"
     },
     {
       "mc": "1.20.2",
@@ -194,9 +194,9 @@
           "reason": ""
         },
         "Wilder Wild": {
-          "status": "pass",
-          "version": "3.0.7-mc1.20.2",
-          "reason": ""
+          "status": "partner-broken",
+          "version": "3.0.7.1-mc1.20.2",
+          "reason": "java.lang.RuntimeException: An exception occurred when launching the server!"
         },
         "Geophilic": {
           "status": "pass",
@@ -234,9 +234,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.20.2",
@@ -313,8 +313,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "48.1.0"
     },
     {
@@ -392,8 +392,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "20.2.93"
     },
     {
@@ -431,9 +431,9 @@
           "reason": ""
         },
         "Wilder Wild": {
-          "status": "pass",
-          "version": "3.0.7-mc1.20.4",
-          "reason": ""
+          "status": "partner-broken",
+          "version": "3.0.7.1-mc1.20.4",
+          "reason": "java.lang.RuntimeException: An exception occurred when launching the server!"
         },
         "Geophilic": {
           "status": "pass",
@@ -471,9 +471,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.20.4",
@@ -550,8 +550,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "20.4.253"
     },
     {
@@ -590,7 +590,7 @@
         },
         "Wilder Wild": {
           "status": "pass",
-          "version": "3.0.7-mc1.20.6",
+          "version": "3.0.7.1-mc1.20.6",
           "reason": ""
         },
         "Geophilic": {
@@ -629,9 +629,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.20.6",
@@ -708,8 +708,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "20.6.144"
     },
     {
@@ -733,7 +733,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "2.6.3-Fabric",
+          "version": "2.6.4-Fabric",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -758,7 +758,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.3.7-Fabric",
+          "version": "2.3.12-Fabric",
           "reason": ""
         },
         "Terrestria": {
@@ -787,9 +787,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.1",
@@ -812,7 +812,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "2.6.3-NeoForge",
+          "version": "2.6.4-NeoForge",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -837,7 +837,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.3.7-NeoForge",
+          "version": "2.3.12-NeoForge",
           "reason": ""
         },
         "Terrestria": {
@@ -852,7 +852,7 @@
         },
         "Nature's Spirit": {
           "status": "pass",
-          "version": "2.3.1-1.21.1",
+          "version": "2.3.2-1.21.1",
           "reason": ""
         },
         "Dynamic Trees": {
@@ -866,9 +866,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "21.1.264"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "21.1.268"
     },
     {
       "mc": "1.21.3",
@@ -945,9 +945,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.3",
@@ -1024,8 +1024,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.3.100"
     },
     {
@@ -1103,9 +1103,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.4",
@@ -1182,8 +1182,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.4.161"
     },
     {
@@ -1261,9 +1261,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.5",
@@ -1340,8 +1340,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.5.101"
     },
     {
@@ -1419,9 +1419,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.8",
@@ -1498,8 +1498,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.8.57"
     },
     {
@@ -1577,9 +1577,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.10",
@@ -1656,8 +1656,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.10.64"
     },
     {
@@ -1681,7 +1681,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "4.4.2-Fabric",
+          "version": "4.4.3-Fabric",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -1706,7 +1706,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.4.7-Fabric",
+          "version": "2.4.8-Fabric",
           "reason": ""
         },
         "Terrestria": {
@@ -1735,9 +1735,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "1.21.11",
@@ -1760,7 +1760,7 @@
         },
         "Oh The Biomes We've Gone": {
           "status": "pass",
-          "version": "4.4.2-NeoForge",
+          "version": "4.4.3-NeoForge",
           "reason": ""
         },
         "Regions Unexplored": {
@@ -1785,7 +1785,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.4.7-NeoForge",
+          "version": "2.4.8-NeoForge",
           "reason": ""
         },
         "Terrestria": {
@@ -1814,8 +1814,8 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
       "loader_version": "21.11.48"
     },
     {
@@ -1864,17 +1864,17 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.5.5-NeoFab",
+          "version": "2.5.10-NeoFab",
           "reason": ""
         },
         "Terrestria": {
           "status": "pass",
-          "version": "8.0.1",
+          "version": "8.0.4",
           "reason": ""
         },
         "Traverse": {
           "status": "pass",
-          "version": "9.0.3",
+          "version": "9.0.4",
           "reason": ""
         },
         "Nature's Spirit": {
@@ -1893,9 +1893,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "26.1.2",
@@ -1943,7 +1943,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.5.5-NeoFab",
+          "version": "2.5.10-NeoFab",
           "reason": ""
         },
         "Terrestria": {
@@ -1972,9 +1972,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "26.1.2.122"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "26.1.2.130"
     },
     {
       "mc": "26.2",
@@ -2022,17 +2022,17 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.6.3-NeoFab",
+          "version": "2.6.8-NeoFab",
           "reason": ""
         },
         "Terrestria": {
           "status": "pass",
-          "version": "8.1.0-beta.2",
+          "version": "8.1.1",
           "reason": ""
         },
         "Traverse": {
           "status": "pass",
-          "version": "9.1.0-beta.1",
+          "version": "9.1.0",
           "reason": ""
         },
         "Nature's Spirit": {
@@ -2051,9 +2051,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "26.2",
@@ -2101,7 +2101,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.6.3-NeoFab",
+          "version": "2.6.8-NeoFab",
           "reason": ""
         },
         "Terrestria": {
@@ -2130,9 +2130,9 @@
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "26.2.0.93"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "26.2.0.95"
     },
     {
       "mc": "26.3",
@@ -2180,13 +2180,13 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.7.1-NeoFab",
+          "version": "2.7.5-NeoFab",
           "reason": ""
         },
         "Terrestria": {
-          "status": "n/a",
-          "version": "",
-          "reason": "no fabric 26.3 build"
+          "status": "pass",
+          "version": "8.2.0-alpha.2",
+          "reason": ""
         },
         "Traverse": {
           "status": "n/a",
@@ -2205,13 +2205,13 @@
         },
         "Tectonic": {
           "status": "pass",
-          "version": "3.0.31-fabric-26.3",
+          "version": "3.0.32-fabric-26.3",
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "0.19.5"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
     },
     {
       "mc": "26.3",
@@ -2248,9 +2248,9 @@
           "reason": ""
         },
         "Wilder Wild": {
-          "status": "pass",
+          "status": "partner-broken",
           "version": "4.3.3-mc26.3-neoforge",
-          "reason": ""
+          "reason": "org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Invalid descriptor on wilderwild.mixins.json:snowlogging.BlockItemMixin from mod wilderwild->@Inject::wilderWild$getPlaceSound(Lnet/minecraft/world/level/block/state/BlockState;Lorg/spongepowered/asm/mixin/injection/callback"
         },
         "Geophilic": {
           "status": "pass",
@@ -2259,7 +2259,7 @@
         },
         "Ecologics": {
           "status": "pass",
-          "version": "2.7.1-NeoFab",
+          "version": "2.7.5-NeoFab",
           "reason": ""
         },
         "Terrestria": {
@@ -2284,13 +2284,171 @@
         },
         "Tectonic": {
           "status": "pass",
-          "version": "3.0.31-neoforge-26.3",
+          "version": "3.0.32-neoforge-26.3",
           "reason": ""
         }
       },
-      "extrabiomes": "3.10.0-beta-12",
-      "tested": "2026-10-21",
-      "loader_version": "26.3.0.95"
+      "extrabiomes": "3.10.0",
+      "tested": "2026-12-15",
+      "loader_version": "26.3.0.119"
+    },
+    {
+      "mc": "26.4",
+      "loader": "fabric",
+      "results": {
+        "ExtraBiomes alone": {
+          "status": "pass",
+          "version": "",
+          "reason": ""
+        },
+        "Terralith": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Biomes O' Plenty": {
+          "status": "pass",
+          "version": "26.3.0.0.31",
+          "reason": ""
+        },
+        "Oh The Biomes We've Gone": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Regions Unexplored": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "WWOO": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Wilder Wild": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Geophilic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Ecologics": {
+          "status": "pass",
+          "version": "2.8.1-NeoFab",
+          "reason": ""
+        },
+        "Terrestria": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Traverse": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Nature's Spirit": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Dynamic Trees": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        },
+        "Tectonic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no fabric 26.4 build"
+        }
+      },
+      "extrabiomes": "3.20.0-beta-3",
+      "tested": "2026-12-15",
+      "loader_version": "0.20.1"
+    },
+    {
+      "mc": "26.4",
+      "loader": "neoforge",
+      "results": {
+        "ExtraBiomes alone": {
+          "status": "pass",
+          "version": "",
+          "reason": ""
+        },
+        "Terralith": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Biomes O' Plenty": {
+          "status": "pass",
+          "version": "26.3.0.0.31",
+          "reason": ""
+        },
+        "Oh The Biomes We've Gone": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Regions Unexplored": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "WWOO": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Wilder Wild": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Geophilic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Ecologics": {
+          "status": "pass",
+          "version": "2.8.1-NeoFab",
+          "reason": ""
+        },
+        "Terrestria": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Traverse": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Nature's Spirit": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Dynamic Trees": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        },
+        "Tectonic": {
+          "status": "n/a",
+          "version": "",
+          "reason": "no neoforge 26.4 build"
+        }
+      },
+      "extrabiomes": "3.20.0-beta-3",
+      "tested": "2026-12-15",
+      "loader_version": "26.4.0.33-beta"
     }
   ]
 }
