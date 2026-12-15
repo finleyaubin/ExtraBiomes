@@ -3,6 +3,7 @@ package net.winepicfin.extrabiomes.fabric.datagen.loot;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootSubProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.winepicfin.extrabiomes.commondatagen.loot.ModEntityLootTableEntries;
 
 import java.util.concurrent.CompletableFuture;
