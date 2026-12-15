@@ -1,13 +1,13 @@
 name: Compat Grid (dev)
 
-# Tests the jar CI built from the tip of each Minecraft-version branch (plus Java-Dev) against other worldgen mods,
+# Tests the jar CI built from the tip of each Minecraft-version branch against other worldgen mods,
 # before anything is published, and commits the grid to the compat-grid-dev branch.
 # Reuses the jars from each branch's newest green Build Mod run rather than rebuilding them.
 on:
   workflow_dispatch:
     inputs:
       branches:
-        description: Comma-separated branches to test (default is every Minecraft-version branch plus Java-Dev)
+        description: Comma-separated branches to test (default is every Minecraft-version branch)
         required: false
         type: string
 
