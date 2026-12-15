@@ -5,7 +5,7 @@
   compat_grid.py grid results/ --out grid/              -> grid/README.md + grid/grid.json
 
 Dev mode tests what CI built from each branch instead of what is published:
-  compat_grid.py plan-dev --repo OWNER/REPO [--branches 1.21.1,Java-Dev]  -> JSON list of {branch, mc, loader, run_id, label}
+  compat_grid.py plan-dev --repo OWNER/REPO [--branches 1.21.1,26.4]  -> JSON list of {branch, mc, loader, run_id, label}
   compat_grid.py fetch-jar --repo OWNER/REPO --run-id N --loader fabric --out DIR -> prints the path of the CI-built jar
   compat_grid.py run ... --jar PATH --label BRANCH@SHA --branch BRANCH
   compat_grid.py grid results/ --out grid/ --dev [--previous OLD/grid.json]   -> keeps rows OLD has that results/ doesn't retest
@@ -27,7 +27,7 @@ from pathlib import Path
 EXTRABIOMES = "extrabiome"
 GRADLE_PROPERTIES = "ExtraBiomes - Java/gradle.properties"
 BUILD_WORKFLOW = "gradle-build.yml"
-DEV_BRANCH_PATTERN = re.compile(r"\d+\.\d+(\.\d+)?|Java-Dev")
+DEV_BRANCH_PATTERN = re.compile(r"\d+\.\d+(\.\d+)?")
 PARTNERS = {
     "Terralith": "terralith",
     "Biomes O' Plenty": "biomes-o-plenty",
@@ -439,7 +439,7 @@ def cmd_selftest(_):
     cycle = "Caused by: java.lang.IllegalStateException: Feature order cycle found, involved sources: [Reference{ResourceKey[minecraft:worldgen/biome / terralith:warm_river]=B@1}, Reference{ResourceKey[minecraft:worldgen/biome / extrabiomes:lush_mesa_bryce]=B@2}]"
     assert cycle_biomes(cycle) == ["extrabiomes:lush_mesa_bryce", "terralith:warm_river"]
     assert parse_properties("# c\nminecraft_version=26.3\nenabled_platforms=fabric,neoforge\n") == {"minecraft_version": "26.3", "enabled_platforms": "fabric,neoforge"}
-    assert [bool(DEV_BRANCH_PATTERN.fullmatch(b)) for b in ("1.20.1", "26.2", "1.21.11", "Java-Dev", "main", "Bedrock-Dev", "license-gpl3/1.20.1", "26.3-fix")] == [True, True, True, True, False, False, False, False]
+    assert [bool(DEV_BRANCH_PATTERN.fullmatch(b)) for b in ("1.20.1", "26.2", "1.21.11", "Java-Dev", "main", "Bedrock-Dev", "license-gpl3/1.20.1", "26.3-fix")] == [True, True, True, False, False, False, False, False]
     assert pick_jar([Path("a/ExtraBiomes-3.10-raw.jar"), Path("a/ExtraBiomes-3.10-sources.jar"), Path("a/ExtraBiomes-fabric-v3.10-26.3.jar")]).name == "ExtraBiomes-fabric-v3.10-26.3.jar"
     runs = [{"id": 1, "conclusion": "success", "created_at": "2026-09-10T09:51:18Z"}, {"id": 3, "conclusion": "failure", "created_at": "2026-09-29T06:40:33Z"}, {"id": 2, "conclusion": "success", "created_at": "2026-09-27T15:07:16Z"}]
     assert newest_green(runs)["id"] == 2 and newest_green([runs[1]]) is None
@@ -473,7 +473,7 @@ def main():
     plan.add_argument("--versions", help="comma-separated Minecraft versions to test, e.g. 26.3,26.2; default is every published version")
     plan_dev = sub.add_parser("plan-dev")
     plan_dev.add_argument("--repo", required=True)
-    plan_dev.add_argument("--branches", help="comma-separated branches; default is every Minecraft-version branch plus Java-Dev")
+    plan_dev.add_argument("--branches", help="comma-separated branches; default is every Minecraft-version branch")
     fetch_jar = sub.add_parser("fetch-jar")
     fetch_jar.add_argument("--repo", required=True)
     fetch_jar.add_argument("--run-id", required=True)
@@ -486,7 +486,7 @@ def main():
     run.add_argument("--out", required=True)
     run.add_argument("--work", default="compat-work")
     run.add_argument("--jar", help="test this local ExtraBiomes jar instead of the published one")
-    run.add_argument("--label", help="what to show in the ExtraBiomes column for --jar, e.g. Java-Dev@01261ab")
+    run.add_argument("--label", help="what to show in the ExtraBiomes column for --jar, e.g. 26.4@01261ab")
     run.add_argument("--branch", help="branch the --jar was built from, recorded in the result and shown next to failures")
     run.add_argument("--only", help="comma-separated partner names to test, e.g. Terralith")
     grid = sub.add_parser("grid")
