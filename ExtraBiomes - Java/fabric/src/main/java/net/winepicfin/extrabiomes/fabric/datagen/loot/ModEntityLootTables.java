@@ -23,6 +23,6 @@ public class ModEntityLootTables extends FabricEntityLootSubProvider {
 
     @Override
     public void generate() {
-        ModEntityLootTableEntries.populate(registriesFuture.join(), this::add);
+        ModEntityLootTableEntries.populate(registriesFuture.join().lookupOrThrow(Registries.ENCHANTMENT), this::add);
     }
 }
