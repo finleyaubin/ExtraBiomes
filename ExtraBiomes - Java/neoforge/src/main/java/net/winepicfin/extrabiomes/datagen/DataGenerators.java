@@ -1,9 +1,9 @@
 package net.winepicfin.extrabiomes.datagen;
 
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -24,19 +24,15 @@ import java.util.concurrent.CompletableFuture;
 @EventBusSubscriber(modid = ExtraBiomes.MOD_ID)
 public class DataGenerators {
     @SubscribeEvent
+    public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event){
+        ModWorldGenProvider.register(event);
+        // Recipes and their unlock advancements must share one bootstrap, see ModRecipeProvider.
+        event.add(ModRecipeProvider.BOOTSTRAP)
+                .add(Registries.LOOT_TABLE, ModLootTableProvider.create());
+    }
+
+    @SubscribeEvent
     public static void gatherServerData(GatherDataEvent.Server event){
-        // World registries (biomes, features, placed features, structures, noise, biome modifiers).
-        // This also patches event.getWorldLookupProvider() with our own entries, so the tag
-        // providers below see our custom biomes without any manual RegistryPatchGenerator step.
-        event.createWorldRegistryObjects(ModWorldGenProvider.BUILDER);
-
-        // Reloadable registries: recipes + their unlock advancements (see ModRecipeProvider for why
-        // they must share one MultiRegistryBootstrap) and loot tables.
-        RegistrySetBuilder reloadableBuilder = new RegistrySetBuilder()
-                .add(ModRecipeProvider.BOOTSTRAP)
-                .add(Registries.LOOT_TABLE, ModLootTableProvider.create(event.getWorldLookupProvider()));
-        event.createReloadableRegistryObjects(reloadableBuilder);
-
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
         var packOutput = event.getGenerator().getPackOutput();
         event.addProvider(new ModBlockTagGenerator(packOutput, lookupProvider));
