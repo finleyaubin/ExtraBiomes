@@ -1,0 +1,13 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/cave_hanging_icicle_4_offset"
+        },
+        "places_feature": "extrabiomes:ice_decorations/cave_hanging_icicle_4_feature",
+        "iterations": 1,
+        "x": 0,
+        "y": -3,
+        "z": 0
+    }
+}

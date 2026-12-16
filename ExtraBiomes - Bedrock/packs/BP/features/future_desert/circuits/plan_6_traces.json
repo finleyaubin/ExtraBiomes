@@ -1,0 +1,39 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_6_traces"
+        },
+        "early_out": "none",
+        "features": [
+            "extrabiomes:future_desert/circuits/plan_6_trace_1",
+            "extrabiomes:future_desert/circuits/plan_6_trace_2",
+            "extrabiomes:future_desert/circuits/plan_6_trace_3",
+            "extrabiomes:future_desert/circuits/plan_6_trace_4",
+            "extrabiomes:future_desert/circuits/plan_6_trace_5",
+            "extrabiomes:future_desert/circuits/plan_6_trace_6",
+            "extrabiomes:future_desert/circuits/plan_6_trace_7",
+            "extrabiomes:future_desert/circuits/plan_6_trace_8",
+            "extrabiomes:future_desert/circuits/plan_6_trace_9",
+            "extrabiomes:future_desert/circuits/plan_6_trace_10",
+            "extrabiomes:future_desert/circuits/plan_6_trace_11",
+            "extrabiomes:future_desert/circuits/plan_6_trace_12",
+            "extrabiomes:future_desert/circuits/plan_6_trace_13",
+            "extrabiomes:future_desert/circuits/plan_6_trace_14",
+            "extrabiomes:future_desert/circuits/plan_6_trace_15",
+            "extrabiomes:future_desert/circuits/plan_6_trace_16",
+            "extrabiomes:future_desert/circuits/plan_6_trace_17",
+            "extrabiomes:future_desert/circuits/plan_6_trace_18",
+            "extrabiomes:future_desert/circuits/plan_6_trace_19",
+            "extrabiomes:future_desert/circuits/plan_6_trace_20",
+            "extrabiomes:future_desert/circuits/plan_6_trace_21",
+            "extrabiomes:future_desert/circuits/plan_6_trace_22",
+            "extrabiomes:future_desert/circuits/plan_6_trace_23",
+            "extrabiomes:future_desert/circuits/plan_6_trace_24",
+            "extrabiomes:future_desert/circuits/plan_6_pad_1",
+            "extrabiomes:future_desert/circuits/plan_6_pad_2",
+            "extrabiomes:future_desert/circuits/plan_6_pad_3",
+            "extrabiomes:future_desert/circuits/plan_6_pad_4"
+        ]
+    }
+}

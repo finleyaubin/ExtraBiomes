@@ -46,7 +46,7 @@
                 ]
             },
             "minecraft:tags": {
-                "tags": ["animal", "cold", "larch_forest", "monster", "overworld", "taiga"]
+                "tags": ["animal", "cold", "larch_forest", "monster", "overworld", "taiga", "spawns_cold_variant_farm_animals", "spawns_cold_variant_frogs", "has_structure_trail_ruins", "has_structure_abandoned_camp"]
             }
         }
     }

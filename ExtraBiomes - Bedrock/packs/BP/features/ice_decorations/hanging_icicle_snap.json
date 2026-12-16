@@ -1,0 +1,11 @@
+{
+    "format_version": "1.20.30",
+    "minecraft:snap_to_surface_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/hanging_icicle_snap"
+        },
+        "feature_to_snap": "extrabiomes:ice_decorations/overhang_icicle_attached",
+        "vertical_search_range": 12,
+        "surface": "ceiling"
+    }
+}

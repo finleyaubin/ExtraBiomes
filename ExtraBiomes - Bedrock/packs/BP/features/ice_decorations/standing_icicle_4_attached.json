@@ -1,0 +1,13 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/standing_icicle_4_attached"
+        },
+        "early_out": "first_failure",
+        "features": [
+            "extrabiomes:ice_decorations/standing_icicle_4_anchor",
+            "extrabiomes:ice_decorations/standing_icicle_4_feature"
+        ]
+    }
+}

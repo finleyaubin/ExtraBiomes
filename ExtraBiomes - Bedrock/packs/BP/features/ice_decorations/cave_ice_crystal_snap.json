@@ -1,0 +1,11 @@
+{
+    "format_version": "1.20.30",
+    "minecraft:snap_to_surface_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/cave_ice_crystal_snap"
+        },
+        "feature_to_snap": "extrabiomes:ice_decorations/cave_ice_crystal",
+        "vertical_search_range": 12,
+        "surface": "floor"
+    }
+}

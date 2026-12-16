@@ -1,0 +1,35 @@
+{
+    "format_version": "1.20.20",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "extrabiomes:taiga_spikes_hanging_icicles",
+            "places_feature": "extrabiomes:ice_decorations/hanging_icicle_snap"
+        },
+        "conditions": {
+            "placement_pass": "final_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "taiga_spikes"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 200,
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            },
+            "y": {
+                "distribution": "uniform",
+                "extent": [62, 200]
+            },
+            "z": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_5_traces"
+        },
+        "early_out": "none",
+        "features": [
+            "extrabiomes:future_desert/circuits/plan_5_trace_1",
+            "extrabiomes:future_desert/circuits/plan_5_trace_2",
+            "extrabiomes:future_desert/circuits/plan_5_trace_3",
+            "extrabiomes:future_desert/circuits/plan_5_trace_4",
+            "extrabiomes:future_desert/circuits/plan_5_trace_5",
+            "extrabiomes:future_desert/circuits/plan_5_trace_6",
+            "extrabiomes:future_desert/circuits/plan_5_trace_7",
+            "extrabiomes:future_desert/circuits/plan_5_trace_8",
+            "extrabiomes:future_desert/circuits/plan_5_trace_9",
+            "extrabiomes:future_desert/circuits/plan_5_trace_10",
+            "extrabiomes:future_desert/circuits/plan_5_trace_11",
+            "extrabiomes:future_desert/circuits/plan_5_trace_12",
+            "extrabiomes:future_desert/circuits/plan_5_trace_13",
+            "extrabiomes:future_desert/circuits/plan_5_trace_14",
+            "extrabiomes:future_desert/circuits/plan_5_trace_15",
+            "extrabiomes:future_desert/circuits/plan_5_trace_16",
+            "extrabiomes:future_desert/circuits/plan_5_trace_17",
+            "extrabiomes:future_desert/circuits/plan_5_trace_18",
+            "extrabiomes:future_desert/circuits/plan_5_trace_19",
+            "extrabiomes:future_desert/circuits/plan_5_trace_20",
+            "extrabiomes:future_desert/circuits/plan_5_trace_21",
+            "extrabiomes:future_desert/circuits/plan_5_trace_22",
+            "extrabiomes:future_desert/circuits/plan_5_trace_23",
+            "extrabiomes:future_desert/circuits/plan_5_trace_24",
+            "extrabiomes:future_desert/circuits/plan_5_trace_25",
+            "extrabiomes:future_desert/circuits/plan_5_trace_26",
+            "extrabiomes:future_desert/circuits/plan_5_trace_27",
+            "extrabiomes:future_desert/circuits/plan_5_trace_28",
+            "extrabiomes:future_desert/circuits/plan_5_pad_1",
+            "extrabiomes:future_desert/circuits/plan_5_pad_2",
+            "extrabiomes:future_desert/circuits/plan_5_pad_3",
+            "extrabiomes:future_desert/circuits/plan_5_pad_4",
+            "extrabiomes:future_desert/circuits/plan_5_pad_5"
+        ]
+    }
+}
