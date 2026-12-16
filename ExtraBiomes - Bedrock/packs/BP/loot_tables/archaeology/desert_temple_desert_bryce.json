@@ -1,0 +1,69 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "name": "loot_tables/entities/desert_pyramid_brushable_block.json",
+                    "weight": 8
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:pointed_dripstone",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:dripstone_block",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:packed_mud",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:mud_bricks",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:clay_ball",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:raw_copper",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:amethyst_shard",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:brick",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:archer_pottery_sherd",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:miner_pottery_sherd",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:prize_pottery_sherd",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

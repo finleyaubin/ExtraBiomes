@@ -45,7 +45,8 @@
                     "monster",
                     "overworld",
                     "shattered_swamp",
-                    "swamp"
+                    "swamp",
+                    "has_structure_abandoned_camp"
                 ]
             }
         }

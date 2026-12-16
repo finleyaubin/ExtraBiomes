@@ -1,3 +1,7 @@
+import { shadeLarchLeavesInBox } from "../larch_leaf_shade.js";
+
+const LARCH_STRUCTURE_SIZE = { x: 5, y: 20, z: 5 };
+
 //if the player is holding bone meal, it has a chance to grow a large sapling structure of that type with the base replacing where the sapling was
 /** @type {import("@minecraft/server").BlockCustomComponent} */
 export const SaplingGrowComponent = {
@@ -43,6 +47,14 @@ export const SaplingGrowComponent = {
             dimension.runCommand(`structure load extrabiomes:palm_tree_4 ${block.location.x - 6} ${block.location.y} ${block.location.z - 4}`);
           }
           break;
+
+        case "larch": {
+          const variant = Math.floor(Math.random() * 4) + 1;
+          const origin = { x: block.location.x - 2, y: block.location.y, z: block.location.z - 2 };
+          dimension.runCommand(`structure load extrabiomes:larch_forest/larch_${variant} ${origin.x} ${origin.y} ${origin.z}`);
+          shadeLarchLeavesInBox(dimension, origin, { x: origin.x + LARCH_STRUCTURE_SIZE.x - 1, y: origin.y + LARCH_STRUCTURE_SIZE.y - 1, z: origin.z + LARCH_STRUCTURE_SIZE.z - 1 });
+          break;
+        }
 
         case "sky":
           dimension.runCommand(`structure load extrabiomes:sky_tree ${block.location.x - 2} ${block.location.y} ${block.location.z - 2}`);
