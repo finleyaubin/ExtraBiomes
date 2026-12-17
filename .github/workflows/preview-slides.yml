@@ -55,7 +55,7 @@ jobs:
 
       - name: Render story slides
         run: |
-          pip install --quiet pillow
+          pip install --quiet -r tools/requirements.txt
           python3 tools/render_slides.py "${{ steps.changelog.outputs.FILE }}" \
             --version "${{ steps.changelog.outputs.VERSION }}" --edition "${{ inputs.edition }}" \
             --out slides
