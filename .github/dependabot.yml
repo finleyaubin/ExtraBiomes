@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/ExtraBiomes - Java"
+    schedule:
+      interval: "weekly"
+    labels: ["security", "Java"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["security"]
