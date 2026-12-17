@@ -5,6 +5,7 @@ Nothing in here knows about GitHub Wiki, Pages or wiki.gg; that belongs in a ren
 """
 import json
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -21,12 +22,20 @@ TUNING = COMMON / "main/java/net/winepicfin/extrabiomes/worldgen/MobSpawnWeightT
 OUT = ROOT / "wiki/build/data.json"
 
 
-UNRELEASED = [line.strip() for line in (ROOT / "wiki/content/unreleased.txt").read_text().splitlines()
-              if line.strip() and not line.startswith("#")]
+def beta_info(lang):
+    """Anything with a name in en_us.json now that didn't have one at the last full Java release is beta."""
+    tags = subprocess.check_output(["git", "-C", str(ROOT), "tag", "-l", "Java-v*"], text=True).split()
+    releases = [(tuple(map(int, m[1].split("."))), t) for t in tags if (m := re.fullmatch(r"Java-v([\d.]+)", t))]
+    if not releases:
+        fail("no full-release tags (Java-vX.Y.Z) found, so beta content can't be detected. Try `git fetch --tags`")
+    tag = max(releases)[1]
+    old = json.loads(subprocess.check_output(["git", "-C", str(ROOT), "show", f"{tag}:{LANG.relative_to(ROOT).as_posix()}"]))
 
+    def ids(names):
+        return {"extrabiomes:" + m[1] for k in names
+                if (m := re.fullmatch(r"(?:biome|block|item|entity)\.extrabiomes\.(\w+)", k))}
 
-def unreleased(*ids):
-    return any(word in i for word in UNRELEASED for i in ids)
+    return tag.removeprefix("Java-v"), ids(lang) - ids(old)
 
 
 def fail(msg):
@@ -173,6 +182,7 @@ def load_recipes(lang):
 
 def main():
     lang = json.loads(LANG.read_text())
+    release, beta = beta_info(lang)
     raw_tags, resolve = load_tags()
     added_spawns, added_features = modifier_additions()
     # The spawn category isn't in the modifier, it comes from the entity's registration.
@@ -190,8 +200,6 @@ def main():
     for path in sorted(biome_dir.glob("*.json")):
         data = json.loads(path.read_text())
         bid = f"extrabiomes:{path.stem}"
-        if unreleased(bid):
-            continue
         spawns = defaultdict(list)
         baked = data["attributes"].get("minecraft:gameplay/natural_mob_spawns", {})
         for category, entries in baked.get("argument", {}).get("spawns_by_category", {}).items():
@@ -209,7 +217,7 @@ def main():
         if key not in lang:
             fail(f"{bid} has no name in en_us.json")
         biomes[path.stem] = {
-            "id": bid, "name": lang[key],
+            "id": bid, "name": lang[key], "beta": bid in beta,
             "temperature": data["temperature"], "downfall": data["downfall"],
             "precipitation": data["has_precipitation"],
             "colors": {**{k.removesuffix("_color"): v for k, v in data["effects"].items() if k.endswith("_color")},
@@ -224,11 +232,13 @@ def main():
     for mob in mobs:
         ns, name = mob.split(":")
         names[mob] = lang.get(f"entity.{ns}.{name}", name.replace("_", " ").title())
-    recipes = [r for r in load_recipes(lang) if not unreleased(r["result_id"], *r["ingredient_ids"])]
+    recipes = load_recipes(lang)
+    for r in recipes:
+        r["beta"] = not beta.isdisjoint([r["result_id"], *r["ingredient_ids"]])
     groups = group_pages.build({"roots": DATA_ROOTS, "common": COMMON, "root": ROOT, "lang": lang,
-                                "resolve": resolve, "fail": fail, "unreleased": unreleased}, recipes)
+                                "resolve": resolve, "fail": fail, "beta": beta}, recipes)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"biomes": biomes, "entity_names": names, "recipes": recipes, "groups": groups}, indent=2, sort_keys=True))
+    OUT.write_text(json.dumps({"biomes": biomes, "entity_names": names, "recipes": recipes, "groups": groups, "release": release}, indent=2, sort_keys=True))
     print(f"{len(biomes)} biomes, {len(recipes)} recipes -> {OUT.relative_to(ROOT)}")
 
 

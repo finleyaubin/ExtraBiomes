@@ -1,0 +1,101 @@
+import re
+import structures
+from pathlib import Path
+from site_model import Page
+
+WIKI = Path(__file__).resolve().parents[2]
+
+
+def title(s):
+    return s.replace("/", ": ").replace("_", " ").capitalize()
+
+
+REGIONS = WIKI.parent / "ExtraBiomes - Java/common/src/main/java/net/winepicfin/extrabiomes/worldgen/biomes"
+
+
+def cave_biomes():
+    """Biomes whose TerraBlender climate boxes are restricted to an underground depth."""
+    found = set()
+    for f in REGIONS.glob("ModOverworldRegion*.java"):
+        boxes = re.findall(r"\.depth\((.*?)\)\n.*?builder\.add\(point, ModBiomes\.(\w+)\)", f.read_text(), re.S)
+        found |= {name.lower() for depth, name in boxes if re.search(r"Depth\.(FLOOR|UNDERGROUND)$", depth.strip())}
+    return found
+
+
+def structure_page(stem, b):
+    if stem in ("the_netherlands", "the_netherlands_mutated", "moorlands"):
+        return "Windmill"
+    if stem in ("desert_bryce", "future_desert", "grand_oasis", "volcanic_moss_tundra"):
+        return "Desert Temples"
+
+
+def page(stem, b, names, release, ctx):
+    OUT = ctx.out
+    content = WIKI / f"content/biomes/{stem}.md"
+    notice = [f"> **Beta.** This biome isn't in a full release yet (the latest is {release}) and may change.", ""]
+    lines = [*(notice if b["beta"] else []), content.read_text().strip() if content.exists() else "_No description yet._", "",
+             "## Overview", "", "| | |", "|---|---|",
+             f"| ID | `{b['id']}` |",
+             f"| Temperature | {b['temperature']:g} |",
+             f"| Downfall | {b['downfall']:g} |",
+             f"| Precipitation | {'Yes' if b['precipitation'] else 'No'} |"]
+    lines += [f"| {title(k)} colour | `{v}` |" for k, v in sorted(b["colors"].items())]
+    lines += ["", "## Mob spawns", ""]
+    if not b["spawns"]:
+        lines += ["No natural mob spawns.", ""]
+    for category, entries in sorted(b["spawns"].items()):
+        if not entries:
+            continue
+        total = sum(e["weight"] for e in entries)
+        lines += [f"### {title(category)}", "", "| Mob | Group size | Weight | Share |", "|---|---:|---:|---:|"]
+        for e in sorted(entries, key=lambda e: (-e["weight"], names[e["id"]])):
+            size = str(e["min"]) if e["min"] == e["max"] else f"{e['min']}–{e['max']}"
+            share = f"{e['weight'] / total:.1%}" if total else "–"
+            mob = names[e["id"]]
+            if e["id"].startswith("extrabiomes:"):
+                mob = f"[{mob}]({ctx.link(mob)})"
+            lines.append(f"| {mob} | {size} | {e['weight']} | {share} |")
+        lines.append("")
+    if b["features"]:
+        lines += ["## ExtraBiomes features", ""] + [f"- {title(f)}" for f in b["features"]] + [""]
+    found = structures.for_page(f"biome:{stem}")
+    main = structure_page(stem, b)
+    if found or main:
+        lines += ["## Structures", ""]
+        if main:
+            lines += [f"See [{main}]({ctx.link(main)}).", ""]
+        for entry in found:
+            lines += structures.section(entry, OUT, "###")
+    if b["tags"]:
+        lines += ["## Biome tags", ""] + [f"- `#{t}`" for t in b["tags"]] + [""]
+    lines += ["---", "_Java Edition. Everything below the description is generated from the mod's files._", ""]
+    return "\n".join(lines)
+
+
+def table(ctx, biomes):
+    lines = ["| Biome | Temperature | Downfall | Precipitation | ExtraBiomes mobs |", "|---|---:|---:|:---:|---|"]
+    for b in sorted(biomes, key=lambda b: b["name"]):
+        mobs = sorted({ctx.data["entity_names"][e["id"]] for v in b["spawns"].values() for e in v
+                       if e["id"].startswith("extrabiomes:")})
+        lines.append(f"| [{b['name']}]({ctx.link(b['name'])})" + (" `Beta`" if b["beta"] else "")
+                     + f" | {b['temperature']:g} | {b['downfall']:g} | {'Yes' if b['precipitation'] else 'No'} | "
+                     + (", ".join(f"[{m}]({ctx.link(m)})" for m in mobs) or "–") + " |")
+    return "\n".join(lines)
+
+
+def pages(ctx):
+    d = ctx.data
+    caves = cave_biomes()
+    kinds = {"Surface Biomes": ("Biomes that generate at the surface of the Overworld.", []),
+             "Cave Biomes": ("Biomes that only generate underground in the Overworld.", [])}
+    out = []
+    for stem, b in d["biomes"].items():
+        kind = "Cave Biomes" if stem in caves else "Surface Biomes"
+        kinds[kind][1].append(b)
+        out.append(Page(b["name"], page(stem, b, d["entity_names"], d["release"], ctx), kind, beta=b["beta"]))
+    index = [f"ExtraBiomes adds {len(d['biomes'])} biomes."]
+    for order, (kind, (intro, biomes)) in enumerate(kinds.items()):
+        t = table(ctx, biomes)
+        out.append(Page(kind, f"{intro}\n\n{t}", "Biomes", order=order))
+        index += ["", f"## [{kind}]({ctx.link(kind)})", "", intro, "", t]
+    return [Page("Biomes", "\n".join(index)), *out]

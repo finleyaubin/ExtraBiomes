@@ -1,0 +1,19 @@
+{
+  "title": "Black Sandstone",
+  "parent": "Blocks",
+  "order": 3,
+  "style": "table",
+  "photos": [],
+  "blurb": "Black sand, and the black sandstone family crafted from it.",
+  "intro": "Black Sand falls like regular sand. It covers the surface of the Volcanic Moss Tundra, with Black Sandstone underneath, and Black Sandstone comes in the same kinds of variants as vanilla sandstone.",
+  "sections": [
+    {
+      "title": "Sand and full blocks",
+      "match": "black_sand|(chiseled_|cut_|smooth_)?black_sandstone"
+    },
+    {
+      "title": "Slabs, stairs and walls",
+      "match": "(cut_|smooth_)?black_sandstone_(slab|stairs|wall)"
+    }
+  ]
+}

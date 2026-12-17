@@ -1,0 +1,28 @@
+{
+  "title": "Clouds",
+  "parent": "Blocks",
+  "order": 4,
+  "style": "table",
+  "photos": [
+    {
+      "url": "https://github.com/user-attachments/assets/07565cd1-c8c7-4d0c-b680-15883b413329",
+      "alt": "Translucent Dense Cloud blocks"
+    },
+    {
+      "url": "https://github.com/user-attachments/assets/e274c269-ffec-41e7-9d5f-d41a5e558e93",
+      "alt": "A Dense Cloud farm: magma, water and blue ice"
+    }
+  ],
+  "blurb": "Translucent Dense Cloud, its bricks, slabs and stairs, and how to farm it.",
+  "intro": "Dense Cloud is a slightly translucent block that the Sky City is built on. Falling onto Dense Cloud gives a brief Slow Falling effect. It breaks almost instantly.\n\n## Farming Dense Cloud\n\nDense Cloud grows by itself around Blue Ice that sits above magma-heated water:\n\n1. Place a Magma Block at the bottom of a column of water.\n2. Place Blue Ice above the water, at Y 200 or higher and at most 20 blocks above the water's surface. Only air or Dense Cloud may be between the ice and the water.\n3. Place a full Dense Cloud block near the ice to start it off.\n\nDense Cloud then buds into neighbouring air over time, in a flattened cloud shape reaching up to 10 blocks sideways and 5 blocks up or down from the ice. Only full Dense Cloud blocks bud; slabs, stairs and bricks don't.",
+  "sections": [
+    {
+      "title": "Dense Cloud",
+      "match": "dense_cloud(_slab|_stairs)?"
+    },
+    {
+      "title": "Dense Cloud Bricks",
+      "match": "dense_cloud_brick(_slab|_stairs)?"
+    }
+  ]
+}

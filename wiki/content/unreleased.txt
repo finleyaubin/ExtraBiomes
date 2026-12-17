@@ -1,3 +1,0 @@
-# Anything whose id contains one of these words is left off the wiki (biomes, recipes, block pages).
-# Delete the line once it's out of beta, then rebuild.
-larch

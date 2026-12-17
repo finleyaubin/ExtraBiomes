@@ -1,0 +1,36 @@
+{
+  "title": "Larch Wood Set",
+  "parent": "Wood Types",
+  "order": 5,
+  "style": "table",
+  "photos": [
+    {
+      "url": "https://github.com/user-attachments/assets/81343f3b-f3a7-4434-83ef-a3242b644f40",
+      "alt": "The full Larch wood set"
+    },
+    {
+      "url": "https://github.com/user-attachments/assets/d0944548-0b72-4893-8307-1b169f816c38",
+      "alt": "Larch leaves in a range of colours from gold to green"
+    }
+  ],
+  "blurb": "Wood from larch trees.",
+  "intro": "Wood from larch trees. Larch Saplings drop from Larch Leaves and grow new trees. Larch leaves change colour, from gold to green, depending on where they are in the world. Logs and wood can be stripped with an axe.",
+  "sections": [
+    {
+      "title": "Tree, logs and wood",
+      "match": "(stripped_)?larch_(log|wood)|larch_(leaves|sapling)"
+    },
+    {
+      "title": "Building blocks",
+      "match": "larch_(planks|stairs|slab|fence|fence_gate)"
+    },
+    {
+      "title": "Doors and redstone",
+      "match": "larch_(door|trapdoor|button|pressure_plate)"
+    },
+    {
+      "title": "Signs and shelves",
+      "match": "larch_(sign|hanging_sign|shelf)"
+    }
+  ]
+}

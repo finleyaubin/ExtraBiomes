@@ -12,12 +12,13 @@ SIZE = 48
 
 FULL = [(0, 0, 0, 16, 16, 16)]
 SHAPES = {
-    "cube_all": FULL, "cube_bottom_top": FULL, "cube_column": FULL,
+    "leaves": FULL, "cube_all": FULL, "cube_bottom_top": FULL, "cube_column": FULL,
     "slab": [(0, 0, 0, 16, 8, 16)],
     "stairs": [(0, 0, 0, 16, 8, 16), (0, 8, 0, 16, 16, 8)],
     "pressure_plate_up": [(1, 0, 1, 15, 2, 15)],
     "button_inventory": [(5, 6, 6, 11, 10, 10)],
     "template_orientable_trapdoor_bottom": [(0, 0, 0, 16, 3, 16)],
+    "template_trapdoor_bottom": [(0, 0, 0, 16, 3, 16)],
     "template_shelf_inventory": [(0, 0, 5, 16, 16, 11)],
     "wall_inventory": [(4, 0, 4, 12, 16, 12), (0, 0, 5, 16, 13, 11)],
     "fence_inventory": [(0, 0, 6, 4, 16, 10), (12, 0, 6, 16, 16, 10),
