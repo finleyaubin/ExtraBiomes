@@ -3,7 +3,7 @@ import struct
 import zlib
 
 
-def _read(path):
+def read(path):
     data = path.read_bytes()
     pos, idat, palette, trns = 8, b"", b"", b""
     while pos < len(data):
@@ -62,15 +62,16 @@ def _read(path):
     return rows
 
 
-def upscale(src, dest, scale):
-    rows = _read(src)
-    rows = rows[:len(rows[0])]  # first frame of animated textures
-    out = b""
-    for row in rows:
-        out += (b"\0" + b"".join(bytes(px) * scale for px in row)) * scale
-
+def write(rows, dest):
     def chunk(kind, body):
         return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
 
-    header = struct.pack(">IIBBBBB", len(rows[0]) * scale, len(rows) * scale, 8, 6, 0, 0, 0)
-    dest.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(out, 9)) + chunk(b"IEND", b""))
+    raw = b"".join(b"\0" + b"".join(bytes(px) for px in row) for row in rows)
+    header = struct.pack(">IIBBBBB", len(rows[0]), len(rows), 8, 6, 0, 0, 0)
+    dest.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def upscale(src, dest, scale):
+    rows = read(src)
+    rows = rows[:len(rows[0])]  # first frame of animated textures
+    write([[px for px in row for _ in range(scale)] for row in rows for _ in range(scale)], dest)

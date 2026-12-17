@@ -1,0 +1,5 @@
+Vanilla Minecraft textures used for recipe icons, copied from
+https://github.com/YozakuraStudios/MCBVanillaResourcePack at commit d3107c994d7acb0a26d32f09d163356ae7fe3a45
+and renamed to their Java ids. They belong to Mojang and aren't covered by this repo's licence.
+
+If a new recipe uses a vanilla item that isn't here, the build will say which; add its texture as `<java_id>.png`.

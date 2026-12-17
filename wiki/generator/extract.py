@@ -137,6 +137,9 @@ def load_recipes(lang):
             return " or ".join(ingredient(v) for v in value)
         fail(f"unknown ingredient format: {value}")
 
+    def first_id(value):
+        return first_id(value[0]) if isinstance(value, list) else value
+
     recipes = []
     for root in DATA_ROOTS:
         for path in sorted(root.glob("*/recipe/**/*.json")):
@@ -149,12 +152,17 @@ def load_recipes(lang):
             if kind == "crafting_shaped":
                 keys = {k: ingredient(v) for k, v in data["key"].items()}
                 r["grid"] = [[None if c == " " else keys[c] for c in row] for row in data["pattern"]]
+                r["grid_ids"] = [[None if c == " " else first_id(data["key"][c]) for c in row]
+                                 for row in data["pattern"]]
             elif kind == "crafting_shapeless":
                 r["ingredients"] = [ingredient(i) for i in data["ingredients"]]
+                r["input_ids"] = [first_id(i) for i in data["ingredients"]]
             elif kind == "stonecutting":
                 r["ingredients"] = [ingredient(data["ingredient"])]
+                r["input_ids"] = [first_id(data["ingredient"])]
             elif kind in COOKING:
                 r["ingredients"] = [ingredient(data["ingredient"])]
+                r["input_ids"] = [first_id(data["ingredient"])]
                 r["seconds"] = data["cookingtime"] / 20
                 r["experience"] = data["experience"]
             else:

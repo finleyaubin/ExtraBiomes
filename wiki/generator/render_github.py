@@ -9,6 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import icons
 import render_group
 
 WIKI = Path(__file__).resolve().parents[1]
@@ -65,27 +66,50 @@ RECIPE_PAGES = {
 }
 
 
+_icons = {}
+
+
+def icon(item_id, name):
+    label = html.escape(name)
+    if item_id.startswith("#"):
+        return label
+    if item_id not in _icons:
+        directory = OUT / "images/icons"
+        directory.mkdir(parents=True, exist_ok=True)
+        _icons[item_id] = icons.write(item_id, directory)
+    return f'<img src="images/icons/{_icons[item_id]}" width="48" height="48" alt="{label}" title="{label}">'
+
+
+def slot(item_id, name):
+    content = icon(item_id, name) if item_id else "&nbsp;"
+    return f'<td align="center" width="64" height="64">{content}</td>'
+
+
 def recipe(r):
-    out = [f"**Makes {r['count']}**" if r["count"] > 1 else "**Makes 1**", ""]
+    output = icon(r["result_id"], r["result"]) + (f" <b>×{r['count']}</b>" if r["count"] > 1 else "")
     if r["type"] == "crafting_shaped":
         width = max(map(len, r["grid"]))
-        out.append("<table>")
-        for row in r["grid"]:
-            cells = row + [None] * (width - len(row))
-            out.append("<tr>" + "".join(
-                f'<td align="center" width="140" height="48">{html.escape(c) if c else "&nbsp;"}</td>'
-                for c in cells) + "</tr>")
-        out.append("</table>")
-    elif r["type"] == "crafting_shapeless":
-        counts = {i: r["ingredients"].count(i) for i in r["ingredients"]}
-        out.append("Shapeless: " + " + ".join(f"{n}× {i}" for i, n in counts.items()))
-    elif r["type"] == "stonecutting":
-        out.append(f"Stonecutter: {r['ingredients'][0]}")
+        rows = []
+        for names, ids in zip(r["grid"], r["grid_ids"]):
+            pad = [None] * (width - len(ids))
+            rows.append("".join(slot(i, n) for i, n in zip(ids + pad, names + pad)))
+        used = [n for row in r["grid"] for n in row if n]
     else:
+        rows = ["".join(slot(i, n) for i, n in zip(r["input_ids"], r["ingredients"]))]
+        width, used = len(r["ingredients"]), r["ingredients"]
+    span = f' rowspan="{len(rows)}"'
+    rows[0] += f'<td align="center" width="40"{span}>→</td><td align="center" width="100"{span}>{output}</td>'
+    caption = " + ".join(f"{used.count(n)}× {n}" for n in dict.fromkeys(used))
+    if r["type"] == "crafting_shapeless":
+        caption = "Shapeless: " + caption
+    elif r["type"] == "stonecutting":
+        caption = "Stonecutter: " + caption
+    elif r["type"] != "crafting_shaped":
         station = {"smelting": "Furnace", "blasting": "Blast furnace",
                    "smoking": "Smoker", "campfire_cooking": "Campfire"}[r["type"]]
-        out.append(f"{station}: {r['ingredients'][0]} ({r['seconds']:g}s, {r['experience']:g} XP)")
-    return out + [""]
+        caption = f"{station}: {r['ingredients'][0]} ({r['seconds']:g}s, {r['experience']:g} XP)"
+    return ["<table>", *(f"<tr>{row}</tr>" for row in rows), "</table>", "",
+            f"<sub>{html.escape(caption)}</sub>", ""]
 
 
 def recipe_page(recipes):
