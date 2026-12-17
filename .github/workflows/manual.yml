@@ -146,7 +146,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: |
-          pip install --quiet pillow
+          pip install --quiet -r tools/requirements.txt
           python3 tools/render_slides.py /tmp/changelog.md \
             --version "${{ steps.version.outputs.VERSION }}" --edition Bedrock --out /tmp/slides
 
