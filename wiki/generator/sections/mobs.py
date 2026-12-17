@@ -4,6 +4,8 @@ import re
 import subprocess
 
 import extract
+import mob_models
+import viewer
 from site_model import Page
 
 WIKI = extract.ROOT / "wiki"
@@ -253,6 +255,7 @@ def pages(ctx):
         content = WIKI / f"content/mobs/{mob}.md"
         if content.exists():
             lines += [content.read_text().strip().replace("](Structures)", f"]({ctx.link('Structures')})"), ""]
+        lines += mob_models.section(mob, name, ctx.out) + viewer.button(mob)
         lines += ["## Overview", "", "| | |", "|---|---|", f"| ID | `extrabiomes:{mob}` |",
                   f"| Category | [{parent}]({ctx.link(parent)}) |"]
         lines += [f"| {k} | {v} |" for k, v in rows] + [""]
@@ -263,6 +266,7 @@ def pages(ctx):
         out.append(Page(name, "\n".join(lines), parent, beta=beta))
         by_category.setdefault(category, []).append((name, beta, dict(rows).get("Health", "–"), mob))
 
+    viewer.build({mob: clean(lang[f"entity.extrabiomes.{mob}"]) for mob, *_ in registered()})
     intro = [f"ExtraBiomes adds {len(out)} mobs.", "", "| | Mob | Category | Health |", "|:---:|---|---|---|"]
     for order, (category, (title, blurb)) in enumerate(CATEGORIES.items()):
         mobs = sorted(by_category.pop(category, []))
