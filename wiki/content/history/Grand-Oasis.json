@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2025-10-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "In Bedrock 3.0.0 beta 1, the Grand Oasis was added as a new desert biome (it was first called the dry oasis).",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": "cfe225cb2"
+   },
+   {
+    "date": "2025-10-14",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The dry oasis was renamed the Grand Oasis, and its oasis puddles now hold hidden treasure.",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": "e9ff73c83"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "In Java 3.10.0 beta 3, the palm groves and oasis puddles stopped floating above or sinking into uneven sand, and the surface fossils became more common.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "In Java 3.10.0 beta 6, the palm trees were thinned out, surface fossils became more common, and a light scatter of dead bushes was added.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": null
+   },
+   {
+    "date": "2026-09-08",
+    "edition": "Java",
+    "kind": "added",
+    "text": "In Java 3.10.0 beta 7, villages can now spawn in the Grand Oasis.",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "5456f40c2"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "In Bedrock 3.1.0 beta 3, villages can now spawn in the Grand Oasis.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Grand Oasis is listed in Java 3.10.0 as a desert with streaks of red sand, lots of palm trees, hidden treasure and the bones of giants.",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   },
+   {
+    "date": "2026-11-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "In Java 3.20.0 beta 2, a desert temple made of red sandstone, with a water pool inside, was added to the Grand Oasis.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "55220f0b9"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "In Java 3.20.0 beta 2, the giants' bones in the Grand Oasis generate again.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "5cd6ec843"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "In Java 3.20.0 beta 2, the Grand Oasis became slightly smaller.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "In Java 3.20.0 beta 3, cows, pigs and chickens in the Grand Oasis spawn with warm coats, and mod mobs such as the road runner from Alex's Mobs can spawn naturally there.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "f0fc534dd"
+   }
+  ]
+ }
+}

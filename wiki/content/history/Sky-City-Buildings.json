@@ -1,0 +1,13 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Sky City House, Sky Chalet, Sky City Tower 1 and Sky City Tower 2 were added to Bedrock Edition as part of the reworked Sky City.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"},
+      {"date": "2026-07-22", "edition": "Java", "kind": "ported", "text": "Sky City House, Sky Chalet, Sky City Tower 1 and Sky City Tower 2 were ported to Java Edition.", "changelog": null, "commit": "cc15d51f4"},
+      {"date": "2026-08-29", "edition": "Java", "kind": "fixed", "text": "Several Sky City buildings were missing their chest loot, and now their chests are filled.", "changelog": "Java-v3.10.0-beta-5", "commit": null},
+      {"date": "2026-09-08", "edition": "Java", "kind": "changed", "text": "Sky City chests were reworked so that a chest can no longer fill up with only gold nuggets, and rare and epic chests can now hold diamond and netherite razor feathers, golden apples, enchanted books and totems.", "changelog": "Java-v3.10.0-beta-7", "commit": null},
+      {"date": "2026-09-08", "edition": "Java", "kind": "fixed", "text": "On Java Edition, stairs and trapdoors in the Sky City houses and towers were fixed.", "changelog": null, "commit": "a4f4bd8f7"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "added", "text": "The Cloud Condenser was added to Java Edition as a new Sky City building, with a magma-heated water tank, blue ice above it, and a lectern book that explains the Dense Cloud farm.", "changelog": "Java-v3.10.0-beta-11", "commit": "52fb50c9c"},
+      {"date": "2026-10-10", "edition": "Bedrock", "kind": "added", "text": "The Cloud Condenser was added to Bedrock Edition as a new Sky City building, matching the Java version.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "78464becd"}
+    ]
+  }
+}

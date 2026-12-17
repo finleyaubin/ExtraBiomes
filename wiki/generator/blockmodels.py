@@ -10,6 +10,7 @@ import zipfile
 from functools import cache
 from pathlib import Path
 
+import flipbook
 import icons
 import png
 
@@ -67,12 +68,13 @@ def split(ref):
 @cache
 def texture(ref, tint):
     ns, path = split(ref)
-    rows = png.read(asset(ns, f"textures/{path}.png"))
-    if not path.startswith("entity/"):
-        rows = rows[:len(rows[0])]  # first frame of animated textures
-    if tint:
-        rows = [[(p[0] * tint[0] // 255, p[1] * tint[1] // 255, p[2] * tint[2] // 255, p[3]) for p in row] for row in rows]
-    return rows
+    texture = flipbook.load(asset(ns, f"textures/{path}.png"))
+    if not path.startswith("entity/") and not isinstance(texture, flipbook.Flipbook):
+        texture = texture[:len(texture[0])]  # a tall texture without a .mcmeta is still a single square
+    if not tint:
+        return texture
+    tinted = lambda rows: [[(p[0] * tint[0] // 255, p[1] * tint[1] // 255, p[2] * tint[2] // 255, p[3]) for p in row] for row in rows]
+    return texture.map(tinted) if isinstance(texture, flipbook.Flipbook) else tinted(texture)
 
 
 @cache

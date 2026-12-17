@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The worm first appeared in the Bedrock version of the mod.", "changelog": null, "commit": "174042291"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "fixed", "text": "Fixed a bug affecting worms in the rain.", "changelog": "Bedrock-3.0.0", "commit": null},
+      {"date": "2026-07-30", "edition": "Java", "kind": "ported", "text": "Worms were brought over to the Java version of the mod.", "changelog": null, "commit": "88995166f"},
+      {"date": "2026-08-22", "edition": "Java", "kind": "added", "text": "Worms can be placed in the world by right-clicking them from the item, and the worm item gained a small wiggling animation.", "changelog": "Java-v3.10.0-beta-2", "commit": "82d01e741"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "Worms now appear based on the weather: rarely in clear weather, often in rain, and always in thunderstorms.", "changelog": "Java-v3.10.0-beta-4", "commit": null},
+      {"date": "2026-09-09", "edition": "Java", "kind": "added", "text": "Shift-clicking a worm picks it up as an item, and a renamed worm keeps its name.", "changelog": "Java-v3.10.0-beta-7", "commit": "6e432f32d"},
+      {"date": "2026-09-12", "edition": "Bedrock", "kind": "added", "text": "Worms can be picked up by shift-clicking, keeping their name, and placed back from the item.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "f15ef36c6"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The worm spawn egg got its own custom picture, matching the Java version.", "changelog": null, "commit": "e27f7ef8a"},
+      {"date": "2026-10-03", "edition": "Java", "kind": "added", "text": "Two worms placed in a composter with compost breed a new worm, using up one level of compost. The parents then wait 5 minutes before they can breed again.", "changelog": "Java-v3.10.0-beta-10", "commit": null},
+      {"date": "2026-10-10", "edition": "Bedrock", "kind": "added", "text": "Two worms in a composter with compost breed a new worm, using up one level of compost. The parents then wait 5 minutes before they can breed again.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "78464becd"},
+      {"date": "2026-10-25", "edition": "Java", "kind": "changed", "text": "The worm breeding easter egg was updated.", "changelog": "Java-v3.20.0-beta-1", "commit": "4215c84bb"}
+    ]
+  }
+}

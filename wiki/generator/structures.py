@@ -13,6 +13,7 @@ import zlib
 from pathlib import Path
 
 import blockmodels
+import flipbook
 import png
 
 WIKI = Path(__file__).resolve().parents[1]
@@ -21,7 +22,9 @@ NBT = ROOT / "ExtraBiomes - Java/common/src/main/resources/data/extrabiomes/stru
 EXAMPLES = WIKI / "content/examples"
 CACHE = WIKI / "build/structure-cache"
 VOX = DIM = None
-RENDER_VERSION = "3"  # bump to re-render everything after a change to how structures are drawn
+TICK = 0
+TICKS_PER_SPIN_FRAME = 2.5  # the rotating image shows each frame for 1/8 s
+RENDER_VERSION = "4"  # bump to re-render everything after a change to how structures are drawn
 
 def parse(b):
     p = 0
@@ -95,6 +98,7 @@ def sample(t, f, face, o, d):
     x, y, z = ((o[i] + t*d[i]) * 16 for i in range(3))
     u, v = ((z, 16-y), (16-z, 16-y), (x, 16-z), (x, z), (16-x, 16-y), (x, 16-y))[f]
     tex, span, uv, turn, shade = face
+    if isinstance(tex, flipbook.Flipbook): tex = tex.at(TICK)
     s = (u - span[0]) / ((span[2] - span[0]) or 1)
     w = (v - span[1]) / ((span[3] - span[1]) or 1)
     if turn == 90: s, w = w, 1-s
@@ -106,7 +110,9 @@ def sample(t, f, face, o, d):
     return (int(r*shade), int(g*shade), int(b*shade), 255) if a > 60 else None
 
 
-def frame(degrees):
+def frame(degrees, tick=0):
+    global TICK
+    TICK = int(tick)
     vox, dim = VOX, DIM
     yaw = math.radians(degrees)
     s, c = .5, math.sqrt(3)/2
@@ -182,7 +188,7 @@ def render(entry, out):
         start = FACING[entry["front"]] + 45
         angles = [start + 360 * n / FRAMES for n in range(FRAMES)]
         with multiprocessing.get_context("fork").Pool() as pool:
-            frames = pool.map(frame, angles)
+            frames = pool.starmap(frame, [(angle, n * TICKS_PER_SPIN_FRAME) for n, angle in enumerate(angles)])
         stride = SIZE * 4 + 1
         for view, raw in (("front-right", frames[0]), ("back-left", frames[FRAMES // 2])):
             png.write([[tuple(raw[y * stride + 1 + x * 4:y * stride + 5 + x * 4]) for x in range(SIZE)]

@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Mystic Forest was added to the Bedrock addon as a purple-tinted swamp biome.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2023-12-16", "edition": "Java", "kind": "ported", "text": "An early version of the Mystic Forest was started for the Java version of the mod.", "changelog": null, "commit": "5f0614850"},
+      {"date": "2025-10-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed a problem with the Mystic Forest biome on Bedrock.", "changelog": null, "commit": "0d8f1fb4a"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "changed", "text": "The Mystic Forest got new visuals on Bedrock, including a purple fog and updated colours.", "changelog": null, "commit": "8e9686a66"},
+      {"date": "2026-08-09", "edition": "Java", "kind": "changed", "text": "Mystic Forests started generating glowing goo on the ground on Java.", "changelog": null, "commit": "fe63094de"},
+      {"date": "2026-09-02", "edition": "Java", "kind": "added", "text": "The Mystic Forest gained the swamp vegetation, huge mushrooms, forest flowers and tall grass that the Bedrock version has.", "changelog": "Java-v3.10.0-beta-6", "commit": null},
+      {"date": "2026-09-08", "edition": "Java", "kind": "changed", "text": "The Mystic Forest no longer shares its flowers, grass and mushroom patches with vanilla's versions of those features, which fixes a crash with other mods.", "changelog": "Java-v3.10.0-beta-7", "commit": null},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Mystic Forest became less common in the world.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Mystic Forest was released in the Java version of ExtraBiomes 3.10.0 as a fantasy swamp with purple trees, glowing leaves, purple fog and glowing goo.", "changelog": "Java-v3.10.0", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Swamp huts can now be found in the Mystic Forest.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "The Mystic Forest was barely generating and is now much more common.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+    ]
+  }
+}

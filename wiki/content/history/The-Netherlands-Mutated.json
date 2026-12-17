@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Netherlands Mutated first appeared in the Bedrock version of the mod.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "changed", "text": "After the Bedrock world generation update, The Netherlands Mutated stopped being flat and got blocky hills.", "changelog": "Bedrock-3.0.0-beta1", "commit": null},
+      {"date": "2026-07-19", "edition": "Java", "kind": "ported", "text": "The Netherlands Mutated was first added to the Java version in an early, unfinished form.", "changelog": null, "commit": "41af6b52b"},
+      {"date": "2026-09-02", "edition": "Java", "kind": "fixed", "text": "Farmland no longer gets tilled on ocean floors below sea level; it now only appears on dry land.", "changelog": "Java-v3.10.0-beta-6", "commit": null},
+      {"date": "2026-09-21", "edition": "Java", "kind": "changed", "text": "Underground, The Netherlands Mutated is now netherrack all the way down to bedrock, with caves and ravines cutting through it.", "changelog": "Java-v3.10.0-beta-8", "commit": null},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Netherlands Mutated is less common, because it and The Netherlands swapped terrain bands and the tulip version now takes the larger share.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Released in Java 3.10.0 as the wheat field version of The Netherlands, with the tulips swapped for wheat.", "changelog": "Java-v3.10.0", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Plains villages can now generate in The Netherlands Mutated.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "The Netherlands Mutated is slightly smaller after the biome placement rebalance.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+    ]
+  }
+}

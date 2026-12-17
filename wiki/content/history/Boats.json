@@ -1,0 +1,218 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-09-07",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Boats and chest boats were brought to older Java versions of Minecraft, from 1.20.1 up to 1.21.1.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "53b8a3b54"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Players now sit in boats and chest boats facing the way the boat points, the same as vanilla boats.",
+    "changelog": null,
+    "commit": "f03af8559"
+   }
+  ],
+  "Mystic Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Mystic Boat, crafted from Mystic Planks.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   }
+  ],
+  "Mystic Chest Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Mystic Chest Boat, made by combining a chest with a Mystic Boat.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed chest boats drawing incorrectly in the world.",
+    "changelog": null,
+    "commit": "564756ebe"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added the Mystic Chest Boat.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   }
+  ],
+  "Palm Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Palm Boat, crafted from Palm Planks.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   }
+  ],
+  "Palm Chest Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Palm Chest Boat, made by combining a chest with a Palm Boat.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed chest boats drawing incorrectly in the world.",
+    "changelog": null,
+    "commit": "564756ebe"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added the Palm Chest Boat.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   }
+  ],
+  "Sky Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Sky Boat, crafted from Sky Planks.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   }
+  ],
+  "Sky Chest Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Sky Chest Boat, made by combining a chest with a Sky Boat.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed chest boats drawing incorrectly in the world.",
+    "changelog": null,
+    "commit": "564756ebe"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added the Sky Chest Boat.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   }
+  ],
+  "Gilded Sky Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Gilded Sky Boat, crafted from Gilded Sky Planks.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-07",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Gilded Sky Boat got its finished textures, designed by Alex.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "ffa0d317d"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added the Gilded Sky Boat.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   }
+  ],
+  "Gilded Sky Chest Boat": [
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Added the Gilded Sky Chest Boat, made by combining a chest with a Gilded Sky Boat.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed chest boats drawing incorrectly in the world.",
+    "changelog": null,
+    "commit": "564756ebe"
+   },
+   {
+    "date": "2026-09-07",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Gilded Sky Chest Boat got its finished texture.",
+    "changelog": null,
+    "commit": "34bcbb404"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added the Gilded Sky Chest Boat.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   }
+  ],
+  "Larch Boat": [
+   {
+    "date": "2026-10-24",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Added the Larch Boat as part of the new larch wood set.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "32426d406"
+   },
+   {
+    "date": "2026-11-17",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Larch Boats now show up in the creative inventory.",
+    "changelog": null,
+    "commit": "daf52139b"
+   }
+  ],
+  "Larch Chest Boat": [
+   {
+    "date": "2026-10-24",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Added the Larch Chest Boat as part of the new larch wood set.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "32426d406"
+   }
+  ]
+ }
+}

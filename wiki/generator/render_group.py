@@ -34,9 +34,7 @@ def image(block, ctx):
     elif block["texture"]:
         png.upscale(ROOT / block["texture"], ctx.out / "images" / name, SCALE)
     else:
-        ctx.icon(block["item"], block["name"])  # writes the icon file
-        icon = ctx.out / "images/icons" / (block["item"].replace(":", "-") + ".png")
-        png.upscale(icon, ctx.out / "images" / name, 3)
+        png.write_animation([(png.scaled(rows, 3), ms) for rows, ms in icons.render(block["item"])], ctx.out / "images" / name)
     return f'<img src="images/{name}" width="128" alt="{html.escape(block["name"])}">'
 
 

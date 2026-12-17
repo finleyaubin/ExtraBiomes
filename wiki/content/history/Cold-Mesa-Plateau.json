@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Cold Mesa Plateau was first added to the Bedrock addon as a frozen mountain biome.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "fixed", "text": "Cold Mesa Plateau was made to generate in the world again.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "changed", "text": "Its ground changed from sand to red sand, and it now takes over part of the ice plains and snowy slopes.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "changed", "text": "Cold Mesa Plateau now spawns on mountain peaks (Bedrock 3.0.0).", "changelog": "Bedrock-3.0.0", "commit": null},
+      {"date": "2026-07-19", "edition": "Java", "kind": "ported", "text": "Cold Mesa Plateau was first set up in the Java edition as an unfinished version.", "changelog": null, "commit": "41af6b52b"},
+      {"date": "2026-07-21", "edition": "Java", "kind": "changed", "text": "Its fog changed to a pale icy blue.", "changelog": null, "commit": "44ac56c6d"},
+      {"date": "2026-08-09", "edition": "Java", "kind": "changed", "text": "Its sky colour was changed to match vanilla's sky colours.", "changelog": null, "commit": "af367bb49"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Cold Mesa Plateau arrived in the Java edition in version 3.10.0 as the eroded mountain form of the Cold Mesa.", "changelog": "Java-v3.10.0", "commit": null}
+    ]
+  }
+}

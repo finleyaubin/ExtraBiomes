@@ -1,0 +1,16 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "added", "text": "Every Sky City piece now comes with cloud formations attached, with three cloud variants per piece.", "changelog": "Bedrock-3.0.0", "commit": "a62c0e35f"},
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "changed", "text": "The old separate cloud islands were removed, so the city and its clouds can no longer drift out of sync.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "a62c0e35f"},
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "changed", "text": "The clouds were made bushier.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "28854696e"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "The clouds now line up along the city's paths, and new path shapes were added.", "changelog": null, "commit": "b2a82ea39"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "ported", "text": "The floating Sky City and its clouds were ported to Java.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The clouds were rebuilt to be soft, lumpy and spread out, with rounded undersides and smaller cloudlets beside them (3.1.0 beta 4).", "changelog": "Bedrock-3.1.0-beta-4", "commit": "d36c39b1e"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "added", "text": "New cloud types were added: cumulus, streak, mammatus and tower clouds, low cloud banks and rain-streak clouds, with fuzzy edges, hanging threads and springs on the island sides (3.1.0 beta 4).", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"},
+      {"date": "2026-10-01", "edition": "Java", "kind": "changed", "text": "The clouds under the Sky City were redone to look more natural, with rounded lobes under the streets and larger clouds off to one side (3.10.0 beta 9).", "changelog": "Java-v3.10.0-beta-9", "commit": "914472319"},
+      {"date": "2026-10-01", "edition": "Java", "kind": "changed", "text": "Sky trees now grow on some of the flat cloud between the paths and on the small cloudlets (3.10.0 beta 9).", "changelog": "Java-v3.10.0-beta-9", "commit": "8b9923673"},
+      {"date": "2026-10-01", "edition": "Java", "kind": "added", "text": "Cloud edges became fuzzier, some clouds hang thin threads, and rain streaks and long low cloud banks were added (3.10.0 beta 9).", "changelog": "Java-v3.10.0-beta-9", "commit": "a38d1a841"}
+    ]
+  }
+}

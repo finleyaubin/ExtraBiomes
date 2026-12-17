@@ -1,0 +1,23 @@
+{
+  "entries": {
+    "Dense Cloud": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Dense Cloud is added to the Bedrock version as a block that is mined from Sky Cities.", "changelog": null, "commit": "174042291"},
+      {"date": "2023-09-04", "edition": "Java", "kind": "ported", "text": "Dense Cloud arrives in the Java version of the mod.", "changelog": null, "commit": "063bc8bb6"},
+      {"date": "2025-09-01", "edition": "Bedrock", "kind": "changed", "text": "Dense Cloud now breaks a player's fall, giving a soft landing with a brief slow-falling effect.", "changelog": "Bedrock-3.0.0-beta1", "commit": "07441ea82"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "fixed", "text": "Fixed an error at the top or bottom of the world caused by the slow-falling effect of Dense Cloud.", "changelog": "Bedrock-3.0.0-beta-4", "commit": "5f8643fc5"},
+      {"date": "2026-08-24", "edition": "Java", "kind": "changed", "text": "Dense Cloud is now translucent to light instead of blocking it fully.", "changelog": "Java-v3.10.0-beta-3", "commit": "57cc6a696"},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "changed", "text": "Dense Cloud is now slightly translucent and matches Dense Cloud Brick.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "d497355e7"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "added", "text": "Dense Cloud slabs and stairs are added, used to round off the Sky City clouds.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "161eac0fe"},
+      {"date": "2026-10-01", "edition": "Java", "kind": "added", "text": "Dense Cloud slabs and stairs are added to Java, used to round off the Sky City clouds.", "changelog": "Java-v3.10.0-beta-9", "commit": "15726fef5"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "added", "text": "Dense Cloud can be grown in Java with a magma, water and blue ice farm that buds new cloud outward.", "changelog": "Java-v3.10.0-beta-11", "commit": "50f7e7db4"},
+      {"date": "2026-10-10", "edition": "Bedrock", "kind": "added", "text": "Dense Cloud can be grown in Bedrock with a magma, water and blue ice farm that buds new cloud outward.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "78464becd"},
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Dense Cloud now floats in Create Aeronautics, at half the strength of levitite.", "changelog": "Java-v3.20.0-beta-3", "commit": "ce65e7964"}
+    ],
+    "Dense Cloud Bricks": [
+      {"date": "2023-09-11", "edition": "Java", "kind": "ported", "text": "Dense Cloud Brick arrives in the Java version of the mod.", "changelog": null, "commit": "91a045687"},
+      {"date": "2025-10-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed Dense Cloud Brick slabs and stairs.", "changelog": "Bedrock-3.0.0", "commit": "afed28ea6"},
+      {"date": "2026-08-24", "edition": "Java", "kind": "changed", "text": "Dense Cloud Brick and its slabs and stairs are now translucent to light instead of blocking it fully.", "changelog": "Java-v3.10.0-beta-3", "commit": "57cc6a696"},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "changed", "text": "Dense Cloud Brick and its slabs and stairs are now slightly translucent and match Dense Cloud.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "d497355e7"}
+    ]
+  }
+}

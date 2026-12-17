@@ -1,0 +1,166 @@
+{
+ "entries": {
+  "Frogs Legs": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Frog's Legs were added to the Bedrock version as a raw food.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2023-09-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Frog's Legs were added to the Java version.",
+    "changelog": null,
+    "commit": "f5c2a6ef6"
+   },
+   {
+    "date": "2026-10-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Frog's Legs now give a little more saturation, matching the Bedrock version.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "8ff192550"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Frog's Legs now count as food for wolves and as animal food, and are tagged as raw meat so cooking and food mods treat them as meat.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "9c8b686e6"
+   }
+  ],
+  "Cooked Frogs Legs": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Cooked Frog's Legs were added to the Bedrock version.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2023-09-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Cooked Frog's Legs were added to the Java version.",
+    "changelog": null,
+    "commit": "f5c2a6ef6"
+   },
+   {
+    "date": "2026-10-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Cooked Frog's Legs now give the same food values as the Bedrock version.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "8ff192550"
+   }
+  ],
+  "Piranha": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Raw Piranha were added to the Bedrock version as a food.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2026-07-30",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Raw Piranha were added to the Java version.",
+    "changelog": null,
+    "commit": "88995166f"
+   },
+   {
+    "date": "2026-10-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Raw Piranha now restore more hunger, matching the Bedrock version.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "8ff192550"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Raw Piranha now count as fish and as food for wolves and animal food, and are tagged as raw meat and raw fish.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   }
+  ],
+  "Cooked Piranha": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Cooked Piranha were added to the Bedrock version.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2026-07-31",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Cooked Piranha were added to the Java version.",
+    "changelog": null,
+    "commit": "b037ea2e3"
+   },
+   {
+    "date": "2026-08-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Cooked Piranha can be made by cooking raw Piranha in a furnace, smoker or campfire.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": "8cd0b021b"
+   },
+   {
+    "date": "2026-10-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Cooked Piranha now restore more hunger, matching the Bedrock version.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "8ff192550"
+   }
+  ],
+  "Bottle Of Jellyfish Jam": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Jellyfish Jam was added to the Bedrock version as a drink in a bottle.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2025-10-27",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed Jellyfish Jam and the Jellyfishing Net in the Bedrock version.",
+    "changelog": "Bedrock-3.0.0-beta-2",
+    "commit": "38b0e0696"
+   },
+   {
+    "date": "2026-07-31",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Jellyfish Jam was added to the Java version. Jellyfish can be milked to fill the bottle.",
+    "changelog": null,
+    "commit": "b037ea2e3"
+   },
+   {
+    "date": "2026-10-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Jellyfish Jam is now a filling drink and cures poison instead of giving it to you, matching the Bedrock version.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "8ff192550"
+   }
+  ]
+ }
+}

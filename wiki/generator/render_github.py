@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import color_swatches
+import history
 import item_links
 import sections
 import site_model
@@ -104,6 +105,7 @@ def main():
             side += [f"**{link(p)}**", ""]
     (OUT / "_Sidebar.md").write_text("\n".join(side))
 
+    history.apply(ctx, OUT)
     item_links.apply(ctx, OUT)
     color_swatches.apply(OUT)
 

@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-07-20",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The Volcanic Moss Tundra biome was added: a cold, Iceland-inspired landscape of black sand, black sandstone and blackstone rocks.",
+    "changelog": null,
+    "commit": "2beb67b98"
+   },
+   {
+    "date": "2026-07-20",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Boulders, rock formations and volcanoes were scattered across the biome.",
+    "changelog": null,
+    "commit": "412d8852e"
+   },
+   {
+    "date": "2026-08-15",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "A winding river of lava was added, bordered by magma banks and lined with basalt pillars. Moss now grows only on the higher ground, leaving the lower areas almost desert-like.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "4d342cbbb"
+   },
+   {
+    "date": "2026-08-15",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "A duplicate copy of the biome was removed, volcanoes now generate correctly and the gravel patches were taken out.",
+    "changelog": null,
+    "commit": "317b87d43"
+   },
+   {
+    "date": "2026-09-01",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "The biome's terrain features now generate in Java Edition; they had not been generating before.",
+    "changelog": null,
+    "commit": "3175ea83e"
+   },
+   {
+    "date": "2026-09-01",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "In Java Edition the lava river is now a continuous, wider channel, and basalt pillars no longer overlap the lava and magma.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "118c69240"
+   },
+   {
+    "date": "2026-10-08",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The biome is now much bigger and spread out, so it turns up less often, and it has its own Frozen Biome Weight setting.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": "c08e3dd04"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Volcanic Moss Tundra arrived in Java Edition with the first full Java release, 3.10.0.",
+    "changelog": "Java-v3.10.0",
+    "commit": "7ad146e4e"
+   },
+   {
+    "date": "2026-11-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "A desert temple made of black sandstone and moss was added to the biome, with its own extra chest loot.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "55220f0b9"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Strongholds now generate in the biome.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "6f986b9af"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Cows, pigs and chickens now spawn in their cold coat here.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "6b2dd4ead"
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Shattered Swamp was first added to the Bedrock version.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2025-10-19",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The rate at which Shattered Swamp generates in the world was adjusted.",
+    "changelog": null,
+    "commit": "65aa4fdd6"
+   },
+   {
+    "date": "2025-12-17",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Shattered Swamp got its own fog, sky, grass, foliage and water colours.",
+    "changelog": "Bedrock-3.0.0-beta-2",
+    "commit": "06323fb5c"
+   },
+   {
+    "date": "2026-07-09",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Shattered Swamp was redesigned, with stone and tuff pillars, moss patches and bamboo.",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": null
+   },
+   {
+    "date": "2026-07-19",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Shattered Swamp was ported to the Java version.",
+    "changelog": null,
+    "commit": "41af6b52b"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Shattered Swamp arrived in Java 3.10.0 as a swamp with stone and tuff pillars, moss patches and bamboo.",
+    "changelog": "Java-v3.10.0",
+    "commit": "7ad146e4e"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Swamp huts and abandoned camps now generate in Shattered Swamp.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "8dfe222bf"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Shattered Swamp is bigger and easier to find.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "8dfe222bf"
+   }
+  ]
+ }
+}

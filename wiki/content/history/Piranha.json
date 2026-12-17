@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Piranhas were added to the Bedrock edition, along with cooked piranha to eat.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2026-07-07",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed a bug with how piranhas behaved in their dead state on Bedrock.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "f8abc0990"
+   },
+   {
+    "date": "2026-07-30",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Piranhas were ported to the Java edition as a new mob that swims in jungle and swamp water.",
+    "changelog": "Java-v3.10.0-beta-1",
+    "commit": "88995166f"
+   },
+   {
+    "date": "2026-08-22",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Piranhas now come in small, normal and large sizes, and they swim properly toward bait instead of staring at it.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": "0b56236b1"
+   },
+   {
+    "date": "2026-08-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Cooked Piranha can be made in a furnace, smoker or campfire.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": "8cd0b021b"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Piranhas no longer attack tamed animals, and a config option makes them less aggressive.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Bait can be picked up and thrown again after it lands, and it keeps its remaining health.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Bedrock piranhas got their own spawn egg picture, ported from Java.",
+    "changelog": null,
+    "commit": "e27f7ef8a"
+   },
+   {
+    "date": "2026-11-16",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Raw and cooked piranha restore more hunger.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": null
+   },
+   {
+    "date": "2026-11-23",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Piranha textures on Java were rebuilt with surface depth detail.",
+    "changelog": null,
+    "commit": "d67d7abcb"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Raw and cooked piranha now count as fish and as food for wolves, and raw piranha is safe to eat raw.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "a87c068de"
+   }
+  ]
+ }
+}

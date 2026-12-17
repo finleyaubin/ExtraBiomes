@@ -1,0 +1,12 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Tropical Island biome first appeared in the Bedrock addon as sandy islands in warm oceans.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Farm animals and frogs that spawn here now use the warm-climate looks.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Tropical Island arrived in the Java Edition 3.10.0 release, with palm trees, moss carpets, melons and coral.", "changelog": "Java-v3.10.0", "commit": null},
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "The Tropical Island is now about a quarter smaller.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"},
+      {"date": "2026-12-13", "edition": "Java", "kind": "added", "text": "Warm ocean ruins now also generate in the Tropical Island.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens now spawn with their warm coat here.", "changelog": "Java-v3.20.0-beta-3", "commit": null}
+    ]
+  }
+}

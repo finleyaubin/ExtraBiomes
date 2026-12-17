@@ -1,0 +1,102 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The Mystic Wood set first appeared in the Bedrock edition with the Mystic Log, Mystic Leaves, Mystic Door and Mystic Fence.",
+    "changelog": null,
+    "commit": "8e729ba82"
+   },
+   {
+    "date": "2023-09-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Work began on the Java edition's Mystic Wood set, starting with the Mystic Log and Mystic Leaves textures.",
+    "changelog": null,
+    "commit": "adf63e4d3"
+   },
+   {
+    "date": "2025-09-16",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The Mystic Wood set was reworked so its blocks work properly in the Bedrock edition, including waterlogging.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "0d019b98a"
+   },
+   {
+    "date": "2026-08-21",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Mystic Leaves now drop their Mystic Sapling instead of dropping themselves.",
+    "changelog": null,
+    "commit": "6d7166a7c"
+   },
+   {
+    "date": "2026-08-27",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Mystic trees now generate with an improved trunk shape in the Java edition.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": "04fd47e29"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Mystic Boat and Mystic Chest Boat were added to the Java edition.",
+    "changelog": null,
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "removed",
+    "text": "The Mystic Sign and Mystic Hanging Sign were removed from the Bedrock edition, leaving them Java only.",
+    "changelog": null,
+    "commit": "9fbf267e2"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Snow now passes through Mystic blocks the same way it passes through dense cloud blocks.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Axes now strip Mystic logs and wood on the newest NeoForge versions.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Java edition's Mystic Wood set was completed with stripped logs, doors, signs, hanging signs and boats.",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   },
+   {
+    "date": "2026-10-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Mystic Shelf was added to the Java edition and works like a vanilla shelf.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "30a82b99b"
+   },
+   {
+    "date": "2026-11-17",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Mystic Shelf was ported to Minecraft 1.21.10 in the Java edition.",
+    "changelog": null,
+    "commit": "118462dd2"
+   }
+  ]
+ }
+}

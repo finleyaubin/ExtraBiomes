@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "added", "text": "Fungle Jungle first appeared in the Bedrock version of the mod.", "changelog": null, "commit": "304606dd5"},
+      {"date": "2025-10-17", "edition": "Bedrock", "kind": "changed", "text": "Fungle Jungle began generating in Bedrock worlds, alongside Future Desert.", "changelog": null, "commit": "0a291dc1f"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Animals that spawn in Fungle Jungle now follow the vanilla rules for which animal variants appear in a biome.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-08-20", "edition": "Java", "kind": "fixed", "text": "Fixed Fungle Jungle blocking Jungle Pillars from generating in part of the area Jungle Pillars should cover.", "changelog": null, "commit": "b1212a914"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Fungle Jungle covers more of the world in Java Edition 3.10.0 Beta 11.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Fungle Jungle arrived in the Java version, with mycelium, new mushrooms and hoppleshrooms.", "changelog": "Java-v3.10.0", "commit": null},
+      {"date": "2026-11-28", "edition": "Java", "kind": "changed", "text": "Vanilla jungle temples can now generate in Fungle Jungle.", "changelog": "Java-v3.20.0-beta-2", "commit": "6f986b9af"},
+      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "Fixed podzol, mud, coarse dirt and mycelium patches appearing underwater in Fungle Jungle.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Fungle Jungle is bigger and easier to find in Java Edition 3.20.0 Beta 2.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"}
+    ]
+  }
+}

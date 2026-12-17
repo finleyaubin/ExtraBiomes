@@ -1,0 +1,102 @@
+{
+  "entries": {
+    "_page": [
+      {
+        "date": "2023-07-18",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Puckoos were added to the Bedrock addon as a chicken, koi and duck hybrid, though not every behaviour was in yet.",
+        "changelog": null,
+        "commit": "471865a38"
+      },
+      {
+        "date": "2023-07-24",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Puckoos came in male and female forms, spawn naturally in their biomes, look startled when a player or another puckoo stares at them up close, and eat mossy pebbles and drop the pebbles.",
+        "changelog": null,
+        "commit": "453bf21fa"
+      },
+      {
+        "date": "2023-08-21",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Puckoos can be ridden like a horse.",
+        "changelog": null,
+        "commit": "87271523e"
+      },
+      {
+        "date": "2023-11-11",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Puckoos get random colours and koi markings that are kept when the world is saved and loaded again.",
+        "changelog": null,
+        "commit": "3eb063dcf"
+      },
+      {
+        "date": "2026-08-15",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Puckoos gained ambient and cry sounds made from distorted peacock recordings.",
+        "changelog": "Bedrock-3.1.0-beta-2",
+        "commit": "eeba0ff63"
+      },
+      {
+        "date": "2026-08-22",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "Puckoos now walk to nearby mossy pebbles and eat them reliably once they arrive.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "ac440d1ae"
+      },
+      {
+        "date": "2026-08-22",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "Puckoos were released in the Java version as part of the first Java build, with their own spawn eggs.",
+        "changelog": "Java-v3.10.0-beta-1",
+        "commit": "75ddb6f2a"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Puckoos can be tamed in the Java version by riding them until they stop bucking you off.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-08-24",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Puckoos can be tamed by feeding them Mossy Pebbles, have their own sounds, and show their saddle when ridden.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "6efb4190d"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Puckoos can spawn naturally on beaches in the Java version.",
+        "changelog": "Java-v3.10.0-beta-4",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Puckoos are about twice as common on beaches in the Java version.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "8c8d083a0"
+      },
+      {
+        "date": "2026-09-28",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Puckoos can have saddles equipped again on newer Minecraft versions.",
+        "changelog": "Java-v3.10.0-beta-9",
+        "commit": "0014c0e8a"
+      }
+    ]
+  }
+}

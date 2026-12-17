@@ -3,6 +3,7 @@ import json
 import math
 from pathlib import Path
 
+import flipbook
 import png
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,15 +33,23 @@ VANILLA_CUBES = {
 }
 
 
+tick = 0
+animated = set()
+
+
 def texture(ref):
     ns, path = ref.split(":") if ":" in ref else ("minecraft", ref)
     if ns == "minecraft":
-        return png.read(VANILLA / f"{path.split('/')[-1]}.png")
-    for root in ASSETS:
-        f = root / ns / "textures" / f"{path}.png"
-        if f.exists():
-            return png.read(f)
-    raise FileNotFoundError(f"no texture {ref}")
+        found = VANILLA / f"{path.split('/')[-1]}.png"
+    else:
+        found = next((f for root in ASSETS if (f := root / ns / "textures" / f"{path}.png").exists()), None)
+    if not found:
+        raise FileNotFoundError(f"no texture {ref}")
+    loaded = flipbook.load(found)
+    if isinstance(loaded, flipbook.Flipbook):
+        animated.add(loaded)
+        return loaded.at(tick)
+    return loaded
 
 
 def model(ref):
@@ -53,8 +62,16 @@ def model(ref):
 
 
 def flat(tex):
-    n = len(tex[0])
-    return [[tex[y * n // SIZE][x * n // SIZE] for x in range(SIZE)] for y in range(SIZE)]
+    height, width = len(tex), len(tex[0])
+    side = max(height, width)
+    left, top = (side - width) / 2, (side - height) / 2
+    blank = (0, 0, 0, 0)
+
+    def pixel(x, y):
+        u, v = int(x * side / SIZE - left), int(y * side / SIZE - top)
+        return tex[v][u] if 0 <= u < width and 0 <= v < height else blank
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
 
 
 def isometric(boxes, top, side, front=None):
@@ -131,7 +148,26 @@ def mod(name):
                      texture(pick("side", "all", "texture", "wall")))
 
 
+def render(item_id):
+    """[(rows, milliseconds)]: one frame per step of the item's flipbook texture, or just one."""
+    global tick
+    ns, name = item_id.split(":")
+    draw = lambda: mod(name) if ns == "extrabiomes" else vanilla(name)
+    animated.clear()
+    tick = 0
+    still = draw()
+    if not animated:
+        return [(still, 0)]
+    book = max(animated, key=lambda b: b.cycle)
+    frames = []
+    for start, duration in zip(book.starts(), book.ticks):
+        tick = start
+        frames.append((draw(), duration * flipbook.TICK_MS))
+    tick = 0
+    return frames
+
+
 def write(item_id, directory):
     ns, name = item_id.split(":")
-    png.write(mod(name) if ns == "extrabiomes" else vanilla(name), directory / f"{ns}-{name}.png")
+    png.write_animation(render(item_id), directory / f"{ns}-{name}.png")
     return f"{ns}-{name}.png"

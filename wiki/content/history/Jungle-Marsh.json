@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Jungle Marsh was added to the Bedrock edition as a swampy biome found inside jungles.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2023-06-14", "edition": "Bedrock", "kind": "changed", "text": "Jungle Marsh was updated to work with Minecraft 1.20 on Bedrock.", "changelog": null, "commit": "977b049ae"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "changed", "text": "Jungle Marsh was rebuilt on the newer biome setup used by the Bedrock version of the mod.", "changelog": null, "commit": "304606dd5"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Farm animals and frogs that spawn in Jungle Marsh now use the warm-climate looks, like vanilla jungles.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-07-19", "edition": "Java", "kind": "ported", "text": "Jungle Marsh was brought over to the Java edition as an early version that still needed its features and tuning.", "changelog": null, "commit": "41af6b52b"},
+      {"date": "2026-08-23", "edition": "Java", "kind": "fixed", "text": "Fixed a game-crashing problem that could happen when Jungle Marsh and vanilla Dark Forest generated together.", "changelog": "Java-v3.10.0-beta-3", "commit": "bff125362"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Jungle Marsh now covers more terrain, so it is wider.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-10-08", "edition": "Java", "kind": "changed", "text": "Jungle Marsh was moved back into the rarer group of biomes, so it turns up less often.", "changelog": null, "commit": "60891589e"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "added", "text": "Jungle Marsh was included in the Java 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Jungle temples can now generate in Jungle Marsh.", "changelog": "Java-v3.20.0-beta-2", "commit": "8dfe222bf"},
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Jungle Marsh is a little smaller.", "changelog": "Java-v3.20.0-beta-2", "commit": "58ad2b712"}
+    ]
+  }
+}

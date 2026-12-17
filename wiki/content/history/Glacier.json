@@ -1,0 +1,102 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The Glacier was first added to the Bedrock version: a deep block of ice with snow drifts on top.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Glacier was ported to the Java version.",
+    "changelog": "Java-v3.10.0",
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-09-22",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Ten new snow drifts were added to the Glacier in the Java version, including rare spires 40 and 150 blocks tall, the tallest with a reward chest on top.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "31562c681"
+   },
+   {
+    "date": "2026-09-30",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Glacier got a full overhaul in the Java version, above and below the ice: geothermal caves with basalt-lined lava, meltwater streams with geysers, deep erosion shafts and clearer pale blue water.",
+    "changelog": "Java-v3.10.0-beta-9",
+    "commit": "d89f5b019"
+   },
+   {
+    "date": "2026-09-30",
+    "edition": "Bedrock",
+    "kind": "ported",
+    "text": "The Java Glacier overhaul came to the Bedrock version, with geothermal caves, meltwater streams, clearer water, ice-sealed chests and snow golems that spawn in the caves.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "c271b36f1"
+   },
+   {
+    "date": "2026-09-30",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The full set of Java's snow drifts was added to the Bedrock version in the Glacier, Cold Mesa and Taiga Spikes.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "82688cd61"
+   },
+   {
+    "date": "2026-10-04",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed a world generation crash caused by Glacier ponds and pools in the Java version.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": "4dccb58a8"
+   },
+   {
+    "date": "2026-10-08",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Glacier became much bigger but turns up less often in the Java version, and it got its own Frozen Biome Weight setting.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": "7f4633a5d"
+   },
+   {
+    "date": "2026-10-10",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Meltwater streams in the Glacier now run through ice-lined trenches in the Bedrock version.",
+    "changelog": null,
+    "commit": "e8816f15a"
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Igloos now generate in the Glacier in the Java version, and the biome is about a quarter smaller.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "86d8cbdf3"
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Clusters of icicles and ice crystals grew in the Glacier's caves, and frostbite began spawning there in Minecraft 26.4.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "052ea07a5"
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Cows, pigs and chickens in the Glacier can now spawn with a cold coat in the Java version.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "12e03cc00"
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Floating Jungle biome was added to the Bedrock version.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "changed", "text": "Floating Jungle now grows on warm mountain peaks all over the world, instead of as a very tall flat biome that cut a cliff into jungles.", "changelog": "Bedrock-3.0.0-beta1", "commit": null},
+      {"date": "2026-07-19", "edition": "Java", "kind": "ported", "text": "The Floating Jungle came to Java Edition as an early first version that still needed a lot of tuning.", "changelog": null, "commit": "41af6b52b"},
+      {"date": "2026-08-24", "edition": "Java", "kind": "fixed", "text": "Floating Jungle now spawns on the mountain peaks instead of over flat ground, and it grows jungle trees, which had been missing.", "changelog": "Java-v3.10.0-beta-3", "commit": null},
+      {"date": "2026-09-30", "edition": "Java", "kind": "changed", "text": "The Floating Jungle was overhauled on Java with sky islands, giant log canopy bridges, an overgrown ruin, a temple island and colossal jungle trees.", "changelog": "Java-v3.10.0-beta-9", "commit": "a4f8a5990"},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "added", "text": "Sky islands now float above the Floating Jungle, in single-island and archipelago shapes.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "d6b30f5bb"},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "added", "text": "A rare floating island in the Floating Jungle carries a vanilla jungle temple, with its traps and loot chests.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "2b5e91913"},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "added", "text": "Colossal jungle trees, 100 to 130 blocks tall, now rise from the Floating Jungle peaks.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "599e579d8"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "fixed", "text": "Fixed a bug where Floating Jungle structures were cut off on Bedrock.", "changelog": null, "commit": "1e0f83954"},
+      {"date": "2026-10-02", "edition": "Java", "kind": "ported", "text": "Floating Jungle was brought to Java versions from Minecraft 1.20.2 up to 26.2.", "changelog": null, "commit": "f36a6c92f"},
+      {"date": "2026-10-03", "edition": "Java", "kind": "fixed", "text": "Leaves on the Floating Jungle's giant trees now decay when their logs are removed, instead of staying forever.", "changelog": "Java-v3.10.0-beta-10", "commit": null},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Floating Jungle now generates over a much wider area, so it is no longer almost impossible to find.", "changelog": "Java-v3.10.0-beta-11", "commit": null}
+    ]
+  }
+}

@@ -74,4 +74,32 @@ def write(rows, dest):
 def upscale(src, dest, scale):
     rows = read(src)
     rows = rows[:len(rows[0])]  # first frame of animated textures
-    write([[px for px in row for _ in range(scale)] for row in rows for _ in range(scale)], dest)
+    write(scaled(rows, scale), dest)
+
+
+def write_animation(frames, dest):
+    """frames is [(rows, milliseconds)]; one frame is written as a plain PNG."""
+    if len(frames) == 1:
+        return write(frames[0][0], dest)
+
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+    height, width = len(frames[0][0]), len(frames[0][0][0])
+    out = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+    out += chunk(b"acTL", struct.pack(">II", len(frames), 0))
+    sequence = 0
+    for n, (rows, ms) in enumerate(frames):
+        out += chunk(b"fcTL", struct.pack(">IIIIIHHBB", sequence, width, height, 0, 0, ms, 1000, 1, 0))
+        sequence += 1
+        data = zlib.compress(b"".join(b"\0" + b"".join(bytes(px) for px in row) for row in rows), 9)
+        if n == 0:
+            out += chunk(b"IDAT", data)
+        else:
+            out += chunk(b"fdAT", struct.pack(">I", sequence) + data)
+            sequence += 1
+    dest.write_bytes(out + chunk(b"IEND", b""))
+
+
+def scaled(rows, scale):
+    return [[px for px in row for _ in range(scale)] for row in rows for _ in range(scale)]

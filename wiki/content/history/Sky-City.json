@@ -1,0 +1,19 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The first Sky City buildings, a chalet, houses and a fountain, are added to the Bedrock version.", "changelog": null, "commit": "54724cdde"},
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "changed", "text": "Sky City is rebuilt in the 3.0.0 rework: the old floating islands are replaced by new buildings and paths placed by a single rule, so the city can no longer drift away from its clouds.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "a62c0e35f"},
+      {"date": "2026-07-04", "edition": "Bedrock", "kind": "changed", "text": "Sky City only spawns over hills and mountains.", "changelog": "Bedrock-3.0.0-beta-3", "commit": "cc86adb45"},
+      {"date": "2026-07-22", "edition": "Java", "kind": "ported", "text": "The floating Sky City is ported to the Java version of the mod.", "changelog": "Java-v3.10.0-beta-1", "commit": "cc15d51f4"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "The Java Sky City is enlarged to match the Bedrock size, and its fountains now hold water.", "changelog": "Java-v3.10.0-beta-4", "commit": "f56dfd66f"},
+      {"date": "2026-08-29", "edition": "Java", "kind": "fixed", "text": "Stairs, trapdoors, fences and glass panes in the city's buildings and paths now sit and connect correctly.", "changelog": "Java-v3.10.0-beta-5", "commit": "f6c59c928"},
+      {"date": "2026-09-08", "edition": "Java", "kind": "added", "text": "A rare path piece with a statue at the centre of a roundabout is added to the city.", "changelog": "Java-v3.10.0-beta-7", "commit": "56b06e878"},
+      {"date": "2026-09-08", "edition": "Java", "kind": "changed", "text": "Chests in the city are reworked: a full chest can no longer fill with nuggets, and rare and epic chests can hold diamond and netherite gear, golden apples, enchanted books and totems.", "changelog": "Java-v3.10.0-beta-7", "commit": "0cb920feb"},
+      {"date": "2026-09-11", "edition": "Bedrock", "kind": "added", "text": "The statue path piece is added to the city, matching the rarity it has on Java.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "80d69c494"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The clouds under the city are rebuilt to look softer and more natural, with spread-out shapes, rain streaks, cloud banks and more trees growing in the sky.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "d36c39b1e"},
+      {"date": "2026-10-01", "edition": "Java", "kind": "changed", "text": "The clouds under the city are reworked on Java to look more natural and less like a grid.", "changelog": "Java-v3.10.0-beta-9", "commit": "0bca6a1f8"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "added", "text": "The Cloud Condenser building is added to the city, showing how to farm Dense Cloud with blue ice over magma-heated water.", "changelog": "Java-v3.10.0-beta-11", "commit": "52fb50c9c"},
+      {"date": "2026-10-10", "edition": "Bedrock", "kind": "added", "text": "The Cloud Condenser building is added to the Bedrock city, showing how to farm Dense Cloud with blue ice over magma-heated water.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "78464becd"}
+    ]
+  }
+}
