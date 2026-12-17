@@ -77,12 +77,12 @@ def icon(item_id, name):
         directory = OUT / "images/icons"
         directory.mkdir(parents=True, exist_ok=True)
         _icons[item_id] = icons.write(item_id, directory)
-    return f'<img src="images/icons/{_icons[item_id]}" width="48" height="48" alt="{label}" title="{label}">'
+    return f'<img src="images/icons/{_icons[item_id]}" width="48" alt="{label}" title="{label}">'
 
 
 def slot(item_id, name):
     content = icon(item_id, name) if item_id else "&nbsp;"
-    return f'<td align="center" width="64" height="64">{content}</td>'
+    return f'<td align="center" width="80" height="64">{content}</td>'
 
 
 def recipe(r):
