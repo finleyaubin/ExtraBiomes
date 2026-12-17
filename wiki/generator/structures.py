@@ -12,7 +12,7 @@ import struct
 import zlib
 from pathlib import Path
 
-import icons
+import blockmodels
 import png
 
 WIKI = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ NBT = ROOT / "ExtraBiomes - Java/common/src/main/resources/data/extrabiomes/stru
 EXAMPLES = WIKI / "content/examples"
 CACHE = WIKI / "build/structure-cache"
 VOX = DIM = None
-RENDER_VERSION = "1"  # bump to re-render everything after a change to how structures are drawn
+RENDER_VERSION = "2"  # bump to re-render everything after a change to how structures are drawn
 
 def parse(b):
     p = 0
@@ -44,91 +44,56 @@ def parse(b):
         if t == 12: return [num('q') for _ in range(num('i'))]
     t = num('b'); s(); return val(t)
 
-SKIP = re.compile(r'air$|structure_void|jigsaw|tripwire|redstone_wire|^create:|water$|_button$|lever|_sign$|_candle$|string')
-TINT = {'leaves': (0x59,0xAE,0x30), 'vine': (0x59,0xAE,0x30), 'grass_block': (0x91,0xBD,0x59)}
-MOD_TINT = {'larch_leaves': (0xED,0xB4,0x2B)}
-missing = set()
-
-
-def tinted(tex, c):
-    return [[(p[0]*c[0]//255, p[1]*c[1]//255, p[2]*c[2]//255, p[3]) for p in row] for row in tex]
-
-
-def vanilla_tex(name, face):
-    f = icons.VANILLA / "blocks" / f"{name}_{face}.png"
-    return png.read(f) if f.exists() else None
-
-# Blocks drawn from the boxes of their real block model, with the vanilla texture that model uses.
-MODELLED = {'extrabiomes:pebble_block': 'minecraft:stone', 'extrabiomes:mossy_pebble_block': 'minecraft:mossy_cobblestone'}
-
-
-def model_boxes(name, p):
-    ns, n = name.split(':')
-    states = next(f for root in icons.ASSETS if (f := root / ns / 'blockstates' / f'{n}.json').exists())
-    variants = json.loads(states.read_text())['variants']
-    model = icons.model(variants[','.join(f'{k}={v}' for k, v in sorted(p.items()))]['model'])
-    return [tuple(c / 16 for c in (*e['from'], *e['to'])) for e in model['elements']]
-
-
-def textures_for(name):
-    name = MODELLED.get(name, name)
-    ns, n = name.split(':')
-    if ns == 'extrabiomes':
-        base = re.sub(r'_(stairs|slab|fence)$', '', n)
-        for cand in (n, base, base + '_planks', base + 's'):
-            try:
-                t = icons.model(f'extrabiomes:block/{cand}').get('textures', {})
-            except FileNotFoundError:
-                continue
-            pick = lambda *ks: next((t[k] for k in ks if k in t), None)
-            top, side = pick('top','end','all','texture','particle'), pick('side','all','texture','particle')
-            if top and side:
-                try: found = icons.texture(top), icons.texture(side)
-                except FileNotFoundError: continue
-                return tuple(tinted(tx, MOD_TINT[n]) for tx in found) if n in MOD_TINT else found
-        hits = sorted((icons.ASSETS[0]/'extrabiomes/textures/block').rglob(f'{n}.png')) or sorted((icons.ASSETS[0]/'extrabiomes/textures/block').rglob(f'{n}_bottom.png'))
-        if hits: return (png.read(hits[0]),)*2
-    else:
-        r = (vanilla_tex(n, 'top'), vanilla_tex(n, 'side'))
-        if r[0] and r[1]:
-            for k, c in TINT.items():
-                if k in n:
-                    r = (tinted(r[0], c), r[1] if k == 'grass_block' else tinted(r[1], c))
-            return r
-    missing.add(name)
-    grey = [[(160,160,160,255)]]
-    return grey, grey
-
-def boxes_for(name, p):
-    if name in MODELLED: return model_boxes(name, p)
-    if name.endswith('_bed'): return [(0,0,0,1,.5625,1)]
-    if name.endswith('_slab'):
-        t = p.get('type', 'bottom')
-        return [(0,0,0,1,.5,1)] if t == 'bottom' else [(0,.5,0,1,1,1)] if t == 'top' else [(0,0,0,1,1,1)]
-    if name.endswith('_stairs'):
-        top = p.get('half') == 'top'
-        a, b = ((.5,1),(0,.5)) if top else ((0,.5),(.5,1))
-        x0,x1,z0,z1 = {'north':(0,1,0,.5),'south':(0,1,.5,1),'west':(0,.5,0,1),'east':(.5,1,0,1)}[p.get('facing','north')]
-        return [(0,a[0],0,1,a[1],1), (x0,b[0],z0,x1,b[1],z1)]
-    if re.search(r'fence$|_pane$|chain$|end_rod|lightning_rod|lantern|_wall$', name):
-        return [(.35,0,.35,.65,1,.65)]
-    if re.search(r'carpet$|pressure_plate$|rail$', name): return [(0,0,0,1,.08,1)]
-    if re.search(r'trapdoor$', name): return [(0,0,0,1,.19,1)]
-    if re.search(r'door$', name): return [(0,0,0,1,1,.19)]
-    if name.endswith('snow'): return [(0,0,0,1,.125*int(p.get('layers',1)),1)]
-    return [(0,0,0,1,1,1)]
-
 SIZE, FRAMES = 320, 36
 def load(path):
     raw = Path(path).read_bytes()
     if raw[:2] == b'\x1f\x8b': raw = gzip.decompress(raw)
     d = parse(raw)
     pal = [(x.get('Name') or x.get('id'), x.get('Properties') or x.get('properties') or {}) for x in (d.get('palette') or d['palettes'][0])]
-    kinds = [None if SKIP.search(n) else (boxes_for(n, p), textures_for(n)) for n, p in pal]
+    kinds = [blockmodels.primitives(n, p) for n, p in pal]
     vox = {tuple(b['pos']): kinds[b['state']] for b in d['blocks'] if kinds[b['state']]}
     lo = [min(k[i] for k in vox) for i in range(3)]
     vox = {tuple(k[i]-lo[i] for i in range(3)): v for k, v in vox.items()}
     return vox, [max(k[i] for k in vox)+1 for i in range(3)]
+
+
+def hits(prims, cell, origin, ray):
+    found = []
+    for order, (inverse, shift, lo, hi, faces) in enumerate(prims):
+        o = [origin[i] - cell[i] - shift[i] for i in range(3)]
+        d = ray
+        if inverse:
+            o = [inverse[i][0]*o[0] + inverse[i][1]*o[1] + inverse[i][2]*o[2] for i in range(3)]
+            d = [inverse[i][0]*ray[0] + inverse[i][1]*ray[1] + inverse[i][2]*ray[2] for i in range(3)]
+        near, far, enter, leave = -1e9, 1e9, 0, 0
+        for i in range(3):
+            di = d[i] if abs(d[i]) > 1e-12 else 1e-12
+            a, b = (lo[i]-o[i])/di, (hi[i]-o[i])/di
+            fa, fb = i*2, i*2+1
+            if a > b: a, b, fa, fb = b, a, fb, fa
+            if a > near: near, enter = a, fa
+            if b < far: far, leave = b, fb
+        if near > far + 1e-9: continue
+        for t, f in ((near, enter), (far, leave)):
+            if faces[f]: found.append((t - order*1e-6, t, f, faces[f], o, d))
+    found.sort(key=lambda h: h[0])
+    return found
+
+
+def sample(t, f, face, o, d):
+    x, y, z = ((o[i] + t*d[i]) * 16 for i in range(3))
+    u, v = ((z, 16-y), (16-z, 16-y), (x, 16-z), (x, z), (16-x, 16-y), (x, 16-y))[f]
+    tex, span, uv, turn, shade = face
+    s = (u - span[0]) / ((span[2] - span[0]) or 1)
+    w = (v - span[1]) / ((span[3] - span[1]) or 1)
+    if turn == 90: s, w = w, 1-s
+    elif turn == 180: s, w = 1-s, 1-w
+    elif turn == 270: s, w = 1-w, s
+    u, v = uv[0] + s*(uv[2]-uv[0]), uv[1] + w*(uv[3]-uv[1])
+    rows = len(tex); cols = len(tex[0])
+    r, g, b, a = tex[min(rows-1, max(0, int(v*rows/16)))][min(cols-1, max(0, int(u*cols/16)))]
+    return (int(r*shade), int(g*shade), int(b*shade), 255) if a > 60 else None
+
 
 def frame(degrees):
     vox, dim = VOX, DIM
@@ -152,36 +117,22 @@ def frame(degrees):
                 a, b = -o[i]/ray[i], (dim[i]-o[i])/ray[i]
                 if a > b: a, b = b, a
                 t0, t1 = max(t0, a), min(t1, b)
-            col = (0,0,0,0)
+            col = None
             if t0 < t1:
                 pt = [o[i] + (t0+1e-6)*ray[i] for i in range(3)]
                 cell = [min(dim[i]-1, max(0, int(math.floor(pt[i])))) for i in range(3)]
                 step = [1 if r > 0 else -1 for r in ray]
                 nxt = [(cell[i] + (step[i] > 0) - o[i]) / ray[i] for i in range(3)]
                 dt = [abs(1/r) for r in ray]
-                while 0 <= cell[0] < dim[0] and 0 <= cell[1] < dim[1] and 0 <= cell[2] < dim[2]:
+                while not col and 0 <= cell[0] < dim[0] and 0 <= cell[1] < dim[1] and 0 <= cell[2] < dim[2]:
                     k = vox.get((cell[0], cell[1], cell[2]))
                     if k:
-                        best = None
-                        for bx in k[0]:
-                            near, fa, axis = -1e9, 1e9, 0
-                            for i in range(3):
-                                a, b = (cell[i]+bx[i]-o[i])/ray[i], (cell[i]+bx[i+3]-o[i])/ray[i]
-                                if a > b: a, b = b, a
-                                if a > near: near, axis = a, i
-                                fa = min(fa, b)
-                            if near < fa and (best is None or near < best[0]): best = (near, axis)
-                        if best:
-                            t, axis = best
-                            q = [min(.9999, max(0, o[i] + t*ray[i] - cell[i])) for i in range(3)]
-                            top, side = k[1]
-                            tex, a, b, sh = [(side, q[2], 1-q[1], .62), (top, q[0], q[2], 1.0 if ray[1] < 0 else .5), (side, q[0], 1-q[1], .8)][axis]
-                            w = len(tex[0]); r_, g_, b_, al = tex[int(b*w)][int(a*w)]
-                            if al > 60:
-                                col = (int(r_*sh), int(g_*sh), int(b_*sh), 255); break
+                        for _, t, f, face, lo_, ld in hits(k, cell, o, ray):
+                            col = sample(t, f, face, lo_, ld)
+                            if col: break
                     i = 0 if nxt[0] < nxt[1] and nxt[0] < nxt[2] else 1 if nxt[1] < nxt[2] else 2
                     cell[i] += step[i]; nxt[i] += dt[i]
-            buf += bytes(col)
+            buf += bytes(col or (0, 0, 0, 0))
     return bytes(buf)
 
 def chunk(kind, body): return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind+body))
@@ -216,10 +167,7 @@ def render(entry, out):
     if not all(p.exists() for p in cached.values()):
         print(f"  rendering {entry['name']}...", flush=True)
         CACHE.mkdir(parents=True, exist_ok=True)
-        missing.clear()
         VOX, DIM = load(source)
-        if missing:
-            print(f"  warning: no texture for {', '.join(sorted(missing))} (drawn grey)")
         start = FACING[entry["front"]] + 45
         angles = [start + 360 * n / FRAMES for n in range(FRAMES)]
         with multiprocessing.get_context("fork").Pool() as pool:

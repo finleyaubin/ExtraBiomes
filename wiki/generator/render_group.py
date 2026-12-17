@@ -7,12 +7,15 @@ Two styles, chosen per page in content/groups/*.json:
 import html
 from pathlib import Path
 
+import blockmodels
 import icons
 import png
 import structures
 
 ROOT = Path(__file__).resolve().parents[2]
 SCALE = 8
+# Blocks with no texture of their own, pictured from their block model with this vanilla texture.
+MODELLED = {"extrabiomes:pebble_block": "minecraft:stone", "extrabiomes:mossy_pebble_block": "minecraft:mossy_cobblestone"}
 
 
 def anchor(text):
@@ -22,9 +25,10 @@ def anchor(text):
 def image(block, ctx):
     name = block["id"].split(":")[1] + ".png"
     (ctx.out / "images").mkdir(exist_ok=True)
-    if block["id"] in structures.MODELLED:
-        boxes = [tuple(c * 16 for c in b) for b in structures.model_boxes(block["id"], {"size": "3"})]
-        texture = icons.texture(structures.MODELLED[block["id"]])
+    if block["id"] in MODELLED:
+        elements, _ = blockmodels.model(blockmodels.applied_models(block["id"], {"size": "3"})[0]["model"])
+        boxes = [(*e["from"], *e["to"]) for e in elements]
+        texture = icons.texture(MODELLED[block["id"]])
         png.write(icons.isometric(boxes, texture, texture), ctx.out / "images" / name)
         png.upscale(ctx.out / "images" / name, ctx.out / "images" / name, 3)
     elif block["texture"]:

@@ -58,6 +58,9 @@ def pages(ctx):
         return "**Generates in:** " + ", ".join(
             f"[{n}]({ctx.link(n)})" + (" `Beta`" if biomes[name][n]["beta"] else "") for n in here)
 
+    def linked(text):
+        return re.sub(r"\(\{(.+?)\}\)", lambda m: f"({ctx.link(m[1])})", text)
+
     index = ["Trees, rocks, lakes and the other things ExtraBiomes scatters through its biomes. "
              f"Larger builds are under [Structures]({ctx.link('Structures')}).", "",
              "| Category | Features |", "|---|---|"]
@@ -66,7 +69,8 @@ def pages(ctx):
         intro = c["intro"].replace("(Structures)", f"({ctx.link('Structures')})")
         lines = [intro, ""]
         for f in c["features"]:
-            lines += [f"## {f['name']}", "", f["text"], "", found_in(f["name"]), ""]
+            found = f"**Generates in:** {linked(f['found'])}" if "found" in f else found_in(f["name"])
+            lines += [f"## {f['name']}", "", f["text"], "", found, ""]
             for table in f.get("loot", []):
                 lines += loot.section(table)
             for render in structures.expand(f.get("renders", [])):

@@ -98,6 +98,38 @@
             "name": "Palm Tree"
           }
         ]
+      },
+      {
+        "name": "Tropical island trees",
+        "ids": [],
+        "found": "[Tropical Island]({Tropical Island})",
+        "text": "Jungle trees that grow on the grassy parts of a Tropical Island: trees with cocoa, mega jungle trees and fallen logs.",
+        "renders": [
+          {
+            "glob": "examples/jungle_tree_with_cocoa",
+            "name": "Jungle tree with cocoa"
+          },
+          {
+            "glob": "examples/mega_jungle_tree",
+            "name": "Mega jungle tree"
+          },
+          {
+            "glob": "examples/fallen_jungle_tree",
+            "name": "Fallen jungle tree"
+          }
+        ]
+      },
+      {
+        "name": "Sky trees",
+        "ids": [],
+        "found": "nowhere naturally; grown from a Sky Sapling",
+        "text": "Trees with blue trunks and teal leaves.",
+        "renders": [
+          {
+            "glob": "examples/sky_tree",
+            "name": "Sky tree"
+          }
+        ]
       }
     ]
   },
@@ -333,7 +365,25 @@
         "ids": [
           "bryce_pillars_*"
         ],
-        "text": "Tall, narrow hoodoos like those in Bryce Canyon. They are sandstone in Desert Bryce, banded terracotta in the Bryce mesas, stone in Jungle Pillars and stone and tuff in the shattered biomes."
+        "text": "Tall, narrow hoodoos like those in Bryce Canyon. They are sandstone in Desert Bryce, banded terracotta in the Bryce mesas, stone in Jungle Pillars and stone and tuff in the shattered biomes.",
+        "renders": [
+          {
+            "glob": "examples/bryce_pillars_sand",
+            "name": "Bryce pillars (sand)"
+          },
+          {
+            "glob": "examples/bryce_pillars_stone",
+            "name": "Bryce pillars (stone)"
+          },
+          {
+            "glob": "examples/bryce_pillars_terracotta",
+            "name": "Bryce pillars (terracotta)"
+          },
+          {
+            "glob": "examples/bryce_pillars_tuff",
+            "name": "Bryce pillars (tuff)"
+          }
+        ]
       },
       {
         "name": "Stone pillars",
@@ -343,8 +393,12 @@
         "text": "Large weathered columns of stone.",
         "renders": [
           {
-            "glob": "stone_pillars/*",
-            "name": "Stone Pillar"
+            "glob": "examples/stone_pillar_2",
+            "name": "Stone Pillar 1"
+          },
+          {
+            "glob": "examples/stone_pillar_3",
+            "name": "Stone Pillar 2"
           }
         ]
       },
@@ -353,7 +407,13 @@
         "ids": [
           "desert_bryce_*_mud_stalagmite"
         ],
-        "text": "Short and tall dripstone spikes that rise from packed mud."
+        "text": "Short and tall dripstone spikes that rise from packed mud.",
+        "renders": [
+          {
+            "glob": "examples/mud_stalagmites",
+            "name": "Mud stalagmites"
+          }
+        ]
       },
       {
         "name": "Glacial erratics",
@@ -361,21 +421,43 @@
           "glacier_erratic",
           "larch_forest_erratic"
         ],
-        "text": "Lone boulders left behind by ice. Andesite on the Glacier, and granite, diorite or andesite in the Larch Forest."
+        "text": "Lone boulders left behind by ice. Andesite on the Glacier, and granite, diorite or andesite in the Larch Forest.",
+        "renders": [
+          {
+            "glob": "examples/erratic_glacier",
+            "name": "Glacier erratic"
+          },
+          {
+            "glob": "examples/erratic_larch",
+            "name": "Larch Forest erratic"
+          }
+        ]
       },
       {
         "name": "Moraines",
         "ids": [
           "glacier_moraine"
         ],
-        "text": "Seams of gravel running through the ice and snow."
+        "text": "Seams of gravel running through the ice and snow.",
+        "renders": [
+          {
+            "glob": "examples/moraine",
+            "name": "Moraine"
+          }
+        ]
       },
       {
         "name": "Mossy rocks",
         "ids": [
           "larch_forest_mossy_rock"
         ],
-        "text": "Mossy cobblestone boulders on the forest floor."
+        "text": "Mossy cobblestone boulders on the forest floor.",
+        "renders": [
+          {
+            "glob": "examples/mossy_rock",
+            "name": "Mossy rock"
+          }
+        ]
       },
       {
         "name": "Volcanic rock formations",
@@ -413,14 +495,26 @@
           "glacier_blue_ice",
           "glacier_finish"
         ],
-        "text": "Ice, packed ice and blue ice replace much of the ground, from the surface down through the caves. Exposed water underground freezes, and lava is lined with basalt."
+        "text": "Ice, packed ice and blue ice replace much of the ground, from the surface down through the caves. Exposed water underground freezes, and lava is lined with basalt.",
+        "renders": [
+          {
+            "glob": "examples/glacier_ice",
+            "name": "Glacier ice, without the stone around it"
+          }
+        ]
       },
       {
         "name": "Crevasses",
         "ids": [
           "glacier_crevasse"
         ],
-        "text": "Narrow, winding cracks up to around 30 blocks deep, partly lined with blue ice. A thin snow bridge can cross them, so watch your step."
+        "text": "Narrow, winding cracks up to around 30 blocks deep, partly lined with blue ice. A thin snow bridge can cross them, so watch your step.",
+        "renders": [
+          {
+            "glob": "examples/crevasse",
+            "name": "Crevasse, cut open"
+          }
+        ]
       },
       {
         "name": "Ice-encased chests",
@@ -430,6 +524,12 @@
         "text": "A loot chest buried underground, sealed inside a 3×3×3 cube of ice.",
         "loot": [
           "extrabiomes:chests/ice_vault"
+        ],
+        "renders": [
+          {
+            "glob": "examples/ice_encased_chest",
+            "name": "Ice-encased chest, cut open"
+          }
         ]
       },
       {
@@ -450,7 +550,13 @@
         "ids": [
           "larch_forest_snow_patch"
         ],
-        "text": "Ragged patches of snow below the snowline, like a first snowfall."
+        "text": "Ragged patches of snow below the snowline, like a first snowfall.",
+        "renders": [
+          {
+            "glob": "examples/snow_patch",
+            "name": "Snow patch"
+          }
+        ]
       },
       {
         "name": "Icicles and ice crystals",
@@ -458,7 +564,13 @@
           "*_icicle*",
           "*_ice_crystal"
         ],
-        "text": "Icicles and ice crystals, on the ground, under overhangs and in the glacier's caves."
+        "text": "Icicles and ice crystals, on the ground, under overhangs and in the glacier's caves.",
+        "renders": [
+          {
+            "glob": "examples/icicles",
+            "name": "Icicles and ice crystals"
+          }
+        ]
       },
       {
         "name": "Ice spikes",
@@ -484,7 +596,13 @@
         "ids": [
           "larch_forest_kettle_lake"
         ],
-        "text": "Small lakes left in hollows in the forest floor."
+        "text": "Small lakes left in hollows in the forest floor.",
+        "renders": [
+          {
+            "glob": "examples/kettle_lake",
+            "name": "Kettle lake"
+          }
+        ]
       },
       {
         "name": "Oasis puddles",
@@ -505,14 +623,30 @@
           "glacier_surface_pond",
           "glacier_meltwater_pool"
         ],
-        "text": "Ponds on the surface lined with blue ice, and meltwater pools underground lined with smooth basalt."
+        "text": "Ponds on the surface lined with blue ice, and meltwater pools underground lined with smooth basalt.",
+        "renders": [
+          {
+            "glob": "examples/glacier_surface_pond",
+            "name": "Surface pond"
+          },
+          {
+            "glob": "examples/glacier_meltwater_pool",
+            "name": "Meltwater pool"
+          }
+        ]
       },
       {
         "name": "Meltwater streams",
         "ids": [
           "glacier_meltwater_stream"
         ],
-        "text": "Streams that run downhill over the Glacier. They end in a plunge pool, sometimes with a geyser, or drop into a cavern below the ice."
+        "text": "Streams that run downhill over the Glacier. They end in a plunge pool, sometimes with a geyser, or drop into a cavern below the ice.",
+        "renders": [
+          {
+            "glob": "examples/meltwater_stream",
+            "name": "Meltwater stream"
+          }
+        ]
       },
       {
         "name": "Glacier lava",
@@ -521,7 +655,21 @@
           "glacier_ceiling_lavafall",
           "glacier_magma_fissure"
         ],
-        "text": "Underground lava pools, lavafalls pouring from cave ceilings, and veins of magma. Basalt keeps the lava away from the ice."
+        "text": "Underground lava pools, lavafalls pouring from cave ceilings, and veins of magma. Basalt keeps the lava away from the ice.",
+        "renders": [
+          {
+            "glob": "examples/glacier_lava_pool",
+            "name": "Lava pool"
+          },
+          {
+            "glob": "examples/glacier_lavafall",
+            "name": "Ceiling lavafall, without the stone around it"
+          },
+          {
+            "glob": "examples/glacier_magma_fissure",
+            "name": "Magma fissures, without the stone around them"
+          }
+        ]
       },
       {
         "name": "Lava rivers",
@@ -530,7 +678,13 @@
           "volcanic_moss_tundra/lava_flow_kickstart",
           "volcanic_moss_tundra/basalt_bank"
         ],
-        "text": "Rivers of lava with magma banks and clusters of basalt columns alongside."
+        "text": "Rivers of lava with magma banks and clusters of basalt columns alongside.",
+        "renders": [
+          {
+            "glob": "examples/lava_river",
+            "name": "Lava river"
+          }
+        ]
       },
       {
         "name": "Volcanoes",
@@ -553,14 +707,26 @@
           "charred/scatter_fire",
           "charred/smoking_ground"
         ],
-        "text": "Basalt, magma, open fires and smoking campfires across the Charred Forest floor."
+        "text": "Basalt, magma, open fires and smoking campfires across the Charred Forest floor.",
+        "renders": [
+          {
+            "glob": "examples/burning_ground",
+            "name": "Burning ground"
+          }
+        ]
       },
       {
         "name": "Goo",
         "ids": [
           "mystic_goo_conversion_placed"
         ],
-        "text": "Surface water in the Mystic Forest is replaced with goo, down to 16 blocks deep."
+        "text": "Surface water in the Mystic Forest is replaced with goo, down to 16 blocks deep.",
+        "renders": [
+          {
+            "glob": "examples/goo",
+            "name": "Goo"
+          }
+        ]
       }
     ]
   },
@@ -574,7 +740,13 @@
           "grass_floor",
           "grass_floor_upper"
         ],
-        "text": "Grass cover in the jungle-like biomes and lush mesas."
+        "text": "Grass cover in the jungle-like biomes and lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/jungle_floor",
+            "name": "Jungle floor"
+          }
+        ]
       },
       {
         "name": "Lush grass",
@@ -582,7 +754,13 @@
           "lush_grass",
           "lush_grass_placed"
         ],
-        "text": "Grass growing over the lush mesas."
+        "text": "Grass growing over the lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/lush_grass",
+            "name": "Lush grass"
+          }
+        ]
       },
       {
         "name": "Stick piles",
@@ -602,7 +780,13 @@
         "ids": [
           "grand_oasis_dead_bush_placed"
         ],
-        "text": "Dead bushes on the oasis sand."
+        "text": "Dead bushes on the oasis sand.",
+        "renders": [
+          {
+            "glob": "examples/dead_bushes",
+            "name": "Dead bushes"
+          }
+        ]
       },
       {
         "name": "Dry grass",
@@ -610,56 +794,104 @@
           "*_short_dry_grass*",
           "*_tall_dry_grass*"
         ],
-        "text": "Short and tall dry grass."
+        "text": "Short and tall dry grass.",
+        "renders": [
+          {
+            "glob": "examples/dry_grass",
+            "name": "Dry grass"
+          }
+        ]
       },
       {
         "name": "Double tall grass",
         "ids": [
           "moorland_double_tall_grass_placed"
         ],
-        "text": "Tall grass across the moors."
+        "text": "Tall grass across the moors.",
+        "renders": [
+          {
+            "glob": "examples/double_tall_grass",
+            "name": "Double tall grass"
+          }
+        ]
       },
       {
         "name": "Water lilies",
         "ids": [
           "moorland_waterlily_placed"
         ],
-        "text": "Lily pads on moorland water."
+        "text": "Lily pads on moorland water.",
+        "renders": [
+          {
+            "glob": "examples/water_lilies",
+            "name": "Water lilies"
+          }
+        ]
       },
       {
         "name": "Moss and bushes",
         "ids": [
           "moss/*"
         ],
-        "text": "Moss carpet, tall grass and small jungle bushes on the Tropical Island."
+        "text": "Moss carpet, tall grass and small jungle bushes on the Tropical Island.",
+        "renders": [
+          {
+            "glob": "examples/moss_and_bushes",
+            "name": "Moss and bushes"
+          }
+        ]
       },
       {
         "name": "Island grass",
         "ids": [
           "tropical/island_grass_floor"
         ],
-        "text": "Grass cover on the Tropical Island."
+        "text": "Grass cover on the Tropical Island.",
+        "renders": [
+          {
+            "glob": "examples/island_grass",
+            "name": "Island grass"
+          }
+        ]
       },
       {
         "name": "Melons",
         "ids": [
           "tropical/tropical_melon"
         ],
-        "text": "Melons growing wild."
+        "text": "Melons growing wild.",
+        "renders": [
+          {
+            "glob": "examples/melons",
+            "name": "Melons"
+          }
+        ]
       },
       {
         "name": "Bamboo",
         "ids": [
           "shatteredswamp/shattered_swamp_bamboo"
         ],
-        "text": "Bamboo growing through the Shattered Swamp."
+        "text": "Bamboo growing through the Shattered Swamp.",
+        "renders": [
+          {
+            "glob": "examples/bamboo",
+            "name": "Bamboo"
+          }
+        ]
       },
       {
         "name": "Mycelium floor",
         "ids": [
           "mushroom_surface_mycelium_floor"
         ],
-        "text": "Mycelium covering the ground of the Fungle Jungle."
+        "text": "Mycelium covering the ground of the Fungle Jungle.",
+        "renders": [
+          {
+            "glob": "examples/mycelium_floor",
+            "name": "Mycelium floor"
+          }
+        ]
       },
       {
         "name": "Mystic plants",
@@ -668,21 +900,39 @@
           "mystic_grass_placed",
           "mystic_*_mushroom_placed"
         ],
-        "text": "The flowers, grass and small mushrooms of the Mystic Forest."
+        "text": "The flowers, grass and small mushrooms of the Mystic Forest.",
+        "renders": [
+          {
+            "glob": "examples/mystic_plants",
+            "name": "Mystic plants"
+          }
+        ]
       },
       {
         "name": "Tulip fields",
         "ids": [
           "netherlands_tulip_field"
         ],
-        "text": "Fields of tulips."
+        "text": "Fields of tulips.",
+        "renders": [
+          {
+            "glob": "examples/tulip_field",
+            "name": "Tulip field"
+          }
+        ]
       },
       {
         "name": "Wheat fields",
         "ids": [
           "netherlands_wheat_floor"
         ],
-        "text": "Fields of wheat."
+        "text": "Fields of wheat.",
+        "renders": [
+          {
+            "glob": "examples/wheat_field",
+            "name": "Wheat field"
+          }
+        ]
       },
       {
         "name": "Volcanic moss",
@@ -690,7 +940,13 @@
           "volcanic_moss_tundra/elevation_moss",
           "volcanic_moss_tundra/high_elevation_moss_floor"
         ],
-        "text": "Moss that takes over the ground at higher elevations."
+        "text": "Moss that takes over the ground at higher elevations.",
+        "renders": [
+          {
+            "glob": "examples/volcanic_moss",
+            "name": "Volcanic moss"
+          }
+        ]
       }
     ]
   },
@@ -745,14 +1001,54 @@
         "ids": [
           "future_desert_circuit_board"
         ],
-        "text": "Copper traces set into the white dunes of the Future Desert, connecting raised microchips. The chip cores can be redstone, gold, honey, glowstone, sea lanterns or slime."
+        "text": "Copper traces set into the white dunes of the Future Desert, connecting raised microchips. The chip cores can be redstone, gold, honey, glowstone, sea lanterns or slime.",
+        "renders": [
+          {
+            "glob": "examples/circuit_board",
+            "name": "Circuit board"
+          }
+        ]
       },
       {
         "name": "Fossils",
         "ids": [
           "oasis/select_fossil"
         ],
-        "text": "Spines and skulls lying exposed on the sand. They use the same bones as vanilla fossils, but you don't have to dig for them."
+        "text": "Spines and skulls lying exposed on the sand. They use the same bones as vanilla fossils, but you don't have to dig for them.",
+        "renders": [
+          {
+            "glob": "examples/fossil_skull_1",
+            "name": "Fossil skull 1"
+          },
+          {
+            "glob": "examples/fossil_skull_2",
+            "name": "Fossil skull 2"
+          },
+          {
+            "glob": "examples/fossil_skull_3",
+            "name": "Fossil skull 3"
+          },
+          {
+            "glob": "examples/fossil_skull_4",
+            "name": "Fossil skull 4"
+          },
+          {
+            "glob": "examples/fossil_spine_1",
+            "name": "Fossil spine 1"
+          },
+          {
+            "glob": "examples/fossil_spine_2",
+            "name": "Fossil spine 2"
+          },
+          {
+            "glob": "examples/fossil_spine_3",
+            "name": "Fossil spine 3"
+          },
+          {
+            "glob": "examples/fossil_spine_4",
+            "name": "Fossil spine 4"
+          }
+        ]
       }
     ]
   },
@@ -765,7 +1061,13 @@
         "ids": [
           "cave_vine"
         ],
-        "text": "Vines hanging in the caves under jungle-like biomes and lush mesas."
+        "text": "Vines hanging in the caves under jungle-like biomes and lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/cave_vines",
+            "name": "Cave vines, without the ceiling they hang from"
+          }
+        ]
       },
       {
         "name": "Glacier cave pillars",
@@ -773,7 +1075,17 @@
           "glacier_snow_pillar",
           "glacier_basalt_pillar"
         ],
-        "text": "Snow pillars rising from cave floors and basalt pillars hanging from cave ceilings."
+        "text": "Snow pillars rising from cave floors and basalt pillars hanging from cave ceilings.",
+        "renders": [
+          {
+            "glob": "examples/glacier_snow_pillars",
+            "name": "Snow pillars"
+          },
+          {
+            "glob": "examples/glacier_basalt_pillars",
+            "name": "Hanging basalt pillars"
+          }
+        ]
       },
       {
         "name": "Netherrack underground",
@@ -781,14 +1093,54 @@
           "netherlands_basalt_*",
           "netherlands_blackstone_blobs"
         ],
-        "text": "The ground under The Netherlands is netherrack. These add blobs of basalt and blackstone to it, and basalt pillars in its caves."
+        "text": "The ground under The Netherlands is netherrack. These add blobs of basalt and blackstone to it, and basalt pillars in its caves.",
+        "renders": [
+          {
+            "glob": "examples/netherrack_underground",
+            "name": "Basalt and blackstone, without the netherrack around them"
+          }
+        ]
       },
       {
         "name": "Netherrack ores",
         "ids": [
           "netherlands_*_ore"
         ],
-        "text": "Coal, copper, diamond, emerald, gold, iron, lapis, quartz and redstone ore, all generating in the netherrack under The Netherlands."
+        "text": "Coal, copper, diamond, emerald, gold, iron, lapis, quartz and redstone ore, all generating in the netherrack under The Netherlands.",
+        "renders": [
+          {
+            "glob": "examples/nether_coal_ore",
+            "name": "Nether coal ore"
+          },
+          {
+            "glob": "examples/nether_copper_ore",
+            "name": "Nether copper ore"
+          },
+          {
+            "glob": "examples/nether_diamond_ore",
+            "name": "Nether diamond ore"
+          },
+          {
+            "glob": "examples/nether_gold_ore",
+            "name": "Nether gold ore"
+          },
+          {
+            "glob": "examples/nether_iron_ore",
+            "name": "Nether iron ore"
+          },
+          {
+            "glob": "examples/nether_lapis_ore",
+            "name": "Nether lapis ore"
+          },
+          {
+            "glob": "examples/nether_quartz_ore",
+            "name": "Nether quartz ore"
+          },
+          {
+            "glob": "examples/nether_redstone_ore",
+            "name": "Nether redstone ore"
+          }
+        ]
       }
     ]
   }

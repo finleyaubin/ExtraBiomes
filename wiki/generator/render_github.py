@@ -18,6 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import item_links
 import sections
 import site_model
 from site_model import Context, slug
@@ -49,7 +50,8 @@ def main():
     if not os.environ.get("WIKI_SKIP_STRUCTURES"):
         import structures
         unused = {p.relative_to(structures.NBT).with_suffix("").as_posix() for p in structures.NBT.rglob("*.nbt")}
-        unused -= structures.shown | {"empty", "block_grid_void", "sky_city_edit_void"}
+        weathered_in_game = {f"stone_pillars/stone_pillar_{n}" for n in (1, 2, 3)}
+        unused -= structures.shown | weathered_in_game | {"empty", "block_grid_void", "sky_city_edit_void"}
         for name in sorted(unused):
             print(f"  warning: {name}.nbt isn't rendered on any page")
     by_title = {p.title: p for p in pages.values()}
@@ -100,6 +102,8 @@ def main():
         else:
             side += [f"**{link(p)}**", ""]
     (OUT / "_Sidebar.md").write_text("\n".join(side))
+
+    item_links.apply(ctx, OUT)
 
     broken = []
     for f in OUT.glob("*.md"):

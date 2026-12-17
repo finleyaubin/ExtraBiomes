@@ -23,7 +23,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-// Dev tool, not a real test: grows example trees and huge mushrooms with the real features and saves
+// Dev tool, not a real test: grows examples of trees and other features with the real generators and saves
 // them as .nbt for the wiki to render. No-op unless EXTRABIOMES_EXAMPLES_OUT is set (see wiki/README.md).
 public class TreeExampleGameTests {
     private static final int EXAMPLES_PER_TREE = 3;
@@ -49,6 +49,8 @@ public class TreeExampleGameTests {
                 for (int n = 1; n <= EXAMPLES_PER_TREE; n++) grow(helper, id, n, dir.resolve(id + "-" + n + ".nbt"));
             });
             MUSHROOMS.forEach(id -> grow(helper, id, 1, dir.resolve(id + ".nbt")));
+            List<String> failures = new FeatureExampleScenes(helper.getLevel(), dir).growAll();
+            if (!failures.isEmpty()) throw new IllegalStateException("Scenes that failed:\n" + String.join("\n", failures));
         }
         helper.succeed();
     }
