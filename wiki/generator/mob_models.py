@@ -50,6 +50,8 @@ MOBS = {
 REST_SCALE = {"jellyfish": {"head": 1.5}}
 # Parts that setupAnim hides, by variant label, along with everything attached to them.
 HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie": set(), "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
+# Variants rendered for the page's own text instead of the variants gallery, because they spoil an Easter egg.
+SPOILERS = {"worm": {"Named Archie", "Named Archie (close-up)", "Named Ciaran"}}
 # Boxes that start further along their part than this are left out, to zoom in on a very long part.
 CLIPPED = {"worm": {"Named Archie (close-up)": 8}}
 
@@ -239,7 +241,7 @@ def render(mob, out):
             digest.update((TEXTURES / texture).read_bytes())
     key = digest.hexdigest()[:16]
     views = {v: f"{mob}-{v}.png" for v in ("front-right", "back-left", "spin")}
-    gallery = [(label, f"{mob}-{re.sub(r'[^a-z0-9]+', '-', label.lower())}.png") for label, _ in variants] if len(variants) > 1 else []
+    gallery = [(label, f"{mob}-{re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-')}.png") for label, _ in variants] if len(variants) > 1 else []
     names = [*views.values(), *(f for _, f in gallery)]
     cache = CACHE / f"{mob}-{key}"
     if not all((cache / n).exists() for n in names):
@@ -271,7 +273,8 @@ def section(mob, name, out):
     lines = ["## 3D model", "", "<table>", "<tr>" + "".join(f"<th>{labels[v]}</th>" for v in views) + "</tr>",
              "<tr>" + "".join(f'<td align="center"><img src="images/mobs/{f}" width="260" alt="{name}, {labels[v].lower()}"></td>'
                               for v, f in views.items()) + "</tr>", "</table>", ""]
-    if gallery:
+    gallery = [(label, f) for label, f in gallery if label not in SPOILERS.get(mob, ())]
+    if len(gallery) > 1:
         lines += ["### Variants", "", "<table>"]
         for start in range(0, len(gallery), 4):
             cells = "".join(f'<td align="center"><img src="images/mobs/{f}" width="180" alt="{name}, {label}"><br><sub>{label}</sub></td>'
