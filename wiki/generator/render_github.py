@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the GitHub Wiki from wiki/build/data.json, wiki/content/ and the modules in sections/.
 
-Each module in sections/ defines pages(ctx) and returns a list of site.Page. This file knows nothing
+Each module in sections/ defines pages(ctx) and returns a list of site.Page. It can also define
+page_notes(ctx), returning {page title: [Markdown line]}, to put callouts at the top of any page. This file knows nothing
 about any particular section: it assembles the hierarchy, sidebar and breadcrumbs, and checks links.
 
   --local          add .md to links, for an editor's Markdown preview
@@ -24,7 +25,7 @@ from site_model import Context, slug
 WIKI = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("WIKI_OUT") or WIKI / "build/github").resolve()
 EXT = ".md" if "--local" in sys.argv else ""
-TOP = ["Home", "Biomes", "Structures", "Blocks", "Items", "Mobs", "Recipes", "Changelog"]
+TOP = ["Home", "Biomes", "Structures", "Blocks", "Items", "Mobs", "Recipes", "Versions", "Changelog"]
 
 
 def main():
@@ -35,14 +36,19 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     ctx = Context(data, OUT, EXT)
-    pages = {}
+    pages, notes = {}, {}
     for mod in sorted(m.name for m in pkgutil.iter_modules(sections.__path__)):
-        for p in importlib.import_module(f"sections.{mod}").pages(ctx):
+        module = importlib.import_module(f"sections.{mod}")
+        for title, lines in getattr(module, "page_notes", lambda _: {})(ctx).items():
+            notes.setdefault(title, []).extend(lines)
+        for p in module.pages(ctx):
             key = slug(p.title).lower()
             if key in pages:
                 sys.exit(f"two pages are called {p.title!r}")
             pages[key] = p
     by_title = {p.title: p for p in pages.values()}
+    for title in notes.keys() - by_title.keys():
+        sys.exit(f"there's a note for {title!r}, which isn't a page")
     children = {}
     for p in pages.values():
         if p.parent is not None and p.parent not in by_title:
@@ -60,6 +66,8 @@ def main():
             q = by_title[q.parent]
             trail.insert(0, f"[{q.title}]({ctx.link(q.title)})")
         out = [" › ".join(trail + [p.title]), ""] if trail else []
+        for note in notes.get(p.title, []):
+            out += [f"> {note}", ""]
         out.append(p.body.strip())
         kids = children.get(p.title, [])
         if kids:

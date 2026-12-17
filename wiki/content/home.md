@@ -12,6 +12,7 @@ ExtraBiomes is a world generation mod for Minecraft, available for Java and Bedr
 - [Items](Items): food, tools, boats and more
 - [Mobs](Mobs): what they do, where they spawn and what they drop
 - [Recipes](Recipes): every crafting, cooking and stonecutting recipe
+- [Versions](Versions): Java vs Bedrock, and what differs between Minecraft versions
 - [Changelog](Changelog): what changed in each version
 
 ## Getting started

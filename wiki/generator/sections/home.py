@@ -7,5 +7,5 @@ def pages(ctx):
     text = note.read_text()
     if ctx.ext:  # local preview: links between pages need .md
         import re
-        text = re.sub(r"\]\((Biomes|Structures|Blocks|Items|Mobs|Recipes|Changelog)\)", r"](\1.md)", text)
+        text = re.sub(r"\]\((Biomes|Structures|Blocks|Items|Mobs|Recipes|Versions|Changelog)\)", r"](\1.md)", text)
     return [Page("Home", text)]
