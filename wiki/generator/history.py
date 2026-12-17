@@ -27,6 +27,11 @@ def changelog_link(ctx, stem, source):
     return f"[{edition} {heading}]({ctx.link(page)}#{item_links.anchor(heading)})"
 
 
+def uk_date(iso):
+    year, month, day = iso.split("-")
+    return f"{day}/{month}/{year}"
+
+
 def row(ctx, event, source):
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", event["date"]) or event["edition"] not in ("Java", "Bedrock") or event["kind"] not in KINDS:
         fail(source, f"bad event {event}")
@@ -37,7 +42,7 @@ def row(ctx, event, source):
         links.append(f"[`{event['commit']}`]({COMMITS}/{event['commit']})")
     if not links or not event["text"].strip():
         fail(source, f"event needs text and a source: {event}")
-    return f"| {event['date']} | {event['edition']} | {event['kind'].capitalize()}: {event['text'].strip()} | {' · '.join(links)} |"
+    return f"| {uk_date(event['date'])} | {event['edition']} | {event['kind'].capitalize()}: {event['text'].strip()} | {' · '.join(links)} |"
 
 
 def table(ctx, events, source):
