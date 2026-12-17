@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -92,6 +93,11 @@ public class RiverNoiseFilter implements PlacementModifier {
                 if (v >= min && v < max) consumer.accept(new BlockPos(worldX, y, worldZ));
             }
         }
+    }
+
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+        return new InclusiveRange<>(inputDomain.minInclusive() + EDGE_MARGIN, inputDomain.maxInclusive() + 16 - EDGE_MARGIN - 1);
     }
 
     @Override

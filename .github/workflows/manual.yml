@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set repo name
         id: vars
@@ -74,7 +74,7 @@ jobs:
           mv "../$FILENAME" "$GITHUB_WORKSPACE"
 
       - name: Upload MCAddon artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.build.outputs.FILENAME }}
           path: ${{ steps.build.outputs.FILENAME }}
@@ -157,7 +157,7 @@ jobs:
       # fetched from this URI", on a different slide each attempt. raw.githubusercontent serves
       # the bytes directly as image/jpeg with no redirect and nothing to expire, so the slides
       # are committed here and posted from there, pinned to this commit. Nested under
-      # media-slides/bedrock/ rather than Java-Dev's bare media-slides/<version>/, since Bedrock
+      # media-slides/bedrock/ rather than the Java workflow's bare media-slides/<version>/, since Bedrock
       # and Java version strings aren't guaranteed unique against each other.
       # An orphan branch, not the triggering ref: on a tag-triggered run GITHUB_REF_NAME is the
       # tag itself, and tags are immutable, so pushing a slides commit onto it always fails.

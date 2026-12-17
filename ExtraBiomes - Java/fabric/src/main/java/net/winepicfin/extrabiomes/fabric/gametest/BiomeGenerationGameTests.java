@@ -60,7 +60,7 @@ public class BiomeGenerationGameTests {
         LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
 
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+        RandomState randomState = RandomState.createForTesting(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
         // Fixed coordinate, not level.getSharedSpawnPos() - see the Forge test's javadoc for why:
         // Vanilla's spawn-suitability search can converge on a different valid candidate depending
         // on chunk-completion ordering on machines with different core counts, which drifted the

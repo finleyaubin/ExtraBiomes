@@ -24,14 +24,20 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.winepicfin.extrabiomes.client.DenseCloudSteam;
 import net.winepicfin.extrabiomes.client.SteamParticle;
 import net.winepicfin.extrabiomes.particle.ModParticles;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.block.ModBlocks;
-import net.winepicfin.extrabiomes.neoforge.fluid.BaseFluidType;
-import net.winepicfin.extrabiomes.neoforge.fluid.ModFluidTypes;
+import net.winepicfin.extrabiomes.neoforge.fluid.GooClientExtensions;
 import net.winepicfin.extrabiomes.entity.ModBlockEntities;
 import net.winepicfin.extrabiomes.entity.client.BaitModel;
 import net.winepicfin.extrabiomes.entity.client.GiantTortoiseModel;
@@ -54,14 +60,19 @@ public class ModEventBusClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ModParticles.STEAM.get(), SteamParticle.Provider::new);
+    public static void registerClientRegistries(RegisterEvent event) {
+        event.register(ClientRegistries.PARTICLE_PROVIDER, ModParticles.STEAM.getId(),
+                () -> ParticleResources.instantiateSpriteParticleRegistration(ModParticles.STEAM.get(), SteamParticle.Provider::new));
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            registerBlockEntityRenderer(helper, ModBlockEntities.MOD_SIGN, StandingSignRenderer::new);
+            registerBlockEntityRenderer(helper, ModBlockEntities.MOD_HANGING_SIGN, HangingSignRenderer::new);
+        });
     }
 
-    @SubscribeEvent
-    public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.MOD_SIGN.get(), StandingSignRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.MOD_HANGING_SIGN.get(), HangingSignRenderer::new);
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper,
+            RegistrySupplier<? extends BlockEntityType<? extends T>> type, BlockEntityRendererProvider<T, S> renderer) {
+        helper.register(type.getId(), renderer);
     }
 
     @SubscribeEvent
@@ -112,22 +123,16 @@ public class ModEventBusClientEvents {
 
     @SubscribeEvent
     public static void registerFluidModels(RegisterFluidModelsEvent event) {
-        if (ModFluidTypes.GOO_FLUID_TYPE.get() instanceof BaseFluidType goo) {
-            event.register(new FluidModel.Unbaked(
-                    new Material(goo.getStillTextureId(), true),
-                    new Material(goo.getFlowingTextureId(), true),
-                    new Material(goo.getOverlayTextureId(), true),
-                    FluidTintSources.constant(goo.getTintColour())), ModFluids.SOURCE_GOO, ModFluids.FLOWING_GOO);
-        }
+        event.register(ModFluids.GOO, new FluidModel.Unbaked(
+                new Material(GooClientExtensions.STILL_TEXTURE, true),
+                new Material(GooClientExtensions.FLOWING_TEXTURE, true),
+                new Material(GooClientExtensions.OVERLAY_TEXTURE, true),
+                FluidTintSources.constant(GooClientExtensions.TINT_COLOUR)));
     }
 
-    // FluidType lost its own initializeClient(Consumer) hook - client extensions for fluid types
-    // (as well as blocks/items/mob effects) all register centrally here instead.
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        if (ModFluidTypes.GOO_FLUID_TYPE.get() instanceof BaseFluidType gooFluidType) {
-            event.registerFluidType(gooFluidType, gooFluidType);
-        }
+        event.registerFluid(new GooClientExtensions(), ModFluids.GOO.get());
     }
 
     // createSpawnEggItem eagerly resolves a real EntityType and constructs a plain vanilla

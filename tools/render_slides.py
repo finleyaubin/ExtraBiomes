@@ -107,11 +107,34 @@ def paste_image(slide, photo, y, radius=40):
 def clean(text):
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
-    return re.sub(r"[*`_]", "", text).strip()
+    # Single asterisks (italics) are dropped; "**" stays so the text can be drawn bold.
+    return re.sub(r"[`_]|(?<!\*)\*(?!\*)", "", text).strip()
+
+
+def plain(text):
+    """For headings, which are drawn bold throughout."""
+    return clean(text).replace("**", "")
+
+
+def segments(text):
+    """-> [(fragment, is_bold)] for text in which each "**" switches bold on or off."""
+    return [(part, index % 2 == 1) for index, part in enumerate(text.split("**")) if part]
+
+
+def text_width(draw, text, regular, bold):
+    return sum(draw.textlength(part, font=bold if is_bold else regular) for part, is_bold in segments(text))
+
+
+def draw_text(draw, position, text, regular, bold, fill):
+    x, y = position
+    for part, is_bold in segments(text):
+        face = bold if is_bold else regular
+        draw.text((x, y), part, font=face, fill=fill)
+        x += draw.textlength(part, font=face)
 
 
 def parse(markdown):
-    """-> [(section heading, [("sub"|"bullet"|"image", text)])] - the "# " title is dropped as it only
+    """-> [(section heading, [("sub"|"label"|"bullet"|"text"|"image", text)])] - the "# " title is dropped as it only
     restates the version the slide chrome already shows."""
     sections = []
     for raw in markdown.splitlines():
@@ -119,13 +142,19 @@ def parse(markdown):
         if sections:
             sections[-1][1].extend(("image", url) for url in images_in(line))
         if line.startswith("## "):
-            sections.append((clean(line[3:]), []))
+            sections.append((plain(line[3:]), []))
         elif line.startswith("### ") and sections:
-            sections[-1][1].append(("sub", clean(line[4:])))
+            sections[-1][1].append(("sub", plain(line[4:])))
+        elif re.fullmatch(r"\*\*[^*]+\*\*:?", line) and sections:
+            sections[-1][1].append(("label", clean(line)))
         elif line.startswith(("- ", "* ")) and sections:
             body = clean(line[2:])
             if body:
                 sections[-1][1].append(("bullet", body))
+        elif sections and not line.startswith("#"):
+            body = clean(IMAGE_SRC.sub("", line) if line.startswith("!") else line)
+            if any(character.isalnum() for character in body):
+                sections[-1][1].append(("text", body))
     return [s for s in sections if s[1]]
 
 
@@ -146,25 +175,27 @@ def intro_paragraphs(markdown):
     return paragraphs
 
 
-def wrap(draw, text, fnt, width):
+def wrap(draw, text, fnt, width, bold=None):
     lines, current = [], ""
     for word in text.split():
         candidate = f"{current} {word}".strip()
-        if draw.textlength(candidate, font=fnt) <= width or not current:
+        if text_width(draw, candidate, fnt, bold or fnt) <= width or not current:
             current = candidate
         else:
-            lines.append(current)
-            current = word
+            # A bold run that crosses the line break is closed here and reopened on the next line.
+            reopen = "**" * (current.count("**") % 2)
+            lines.append(current + reopen)
+            current = reopen + word
     return lines + [current] if current else lines
 
 
 def heading_layout(draw, heading, size=108, smallest=32):
-    """-> (font, lines). Wraps on word boundaries; if a single word is still wider than the text
-    column the point size shrinks until it fits, so a long heading can never run off the slide."""
+    """-> (font, lines). The point size shrinks until the heading fits one line; it only wraps if even
+    the smallest size is too wide."""
     width = W - 2 * MARGIN
     for pt in range(size, smallest - 1, -4):
         fnt = font("bold", pt)
-        if all(draw.textlength(word, font=fnt) <= width for word in heading.split()):
+        if draw.textlength(heading, font=fnt) <= width:
             break
     return fnt, wrap(draw, heading, fnt, width)
 
@@ -209,7 +240,7 @@ def intro_block(draw, paragraphs, max_height):
         pitch = round(size * 1.3)
         lines = []
         for paragraph in paragraphs:
-            lines += wrap(draw, paragraph, fnt, W - 2 * MARGIN)
+            lines += wrap(draw, paragraph, fnt, W - 2 * MARGIN, font("bold", size))
         if len(lines) * pitch <= max_height:
             return fnt, pitch, lines
     return None
@@ -253,7 +284,8 @@ def cover_slide(sections, version, footer, intro=()):
     if hero is not None:
         paste_image(image, hero, y + 110 + (text_top - y - 170 - hero_h) // 2)
     for offset, line in enumerate(lines):
-        draw.text((MARGIN, text_top + offset * pitch), line, font=entry_font, fill=THEME["muted"])
+        draw_text(draw, (MARGIN, text_top + offset * pitch), line, entry_font,
+                  font("bold", entry_font.size), THEME["muted"])
     draw.text((MARGIN, H - 190 - links_height()), footer, font=font("regular", 34), fill=THEME["muted"])
     draw_links(draw, H - 140 - links_height())
     return image
@@ -261,7 +293,8 @@ def cover_slide(sections, version, footer, intro=()):
 
 def section_slides(heading, entries, version, footer):
     """One slide per screenful of entries - long sections continue onto further slides."""
-    sub_font, body_font = font("bold", 46), font("regular", 44)
+    sub_font, body_font, bold_font = font("bold", 46), font("regular", 44), font("bold", 44)
+    text_font, text_bold_font = font("regular", 38), font("bold", 38)
     scratch = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     heading_font, heading_lines = heading_layout(scratch, heading)
     # Every extra heading line pushes the rule and the body down by one line pitch.
@@ -272,14 +305,17 @@ def section_slides(heading, entries, version, footer):
         photo = fetch(text) if kind == "image" else None
         if kind == "image" and photo is None:
             continue
-        entry_font = sub_font if kind == "sub" else body_font
-        indent = 0 if kind == "sub" else 46
-        lines = [] if kind == "image" else wrap(scratch, text, entry_font, W - 2 * MARGIN - indent)
-        needed = image_box(photo)[1] + 48 if kind == "image" else len(lines) * 58 + (46 if kind == "sub" else 34)
-        # A subheading alone at the foot of a slide reads as an orphan, so it has to fit
+        entry_font, bold, pitch, fill = {
+            "sub": (sub_font, bold_font, 58, THEME["accent"]),
+            "text": (text_font, text_bold_font, 50, THEME["muted"]),
+        }.get(kind, (body_font, bold_font, 58, THEME["ink"]))
+        indent = 46 if kind == "bullet" else 0
+        lines = [] if kind == "image" else wrap(scratch, text, entry_font, W - 2 * MARGIN - indent, bold)
+        needed = image_box(photo)[1] + 48 if kind == "image" else len(lines) * pitch + (46 if kind == "sub" else 34)
+        # A subheading or lead-in sentence alone at the foot of a slide reads as an orphan, so it has to fit
         # whatever follows it too - that only affects the fit test, never the cursor.
         required = needed
-        if kind == "sub" and index + 1 < len(entries):
+        if (kind in ("sub", "label") or text.endswith(":")) and index + 1 < len(entries):
             following = entries[index + 1]
             next_photo = fetch(following[1]) if following[0] == "image" else None
             required += image_box(next_photo)[1] + 48 if next_photo is not None else 120
@@ -301,8 +337,7 @@ def section_slides(heading, entries, version, footer):
         if kind == "bullet":
             draw.ellipse([MARGIN, y + 20, MARGIN + 12, y + 32], fill=THEME["accent"])
         for offset, line in enumerate(lines):
-            draw.text((MARGIN + indent, y + offset * 58), line, font=entry_font,
-                      fill=THEME["ink"] if kind == "bullet" else THEME["accent"])
+            draw_text(draw, (MARGIN + indent, y + offset * pitch), line, entry_font, bold, fill)
         y += needed
     return slides
 
@@ -332,11 +367,13 @@ def selftest():
     sections = parse("# ExtraBiomes v3 Beta 7\n"
                      "## Structures\n### Sky City\n"
                      '<img src="x.png" />\n'
-                     "- made **bigger**\n\n## Empty\n")
-    assert sections == [("Structures", [("sub", "Sky City"), ("image", "x.png"),
-                                        ("bullet", "made bigger")])], sections
+                     "**Towers**\n- made **bigger** and *taller*\n\n## Empty\n")
+    assert sections == [("Structures", [("sub", "Sky City"), ("image", "x.png"), ("label", "**Towers**"),
+                                        ("bullet", "made **bigger** and taller")])], sections
+    assert parse("## A\nProse [linked](u).\n![shot](s.png)\n---\n") == [
+        ("A", [("text", "Prose linked."), ("image", "s.png")])]
     assert intro_paragraphs("# Title\nA **bold** intro.\n\n<img src=\"x.png\" />\nSecond line\n# Changes\nnot intro\n") == \
-        ["A bold intro.", "Second line"]
+        ["A **bold** intro.", "Second line"]
     assert intro_paragraphs("# Title\n# Changes\n## Biomes\n- x\n") == []
 
     class Shape:
@@ -356,11 +393,14 @@ def selftest():
         ["https://e/a.png", "https://e/b.png"]
     draw = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     assert len(wrap(draw, "word " * 60, font("regular", 44), 500)) > 1
+    assert segments("a **b c** d") == [("a ", False), ("b c", True), (" d", False)]
+    split_bold = wrap(draw, "**" + "word " * 20 + "end**", font("regular", 44), 500, font("bold", 44))
+    assert len(split_bold) > 1 and all(is_bold for line in split_bold for _, is_bold in segments(line)), split_bold
     for heading in ("World Generation", "Floating Jungle", "Sky City", "Extraordinarilylongheadingword"):
         fnt, lines = heading_layout(draw, heading)
         assert " ".join(lines) == heading, (heading, lines)
         assert all(draw.textlength(line, font=fnt) <= W - 2 * MARGIN for line in lines), (heading, lines)
-    assert len(heading_layout(draw, "World Generation")[1]) == 2
+    assert len(heading_layout(draw, "World Generation")[1]) == 1
     print("ok")
 
 

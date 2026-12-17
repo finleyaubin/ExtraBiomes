@@ -94,7 +94,7 @@ public class HarpyEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, net.minecraft.world.level.block.state.@NotNull BlockState state, net.minecraft.core.@NotNull BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, net.minecraft.world.level.block.state.@NotNull BlockState state, net.minecraft.core.@NotNull BlockPos pos) {
         // flying mob — no fall handling
     }
 

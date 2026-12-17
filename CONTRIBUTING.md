@@ -8,9 +8,10 @@ Thanks for your interest in contributing to ExtraBiomes! This mod ships in two f
 |---|---|
 | `main` | Stable, released code. Reflects what's live on CurseForge/MCPEDL and the latest Java build. **Do not target this branch directly.** |
 | `Bedrock-Dev` | Active development for the Bedrock addon (`ExtraBiomes - Bedrock`). |
-| `Java-Dev` | Active development for the Java port (`ExtraBiomes - Java`, Forge & Fabric). |
+| Latest Minecraft version branch (currently `26.4`) | Active development for the Java port (`ExtraBiomes - Java`, Forge & Fabric). |
+| Older Minecraft version branches (`1.20.1` … `26.3`) | Maintained releases for older Minecraft versions. Fixes and features are backported here by maintainers. |
 
-Open your pull request against `Bedrock-Dev` or `Java-Dev`, whichever matches the part of the mod you're working on. Changes are merged into `main` as part of a release, not per-PR.
+Open your pull request against `Bedrock-Dev` for Bedrock changes, or against the **latest Minecraft version branch** for Java changes (not `main`, which is GitHub's default). Changes are merged into `main` as part of a release, not per-PR: a maintainer opens a release PR from the branch into `main`, and its description is that release's changelog. Maintainers handle backports to older version branches.
 
 ## Getting started
 
@@ -19,14 +20,14 @@ Open your pull request against `Bedrock-Dev` or `Java-Dev`, whichever matches th
    ```bash
    git clone https://github.com/<your-username>/ExtraBiomes.git
    cd ExtraBiomes
-   git checkout Bedrock-Dev   # or Java-Dev
+   git checkout Bedrock-Dev   # or the latest Minecraft version branch, e.g. 26.4
    ```
 3. Create a feature branch off of that dev branch:
    ```bash
    git checkout -b feature/short-description
    ```
 4. Make your changes, test them in-game, and commit.
-5. Push to your fork and open a PR **against `Bedrock-Dev` or `Java-Dev`** (matching where you branched from).
+5. Push to your fork and open a PR **against the branch you branched from** (`Bedrock-Dev` or the latest Minecraft version branch).
 
 ## Working on the Bedrock addon
 
@@ -82,4 +83,4 @@ By contributing, you agree that your contributions will be licensed under the sa
 
 ## Questions
 
-If anything here is unclear, or you're not sure whether a change belongs on `Bedrock-Dev` or `Java-Dev`, feel free to open a draft PR or an issue and ask before doing a lot of work.
+If anything here is unclear, or you're not sure whether a change belongs on `Bedrock-Dev` or the Java version branch, feel free to open a draft PR or an issue and ask before doing a lot of work.

@@ -9,8 +9,8 @@ import net.winepicfin.extrabiomes.ExtraBiomes;
 public class ModFluids {
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.FLUID);
 
-    public static final RegistrySupplier<Fluid> SOURCE_GOO = FLUIDS.register("source_goo", GooFluid.Source::new);
-    public static final RegistrySupplier<Fluid> FLOWING_GOO = FLUIDS.register("flowing_goo", GooFluid.Flowing::new);
+    // Id kept from before 26.4 merged source and flowing fluids, so existing worlds still resolve it.
+    public static final RegistrySupplier<Fluid> GOO = FLUIDS.register("source_goo", GooFluid::new);
 
     public static void register() {
         FLUIDS.register();

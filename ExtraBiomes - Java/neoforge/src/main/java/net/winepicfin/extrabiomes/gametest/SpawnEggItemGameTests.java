@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.ModEntities;
 import net.winepicfin.extrabiomes.item.ModItems;
@@ -60,8 +61,6 @@ public class SpawnEggItemGameTests {
             LOGGER.info("[SpawnEggItemGameTests] checking {}", item);
 
             helper.assertTrue(item instanceof SpawnEggItem, Component.literal(item + " is not a SpawnEggItem"));
-            SpawnEggItem spawnEgg = (SpawnEggItem) item;
-
             // The old-architecture regression: this used to throw NullPointerException
             // (null.requiredFeatures()) for every one of these, because the wrapper's
             // EntityType was never actually populated. Calling it here is exactly what
@@ -71,8 +70,8 @@ public class SpawnEggItemGameTests {
             // Vanilla eggs carry their EntityType as a default ENTITY_DATA component since 1.21.9,
             // so a fresh stack (not ItemStack.EMPTY) is what resolves it; asserting the specific
             // type still catches two eggs resolving to the same EntityType.
-            EntityType<?> resolvedType = spawnEgg.getType(new ItemStack(item));
-            helper.assertTrue(resolvedType == expectedType, Component.literal(item + "#getType(new ItemStack) returned " + resolvedType + ", expected " + expectedType));
+            EntityType<?> resolvedType = TypedEntityData.getType(new ItemStack(item));
+            helper.assertTrue(resolvedType == expectedType, Component.literal(item + " default stack resolved to " + resolvedType + ", expected " + expectedType));
 
             // Regression coverage for the BY_ID map-collision bug: every one of this mod's spawn
             // eggs used to construct with a null EntityType and collide on that single map slot

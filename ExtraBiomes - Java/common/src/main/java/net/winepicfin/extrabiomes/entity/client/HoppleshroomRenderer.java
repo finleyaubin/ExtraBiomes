@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.entity.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.client.state.HoppleshroomRenderState;
 import net.winepicfin.extrabiomes.entity.custom.HoppleshroomEntity;
@@ -38,7 +37,7 @@ public class HoppleshroomRenderer extends MobRenderer<HoppleshroomEntity, Hopple
         super.extractRenderState(entity, state, partialTick);
         state.verticalSpeed = (float) entity.getDeltaMovement().y;
         state.squish = entity.squish;
-        state.variant = Mth.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
+        state.variant = Math.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
     }
 
     @Override

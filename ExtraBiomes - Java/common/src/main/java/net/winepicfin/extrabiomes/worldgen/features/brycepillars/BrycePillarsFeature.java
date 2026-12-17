@@ -196,6 +196,7 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
 
                 int worldX = originX + dx;
                 int worldZ = originZ + dz;
+                if (!isWithinWriteReach(originX, worldX) || !isWithinWriteReach(originZ, worldZ)) continue;
                 double edgeWobble = edgeCache.computeIfAbsent(packKey(worldX, worldZ), key -> erosionAt(worldX, worldZ))
                         * config.erosionStrength() * EDGE_ROUGHNESS_FACTOR;
                 if (Math.abs(across) > halfThickness + edgeWobble) continue;
@@ -241,6 +242,11 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
         double ridged = 1.0D - Math.abs(RIDGE_NOISE.get(along * RIDGE_SCALE, ridgeSeed));
         double jaggedFactor = RIDGE_BASELINE + (1.0D - RIDGE_BASELINE) * ridged;
         return Math.max(0, (int) Math.round(envelopeHeight * jaggedFactor));
+    }
+
+    // Worldgen can only touch the decorating chunk and its direct neighbours, and long fins can stretch further.
+    private static boolean isWithinWriteReach(int originCoordinate, int coordinate) {
+        return Math.abs((coordinate >> 4) - (originCoordinate >> 4)) <= 1;
     }
 
     private static boolean isRegionalMaximum(SimplexNoise field, Map<Long, double[]> warpCache, int x, int z, double mask, int radius) {

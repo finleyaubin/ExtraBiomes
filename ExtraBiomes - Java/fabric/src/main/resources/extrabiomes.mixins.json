@@ -11,8 +11,7 @@
     "MobPickResultMixin",
     "SpawnPlacementsAccessor",
     "TreeDecoratorTypeAccessor",
-    "TrunkPlacerTypeAccessor",
-    "WoodTypeAccessor"
+    "TrunkPlacerTypeAccessor"
   ],
   "client": [
     "WolfModelAccessor",

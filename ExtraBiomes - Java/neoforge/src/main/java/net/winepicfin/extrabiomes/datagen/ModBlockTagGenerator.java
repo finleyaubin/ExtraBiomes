@@ -10,7 +10,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.winepicfin.extrabiomes.ExtraBiomes;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
@@ -26,7 +25,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
             TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("logs_that_burn"));
 
     public ModBlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, ExtraBiomes.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -152,7 +151,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 ModBlocks.BLACK_SAND.getKey()
         );
-        this.tag(BlockTags.MINEABLE_WITH_HOE);
+        this.tag(BlockTags.MINEABLE_WITH_HOE).add(keys(ModTagContents.LEAVES));
         this.tag(Tags.Blocks.NEEDS_WOOD_TOOL).add(
                 ModBlocks.DENSE_CLOUD.getKey()
         );
@@ -251,11 +250,15 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.SAPLINGS).add(keys(ModTagContents.SAPLINGS));
         this.tag(BlockTags.SAND).add(keys(ModTagContents.SAND));
 
-        this.tag(Tags.Blocks.STRIPPED_LOGS).add(keys(ModTagContents.STRIPPED_LOGS));
-        this.tag(Tags.Blocks.STRIPPED_WOODS).add(keys(ModTagContents.STRIPPED_WOODS));
-        this.tag(Tags.Blocks.ORES).add(keys(ModTagContents.ORES));
+        this.tag(Tags.BlockItems.STRIPPED_LOGS.block()).add(keys(ModTagContents.STRIPPED_LOGS));
+        this.tag(Tags.BlockItems.STRIPPED_WOODS.block()).add(keys(ModTagContents.STRIPPED_WOODS));
+        this.tag(Tags.BlockItems.ORES.block()).add(keys(ModTagContents.ORES));
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(keys(ModTagContents.HUGE_MUSHROOM_BLOCKS));
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(keys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.BLOCK, path)).add(keys(blocks)));
+        ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(keys(blocks)));
     }
 
     @SuppressWarnings("unchecked")

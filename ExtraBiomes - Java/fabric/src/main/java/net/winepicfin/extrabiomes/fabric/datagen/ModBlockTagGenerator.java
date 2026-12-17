@@ -153,9 +153,9 @@ public class ModBlockTagGenerator extends FabricTagsProvider.BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(keys(
                 ModBlocks.BLACK_SAND.get()
         ));
-        this.tag(BlockTags.MINEABLE_WITH_HOE);
+        this.tag(BlockTags.MINEABLE_WITH_HOE).add(keys(ModTagContents.LEAVES));
 
-        this.tag(BlockTags.FENCES).add(keys(
+        this.tag(BlockTags.WOODEN_FENCES).add(keys(
                 ModBlocks.MYSTIC_FENCE.get(),
                 ModBlocks.SKY_FENCE.get(),
                 ModBlocks.LARCH_FENCE.get(),
@@ -254,6 +254,10 @@ public class ModBlockTagGenerator extends FabricTagsProvider.BlockTagsProvider {
         this.tag(ConventionalBlockTags.ORES).add(keys(ModTagContents.ORES));
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(keys(ModTagContents.HUGE_MUSHROOM_BLOCKS));
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(keys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.BLOCK, path)).add(keys(blocks)));
+        ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(keys(blocks)));
     }
 
     private static ResourceKey<Block>[] keys(List<RegistrySupplier<Block>> blocks) {

@@ -57,16 +57,16 @@ public class ModItems {
     public static final RegistrySupplier<Item> LARCH_HANGING_SIGN = ITEMS.register("larch_hanging_sign",()-> new HangingSignItem(ModBlocks.LARCH_HANGING_SIGN.get(),ModBlocks.LARCH_WALL_HANGING_SIGN.get(),new Item.Properties().setId(itemId("larch_hanging_sign")).stacksTo(16)));
 
 
-    public static final RegistrySupplier<Item> MYSTIC_BOAT = ITEMS.register("mystic_boat",()-> new BoatItem(ModEntities.MYSTIC_BOAT.get(), new Item.Properties().setId(itemId("mystic_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> MYSTIC_CHEST_BOAT = ITEMS.register("mystic_chest_boat",()-> new BoatItem(ModEntities.MYSTIC_CHEST_BOAT.get(), new Item.Properties().setId(itemId("mystic_chest_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> PALM_BOAT = ITEMS.register("palm_boat",()-> new BoatItem(ModEntities.PALM_BOAT.get(), new Item.Properties().setId(itemId("palm_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> PALM_CHEST_BOAT = ITEMS.register("palm_chest_boat",()-> new BoatItem(ModEntities.PALM_CHEST_BOAT.get(), new Item.Properties().setId(itemId("palm_chest_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> SKY_BOAT = ITEMS.register("sky_boat",()-> new BoatItem(ModEntities.SKY_BOAT.get(), new Item.Properties().setId(itemId("sky_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> SKY_CHEST_BOAT = ITEMS.register("sky_chest_boat",()-> new BoatItem(ModEntities.SKY_CHEST_BOAT.get(), new Item.Properties().setId(itemId("sky_chest_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> GILDED_SKY_BOAT = ITEMS.register("gilded_sky_boat",()-> new BoatItem(ModEntities.GILDED_SKY_BOAT.get(), new Item.Properties().setId(itemId("gilded_sky_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> GILDED_SKY_CHEST_BOAT = ITEMS.register("gilded_sky_chest_boat",()-> new BoatItem(ModEntities.GILDED_SKY_CHEST_BOAT.get(), new Item.Properties().setId(itemId("gilded_sky_chest_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> LARCH_BOAT = ITEMS.register("larch_boat",()-> new BoatItem(ModEntities.LARCH_BOAT.get(), new Item.Properties().setId(itemId("larch_boat")).stacksTo(1)));
-    public static final RegistrySupplier<Item> LARCH_CHEST_BOAT = ITEMS.register("larch_chest_boat",()-> new BoatItem(ModEntities.LARCH_CHEST_BOAT.get(), new Item.Properties().setId(itemId("larch_chest_boat")).stacksTo(1)));
+    public static final RegistrySupplier<Item> MYSTIC_BOAT = ITEMS.register("mystic_boat",()-> new BoatItem(new Item.Properties().setId(itemId("mystic_boat")).stacksTo(1).spawns(ModEntities.MYSTIC_BOAT.get())));
+    public static final RegistrySupplier<Item> MYSTIC_CHEST_BOAT = ITEMS.register("mystic_chest_boat",()-> new BoatItem(new Item.Properties().setId(itemId("mystic_chest_boat")).stacksTo(1).spawns(ModEntities.MYSTIC_CHEST_BOAT.get())));
+    public static final RegistrySupplier<Item> PALM_BOAT = ITEMS.register("palm_boat",()-> new BoatItem(new Item.Properties().setId(itemId("palm_boat")).stacksTo(1).spawns(ModEntities.PALM_BOAT.get())));
+    public static final RegistrySupplier<Item> PALM_CHEST_BOAT = ITEMS.register("palm_chest_boat",()-> new BoatItem(new Item.Properties().setId(itemId("palm_chest_boat")).stacksTo(1).spawns(ModEntities.PALM_CHEST_BOAT.get())));
+    public static final RegistrySupplier<Item> SKY_BOAT = ITEMS.register("sky_boat",()-> new BoatItem(new Item.Properties().setId(itemId("sky_boat")).stacksTo(1).spawns(ModEntities.SKY_BOAT.get())));
+    public static final RegistrySupplier<Item> SKY_CHEST_BOAT = ITEMS.register("sky_chest_boat",()-> new BoatItem(new Item.Properties().setId(itemId("sky_chest_boat")).stacksTo(1).spawns(ModEntities.SKY_CHEST_BOAT.get())));
+    public static final RegistrySupplier<Item> GILDED_SKY_BOAT = ITEMS.register("gilded_sky_boat",()-> new BoatItem(new Item.Properties().setId(itemId("gilded_sky_boat")).stacksTo(1).spawns(ModEntities.GILDED_SKY_BOAT.get())));
+    public static final RegistrySupplier<Item> GILDED_SKY_CHEST_BOAT = ITEMS.register("gilded_sky_chest_boat",()-> new BoatItem(new Item.Properties().setId(itemId("gilded_sky_chest_boat")).stacksTo(1).spawns(ModEntities.GILDED_SKY_CHEST_BOAT.get())));
+    public static final RegistrySupplier<Item> LARCH_BOAT = ITEMS.register("larch_boat",()-> new BoatItem(new Item.Properties().setId(itemId("larch_boat")).stacksTo(1).spawns(ModEntities.LARCH_BOAT.get())));
+    public static final RegistrySupplier<Item> LARCH_CHEST_BOAT = ITEMS.register("larch_chest_boat",()-> new BoatItem(new Item.Properties().setId(itemId("larch_chest_boat")).stacksTo(1).spawns(ModEntities.LARCH_CHEST_BOAT.get())));
 
 
     // Shared across all 3 loaders' datagen (item tags, item models, creative tab) so the "which wood
