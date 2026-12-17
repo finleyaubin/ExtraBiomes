@@ -1,4 +1,4 @@
-# ExtraBiomes for Java Edition v3.20.0 Beta 5
+# ExtraBiomes for Java Edition v3.20.0 Beta 4
 A small maintenance beta with no gameplay changes.
 
 # Changes
