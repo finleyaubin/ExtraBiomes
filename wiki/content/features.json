@@ -8,7 +8,13 @@
         "ids": [
           "charred_placed"
         ],
-        "text": "Dead trees with basalt trunks and no leaves."
+        "text": "Dead trees with basalt trunks and no leaves.",
+        "renders": [
+          {
+            "glob": "examples/charred-*",
+            "name": "Charred tree"
+          }
+        ]
       },
       {
         "name": "Future trees",
@@ -42,14 +48,42 @@
           "larch_forest_trees",
           "larch_forest_young_trees"
         ],
-        "text": "Larches, both full grown and young, with some young spruce mixed in."
+        "text": "Larches, both full grown and young, with some young spruce mixed in.",
+        "renders": [
+          {
+            "glob": "examples/larch-*",
+            "name": "Larch"
+          },
+          {
+            "glob": "examples/tall_larch-*",
+            "name": "Tall larch"
+          },
+          {
+            "glob": "examples/young_larch-*",
+            "name": "Young larch"
+          },
+          {
+            "glob": "examples/young_spruce-*",
+            "name": "Young spruce"
+          }
+        ]
       },
       {
         "name": "Mystic trees",
         "ids": [
           "mystic_placed"
         ],
-        "text": "The trees of the Mystic Forest."
+        "text": "The trees of the Mystic Forest.",
+        "renders": [
+          {
+            "glob": "examples/mystic-*",
+            "name": "Mystic tree"
+          },
+          {
+            "glob": "examples/mystic_large-*",
+            "name": "Large mystic tree"
+          }
+        ]
       },
       {
         "name": "Palm trees",
@@ -138,14 +172,122 @@
         "ids": [
           "mushroom_island_huge_mushroom"
         ],
-        "text": "Huge mushrooms growing on the surface of the Fungle Jungle."
+        "text": "Huge mushrooms growing on the surface of the Fungle Jungle.",
+        "renders": [
+          {
+            "glob": "examples/huge_black_mushroom",
+            "name": "Black mushroom"
+          },
+          {
+            "glob": "examples/huge_blue_mushroom",
+            "name": "Blue mushroom"
+          },
+          {
+            "glob": "examples/huge_brown_mushroom1",
+            "name": "Brown mushroom"
+          },
+          {
+            "glob": "examples/huge_cyan_mushroom",
+            "name": "Cyan mushroom"
+          },
+          {
+            "glob": "examples/huge_glow_mushroom",
+            "name": "Glow mushroom"
+          },
+          {
+            "glob": "examples/huge_green_mushroom",
+            "name": "Green mushroom"
+          },
+          {
+            "glob": "examples/huge_orange_mushroom",
+            "name": "Orange mushroom"
+          },
+          {
+            "glob": "examples/huge_purple_mushroom",
+            "name": "Purple mushroom"
+          },
+          {
+            "glob": "examples/huge_red_mushroom1",
+            "name": "Red mushroom"
+          },
+          {
+            "glob": "examples/huge_white_mushroom",
+            "name": "White mushroom"
+          },
+          {
+            "glob": "examples/huge_yellow_mushroom",
+            "name": "Yellow mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_brown_mushroom",
+            "name": "Vanilla brown mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_red_mushroom",
+            "name": "Vanilla red mushroom"
+          }
+        ]
       },
       {
         "name": "Swamp mushrooms",
         "ids": [
           "swamp_huge_mushroom"
         ],
-        "text": "Huge mushrooms growing in darker and wetter biomes."
+        "text": "Huge mushrooms growing in darker and wetter biomes.",
+        "renders": [
+          {
+            "glob": "examples/huge_black_mushroom",
+            "name": "Black mushroom"
+          },
+          {
+            "glob": "examples/huge_blue_mushroom",
+            "name": "Blue mushroom"
+          },
+          {
+            "glob": "examples/huge_brown_mushroom1",
+            "name": "Brown mushroom"
+          },
+          {
+            "glob": "examples/huge_cyan_mushroom",
+            "name": "Cyan mushroom"
+          },
+          {
+            "glob": "examples/huge_glow_mushroom",
+            "name": "Glow mushroom"
+          },
+          {
+            "glob": "examples/huge_green_mushroom",
+            "name": "Green mushroom"
+          },
+          {
+            "glob": "examples/huge_orange_mushroom",
+            "name": "Orange mushroom"
+          },
+          {
+            "glob": "examples/huge_purple_mushroom",
+            "name": "Purple mushroom"
+          },
+          {
+            "glob": "examples/huge_red_mushroom1",
+            "name": "Red mushroom"
+          },
+          {
+            "glob": "examples/huge_white_mushroom",
+            "name": "White mushroom"
+          },
+          {
+            "glob": "examples/huge_yellow_mushroom",
+            "name": "Yellow mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_brown_mushroom",
+            "name": "Vanilla brown mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_red_mushroom",
+            "name": "Vanilla red mushroom"
+          }
+        ]
       }
     ]
   },
@@ -309,6 +451,14 @@
           "larch_forest_snow_patch"
         ],
         "text": "Ragged patches of snow below the snowline, like a first snowfall."
+      },
+      {
+        "name": "Icicles and ice crystals",
+        "ids": [
+          "*_icicle*",
+          "*_ice_crystal"
+        ],
+        "text": "Icicles and ice crystals, on the ground, under overhangs and in the glacier's caves."
       },
       {
         "name": "Ice spikes",

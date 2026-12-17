@@ -212,7 +212,7 @@ def item_section(ctx, item_id, name, beta, info, sources):
         if uses:
             lines += [f"- {u}" for u in uses] + [""]
         if made:
-            lines += ["Crafting or cooking:", ""]
+            lines += ["Crafting or smelting:", ""]
             lines += [f"- {ctx.icon(i, n)} {n}" for i, n in sorted(made.items(), key=lambda x: x[1])] + [""]
     return lines + ITEM_SCREENSHOTS.get(short, [])
 

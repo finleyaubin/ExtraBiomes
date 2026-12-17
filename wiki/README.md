@@ -18,6 +18,8 @@ python3 wiki/generator/render_github.py            # links in GitHub Wiki format
 
 ## Notes
 
+- Trees and huge mushrooms that generate from code are rendered from examples in `content/examples/`, grown by the game itself. After changing how one generates, regrow them (about a minute), from `ExtraBiomes - Java/`: `EXTRABIOMES_EXAMPLES_OUT="$PWD/../wiki/content/examples" ./gradlew :fabric:runGameTestServer`
+
 - Beta content is marked automatically: anything not named in `en_us.json` at the newest `Java-vX.Y.Z` tag. Needs git tags to be fetched.
 - Spawns come from the biome JSON plus `ModBiomeModifiers.java` (NeoForge) and `MobSpawnWeightTuning.java`.
 - To support another target (wiki.gg, GitHub Pages), add another `render_<target>.py`.

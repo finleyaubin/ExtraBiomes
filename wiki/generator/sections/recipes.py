@@ -2,7 +2,7 @@ from site_model import Page
 
 RECIPE_PAGES = {
     "Crafting Recipes": ["crafting_shaped", "crafting_shapeless"],
-    "Cooking Recipes": ["smelting", "blasting", "smoking", "campfire_cooking"],
+    "Smelting Recipes": ["smelting", "blasting", "smoking", "campfire_cooking"],
     "Stonecutting Recipes": ["stonecutting"],
 }
 

@@ -18,6 +18,7 @@ import png
 WIKI = Path(__file__).resolve().parents[1]
 ROOT = WIKI.parent
 NBT = ROOT / "ExtraBiomes - Java/common/src/main/resources/data/extrabiomes/structure"
+EXAMPLES = WIKI / "content/examples"
 CACHE = WIKI / "build/structure-cache"
 VOX = DIM = None
 RENDER_VERSION = "1"  # bump to re-render everything after a change to how structures are drawn
@@ -45,7 +46,12 @@ def parse(b):
 
 SKIP = re.compile(r'air$|structure_void|jigsaw|tripwire|redstone_wire|^create:|water$|_button$|lever|_sign$|_candle$|string')
 TINT = {'leaves': (0x59,0xAE,0x30), 'vine': (0x59,0xAE,0x30), 'grass_block': (0x91,0xBD,0x59)}
+MOD_TINT = {'larch_leaves': (0xED,0xB4,0x2B)}
 missing = set()
+
+
+def tinted(tex, c):
+    return [[(p[0]*c[0]//255, p[1]*c[1]//255, p[2]*c[2]//255, p[3]) for p in row] for row in tex]
 
 
 def vanilla_tex(name, face):
@@ -69,8 +75,9 @@ def textures_for(name):
             pick = lambda *ks: next((t[k] for k in ks if k in t), None)
             top, side = pick('top','end','all','texture','particle'), pick('side','all','texture','particle')
             if top and side:
-                try: return icons.texture(top), icons.texture(side)
-                except FileNotFoundError: pass
+                try: found = icons.texture(top), icons.texture(side)
+                except FileNotFoundError: continue
+                return tuple(tinted(tx, MOD_TINT[n]) for tx in found) if n in MOD_TINT else found
         hits = sorted((icons.ASSETS[0]/'extrabiomes/textures/block').rglob(f'{n}.png')) or sorted((icons.ASSETS[0]/'extrabiomes/textures/block').rglob(f'{n}_bottom.png'))
         if hits: return (png.read(hits[0]),)*2
     else:
@@ -78,8 +85,7 @@ def textures_for(name):
         if r[0] and r[1]:
             for k, c in TINT.items():
                 if k in n:
-                    f = lambda tx: [[(p[0]*c[0]//255, p[1]*c[1]//255, p[2]*c[2]//255, p[3]) for p in row] for row in tx]
-                    r = (f(r[0]), r[1] if k == 'grass_block' else f(r[1]))
+                    r = (tinted(r[0], c), r[1] if k == 'grass_block' else tinted(r[1], c))
             return r
     missing.add(name)
     grey = [[(160,160,160,255)]]
@@ -185,10 +191,16 @@ VIEWS = ("front-right", "back-left", "spin")
 FACING = {"south": 0, "east": 90, "north": 180, "west": 270}
 
 
+def source_of(file):
+    if file.startswith("examples/"):
+        return EXAMPLES / f"{file.removeprefix('examples/')}.nbt"
+    return NBT / f"{file}.nbt"
+
+
 def render(entry, out):
     """Write the three images for one structure into out/, reusing the cache if nothing changed."""
     global VOX, DIM
-    source = NBT / f"{entry['file']}.nbt"
+    source = source_of(entry['file'])
     key = hashlib.sha256(source.read_bytes() + entry["front"].encode() + RENDER_VERSION.encode()).hexdigest()[:16]
     stem = f"{entry['file'].replace('/', '-')}-{entry['front']}"
     cached = {v: CACHE / f"{stem}-{key}-{v}.png" for v in VIEWS}
@@ -224,12 +236,13 @@ def expand(entries):
             out.append(e)
             continue
         natural = lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.as_posix())]
-        found = sorted(NBT.glob(f"{e['glob']}.nbt"), key=natural)
+        root = EXAMPLES.parent if e["glob"].startswith("examples/") else NBT
+        found = sorted(root.glob(f"{e['glob']}.nbt"), key=natural)
         if not found:
-            sys.exit(f"nothing matches {e['glob']!r} under {NBT}")
+            sys.exit(f"nothing matches {e['glob']!r} under {root}")
         for n, p in enumerate(found, 1):
             rest = {k: v for k, v in e.items() if k != "glob"}
-            out.append({"front": "south", **rest, "file": p.relative_to(NBT).with_suffix("").as_posix(),
+            out.append({"front": "south", **rest, "file": p.relative_to(root).with_suffix("").as_posix(),
                         "name": e["name"] if len(found) == 1 else f"{e['name']} {n}"})
     return out
 
@@ -240,7 +253,7 @@ shown = set()
 def section(entry, out, heading):
     import loot
     shown.add(entry["file"])
-    chests = loot.sections(loot.for_nbt(entry["file"]))
+    chests = [] if entry["file"].startswith("examples/") else loot.sections(loot.for_nbt(entry["file"]))
     if os.environ.get("WIKI_SKIP_STRUCTURES"):
         return [f"{heading} {entry['name']}", "", "_(structure render skipped)_", "", *chests]
     files = render(entry, out / "images/structures")
