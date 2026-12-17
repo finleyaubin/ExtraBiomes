@@ -36,10 +36,6 @@ SCREENSHOTS = {
     "Boats": shot("6d8ada43-6cb1-4c52-86c6-676fe73b51a5", "ExtraBiomes boats in game"),
     "Spawn Eggs": shot("4fdd19cd-5ef6-4c2e-8634-d5ee4591d886", "ExtraBiomes spawn eggs"),
 }
-ITEM_SCREENSHOTS = {
-    "worm": shot("85f679bc-4291-4e40-ae0d-84da57de3a6a", "A worm farm built around composters"),
-}
-
 LOOT_NAMES = {
     "chests/common_skycity": "Sky City chests (common)",
     "chests/rare_skycity": "Sky City chests (rare)",
@@ -213,7 +209,7 @@ def item_section(ctx, item_id, name, beta, info, sources):
         if made:
             lines += ["Crafting or smelting:", ""]
             lines += [f"- {ctx.icon(i, n)} {n}" for i, n in sorted(made.items(), key=lambda x: x[1])] + [""]
-    return lines + ITEM_SCREENSHOTS.get(short, [])
+    return lines
 
 
 def anchor(name):
