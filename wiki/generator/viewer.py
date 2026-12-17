@@ -24,7 +24,7 @@ def options(mob):
             group("base", "Base", [(n, f"puckoo/puckoo_base_{i}.png") for i, n in enumerate(["White", "Brown", "Pink", "Yellow"])], False),
             group("markings", "Markings", [(n, f"puckoo/koi{i}.png") for i, n in enumerate(["None", "Full orange", "Red", "Semi orange"])], True),
         ]
-    variants = m.MOBS[mob][1]
+    variants = [v for v in m.MOBS[mob][1] if v[0] not in m.RENDER_ONLY.get(mob, ())]
     return [{"key": "variant", "label": "Colour" if mob in ("hoppleshroom", "jellyfish") else "Texture",
              "options": [{"label": label, "texture": layers[0][0], "translucent": layers[0][1]} for label, layers in variants]}]
 
@@ -38,16 +38,23 @@ def piranha_size():
             "damage": [c["ATTACK_DAMAGE_AT_MIN_SCALE"], c["ATTACK_DAMAGE_AT_MAX_SCALE"]]}
 
 
-def mob_data(mob, name):
-    faces, tw, th = m.load_model(mob, m.MOBS[mob][1][0][0])
+def quads_of(mob, variant):
+    faces, tw, th = m.load_model(mob, variant)
     quads = []
     for corners, normal, (u1, v1, u2, v2), flat in faces:
         uv = [(u2, v1), (u1, v1), (u1, v2), (u2, v2)]
         quads.append([[round(x, 4) for c, (u, v) in zip(corners, uv) for x in (*c, u / tw, v / th)],
                       [round(x, 4) for x in normal], int(flat)])
+    return quads
+
+
+def mob_data(mob, name):
+    quads = quads_of(mob, m.MOBS[mob][1][0][0])
     groups = options(mob)
     for g in groups:
         for o in g["options"]:
+            if mob in m.VARIANT_MODELS:
+                o["quads"] = quads_of(mob, o["label"])
             o["texture"] = "data:image/png;base64," + base64.b64encode((m.TEXTURES / o["texture"]).read_bytes()).decode()
     out = {"name": name, "quads": quads, "groups": groups}
     if mob == "piranha":
@@ -187,7 +194,8 @@ function draw() {
   gl.viewport(0, 0, w, h);
   gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   let lo = Infinity, hi = -Infinity, radius = 0;
-  for (const [c] of d.quads) for (let i = 0; i < 20; i += 5) {
+  const shape = d.groups[0].options[chosen[0]].quads || d.quads;
+  for (const [c] of shape) for (let i = 0; i < 20; i += 5) {
     lo = Math.min(lo, c[i + 1]); hi = Math.max(hi, c[i + 1]); radius = Math.max(radius, Math.hypot(c[i], c[i + 2]));
   }
   // Framed for the largest size, so the size slider visibly grows and shrinks the mob.
@@ -202,7 +210,7 @@ function draw() {
   d.groups.forEach((g, gi) => {
     const o = g.options[chosen[gi]], t = texture(o.texture);
     if (!t.ready) return;
-    let quads = d.quads;
+    let quads = o.quads || d.quads;
     if (o.translucent) {
       quads = [...quads].sort((a, b) => depth(a[0]) - depth(b[0]));
       gl.enable(gl.BLEND); gl.depthMask(false);

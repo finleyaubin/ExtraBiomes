@@ -44,14 +44,20 @@ MOBS = {
         ("Full orange markings", 0, 1), ("Red markings", 0, 2), ("Semi orange markings", 0, 3)]]),
     "treefrog": ("Treefrog", [("", [("treefrog.png", False)])]),
     "worm": ("Worm", [(label, [("worm.png", False)]) for label in
-                      ("Normal", "Named Archie (close-up)", "Named Ciaran")]),
+                      ("Normal", "Named Archie", "Named Archie (close-up)", "Named Ciaran")]),
 }
 # Scale that setupAnim applies even when the mob is standing still.
 REST_SCALE = {"jellyfish": {"head": 1.5}}
 # Parts that setupAnim hides, by variant label, along with everything attached to them.
-HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
+HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie": set(), "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
 # Variants rendered for the page's own text instead of the variants gallery, because they spoil an Easter egg.
 SPOILERS = {"worm": {"Named Archie (close-up)", "Named Ciaran"}}
+# Variants only the interactive viewer shows (too long to picture on a page).
+VIEWER_ONLY = {"worm": {"Named Archie"}}
+# Variants that only exist as wiki pictures, not in the interactive viewer.
+RENDER_ONLY = {"worm": {"Named Archie (close-up)"}}
+# Mobs whose variants differ in shape, not just in texture.
+VARIANT_MODELS = {"worm"}
 # Boxes that start further along their part than this are left out, to zoom in on a very long part.
 CLIPPED = {"worm": {"Named Archie (close-up)": 8}}
 
@@ -235,6 +241,7 @@ def render(mob, out):
     """Write every image for one mob into out/. Returns ({view: filename}, [(label, filename)])."""
     global JOB
     cls, variants = MOBS[mob]
+    variants = [v for v in variants if v[0] not in VIEWER_ONLY.get(mob, ())]
     digest = hashlib.sha256(RENDER_VERSION.encode() + (MODELS / f"{cls}Model.java").read_bytes() + repr((variants, REST_SCALE.get(mob), CLIPPED.get(mob), sorted((k, sorted(v)) for k, v in HIDDEN.get(mob, {}).items()))).encode())
     for _, layers in variants:
         for texture, _ in layers:
