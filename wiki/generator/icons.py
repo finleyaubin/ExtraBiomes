@@ -92,21 +92,9 @@ def isometric(boxes, top, side, front=None):
     return out
 
 
-def chest():
-    t = texture("minecraft:chest")
-    k = len(t[0]) // 64
-
-    def crop(x, y, w, hgt):
-        return [row[x * k:(x + w) * k] for row in t[y * k:(y + hgt) * k]]
-
-    front = (crop(42, 14, 14, 5) + crop(42, 33, 14, 10))
-    front = [front[i * len(front) // (14 * k)] for i in range(14 * k)]
-    return isometric([(1, 0, 1, 15, 15, 15)], crop(14, 0, 14, 14), front)
-
-
 def vanilla(name):
     if name == "chest":
-        return chest()
+        return flat(texture("chest_item"))
     if name in VANILLA_CUBES:
         t = VANILLA_CUBES[name]
         side = texture(t.get("side", name))

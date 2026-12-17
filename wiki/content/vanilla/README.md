@@ -8,3 +8,5 @@ If a new recipe uses a vanilla item that isn't here, the build will say which; a
 From the same pack; some are converted from TGA, cropped to their first animation frame, or assembled
 (beds from the entity texture, potted plants from the flower and `flower_pot`). Leaves and `grass_block_top`
 stay greyscale: `structures.py` tints them.
+
+`chest_item.png` is the inventory icon from https://minecraft.wiki/w/Chest (the pack's chest.png is the entity texture).

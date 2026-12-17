@@ -42,7 +42,5 @@
   {"glob": "sky_city/paths/t", "name": "Sky City T-Junction", "page": "sky_city_islands"},
   {"glob": "sky_city/paths/cross", "name": "Sky City Crossroads", "page": "sky_city_islands"},
   {"glob": "sky_city/paths/roundabout", "name": "Sky City Roundabout", "page": "sky_city_islands"},
-  {"glob": "sky_city/sky_door_close", "name": "Sky Door (closed)", "page": "sky_city_islands"},
-  {"glob": "sky_city/sky_door_open", "name": "Sky Door (open)", "page": "sky_city_islands"},
   {"glob": "sky_city/clouds/*", "name": "Sky City Cloud", "page": "sky_city_clouds"}
 ]

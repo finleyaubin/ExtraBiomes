@@ -52,7 +52,7 @@ def main():
         import structures
         unused = {p.relative_to(structures.NBT).with_suffix("").as_posix() for p in structures.NBT.rglob("*.nbt")}
         weathered_in_game = {f"stone_pillars/stone_pillar_{n}" for n in (1, 2, 3)}
-        unused -= structures.shown | weathered_in_game | {"empty", "block_grid_void", "sky_city_edit_void"}
+        unused -= structures.shown | weathered_in_game | {"empty", "block_grid_void", "sky_city_edit_void", "sky_city/sky_door_open", "sky_city/sky_door_close"}
         for name in sorted(unused):
             print(f"  warning: {name}.nbt isn't rendered on any page")
     by_title = {p.title: p for p in pages.values()}
