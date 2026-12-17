@@ -39,7 +39,7 @@ def piranha_size():
 
 
 def mob_data(mob, name):
-    faces, tw, th = m.load_model(mob)
+    faces, tw, th = m.load_model(mob, m.MOBS[mob][1][0][0])
     quads = []
     for corners, normal, (u1, v1, u2, v2), flat in faces:
         uv = [(u2, v1), (u1, v1), (u1, v2), (u2, v2)]

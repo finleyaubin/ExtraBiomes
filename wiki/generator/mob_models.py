@@ -43,12 +43,15 @@ MOBS = {
         ("White", 0, 0), ("Brown", 1, 0), ("Pink", 2, 0), ("Yellow", 3, 0),
         ("Full orange markings", 0, 1), ("Red markings", 0, 2), ("Semi orange markings", 0, 3)]]),
     "treefrog": ("Treefrog", [("", [("treefrog.png", False)])]),
-    "worm": ("Worm", [("", [("worm.png", False)])]),
+    "worm": ("Worm", [(label, [("worm.png", False)]) for label in
+                      ("Normal", "Named Archie", "Named Archie (close-up)", "Named Ciaran")]),
 }
 # Scale that setupAnim applies even when the mob is standing still.
 REST_SCALE = {"jellyfish": {"head": 1.5}}
-# Parts that setupAnim hides on an ordinary mob, along with everything attached to them.
-HIDDEN = {"worm": {"Archie"}}
+# Parts that setupAnim hides, by variant label, along with everything attached to them.
+HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie": set(), "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
+# Boxes that start further along their part than this are left out, to zoom in on a very long part.
+CLIPPED = {"worm": {"Named Archie (close-up)": 8}}
 
 
 def identity():
@@ -86,7 +89,7 @@ def cube_faces(u, v, x, y, z, w, h, d, grow, mirror):
     ]
 
 
-def load_model(mob):
+def load_model(mob, variant):
     """(faces in world space, texture width, texture height). World space is y up, facing +z."""
     src = (MODELS / f"{MOBS[mob][0]}Model.java").read_text()
     size = re.search(r"LayerDefinition\.create\(meshdefinition, (\d+), (\d+)\)", src)
@@ -96,7 +99,7 @@ def load_model(mob):
     statements = re.findall(r"PartDefinition (\w+) = (\w+)\.addOrReplaceChild\((.*?)\);", src, re.S)
     for var, parent, body in statements:
         name = re.match(r'"(\w+)"', body)[1]
-        if parent in hidden or name in HIDDEN.get(mob, ()):
+        if parent in hidden or name in HIDDEN.get(mob, {}).get(variant, ()):
             hidden.add(var)
             continue
         p = re.search(r"PartPose\.(offsetAndRotation|offset)\(([^)]*)\)", body)
@@ -113,6 +116,8 @@ def load_model(mob):
                 u, vv = (int(a) for a in args.split(","))
             else:
                 nums = [float(n) for n in re.findall(number, args)]
+                if nums[2] > CLIPPED.get(mob, {}).get(variant, float("inf")):
+                    continue
                 grow = nums[6] if len(nums) > 6 else 0
                 for corners, normal, uv in cube_faces(u, vv, *nums[:6], grow, mirror):
                     world = [tuple(sum(m[i][k] * c[k] for k in range(3)) + m[i][3] for i in range(3)) for c in corners]
@@ -228,7 +233,7 @@ def render(mob, out):
     """Write every image for one mob into out/. Returns ({view: filename}, [(label, filename)])."""
     global JOB
     cls, variants = MOBS[mob]
-    digest = hashlib.sha256(RENDER_VERSION.encode() + (MODELS / f"{cls}Model.java").read_bytes() + repr((variants, REST_SCALE.get(mob), sorted(HIDDEN.get(mob, ())))).encode())
+    digest = hashlib.sha256(RENDER_VERSION.encode() + (MODELS / f"{cls}Model.java").read_bytes() + repr((variants, REST_SCALE.get(mob), CLIPPED.get(mob), sorted((k, sorted(v)) for k, v in HIDDEN.get(mob, {}).items()))).encode())
     for _, layers in variants:
         for texture, _ in layers:
             digest.update((TEXTURES / texture).read_bytes())
@@ -240,8 +245,8 @@ def render(mob, out):
     if not all((cache / n).exists() for n in names):
         print(f"  rendering {mob}...", flush=True)
         cache.mkdir(parents=True, exist_ok=True)
-        faces, tw, th = load_model(mob)
-        for index, (_, layers) in enumerate(variants):
+        for index, (label, layers) in enumerate(variants):
+            faces, tw, th = load_model(mob, label)
             JOB = faces, tw, th, [(png.read(TEXTURES / t), translucent) for t, translucent in layers]
             angles = [45 + 360 * n / FRAMES for n in range(FRAMES if index == 0 else 1)]
             with multiprocessing.get_context("fork").Pool() as pool:
