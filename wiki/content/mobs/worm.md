@@ -20,7 +20,7 @@ Rename one worm **Archie** (with a capital A and the rest in lower case) and ano
 - **Looks:** Archie grows a very long, thin extra tail, about 7 blocks of it, many times the length of the worm itself. Ciaran loses its rear segment, so it is half as long.
 
 <table>
-<tr><td align="center"><img src="images/mobs/worm-named-archie.png" width="180" alt="Worm named Archie"><br><sub>Archie, whole tail</sub></td><td align="center"><img src="images/mobs/worm-named-archie-close-up.png" width="180" alt="Worm named Archie, close-up"><br><sub>Archie, close-up of the worm</sub></td><td align="center"><img src="images/mobs/worm-named-ciaran.png" width="180" alt="Worm named Ciaran"><br><sub>Ciaran</sub></td></tr>
+<tr><td align="center"><img src="images/mobs/worm-named-archie-close-up.png" width="180" alt="Worm named Archie, close-up"><br><sub>Archie (the thin tail carries on for about 7 blocks)</sub></td><td align="center"><img src="images/mobs/worm-named-ciaran.png" width="180" alt="Worm named Ciaran"><br><sub>Ciaran</sub></td></tr>
 </table>
 
 - **Breeding them:** put both in a composter with compost in it, the same as for normal breeding. The composter still uses up one level of compost and both worms get their 5 minute cooldown, but no baby worm comes out.

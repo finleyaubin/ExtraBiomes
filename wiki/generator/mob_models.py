@@ -44,14 +44,14 @@ MOBS = {
         ("Full orange markings", 0, 1), ("Red markings", 0, 2), ("Semi orange markings", 0, 3)]]),
     "treefrog": ("Treefrog", [("", [("treefrog.png", False)])]),
     "worm": ("Worm", [(label, [("worm.png", False)]) for label in
-                      ("Normal", "Named Archie", "Named Archie (close-up)", "Named Ciaran")]),
+                      ("Normal", "Named Archie (close-up)", "Named Ciaran")]),
 }
 # Scale that setupAnim applies even when the mob is standing still.
 REST_SCALE = {"jellyfish": {"head": 1.5}}
 # Parts that setupAnim hides, by variant label, along with everything attached to them.
-HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie": set(), "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
+HIDDEN = {"worm": {"Normal": {"Archie"}, "Named Archie (close-up)": set(), "Named Ciaran": {"body2"}}}
 # Variants rendered for the page's own text instead of the variants gallery, because they spoil an Easter egg.
-SPOILERS = {"worm": {"Named Archie", "Named Archie (close-up)", "Named Ciaran"}}
+SPOILERS = {"worm": {"Named Archie (close-up)", "Named Ciaran"}}
 # Boxes that start further along their part than this are left out, to zoom in on a very long part.
 CLIPPED = {"worm": {"Named Archie (close-up)": 8}}
 
