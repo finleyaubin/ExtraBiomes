@@ -56,7 +56,7 @@ def flat(tex):
     return [[tex[y * n // SIZE][x * n // SIZE] for x in range(SIZE)] for y in range(SIZE)]
 
 
-def isometric(boxes, top, side):
+def isometric(boxes, top, side, front=None):
     s, c, h = 0.5, math.sqrt(3) / 2, math.sqrt(0.5)
     right, up = (h, 0, -h), (-s * h, c, -s * h)
     ray = (-c * h, -s, -c * h)
@@ -80,7 +80,7 @@ def isometric(boxes, top, side):
             pixel = (0, 0, 0, 0)
             for t, axis in sorted(hits):
                 x, y, z = (min(15.999, max(0, origin[i] + t * ray[i])) for i in range(3))
-                tex, a, b, shade = [(side, 16 - z, 16 - y, 0.6), (top, x, z, 1.0), (side, x, 16 - y, 0.8)][axis]
+                tex, a, b, shade = [(side, 16 - z, 16 - y, 0.6), (top, x, z, 1.0), (front or side, x, 16 - y, 0.8)][axis]
                 n = len(tex[0])
                 r, g, bl, al = tex[min(n - 1, int(b * n / 16))][min(n - 1, int(a * n / 16))]
                 if al > 20:
@@ -130,6 +130,13 @@ def mod(name):
     shape = m["parent"].split("/")[-1]
     if shape not in SHAPES:
         raise ValueError(f"{name}: don't know how to draw a {shape}")
+    if shape == "template_shelf_inventory":
+        # 32x32 atlas: front is the top-left quarter, back is the top-right.
+        atlas = texture(textures["all"])
+        half = len(atlas) // 2
+        front = [row[:half] for row in atlas[:half]]
+        back = [row[half:] for row in atlas[:half]]
+        return isometric(SHAPES[shape], back, back, front)
     pick = lambda *keys: next(textures[k] for k in keys if k in textures)
     return isometric(SHAPES[shape], texture(pick("top", "end", "all", "texture", "wall")),
                      texture(pick("side", "all", "texture", "wall")))
