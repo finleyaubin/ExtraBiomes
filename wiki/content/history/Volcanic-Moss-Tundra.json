@@ -87,7 +87,7 @@
     "kind": "changed",
     "text": "Cows, pigs and chickens now spawn in their cold coat here.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "6b2dd4ead"
+    "commit": null
    }
   ]
  }

@@ -87,7 +87,7 @@
     "kind": "changed",
     "text": "Raw and cooked piranha now count as fish and as food for wolves, and raw piranha is safe to eat raw.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "a87c068de"
+    "commit": null
    }
   ]
  }

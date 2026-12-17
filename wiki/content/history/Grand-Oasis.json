@@ -87,7 +87,7 @@
     "kind": "changed",
     "text": "In Java 3.20.0 beta 3, cows, pigs and chickens in the Grand Oasis spawn with warm coats, and mod mobs such as the road runner from Alex's Mobs can spawn naturally there.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "f0fc534dd"
+    "commit": null
    }
   ]
  }

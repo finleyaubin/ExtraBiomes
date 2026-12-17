@@ -7,7 +7,7 @@
     "kind": "added",
     "text": "The Larch Forest biome was added to the Java mod in version 3.20.0 Beta 1. It grows on the cold mountain slopes where vanilla Groves would appear, but it is not frozen.",
     "changelog": "Java-v3.20.0-beta-1",
-    "commit": "9856e125e"
+    "commit": null
    },
    {
     "date": "2026-11-10",
@@ -15,7 +15,7 @@
     "kind": "added",
     "text": "Larch leaves change colour depending on where they grow: the biome's temperature decides whether they are gold or green, so the forest blends from one colour into the other.",
     "changelog": "Java-v3.20.0-beta-1",
-    "commit": "9856e125e"
+    "commit": null
    },
    {
     "date": "2026-11-17",
@@ -55,7 +55,7 @@
     "kind": "changed",
     "text": "Wolves in the Larch Forest now have their own snowy coat instead of the default pale wolf.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "a48cbbdcb"
+    "commit": null
    }
   ]
  }

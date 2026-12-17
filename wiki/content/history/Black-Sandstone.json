@@ -79,7 +79,7 @@
     "kind": "changed",
     "text": "Black Sand counts as sand in the shared sand tag, so recipes from other mods that use sand accept it.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "f0fc534dd"
+    "commit": null
    },
    {
     "date": "2026-08-10",
@@ -103,7 +103,7 @@
     "kind": "changed",
     "text": "Black Sandstone counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "f0fc534dd"
+    "commit": null
    },
    {
     "date": "2026-08-10",
@@ -183,7 +183,7 @@
     "kind": "changed",
     "text": "Black Sandstone Slab counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "f0fc534dd"
+    "commit": null
    },
    {
     "date": "2026-08-10",
@@ -231,7 +231,7 @@
     "kind": "changed",
     "text": "Black Sandstone Stairs counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "f0fc534dd"
+    "commit": null
    },
    {
     "date": "2026-08-10",

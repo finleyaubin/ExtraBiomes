@@ -55,7 +55,7 @@
     "kind": "changed",
     "text": "Wolves in Shattered Taiga Spikes now have their own ashen coat instead of the plain default wolf (Java 3.20.0 beta 3).",
     "changelog": "Java-v3.20.0-beta-3",
-    "commit": "c9017fbb4"
+    "commit": null
    },
    {
     "date": "2026-12-13",
