@@ -12,6 +12,8 @@ from pathlib import Path
 
 import groups as group_pages
 
+import vanilla_worldgen
+
 ROOT = Path(__file__).resolve().parents[2]
 COMMON = ROOT / "ExtraBiomes - Java/common/src"
 DATA_ROOTS = [COMMON / "main/resources/data", COMMON / "generated/resources/data"]
@@ -224,6 +226,9 @@ def main():
                        **{k.split("/")[1].removesuffix("_color"): v for k, v in data["attributes"].items()
                           if k in ("minecraft:visual/sky_color", "minecraft:visual/fog_color")}},
             "spawns": dict(spawns), "features": sorted(features),
+            "vanilla_features": sorted({f.removeprefix("minecraft:") for step in data["features"] for f in step
+                                        if f.startswith("minecraft:")}),
+            "vanilla_structures": vanilla_worldgen.structures_in(bid, raw_tags),
             "tags": sorted(t for t in raw_tags if bid in resolve(t)),
         }
 

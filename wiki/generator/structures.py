@@ -21,7 +21,7 @@ NBT = ROOT / "ExtraBiomes - Java/common/src/main/resources/data/extrabiomes/stru
 EXAMPLES = WIKI / "content/examples"
 CACHE = WIKI / "build/structure-cache"
 VOX = DIM = None
-RENDER_VERSION = "2"  # bump to re-render everything after a change to how structures are drawn
+RENDER_VERSION = "3"  # bump to re-render everything after a change to how structures are drawn
 
 def parse(b):
     p = 0
@@ -44,14 +44,25 @@ def parse(b):
         if t == 12: return [num('q') for _ in range(num('i'))]
     t = num('b'); s(); return val(t)
 
+def parse_block_state(state):
+    name, _, props = state.removesuffix(']').partition('[')
+    if ':' not in name: name = f'minecraft:{name}'
+    return name, dict(p.split('=') for p in props.split(',') if p)
+
+
+def placed_state(block, pal):
+    name, props = pal[block['state']]
+    return parse_block_state(block['nbt']['final_state']) if name == 'minecraft:jigsaw' else (name, props)
+
+
 SIZE, FRAMES = 320, 36
 def load(path):
     raw = Path(path).read_bytes()
     if raw[:2] == b'\x1f\x8b': raw = gzip.decompress(raw)
     d = parse(raw)
     pal = [(x.get('Name') or x.get('id'), x.get('Properties') or x.get('properties') or {}) for x in (d.get('palette') or d['palettes'][0])]
-    kinds = [blockmodels.primitives(n, p) for n, p in pal]
-    vox = {tuple(b['pos']): kinds[b['state']] for b in d['blocks'] if kinds[b['state']]}
+    blocks = [(tuple(b['pos']), blockmodels.primitives(*placed_state(b, pal))) for b in d['blocks']]
+    vox = {pos: kind for pos, kind in blocks if kind}
     lo = [min(k[i] for k in vox) for i in range(3)]
     vox = {tuple(k[i]-lo[i] for i in range(3)): v for k, v in vox.items()}
     return vox, [max(k[i] for k in vox)+1 for i in range(3)]

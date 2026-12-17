@@ -1,6 +1,6 @@
 <img src="https://github.com/user-attachments/assets/e95fa1db-a385-4aa9-8685-3cbee10705ab" width="100%" alt="Jellyfish">
 
-Jellyfish spawn in Jellyfish Fields, and less commonly wash up on beaches. They come in 2 colours, pink and purple. Getting near one can cause it to sting you, and you can catch it in a Jellyfishing Net, or click it with a glass bottle to get a bottle of jellyfish jam.
+Jellyfish spawn in Jellyfish Fields, and less commonly wash up on [beaches](https://minecraft.wiki/w/Beach). They come in 2 colours, pink and purple. Getting near one can cause it to sting you, and you can catch it in a Jellyfishing Net, or click it with a glass bottle to get a bottle of jellyfish jam.
 
 ## Behaviour
 

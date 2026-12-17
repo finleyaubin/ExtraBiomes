@@ -1,5 +1,6 @@
 import re
 import structures
+import vanilla_worldgen as vanilla
 from sections import features
 from pathlib import Path
 from site_model import Page
@@ -55,10 +56,16 @@ def page(stem, b, names, release, ctx):
             mob = names[e["id"]]
             if e["id"].startswith("extrabiomes:"):
                 mob = f"[{mob}]({ctx.link(mob)})"
+            else:
+                mob = f"[{mob}]({vanilla.url(mob.replace(' ', '_'))})"
             lines.append(f"| {mob} | {size} | {e['weight']} | {share} |")
         lines.append("")
     if b["features"]:
         lines += ["## ExtraBiomes features", ""] + features.biome_lines(ctx, b["features"]) + [""]
+    if b["vanilla_features"]:
+        lines += ["## Vanilla features", ""] + vanilla.links(vanilla.FEATURES, b["vanilla_features"], "feature") + [""]
+    if b["vanilla_structures"]:
+        lines += ["## Vanilla structures", ""] + vanilla.links(vanilla.STRUCTURES, b["vanilla_structures"], "structure") + [""]
     found = structures.for_page(f"biome:{stem}")
     main = structure_page(stem, b)
     if found or main:
@@ -68,7 +75,7 @@ def page(stem, b, names, release, ctx):
         for entry in found:
             lines += structures.section(entry, OUT, "###")
     if b["tags"]:
-        lines += ["## Biome tags", ""] + [f"- `#{t}`" for t in b["tags"]] + [""]
+        lines += ["## Biome tags", ""] + [f"- {vanilla.tag_link(t)}" for t in b["tags"]] + [""]
     lines += ["---", "_Java Edition. Everything below the description is generated from the mod's files._", ""]
     return "\n".join(lines)
 

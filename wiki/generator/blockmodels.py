@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 JAVA = ROOT / "ExtraBiomes - Java"
 
 # Placeholders, blocks drawn entirely by code we don't run, and blocks from mods we don't have.
-INVISIBLE = re.compile(r"(^minecraft:(cave_|void_)?air$|structure_void$|jigsaw$|barrier$|_sign$|^create:)")
+INVISIBLE = re.compile(r"(^minecraft:(cave_|void_)?air$|structure_void$|barrier$|_sign$|^create:)")
 
 FACES = ("west", "east", "down", "up", "north", "south")
 FLUIDS = {

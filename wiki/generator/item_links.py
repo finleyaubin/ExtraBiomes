@@ -1,7 +1,8 @@
-"""Link every item and block mention: to its section of this wiki if it has one, otherwise to minecraft.wiki."""
+"""Link every item, block and biome mention: to its section of this wiki if it has one, otherwise to minecraft.wiki."""
 import html
 import re
 
+import vanilla_worldgen
 from site_model import slug
 
 ITEM_PAGES = ["Food", "Tools and Armour", "Other Items", "Boats", "Spawn Eggs"]
@@ -24,7 +25,9 @@ def targets(ctx, out):
     def headings(title):
         return re.findall(r"^#{2,3} (.+?)(?: `Beta`)?$", (out / f"{slug(title)}.md").read_text(), re.M)
 
-    found = {}
+    found = vanilla_worldgen.biomes()
+    for biome in ctx.data["biomes"].values():
+        found[biome["name"]] = ctx.link(biome["name"])
     for f in out.glob("*.md"):
         for name in ICON.findall(f.read_text()):
             name = html.unescape(name)

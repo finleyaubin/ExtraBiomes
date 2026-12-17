@@ -18,6 +18,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import color_swatches
 import item_links
 import sections
 import site_model
@@ -104,6 +105,7 @@ def main():
     (OUT / "_Sidebar.md").write_text("\n".join(side))
 
     item_links.apply(ctx, OUT)
+    color_swatches.apply(OUT)
 
     broken = []
     for f in OUT.glob("*.md"):
