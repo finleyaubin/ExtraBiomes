@@ -74,7 +74,7 @@ jobs:
           mv "../$FILENAME" "$GITHUB_WORKSPACE"
 
       - name: Upload MCAddon artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.build.outputs.FILENAME }}
           path: ${{ steps.build.outputs.FILENAME }}
