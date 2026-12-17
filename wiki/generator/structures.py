@@ -58,12 +58,20 @@ def vanilla_tex(name, face):
     f = icons.VANILLA / "blocks" / f"{name}_{face}.png"
     return png.read(f) if f.exists() else None
 
-# Blocks with no texture of their own that look like another block.
-LOOKS_LIKE = {'extrabiomes:pebble_block': 'minecraft:stone', 'extrabiomes:mossy_pebble_block': 'minecraft:mossy_cobblestone'}
+# Blocks drawn from the boxes of their real block model, with the vanilla texture that model uses.
+MODELLED = {'extrabiomes:pebble_block': 'minecraft:stone', 'extrabiomes:mossy_pebble_block': 'minecraft:mossy_cobblestone'}
+
+
+def model_boxes(name, p):
+    ns, n = name.split(':')
+    states = next(f for root in icons.ASSETS if (f := root / ns / 'blockstates' / f'{n}.json').exists())
+    variants = json.loads(states.read_text())['variants']
+    model = icons.model(variants[','.join(f'{k}={v}' for k, v in sorted(p.items()))]['model'])
+    return [tuple(c / 16 for c in (*e['from'], *e['to'])) for e in model['elements']]
 
 
 def textures_for(name):
-    name = LOOKS_LIKE.get(name, name)
+    name = MODELLED.get(name, name)
     ns, n = name.split(':')
     if ns == 'extrabiomes':
         base = re.sub(r'_(stairs|slab|fence)$', '', n)
@@ -92,6 +100,7 @@ def textures_for(name):
     return grey, grey
 
 def boxes_for(name, p):
+    if name in MODELLED: return model_boxes(name, p)
     if name.endswith('_bed'): return [(0,0,0,1,.5625,1)]
     if name.endswith('_slab'):
         t = p.get('type', 'bottom')

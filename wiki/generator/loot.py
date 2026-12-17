@@ -3,16 +3,21 @@
 Vanilla tables that ours reference are kept in content/vanilla/loot/, from misode/mcmeta at 26.4-data-json.
 """
 import gzip
+import html
 import json
 import re
 import sys
 from pathlib import Path
 
+import site_model
 from structures import NBT, ROOT, WIKI
 
 DATA = NBT.parent / "loot_table"
 VANILLA = WIKI / "content/vanilla/loot"
 LANG = ROOT / "ExtraBiomes - Java/common/src"
+VANILLA_ICONS = json.loads((WIKI / "content/vanilla/item-icons.json").read_text())
+VANILLA_ICON_ROOT = "https://raw.githubusercontent.com/YozakuraStudios/MCBVanillaResourcePack/d3107c994d7acb0a26d32f09d163356ae7fe3a45/"
+ICON_SIZE = 16
 TITLES = {
     "minecraft:chests/desert_pyramid": "vanilla desert pyramid chest",
     "minecraft:chests/igloo_chest": "vanilla igloo chest",
@@ -62,6 +67,18 @@ def item_name(item):
     return re.sub(r"\b(Of|The)\b", lambda m: m[0].lower(), words)
 
 
+def icon(item):
+    label = html.escape(item_name(item))
+    if item in VANILLA_ICONS:
+        src = VANILLA_ICON_ROOT + VANILLA_ICONS[item]
+    elif item.startswith("extrabiomes:") or item == "minecraft:cactus":  # the pack only has cactus as .tga
+        site_model.icon(item, label)
+        src = f"images/icons/{item.replace(':', '-')}.png"
+    else:
+        sys.exit(f"no icon for {item}: add it to content/vanilla/item-icons.json")
+    return f'<img src="{src}" width="{ICON_SIZE}" alt="" title="{label}">'
+
+
 def number(value):
     if isinstance(value, dict):
         lo, hi = int(value["min"]), int(value["max"])
@@ -99,7 +116,7 @@ def describe(entry):
             pass
         else:
             sys.exit(f"loot entry {entry['name']}: unsupported modifier {kind!r}")
-    return name + (f" ({'; '.join(notes)})" if notes else ""), count
+    return f"{icon(entry['name'])} {name}" + (f" ({'; '.join(notes)})" if notes else ""), count
 
 
 def pools(table):

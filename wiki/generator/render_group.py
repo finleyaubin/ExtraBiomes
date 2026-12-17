@@ -7,6 +7,7 @@ Two styles, chosen per page in content/groups/*.json:
 import html
 from pathlib import Path
 
+import icons
 import png
 import structures
 
@@ -21,7 +22,12 @@ def anchor(text):
 def image(block, ctx):
     name = block["id"].split(":")[1] + ".png"
     (ctx.out / "images").mkdir(exist_ok=True)
-    if block["texture"]:
+    if block["id"] in structures.MODELLED:
+        boxes = [tuple(c * 16 for c in b) for b in structures.model_boxes(block["id"], {"size": "3"})]
+        texture = icons.texture(structures.MODELLED[block["id"]])
+        png.write(icons.isometric(boxes, texture, texture), ctx.out / "images" / name)
+        png.upscale(ctx.out / "images" / name, ctx.out / "images" / name, 3)
+    elif block["texture"]:
         png.upscale(ROOT / block["texture"], ctx.out / "images" / name, SCALE)
     else:
         ctx.icon(block["item"], block["name"])  # writes the icon file
