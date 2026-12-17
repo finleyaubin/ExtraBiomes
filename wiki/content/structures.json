@@ -12,7 +12,7 @@
   {"file": "palm/palm_tree_1", "name": "Palm Tree 1", "page": "biome:tropical_island", "front": "south"},
   {"file": "palm/palm_tree_3", "name": "Palm Tree 3", "page": "biome:tropical_island", "front": "south"},
   {"file": "palm/palm_tree_4", "name": "Palm Tree 4", "page": "biome:tropical_island", "front": "south"},
-  {"file": "stone_pillars/stone_pillar_1", "name": "Stone Pillar", "page": "biome:jungle_pillars", "front": "south"},
+  {"file": "examples/stone_pillar_2", "name": "Stone Pillar", "page": "biome:jungle_pillars", "front": "south"},
   {"file": "taigaspike/spike_2", "name": "Ice Spike", "page": "biome:taiga_spikes", "front": "south"},
   {"file": "taigaspike/spike_2", "name": "Ice Spike", "page": "biome:shattered_taiga_spikes", "front": "south"},
   {"file": "floating_jungle/giant_tree_1", "name": "Giant Tree", "page": "biome:floating_jungle", "front": "south"},
