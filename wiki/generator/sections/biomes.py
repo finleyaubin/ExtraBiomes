@@ -1,5 +1,6 @@
 import re
 import structures
+from sections import features
 from pathlib import Path
 from site_model import Page
 
@@ -57,7 +58,7 @@ def page(stem, b, names, release, ctx):
             lines.append(f"| {mob} | {size} | {e['weight']} | {share} |")
         lines.append("")
     if b["features"]:
-        lines += ["## ExtraBiomes features", ""] + [f"- {title(f)}" for f in b["features"]] + [""]
+        lines += ["## ExtraBiomes features", ""] + features.biome_lines(ctx, b["features"]) + [""]
     found = structures.for_page(f"biome:{stem}")
     main = structure_page(stem, b)
     if found or main:

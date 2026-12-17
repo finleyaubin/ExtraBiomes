@@ -1,4 +1,5 @@
 """Render structure .nbt files as isometric stills and a rotating APNG. No dependencies."""
+import sys
 import gzip
 import hashlib
 import json
@@ -51,7 +52,12 @@ def vanilla_tex(name, face):
     f = icons.VANILLA / "blocks" / f"{name}_{face}.png"
     return png.read(f) if f.exists() else None
 
+# Blocks with no texture of their own that look like another block.
+LOOKS_LIKE = {'extrabiomes:pebble_block': 'minecraft:stone', 'extrabiomes:mossy_pebble_block': 'minecraft:mossy_cobblestone'}
+
+
 def textures_for(name):
+    name = LOOKS_LIKE.get(name, name)
     ns, n = name.split(':')
     if ns == 'extrabiomes':
         base = re.sub(r'_(stairs|slab|fence)$', '', n)
@@ -210,17 +216,41 @@ def render(entry, out):
     return names
 
 
+def expand(entries):
+    """An entry with a `glob` instead of a `file` stands for every template that matches, numbered in order."""
+    out = []
+    for e in entries:
+        if "glob" not in e:
+            out.append(e)
+            continue
+        natural = lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.as_posix())]
+        found = sorted(NBT.glob(f"{e['glob']}.nbt"), key=natural)
+        if not found:
+            sys.exit(f"nothing matches {e['glob']!r} under {NBT}")
+        for n, p in enumerate(found, 1):
+            rest = {k: v for k, v in e.items() if k != "glob"}
+            out.append({"front": "south", **rest, "file": p.relative_to(NBT).with_suffix("").as_posix(),
+                        "name": e["name"] if len(found) == 1 else f"{e['name']} {n}"})
+    return out
+
+
+shown = set()
+
+
 def section(entry, out, heading):
+    import loot
+    shown.add(entry["file"])
+    chests = loot.sections(loot.for_nbt(entry["file"]))
     if os.environ.get("WIKI_SKIP_STRUCTURES"):
-        return [f"{heading} {entry['name']}", "", "_(structure render skipped)_", ""]
+        return [f"{heading} {entry['name']}", "", "_(structure render skipped)_", "", *chests]
     files = render(entry, out / "images/structures")
     labels = {"front-right": "Front right", "back-left": "Back left", "spin": "Rotating"}
     head = "".join(f"<th>{labels[v]}</th>" for v in VIEWS)
     cells = "".join(f'<td align="center"><img src="images/structures/{files[v]}" width="260" alt="{entry["name"]}, {labels[v].lower()}"></td>'
                     for v in VIEWS)
-    return [f"{heading} {entry['name']}", "", "<table>", f"<tr>{head}</tr>", f"<tr>{cells}</tr>", "</table>", ""]
+    return [f"{heading} {entry['name']}", "", "<table>", f"<tr>{head}</tr>", f"<tr>{cells}</tr>", "</table>", "", *chests]
 
 
 def for_page(page):
     config = json.loads((WIKI / "content/structures.json").read_text())
-    return [e for e in config if e["page"] == page]
+    return expand([e for e in config if e["page"] == page])

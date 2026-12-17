@@ -25,7 +25,7 @@ from site_model import Context, slug
 WIKI = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("WIKI_OUT") or WIKI / "build/github").resolve()
 EXT = ".md" if "--local" in sys.argv else ""
-TOP = ["Home", "Biomes", "Structures", "Blocks", "Items", "Mobs", "Recipes", "Versions", "Changelog"]
+TOP = ["Home", "Biomes", "Structures", "Features", "Blocks", "Items", "Mobs", "Recipes", "Versions", "Changelog"]
 
 
 def main():
@@ -46,6 +46,12 @@ def main():
             if key in pages:
                 sys.exit(f"two pages are called {p.title!r}")
             pages[key] = p
+    if not os.environ.get("WIKI_SKIP_STRUCTURES"):
+        import structures
+        unused = {p.relative_to(structures.NBT).with_suffix("").as_posix() for p in structures.NBT.rglob("*.nbt")}
+        unused -= structures.shown | {"empty", "block_grid_void", "sky_city_edit_void"}
+        for name in sorted(unused):
+            print(f"  warning: {name}.nbt isn't rendered on any page")
     by_title = {p.title: p for p in pages.values()}
     for title in notes.keys() - by_title.keys():
         sys.exit(f"there's a note for {title!r}, which isn't a page")

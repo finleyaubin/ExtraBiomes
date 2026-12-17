@@ -61,9 +61,11 @@ def sky_city(ctx):
         Page("Sky City Buildings", "\n".join(["The five buildings that generate in a [Sky City](" + ctx.link("Sky City") + ").", "",
                                               *renders(ctx, "sky_city_buildings", condenser)]), "Sky City", order=1),
         Page("Sky City Islands and Paths", "\n".join([
-            "Some of the pieces that connect and decorate a [Sky City](" + ctx.link("Sky City") + "): "
-            "one of the island variants, the fountain and the statue.", "",
+            "The islands, paths and decorations that make up a [Sky City](" + ctx.link("Sky City") + ").", "",
             *renders(ctx, "sky_city_islands")]), "Sky City", order=2),
+        Page("Sky City Clouds", "\n".join([
+            "The cloud formations that a [Sky City](" + ctx.link("Sky City") + ") is built on and surrounded by.", "",
+            *renders(ctx, "sky_city_clouds")]), "Sky City", order=3),
     ]
 
 
