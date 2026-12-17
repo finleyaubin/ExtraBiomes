@@ -29,7 +29,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 cp "$CHANGELOG" "$WORK/changelog.md"
 
-pip install --quiet pillow
+pip install --quiet -r tools/requirements.txt
 python3 tools/render_slides.py "$WORK/changelog.md" \
   --version "$VERSION" --edition "$EDITION" --out "$WORK/slides"
 
