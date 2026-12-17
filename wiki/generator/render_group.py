@@ -81,7 +81,7 @@ def infobox(block, ctx):
             f'<tr><td colspan="2" align="center">{image(block, ctx)}</td></tr>']
     facts = [("Found in", found_in(block, ctx) or "Doesn't generate naturally"),
              ("Drops", "<br>".join(block["drops"]) or "Nothing"),
-             ("Light level", block["light"] or "None"),
+             ("Light level", block["light"] or "0"),
              ("Flammable", block["flammable"]),
              ("ID", f'<code>{block["id"]}</code>')]
     rows += [f'<tr><td><b>{k}</b></td><td>{v}</td></tr>' for k, v in facts]
@@ -103,19 +103,21 @@ def infobox_page(group, ctx):
     lines = [group["intro"], "", *photos(group), *contents(s["title"] for s in group["sections"])]
     for s in group["sections"]:
         lines += [f"## {s['title']}", ""]
-        for block in s["blocks"]:
+        for index, block in enumerate(s["blocks"]):
+            first = index == 0
+            lines += [] if first else [f"### {block['name']}", ""]
             lines += infobox(block, ctx)
-            lines += [f"### {block['name']}" if block is not s["blocks"][0] else "", ""]
+            sub = "###" if first else "####"
             for heading, key in [("Crafting", "made_by"), ("Used in", "used_in")]:
                 if block[key]:
-                    lines += [f"#### {heading}", ""]
+                    lines += [f"{sub} {heading}", ""]
                     for r in block[key]:
                         lines += [f"*{r['result']}*", ""] + ctx.recipe(r)
             if not block["made_by"] and not block["used_in"]:
                 lines += ["Not used in any ExtraBiomes recipes.", ""]
             lines += ['<br clear="all">', ""]
             for entry in structures.for_page(f"group:{block['id']}"):
-                lines += structures.section(entry, ctx.out, "####")
+                lines += structures.section(entry, ctx.out, sub)
     return "\n".join(lines)
 
 
@@ -144,7 +146,7 @@ def recipe_list(recipes, ctx):
         same.sort(key=lambda r: (r["type"] == "stonecutting", r["file"]))
         first, *rest = same
         badge = " `Beta`" if first.get("beta") else ""
-        lines += [f"#### {first['result']}{badge}", ""] + ctx.recipe(first)
+        lines += [f"### {first['result']}{badge}", ""] + ctx.recipe(first)
         if rest:
             ways = "1 other way" if len(rest) == 1 else f"{len(rest)} other ways"
             lines += ["<details>", f"<summary>{ways} to make {html.escape(first['result'])}</summary>", ""]

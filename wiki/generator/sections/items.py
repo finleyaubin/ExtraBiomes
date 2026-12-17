@@ -253,6 +253,6 @@ def pages(ctx):
                 lines += item_section(ctx, NS + n, names[n], NS + n in beta, info, sources)
         out.append(Page(title, "\n".join(lines), "Items", order=order, beta=all(NS + n in beta for n in items)))
         icons = " ".join(ctx.icon(NS + n, names[n]) for n in items)
-        overview += [f"### [{title}]({ctx.link(title)})", "", icons, ""]
+        overview += [f"## [{title}]({ctx.link(title)})", "", icons, ""]
     intro = [f"The {len(names)} items added by ExtraBiomes. Items that are simply the inventory form of a block are listed under [Blocks]({ctx.link('Blocks')}).", ""]
     return [Page("Items", "\n".join(intro + overview))] + out
