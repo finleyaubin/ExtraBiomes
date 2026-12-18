@@ -113,6 +113,7 @@ def cave_form_pages(ctx):
             "freezes and lava is lined with basalt. Lapis lazuli is more common down here. See "
             f"{feature('Ice and Snow', 'Glacier ice')}, {feature('Water and Lava', 'Glacier ponds and pools')}, "
             f"{feature('Water and Lava', 'Glacier lava')} and {feature('Caves and Ores', 'Glacier cave pillars')}.", "",
+            screenshot("Lavafalls in a cave under a Glacier", "113f5a15-57cf-48d9-ab63-b409d2acc76a"), "",
             screenshot("A meltwater waterfall inside a Glacier", "7f8355f3-beba-4f78-9150-6da530f54578"), "",
             screenshot("Glacial caves at lava level", "1db2ae89-0cd4-4393-9578-3dab3a70295e"), "",
             *show("glacier_meltwater_pool", "Meltwater pool"), *show("glacier_lavafall", "Lavafall"),
