@@ -14,8 +14,8 @@ CAVES_UNDER = {
     "Underground Netherlands": ["the_netherlands", "the_netherlands_mutated"],
     "Underground Lush Mesa": ["lush_mesa", "lush_mesa_bryce"],
     "Underground Mesa": ["cold_mesa", "cold_mesa_bryce", "cold_mesa_plateau"],
-    "Underground Jungle": ["floating_jungle", "fungle_jungle", "jungle_marsh", "jungle_pillars"],
-    "Fungal Caves": ["fungle_jungle"],
+    "Underground Jungle": ["floating_jungle", "jungle_marsh", "jungle_pillars"],
+    "Fungle Jungle Caves": ["fungle_jungle"],
 }
 
 
@@ -161,6 +161,15 @@ def cave_form_pages(ctx):
             f"and huge mushrooms in all the mod's colours. See [Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
             *show("mycelium_floor", "Mycelium floor"),
         ],
+        "Fungle Jungle Caves": [
+            screenshot("Fungle Jungle Caves", "374323fc-91c8-43fd-b499-485341da61f6"), "",
+            f"Generates under the [Fungle Jungle]({ctx.link('Fungle Jungle')}). Cave floors are grassed over with jungle trees "
+            "and patches of mycelium, vines hang from the ceilings and giant mushrooms grow throughout. See "
+            f"{feature('Plants and Ground Cover', 'Jungle floor')}, {feature('Caves and Ores', 'Cave vines')} and "
+            f"[Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
+            *show("jungle_floor", "Jungle floor"), *show("mycelium_floor", "Mycelium floor"),
+            *show("cave_vines", "Cave vines"),
+        ],
         "Underground Mesa": [
             screenshot("Underground Mesa", "519f15d9-3894-46d2-bd1f-01960e3caf8b"), "",
             f"Generates under {wiki_link('Badlands')}, eroded badlands and wooded badlands. The terracotta bands carry "
@@ -174,6 +183,8 @@ def cave_form_pages(ctx):
         ],
     }
     def surface_line(cave):
+        if cave not in CAVES_UNDER:  # only under vanilla biomes, which have no wiki page
+            return ""
         links = ", ".join(f"[{d[stem]['name']}]({ctx.link(d[stem]['name'])})" for stem in CAVES_UNDER[cave])
         return f"**Surface biomes:** {links}\n\n"
 
