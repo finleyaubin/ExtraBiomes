@@ -13,4 +13,4 @@ def pages(ctx):
     (ctx.out / "images").mkdir(exist_ok=True)
     shutil.copyfile(logo, ctx.out / "images/title.png")
     img = '<p align="center"><img src="images/title.png" width="600" alt="ExtraBiomes Wiki"></p>'
-    return [Page("Home", text.replace("\n", f"\n\n{img}\n", 1))]
+    return [Page("Home", f"{img}\n\n{text}")]
