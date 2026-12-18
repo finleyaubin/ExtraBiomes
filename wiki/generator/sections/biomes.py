@@ -91,6 +91,38 @@ def table(ctx, biomes):
     return "\n".join(lines)
 
 
+def vanilla_caves(ctx):
+    """ExtraBiomes' changes to the caves under vanilla biomes, which have no biome page of their own."""
+    def show(file, name):
+        return structures.section({"file": f"examples/{file}", "name": name, "front": "south"}, ctx.out, "####")
+
+    def feature(page, name):
+        return f"[{name}]({ctx.link(page)}#{features.anchor(name)})"
+
+    return "\n".join([
+        "## Under vanilla biomes", "",
+        "These vanilla biomes aren't cave biomes, but ExtraBiomes changes what's underneath them.", "",
+        f"### [Jungle]({vanilla.url('Jungle')})", "",
+        "Applies to jungles, sparse jungles and bamboo jungles. Cave floors are grassed over and grow jungle trees, "
+        "fallen logs, moss and bamboo, with vines hanging from the ceilings. "
+        f"See {feature('Plants and Ground Cover', 'Jungle floor')} and {feature('Caves and Ores', 'Cave vines')}.", "",
+        *show("jungle_floor", "Jungle floor"), *show("cave_vines", "Cave vines"),
+        f"### [Mushroom Fields]({vanilla.url('Mushroom_Fields')})", "",
+        "Patches of mycelium cover the cave floors, growing small and huge mushrooms in all the mod's colours. "
+        f"See [Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
+        *show("mycelium_floor", "Mycelium floor"),
+        f"### [Badlands]({vanilla.url('Badlands')})", "",
+        "Applies to badlands, eroded badlands and wooded badlands. The terracotta bands carry on down to bedrock "
+        "instead of stopping near the surface, with these extra one-block layers:", "",
+        "| Y level | Layer |", "|---:|---|",
+        *[f"| {y} | {block} |" for y, block in [
+            (-5, "Magenta terracotta"), (-8, "White glazed terracotta"), (-20, "Orange glazed terracotta"),
+            (-24, "Light blue terracotta"), (-30, "Lime terracotta"), (-32, "Black glazed terracotta"),
+            (-40, "Pink terracotta"), (-44, "Red glazed terracotta"), (-46, "Gray terracotta"),
+            (-49, "Purple terracotta"), (-52, "Green terracotta"), (-56, "White glazed terracotta")]],
+    ])
+
+
 def pages(ctx):
     d = ctx.data
     caves = cave_biomes()
@@ -104,6 +136,7 @@ def pages(ctx):
     index = [f"ExtraBiomes adds {len(d['biomes'])} biomes."]
     for order, (kind, (intro, biomes)) in enumerate(kinds.items()):
         t = table(ctx, biomes)
-        out.append(Page(kind, f"{intro}\n\n{t}", "Biomes", order=order))
+        body = f"{intro}\n\n{t}" + (f"\n\n{vanilla_caves(ctx)}" if kind == "Cave Biomes" else "")
+        out.append(Page(kind, body, "Biomes", order=order))
         index += ["", f"## [{kind}]({ctx.link(kind)})", "", intro, "", t]
     return [Page("Biomes", "\n".join(index)), *out]
