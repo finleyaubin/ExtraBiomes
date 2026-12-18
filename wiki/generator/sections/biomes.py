@@ -91,8 +91,8 @@ def table(ctx, biomes):
     return "\n".join(lines)
 
 
-def vanilla_cave_pages(ctx):
-    """ExtraBiomes' changes to the caves under vanilla biomes, which have no biome page of their own."""
+def cave_form_pages(ctx):
+    """Caves that belong to a surface biome, so they aren't cave biomes of their own."""
     def show(file, name):
         return structures.section({"file": f"examples/{file}", "name": name, "front": "south"}, ctx.out, "##")
 
@@ -106,6 +106,17 @@ def vanilla_cave_pages(ctx):
         return f"[{name}]({vanilla.url(name.replace(' ', '_'))})"
 
     caves = {
+        "Underground Glacier": [
+            screenshot("Glacial Caves", "bfa9304a-39a0-405d-9d6d-bd9327b3ee90"), "",
+            f"Generates under the [Glacier]({ctx.link('Glacier')}). The ice carries on down through the caves, exposed water "
+            "freezes and lava is lined with basalt. Lapis lazuli is more common down here. See "
+            f"{feature('Ice and Snow', 'Glacier ice')}, {feature('Water and Lava', 'Glacier ponds and pools')}, "
+            f"{feature('Water and Lava', 'Glacier lava')} and {feature('Caves and Ores', 'Glacier cave pillars')}.", "",
+            screenshot("A meltwater waterfall inside a Glacier", "7f8355f3-beba-4f78-9150-6da530f54578"), "",
+            screenshot("Glacial caves at lava level", "1db2ae89-0cd4-4393-9578-3dab3a70295e"), "",
+            *show("glacier_meltwater_pool", "Meltwater pool"), *show("glacier_lavafall", "Lavafall"),
+            *show("glacier_snow_pillars", "Snow pillars"),
+        ],
         "Underground Jungle": [
             screenshot("Underground Jungle", "52bbdd41-c808-4059-807d-8115e110ad3f"), "",
             f"Generates under the {wiki_link('Jungle')}, sparse jungle and bamboo jungle. Cave floors are grassed over "
@@ -149,4 +160,4 @@ def pages(ctx):
         t = table(ctx, biomes)
         out.append(Page(kind, f"{intro}\n\n{t}", "Biomes", order=order))
         index += ["", f"## [{kind}]({ctx.link(kind)})", "", intro, "", t]
-    return [Page("Biomes", "\n".join(index)), *out, *vanilla_cave_pages(ctx)]
+    return [Page("Biomes", "\n".join(index)), *out, *cave_form_pages(ctx)]
