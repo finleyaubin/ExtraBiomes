@@ -105,6 +105,7 @@ def cave_form_pages(ctx):
     def wiki_link(name):
         return f"[{name}]({vanilla.url(name.replace(' ', '_'))})"
 
+    d = ctx.data["biomes"]
     caves = {
         "Underground Glacier": [
             screenshot("Glacial Caves", "bfa9304a-39a0-405d-9d6d-bd9327b3ee90"), "",
@@ -117,6 +118,23 @@ def cave_form_pages(ctx):
             *show("glacier_meltwater_pool", "Meltwater pool"), *show("glacier_lavafall", "Lavafall"),
             *show("glacier_snow_pillars", "Snow pillars"),
         ],
+        "Underground Netherlands": [
+            screenshot("The underground Netherlands", "a4561ef9-855a-46a8-99a9-25e2cab0d5ba"), "",
+            f"A small Nether in the Overworld, under [The Netherlands]({ctx.link('The Netherlands')}) and "
+            f"[{d['the_netherlands_mutated']['name']}]({ctx.link(d['the_netherlands_mutated']['name'])}). The ground is netherrack "
+            f"down to bedrock. See {feature('Caves and Ores', 'Netherrack underground')} and "
+            f"{feature('Caves and Ores', 'Netherrack ores')}.", "",
+            *show("netherrack_underground", "Netherrack underground"),
+        ],
+        "Underground Lush Mesa": [
+            screenshot("Underground Lush Mesa", "0d385186-07e8-42ee-981e-e0187426b8f0"), "",
+            f"Generates under the [Lush Mesa]({ctx.link('Lush Mesa')}) and [{d['lush_mesa_bryce']['name']}]"
+            f"({ctx.link(d['lush_mesa_bryce']['name'])}). It is like the [Underground Jungle]({ctx.link('Underground Jungle')}), "
+            "but the caves are cut through banded terracotta instead of stone. See "
+            f"{feature('Plants and Ground Cover', 'Jungle floor')}, {feature('Caves and Ores', 'Cave vines')} and "
+            f"[Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
+            *show("jungle_floor", "Jungle floor"), *show("cave_vines", "Cave vines"),
+        ],
         "Underground Jungle": [
             screenshot("Underground Jungle", "52bbdd41-c808-4059-807d-8115e110ad3f"), "",
             f"Generates under the {wiki_link('Jungle')}, sparse jungle and bamboo jungle. Cave floors are grassed over "
@@ -126,7 +144,7 @@ def cave_form_pages(ctx):
         ],
         "Fungal Caves": [
             screenshot("Fungal Caves", "5657894a-a994-4334-abd4-82a3c58de211"), "",
-            f"Generates under {wiki_link('Mushroom Fields')}. Patches of mycelium cover the cave floors, growing small "
+            f"Generates under mushroom islands ({wiki_link('Mushroom Fields')}). Patches of mycelium cover the cave floors, growing small "
             f"and huge mushrooms in all the mod's colours. See [Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
             *show("mycelium_floor", "Mycelium floor"),
         ],
