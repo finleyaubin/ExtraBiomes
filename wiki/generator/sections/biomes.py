@@ -8,6 +8,17 @@ from site_model import Page
 WIKI = Path(__file__).resolve().parents[2]
 
 
+# cave page -> the ExtraBiomes biomes it generates under
+CAVES_UNDER = {
+    "Underground Glacier": ["glacier"],
+    "Underground Netherlands": ["the_netherlands", "the_netherlands_mutated"],
+    "Underground Lush Mesa": ["lush_mesa", "lush_mesa_bryce"],
+    "Underground Mesa": ["cold_mesa", "cold_mesa_bryce", "cold_mesa_plateau"],
+    "Underground Jungle": ["floating_jungle", "fungle_jungle", "jungle_marsh", "jungle_pillars"],
+    "Fungal Caves": ["fungle_jungle"],
+}
+
+
 def title(s):
     return s.replace("/", ": ").replace("_", " ").capitalize()
 
@@ -35,7 +46,8 @@ def page(stem, b, names, release, ctx):
     OUT = ctx.out
     content = WIKI / f"content/biomes/{stem}.md"
     notice = [f"> **Beta.** This biome isn't in a full release yet (the latest is {release}) and may change.", ""]
-    lines = [*(notice if b["beta"] else []), content.read_text().strip() if content.exists() else "_No description yet._", "",
+    under = [f"[{cave}]({ctx.link(cave)})" for cave, stems in CAVES_UNDER.items() if stem in stems]
+    lines = [*(notice if b["beta"] else []), *([f"**Underground:** {', '.join(under)}", ""] if under else []), content.read_text().strip() if content.exists() else "_No description yet._", "",
              "## Overview", "", "| | |", "|---|---|",
              f"| ID | `{b['id']}` |",
              f"| Temperature | {b['temperature']:g} |",
@@ -161,7 +173,11 @@ def cave_form_pages(ctx):
                 (-49, "Purple terracotta"), (-52, "Green terracotta"), (-56, "White glazed terracotta")]],
         ],
     }
-    return [Page(name, "\n".join(body), "Cave Biomes", order=1) for name, body in caves.items()]
+    def surface_line(cave):
+        links = ", ".join(f"[{d[stem]['name']}]({ctx.link(d[stem]['name'])})" for stem in CAVES_UNDER[cave])
+        return f"**Surface biomes:** {links}\n\n"
+
+    return [Page(name, surface_line(name) + "\n".join(body), "Cave Biomes", order=1) for name, body in caves.items()]
 
 
 def pages(ctx):
