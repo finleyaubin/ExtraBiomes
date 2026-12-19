@@ -42,6 +42,14 @@ def structure_page(stem, b):
         return "Desert Temples"
 
 
+def grid(bullets, columns=4):
+    """Markdown "- [name](url)" bullets as an HTML table, which doesn't render Markdown links."""
+    cells = [f'<td><a href="{url}">{name}</a></td>'
+             for name, url in (re.fullmatch(r"- \[(.+?)\]\((.+)\)", line).groups() for line in bullets)]
+    cells += ["<td></td>"] * (-len(cells) % columns)
+    return ["<table>", *(f"<tr>{''.join(cells[i:i + columns])}</tr>" for i in range(0, len(cells), columns)), "</table>"]
+
+
 def page(stem, b, names, release, ctx):
     OUT = ctx.out
     content = WIKI / f"content/biomes/{stem}.md"
@@ -73,11 +81,11 @@ def page(stem, b, names, release, ctx):
             lines.append(f"| {mob} | {size} | {e['weight']} | {share} |")
         lines.append("")
     if b["features"]:
-        lines += ["## ExtraBiomes features", ""] + features.biome_lines(ctx, b["features"]) + [""]
+        lines += ["## ExtraBiomes features", ""] + grid(features.biome_lines(ctx, b["features"])) + [""]
     if b["vanilla_features"]:
-        lines += ["## Vanilla features", ""] + vanilla.links(vanilla.FEATURES, b["vanilla_features"], "feature") + [""]
+        lines += ["## Vanilla features", ""] + grid(vanilla.links(vanilla.FEATURES, b["vanilla_features"], "feature")) + [""]
     if b["vanilla_structures"]:
-        lines += ["## Vanilla structures", ""] + vanilla.links(vanilla.STRUCTURES, b["vanilla_structures"], "structure") + [""]
+        lines += ["## Vanilla structures", ""] + grid(vanilla.links(vanilla.STRUCTURES, b["vanilla_structures"], "structure")) + [""]
     found = structures.for_page(f"biome:{stem}")
     main = structure_page(stem, b)
     if found or main:
