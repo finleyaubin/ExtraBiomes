@@ -1,0 +1,62 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-11-10",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Larch Forest biome was added to the Java mod in version 3.20.0 Beta 1. It grows on the cold mountain slopes where vanilla Groves would appear, but it is not frozen.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": null
+   },
+   {
+    "date": "2026-11-10",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Larch leaves change colour depending on where they grow: the biome's temperature decides whether they are gold or green, so the forest blends from one colour into the other.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": null
+   },
+   {
+    "date": "2026-11-17",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Larch Forest was adapted to Minecraft 26.1.2.",
+    "changelog": null,
+    "commit": "20a954678"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed podzol, mud, coarse dirt and mycelium patches appearing underwater in the Larch Forest.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-11-30",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Pillager outposts, abandoned camps and trail ruins now generate in the Larch Forest.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "58ad2b712"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Cows, pigs and chickens in the Larch Forest now spawn with a cold coat.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Wolves in the Larch Forest now have their own snowy coat instead of the default pale wolf.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   }
+  ]
+ }
+}

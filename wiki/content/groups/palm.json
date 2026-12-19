@@ -1,0 +1,27 @@
+{
+  "title": "Palm Wood Set",
+  "parent": "Wood Types",
+  "order": 1,
+  "style": "table",
+  "photos": [],
+  "blurb": "Wood from palm trees.",
+  "intro": "Wood from palm trees. A Palm Sapling can be planted on sand and red sand as well as the usual soil. Logs and wood can be stripped with an axe.",
+  "sections": [
+    {
+      "title": "Tree, logs and wood",
+      "match": "(stripped_)?palm_(log|wood)|palm_(leaves|sapling)"
+    },
+    {
+      "title": "Building blocks",
+      "match": "palm_(planks|stairs|slab|fence|fence_gate)"
+    },
+    {
+      "title": "Doors and redstone",
+      "match": "palm_(door|trapdoor|button|pressure_plate)"
+    },
+    {
+      "title": "Signs and shelves",
+      "match": "palm_(sign|hanging_sign|shelf)"
+    }
+  ]
+}

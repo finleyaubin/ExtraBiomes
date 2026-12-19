@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Sky Leaves first appeared in the Bedrock addon, along with the rest of the Sky wood set.",
+    "changelog": null,
+    "commit": "0d9596f98"
+   },
+   {
+    "date": "2023-10-08",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Sky Log, Sky Planks and Sky Door first came to the Java mod with the rest of the Sky wood set.",
+    "changelog": null,
+    "commit": "19f330810"
+   },
+   {
+    "date": "2025-09-16",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Sky Wood was reworked to the new Bedrock block format and now works fully, including waterlogging.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "0d019b98a"
+   },
+   {
+    "date": "2026-09-02",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Sky Boat and Sky Chest Boat were added to the Java mod.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "a73028d20"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Sky Leaves on the satellite clouds now decay when their trunk is cut.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "7b39f5cb5"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Sky Leaves now decay naturally when their trunk is cut, and Sky trees grow on more flat clouds.",
+    "changelog": "Java-v3.10.0-beta-9",
+    "commit": "30e8cc87f"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Sky Sign and Sky Hanging Sign are now part of the full Sky wood set in ExtraBiomes 3.10.0.",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   },
+   {
+    "date": "2026-10-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Sky Shelf was added to the Java mod and works like a vanilla shelf.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "30a82b99b"
+   },
+   {
+    "date": "2026-10-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Sky Door and the other Sky wood textures have more contrast, so the grain stands out better.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "a670979fb"
+   },
+   {
+    "date": "2026-11-17",
+    "edition": "Java",
+    "kind": "removed",
+    "text": "Sky Shelf was removed from the Java 1.21.1 build, because that version has no shelves.",
+    "changelog": null,
+    "commit": "634bee12d"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Sky Sapling's growth check now covers a smaller area, so it is easier to farm.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "603330699"
+   }
+  ]
+ }
+}

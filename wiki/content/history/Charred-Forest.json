@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Charred Forest was added to the Bedrock version as a burnt biome of scorched ground, fire and smoke.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2023-06-14", "edition": "Bedrock", "kind": "changed", "text": "Updated for Minecraft 1.20, with the burnt trees, fire and smoke reworked to match.", "changelog": null, "commit": "977b049ae"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "changed", "text": "The Charred Forest was reworked for the new Bedrock biome format and now generates properly.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Animals that spawn here now include the warm-climate variants, like the other hot biomes.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-07-24", "edition": "Java", "kind": "ported", "text": "The Charred Forest arrived in the Java version as a burnt forest with petrified trees, smoke, fire and a thick smoky fog.", "changelog": "Java-v3.10.0", "commit": "b9cc0ba01"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "fixed", "text": "The Charred Forest now spreads through the full underground height range, like the other rare biomes.", "changelog": "Java-v3.10.0-beta-4", "commit": "42954d4af"},
+      {"date": "2026-09-27", "edition": "Java", "kind": "changed", "text": "The fog in the Charred Forest now matches the Bedrock version.", "changelog": null, "commit": "0779affab"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Charred Forest was almost impossible to find, so it now has a much wider range of places to appear.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-10-12", "edition": "Java", "kind": "fixed", "text": "Charred trees now grow from single saplings; before, saplings planted in the Charred Forest did not grow.", "changelog": "Java-v3.10.0-beta-12", "commit": "df15ed9b1"},
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "The Charred Forest is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens can now spawn with the warm coat here, like the other hot biomes.", "changelog": "Java-v3.20.0-beta-3", "commit": null}
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Nether Ores",
+  "parent": "Blocks",
+  "order": 5,
+  "style": "table",
+  "photos": [],
+  "blurb": "Overworld ores set in netherrack, from under The Netherlands.",
+  "intro": "Versions of the overworld ores set in netherrack. They need the correct tool to drop anything, and drop the ore block itself with Silk Touch.",
+  "sections": [
+    {
+      "title": "Ores",
+      "match": "nether_[a-z]+_ore"
+    }
+  ]
+}

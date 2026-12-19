@@ -1,0 +1,18 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The palm wood set first appeared in Bedrock Edition, with its Palm Planks, Palm Leaves and crafting recipes.", "changelog": null, "commit": "8533e220a"},
+      {"date": "2023-10-09", "edition": "Java", "kind": "ported", "text": "The palm wood blocks, such as Palm Log and Palm Planks, were added to Java Edition, though the palm trees were not finished yet.", "changelog": null, "commit": "2e3542861"},
+      {"date": "2025-09-03", "edition": "Bedrock", "kind": "added", "text": "A new palm tree shape was added to Bedrock Edition, and Palm Leaves got a new texture.", "changelog": "Bedrock-3.0.0-beta1", "commit": "93c37c119"},
+      {"date": "2025-09-12", "edition": "Bedrock", "kind": "fixed", "text": "Palm Leaves now decay when their log is removed, and they stay in place after a player places them.", "changelog": "Bedrock-3.0.0", "commit": "22e2eae6c"},
+      {"date": "2025-09-14", "edition": "Bedrock", "kind": "changed", "text": "Palm Sapling now uses its own custom model and grows into a tree correctly.", "changelog": "Bedrock-3.0.0", "commit": "387e82b39"},
+      {"date": "2025-09-15", "edition": "Bedrock", "kind": "fixed", "text": "The palm wood set was reworked so that Palm Fence, Palm Trapdoor and the other palm blocks work properly, including when waterlogged.", "changelog": "Bedrock-3.0.0", "commit": "6bb89aa2c"},
+      {"date": "2026-08-21", "edition": "Java", "kind": "fixed", "text": "Palm Leaves in Java Edition now drop Palm Saplings when broken, instead of dropping more Palm Leaves.", "changelog": null, "commit": "6d7166a7c"},
+      {"date": "2026-08-29", "edition": "Java", "kind": "fixed", "text": "Palm Sapling's fronds were moved back onto the trunk, and its faces now show when viewed from behind.", "changelog": "Java-v3.10.0-beta-5", "commit": "6547c88a2"},
+      {"date": "2026-09-02", "edition": "Java", "kind": "added", "text": "Palm Boat and Palm Chest Boat were added to Java Edition.", "changelog": "Java-v3.10.0-beta-6", "commit": "a73028d20"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "fixed", "text": "Palm Leaves can now be cut quickly with a hoe or shears, and Palm Log and Palm Wood can be stripped with an axe.", "changelog": "Java-v3.10.0-beta-11", "commit": "535c8e30f"},
+      {"date": "2026-10-12", "edition": "Java", "kind": "changed", "text": "Palm trees were reshaped with a cross of logs at the top, so Palm Leaves decay properly when the logs are cut and none are left floating.", "changelog": "Java-v3.10.0-beta-12", "commit": "df15ed9b1"},
+      {"date": "2026-10-28", "edition": "Java", "kind": "added", "text": "Palm Shelf was added to Java Edition and works just like the vanilla shelves.", "changelog": "Java-v3.20.0-beta-1", "commit": "30a82b99b"}
+    ]
+  }
+}

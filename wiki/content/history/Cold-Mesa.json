@@ -1,0 +1,12 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Cold Mesa was added to the Bedrock addon as a frozen version of the mesa biome.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "fixed", "text": "Cold Mesa was made to generate in the world again, along with the other mesa variants.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "ported", "text": "Cold Mesa was ported to the Java edition in its first beta release, as one of the first 26 biomes.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-09-21", "edition": "Java", "kind": "added", "text": "Ten new snow drifts were added to Cold Mesa, along with the Glacier and Taiga Spikes.", "changelog": "Java-v3.10.0-beta-8", "commit": null},
+      {"date": "2026-09-30", "edition": "Bedrock", "kind": "added", "text": "Snow drifts now generate on Cold Mesa at the same rarity as the Java edition.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "8702096e5"},
+      {"date": "2026-12-12", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens on Cold Mesa now spawn with a mix of cold and warm coats.", "changelog": "Java-v3.20.0-beta-3", "commit": null}
+    ]
+  }
+}

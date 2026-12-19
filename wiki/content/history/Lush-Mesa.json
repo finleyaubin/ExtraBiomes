@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Lush Mesa first appeared in the Bedrock version, a mesa where jungle plants spread over its lower sections.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2024-01-29", "edition": "Java", "kind": "ported", "text": "Lush Mesa arrived in the Java version and began generating in the world for the first time.", "changelog": null, "commit": "756aa770a"},
+      {"date": "2024-03-12", "edition": "Java", "kind": "fixed", "text": "Lush Mesa was made to work properly in the Java version.", "changelog": null, "commit": "59883c81f"},
+      {"date": "2024-04-15", "edition": "Java", "kind": "changed", "text": "The colours of Lush Mesa were adjusted in the Java version.", "changelog": null, "commit": "22a315a70"},
+      {"date": "2026-09-27", "edition": "Java", "kind": "changed", "text": "The fog over Lush Mesa was changed so it looks like the Bedrock version.", "changelog": null, "commit": "0779affab"},
+      {"date": "2026-09-28", "edition": "Java", "kind": "changed", "text": "The flowers on Lush Mesa were switched to the warm-climate flower set.", "changelog": null, "commit": "25f16bc6a"},
+      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "Lush Mesa was barely generating before. It is now much more common in the world.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-30", "edition": "Java", "kind": "fixed", "text": "Grass no longer grows underwater at the edges of Lush Mesa. The floor there is now gravel.", "changelog": "Java-v3.20.0-beta-2", "commit": "ade4e609e"}
+    ]
+  }
+}

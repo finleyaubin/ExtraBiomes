@@ -1,0 +1,83 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2026-05-16", "edition": "Bedrock", "kind": "fixed", "text": "In Bedrock 3.0.0 beta 2 the rebuilt Sky City started generating in worlds, but its pieces were still not joined to the floating islands.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "ce72e6b1c"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "In Bedrock 3.0.0 the Sky City only appears above hills and mountains, and its floating islands were made bigger.", "changelog": "Bedrock-3.0.0", "commit": "60bc61aa3"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "The Java Sky City was enlarged to match the Bedrock version.", "changelog": "Java-v3.10.0-beta-4", "commit": "f56dfd66f"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "ported", "text": "In Java 3.10.0 beta 1 the floating Sky City, with its islands and paths, was ported from Bedrock.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-29", "edition": "Java", "kind": "fixed", "text": "In Java 3.10.0 beta 5 several Sky City pieces had stairs, doors, trapdoors and buttons facing the wrong way, and some buildings had no chest loot; both were fixed.", "changelog": "Java-v3.10.0-beta-5", "commit": null},
+      {"date": "2026-08-29", "edition": "Java", "kind": "fixed", "text": "Four Sky City path pieces on Java kept their leaf blocks in a stale state; this was fixed.", "changelog": null, "commit": "600b28276"},
+      {"date": "2026-09-08", "edition": "Java", "kind": "fixed", "text": "In Java 3.10.0 beta 7 trapdoors and stairs left in the wrong spot by the Bedrock port were fixed across all four buildings and most path pieces.", "changelog": "Java-v3.10.0-beta-7", "commit": "9b8523e3e"},
+      {"date": "2026-09-30", "edition": "Java", "kind": "changed", "text": "In Java 3.10.0 beta 9 the island the city sits on got a lumpy outline with hanging cloud pouches underneath, instead of a smooth stepped cone.", "changelog": "Java-v3.10.0-beta-9", "commit": null}
+    ],
+    "Sky City Island 1": [
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the floating islands of the rebuilt Sky City.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "28854696e"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "Made bigger in Bedrock 3.0.0.", "changelog": "Bedrock-3.0.0", "commit": "60bc61aa3"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Island 2": [
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the floating islands of the rebuilt Sky City.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "28854696e"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "Made bigger in Bedrock 3.0.0.", "changelog": "Bedrock-3.0.0", "commit": "60bc61aa3"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Island 3": [
+      {"date": "2026-07-02", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the floating islands of the rebuilt Sky City.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "28854696e"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "Made bigger in Bedrock 3.0.0.", "changelog": "Bedrock-3.0.0", "commit": "60bc61aa3"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Island Puff 1": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock as a puffy floating island for the rebuilt Sky City.", "changelog": null, "commit": "696a70626"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Island Puff 2": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock as a puffy floating island for the rebuilt Sky City.", "changelog": null, "commit": "696a70626"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Island Puff 3": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock as a puffy floating island for the rebuilt Sky City.", "changelog": null, "commit": "696a70626"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Gained springs of water on its flanks in Bedrock 3.1.0 beta 4.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "c5184dd7b"}
+    ],
+    "Sky City Fountain": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the new Sky City pieces.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "The Sky City now always starts at the fountain, so the city is always reachable.", "changelog": "Bedrock-3.0.0", "commit": "ddc40df7c"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "Fountain water now flows down to ground level in Bedrock 3.0.0.", "changelog": "Bedrock-3.0.0", "commit": "e704c0b56"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "changed", "text": "Cave vines now grow under the fountain water in Bedrock 3.0.0.", "changelog": "Bedrock-3.0.0", "commit": "9e50f689a"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "fixed", "text": "The fountain's water now works on Java, where it had been sitting still.", "changelog": "Java-v3.10.0-beta-4", "commit": "f56dfd66f"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "In Java 3.10.0 beta 4 the city favours fountains and other pieces with several exits, so it branches out more.", "changelog": "Java-v3.10.0-beta-4", "commit": null}
+    ],
+    "Sky City Statue": [
+      {"date": "2026-09-08", "edition": "Java", "kind": "added", "text": "In Java 3.10.0 beta 7 a much rarer path piece was added: a roundabout with a statue in the middle.", "changelog": "Java-v3.10.0-beta-7", "commit": "9b8523e3e"},
+      {"date": "2026-09-11", "edition": "Bedrock", "kind": "added", "text": "The statue piece was added to Bedrock, matching Java's rarity, in Bedrock 3.1.0 beta 3.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "80d69c494"}
+    ],
+    "Sky City Straight Path": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 3 as a new path shape.", "changelog": "Bedrock-3.0.0-beta-3", "commit": "b2a82ea39"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed trees being cut off and flowerpots on this piece in Bedrock.", "changelog": null, "commit": "dfa20d037"}
+    ],
+    "Sky City Path": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the new Sky City pieces.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"}
+    ],
+    "Sky City Path End": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the new Sky City pieces.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"}
+    ],
+    "Sky City Curved Path": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 3 as a new path shape.", "changelog": "Bedrock-3.0.0-beta-3", "commit": "b2a82ea39"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed trees being cut off and flowerpots on this piece in Bedrock.", "changelog": null, "commit": "dfa20d037"}
+    ],
+    "Sky City S-Bend": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 3 as a new path shape.", "changelog": "Bedrock-3.0.0-beta-3", "commit": "b2a82ea39"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed trees being cut off and flowerpots on this piece in Bedrock.", "changelog": null, "commit": "dfa20d037"}
+    ],
+    "Sky City T-Junction": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the new Sky City pieces.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"}
+    ],
+    "Sky City Crossroads": [
+      {"date": "2026-05-15", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 2 as one of the new Sky City pieces.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "1a9ffd902"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "In Java 3.10.0 beta 4 the city favours crossroads and other pieces with several exits, so it branches out more.", "changelog": "Java-v3.10.0-beta-4", "commit": null}
+    ],
+    "Sky City Roundabout": [
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "added", "text": "Added to Bedrock in 3.0.0 beta 3 as a new path shape.", "changelog": "Bedrock-3.0.0-beta-3", "commit": "b2a82ea39"},
+      {"date": "2026-07-03", "edition": "Bedrock", "kind": "fixed", "text": "Fixed trees being cut off and flowerpots on this piece in Bedrock.", "changelog": null, "commit": "dfa20d037"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "In Java 3.10.0 beta 4 the city favours roundabouts and other pieces with several exits, so it branches out more.", "changelog": "Java-v3.10.0-beta-4", "commit": null}
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-07-12",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Added to Bedrock as a very rare Overworld surface biome: a once lovely forest of spruce and dark oak trees, now infested with sculk.",
+    "changelog": "Bedrock-3.1.0-beta-1",
+    "commit": "d3de5eb88"
+   },
+   {
+    "date": "2026-07-17",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Reworked into a mix of a roofed forest and a mega taiga, given a thick black fog, and made very rare.",
+    "changelog": "Bedrock-3.1.0-beta-1",
+    "commit": "1c5fba5ad"
+   },
+   {
+    "date": "2026-09-08",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Came to Java Edition as a sculk-corrupted forest, with villages able to spawn in it.",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "5456f40c2"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Villages can now spawn in the forest, as in other taiga-style biomes.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   },
+   {
+    "date": "2026-09-27",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The fog now looks the same as on Bedrock on Minecraft versions that support it.",
+    "changelog": "Java-v3.10.0-beta-9",
+    "commit": "0779affab"
+   },
+   {
+    "date": "2026-09-30",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The forest now grows only at the surface and about 30 blocks above it, so the caves underground are no longer full of sculk.",
+    "changelog": "Java-v3.10.0-beta-9",
+    "commit": "4fbf35213"
+   },
+   {
+    "date": "2026-11-30",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Made about a quarter smaller in Java Edition.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "81b912f8a"
+   }
+  ]
+ }
+}

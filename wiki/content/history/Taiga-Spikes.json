@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The Taiga Spikes biome was added to the Bedrock version as a snowy taiga with tall ice spikes.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2024-04-22",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Taiga Spikes was started for the Java version, with ice spikes in a snowy taiga.",
+    "changelog": null,
+    "commit": "d9abd0faf"
+   },
+   {
+    "date": "2025-10-18",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The ice spikes in Taiga Spikes are now built from fixed structures, because the vanilla ice spike feature no longer generates in custom biomes.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "09e4e388f"
+   },
+   {
+    "date": "2026-09-08",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Villages can now generate in Taiga Spikes.",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "5456f40c2"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Villages can now spawn in Taiga Spikes on Bedrock too.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   },
+   {
+    "date": "2026-09-21",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Ten new snow drifts, including tall spires, now generate in Taiga Spikes.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "ea34b82fb"
+   },
+   {
+    "date": "2026-09-30",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Snow drifts now generate in Taiga Spikes on Bedrock, at the same rarity as Java.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "8702096e5"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Taiga Spikes covers more terrain, so it turns up more widely.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Igloos can now generate in Taiga Spikes.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Cows, pigs and chickens here now spawn with a cold coat, and wolves are chestnut-coloured.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Taiga Spikes gained icicles that hang from overhangs, short icicles on the surface and ice crystals scattered across the ground (Minecraft 26.4 only).",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "052ea07a5"
+   }
+  ]
+ }
+}

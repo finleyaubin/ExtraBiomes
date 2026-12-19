@@ -1,0 +1,17 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Jellyfish Fields was added to the Bedrock addon as an ocean biome where jellyfish live.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "ported", "text": "Jellyfish Fields arrived in the first Java Edition beta for Minecraft 1.20.1, with a mossy sea floor, custom coral structures and sea pickles.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "Coral structures only generate where enough of their footprint is underwater.", "changelog": "Java-v3.10.0-beta-4", "commit": null},
+      {"date": "2026-09-02", "edition": "Java", "kind": "changed", "text": "The coral no longer covers the whole sea floor; it is now scattered much more thinly.", "changelog": "Java-v3.10.0-beta-6", "commit": null},
+      {"date": "2026-09-21", "edition": "Java", "kind": "fixed", "text": "Grass no longer grows on the cave floors underneath Jellyfish Fields.", "changelog": "Java-v3.10.0-beta-8", "commit": null},
+      {"date": "2026-09-21", "edition": "Java", "kind": "changed", "text": "Grass Stone now forms the sea floor wherever there is no moss.", "changelog": "Java-v3.10.0-beta-8", "commit": null},
+      {"date": "2026-10-03", "edition": "Java", "kind": "fixed", "text": "Jellyfish now actually spawn in Jellyfish Fields.", "changelog": "Java-v3.10.0-beta-10", "commit": null},
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Jellyfish Fields now also appears in warm oceans.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "The biome no longer shows blocky, chunk-shaped patches where it meets some vanilla biomes such as the Moorlands.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Warm Ocean Ruins now generate in Jellyfish Fields.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Jellyfish Fields is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+    ]
+  }
+}

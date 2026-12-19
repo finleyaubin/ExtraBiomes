@@ -1,0 +1,110 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2025-10-17",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Moorlands gained its dry grass, double tall grass and mud floor on Bedrock.",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": "0a291dc1f"
+   },
+   {
+    "date": "2025-12-18",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Moorlands was given its own colours on Bedrock.",
+    "changelog": "Bedrock-3.0.0-beta-2",
+    "commit": "83533e98e"
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Moorlands was brought over to the Java version, with its grass, podzol and water lilies.",
+    "changelog": null,
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-09-08",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Villages can now generate in Moorlands.",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "5456f40c2"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Villages can now generate in Moorlands on Bedrock too.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-09-27",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Moorlands now grow short and tall dry grass in place of dead bushes, with denser double tall grass.",
+    "changelog": "Java-v3.10.0-beta-9",
+    "commit": "2cfb2ad12"
+   },
+   {
+    "date": "2026-10-03",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Almost every block of the Moorlands floor is now tall grass, with dry grass still mixed in.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": "c69db26b6"
+   },
+   {
+    "date": "2026-10-04",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Moorlands mud patches are now about 20 blocks across like Bedrock, and podzol forms big smooth blobs instead of scattered single blocks.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": "530f97b42"
+   },
+   {
+    "date": "2026-10-08",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Moorlands are now far more common, generating across temperate and dry lowlands from cool to warm climates.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": "662031944"
+   },
+   {
+    "date": "2026-11-10",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "On Minecraft 26.3 the Moorlands tall grass had stopped generating. This is fixed.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": null
+   },
+   {
+    "date": "2026-11-20",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Moorlands grass no longer grows on the floors of underground caves.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "08979bcf9"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Pillager outposts can now spawn in Moorlands.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-11-30",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Moorlands is bigger and easier to find. Rivers now flow through most ExtraBiomes biomes, but Moorlands is the exception and stays vast.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "81b912f8a"
+   }
+  ]
+ }
+}

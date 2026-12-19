@@ -1,0 +1,78 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The giant tortoise first appeared in the Bedrock addon.",
+    "changelog": null,
+    "commit": "4bb9556e7"
+   },
+   {
+    "date": "2026-07-07",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Giant tortoises now grow up and breed correctly in the Bedrock version (Bedrock 3.0.0).",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "f8abc0990"
+   },
+   {
+    "date": "2026-07-30",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The giant tortoise was ported to the Java version as a hostile mob that drops scutes (Java 3.10.0 beta 1).",
+    "changelog": "Java-v3.10.0-beta-1",
+    "commit": "88995166f"
+   },
+   {
+    "date": "2026-08-02",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Java giant tortoise got a reworked charge attack and new animations.",
+    "changelog": null,
+    "commit": "3ed54d249"
+   },
+   {
+    "date": "2026-08-03",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed the Java giant tortoise's charge and the way its shell rolls (Java 3.10.0 beta 3).",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": "22a45fca5"
+   },
+   {
+    "date": "2026-08-22",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "On Java, giant tortoises now attack iron golems, snow golems and wardens on sight, and take 2,000 times the damage from lightning.",
+    "changelog": null,
+    "commit": "83b9fc9e1"
+   },
+   {
+    "date": "2026-08-22",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed giant tortoises spawning incorrectly in jungles on Fabric.",
+    "changelog": null,
+    "commit": "710d7ad35"
+   },
+   {
+    "date": "2026-09-21",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Giant tortoise spawn eggs in the Java version now use their own artwork.",
+    "changelog": null,
+    "commit": "f088a7218"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Giant tortoise spawn eggs in the Bedrock version now use the same custom artwork as Java.",
+    "changelog": null,
+    "commit": "e27f7ef8a"
+   }
+  ]
+ }
+}

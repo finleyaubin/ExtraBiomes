@@ -1,0 +1,27 @@
+{
+  "title": "Mystic Wood Set",
+  "parent": "Wood Types",
+  "order": 2,
+  "style": "table",
+  "photos": [],
+  "blurb": "Wood from mystic trees.",
+  "intro": "Wood from mystic trees. Mystic Saplings drop from Mystic Leaves and grow new trees. Logs and wood can be stripped with an axe.",
+  "sections": [
+    {
+      "title": "Tree, logs and wood",
+      "match": "(stripped_)?mystic_(log|wood)|mystic_(leaves|sapling)"
+    },
+    {
+      "title": "Building blocks",
+      "match": "mystic_(planks|stairs|slab|fence|fence_gate)"
+    },
+    {
+      "title": "Doors and redstone",
+      "match": "mystic_(door|trapdoor|button|pressure_plate)"
+    },
+    {
+      "title": "Signs and shelves",
+      "match": "mystic_(sign|hanging_sign|shelf)"
+    }
+  ]
+}

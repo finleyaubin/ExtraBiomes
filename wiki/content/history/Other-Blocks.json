@@ -1,0 +1,230 @@
+{
+ "entries": {
+  "Goo": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Goo, the fluid that fills the Mystic Forest's surface, was first added to the Bedrock version.",
+    "changelog": null,
+    "commit": "8e729ba82"
+   },
+   {
+    "date": "2026-08-09",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "In the Java version, Goo started generating across the Mystic Forest.",
+    "changelog": null,
+    "commit": "fe63094de"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Goo now makes a slime squish sound, matching the Bedrock version, instead of being silent.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed Goo's animated surface looking wrong after a texture was renamed.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Goo reached the Java version with the first full Java release (3.10.0).",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   }
+  ],
+  "Grass Stone": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Grass Stone was first added to the Bedrock version as a new block.",
+    "changelog": null,
+    "commit": "8e729ba82"
+   },
+   {
+    "date": "2026-07-09",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed the randomly varied top texture of Grass Stone.",
+    "changelog": "Bedrock-3.0.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-09-21",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Grass Stone was added to the Java version, where it forms the sea floor of Jellyfish Fields wherever there is no moss.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "ea34b82fb"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Grass Stone can now be crafted by placing short grass over stone.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": null
+   }
+  ],
+  "Mossy Pebble Pile": [
+   {
+    "date": "2023-06-14",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Mossy Pebble piles were added to the Bedrock version, along with mossy pebble patches in the world.",
+    "changelog": null,
+    "commit": "977b049ae"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Mossy Pebbles can be crafted from Mossy Cobblestone, and turned back into Mossy Cobblestone.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Breaking a Mossy Pebble pile in the Java version now drops its mossy pebbles instead of nothing.",
+    "changelog": "Java-v3.10.0-beta-5",
+    "commit": "68d379b9c"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Mossy Pebble piles reached the Java version with the first full Java release, where mossy pebbles breed puckoos.",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   },
+   {
+    "date": "2026-10-23",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Puckoos now actively seek out nearby mossy pebbles and eat the moss off them.",
+    "changelog": "Bedrock-3.1.0",
+    "commit": null
+   }
+  ],
+  "Pebble Pile": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Pebble piles first appeared in the Bedrock version as scattered boulder decorations.",
+    "changelog": null,
+    "commit": "df73d5adf"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Pebbles can be crafted from Cobblestone, and turned back into Cobblestone.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Picking a Pebble pile now gives the placeable Pebble item instead of the plain block.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Breaking a Pebble pile in the Java version now drops pebbles instead of nothing.",
+    "changelog": "Java-v3.10.0-beta-5",
+    "commit": "68d379b9c"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Small, medium and large pebbles now have selection and collision boxes sized to their own shape instead of one size for all.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Placing a Pebble no longer wipes out redstone, levers and other small blocks on the ground; it only takes the place of air, lava or water.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Pebble piles reached the Java version with the first full Java release (3.10.0).",
+    "changelog": "Java-v3.10.0",
+    "commit": null
+   }
+  ],
+  "Stick Pile": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Stick Piles were first added to the Bedrock version as a new block.",
+    "changelog": null,
+    "commit": "8e729ba82"
+   },
+   {
+    "date": "2026-07-09",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed the rotation of Stick Piles when they are placed.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": null
+   },
+   {
+    "date": "2026-07-28",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Stick Piles were brought over to the Java version.",
+    "changelog": "Java-v3.10.0",
+    "commit": "01e15eba6"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Stick Piles can be crafted from 9 sticks, and turned back into sticks.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Stick Piles in the Java version now turn the correct way when placed.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Stick Piles now sit on the ground instead of sinking into it, no longer clip into trees, and can be broken with an axe.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Gilded Sky Log, Gilded Sky Planks and Gilded Sky Door first appeared in the Bedrock add-on, starting the golden sky wood set.", "changelog": null, "commit": "8e729ba82"},
+      {"date": "2023-10-10", "edition": "Java", "kind": "ported", "text": "The Gilded Sky wood set, including the Gilded Sky Log and Gilded Sky Planks, was added to the Java mod for the first time.", "changelog": null, "commit": "e6a0d497d"},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "added", "text": "Stripped Gilded Sky Log and Stripped Gilded Sky Wood were added, so an axe can strip the Gilded Sky Log.", "changelog": "Bedrock-3.0.0-beta-5", "commit": null},
+      {"date": "2026-07-09", "edition": "Bedrock", "kind": "added", "text": "The Gilded Sky wood set was completed in Bedrock, with the full Gilded Sky Planks chain and a crafting recipe for the Gilded Sky Fence Gate.", "changelog": "Bedrock-3.0.0", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Stripped Gilded Sky Log and Stripped Gilded Sky Wood were missing from the Java mod and are now added, with their recipes.", "changelog": "Java-v3.10.0-beta-3", "commit": null},
+      {"date": "2026-09-02", "edition": "Java", "kind": "added", "text": "Gilded Sky Boat and Gilded Sky Chest Boat were added to the Java mod, with new boat textures.", "changelog": "Java-v3.10.0-beta-6", "commit": "a73028d20"},
+      {"date": "2026-09-12", "edition": "Bedrock", "kind": "added", "text": "Gilded Sky Boat and Gilded Sky Chest Boat were added to the Bedrock add-on.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "fbd2843fb"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "Snow no longer builds up a block above Gilded Sky Slabs, Stairs and Trapdoors, and Gilded Sky blocks now let snow pass through them.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "7c5182a0c"},
+      {"date": "2026-10-05", "edition": "Java", "kind": "fixed", "text": "Axes stripped the Gilded Sky Log and Gilded Sky Wood again on the newest NeoForge versions, and Gilded Sky Door and Gilded Sky Button were added to the wooden block tags so recipes accept them.", "changelog": "Java-v3.10.0-beta-11", "commit": "50f7e7db4"},
+      {"date": "2026-10-28", "edition": "Java", "kind": "added", "text": "Gilded Sky Shelf was added to the Java mod as a wooden shelf that works like the vanilla shelves.", "changelog": "Java-v3.20.0-beta-1", "commit": "30a82b99b"},
+      {"date": "2026-11-16", "edition": "Java", "kind": "changed", "text": "The Gilded Sky wood textures got more contrast, so the grain of Gilded Sky Log and Gilded Sky Planks stands out better.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-23", "edition": "Java", "kind": "fixed", "text": "The gold on Gilded Sky Log and the other Gilded Sky blocks now shines evenly instead of looking like a mirror.", "changelog": "Java-v3.20.0-beta-2", "commit": "d67d7abcb"}
+    ]
+  }
+}

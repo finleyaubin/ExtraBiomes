@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2026-11-15", "edition": "Java", "kind": "changed", "text": "The Larch Door, Larch Trapdoor and Stripped Larch Log received recoloured oak textures in place of placeholder ones.", "changelog": null, "commit": "36c75fe5c"},
+      {"date": "2026-11-16", "edition": "Java", "kind": "fixed", "text": "The Larch Door's model was corrected, and its textures no longer show inverted.", "changelog": null, "commit": "12638037b"},
+      {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "The Larch Wood Set arrived in Java 3.20.0 Beta 1 with Larch Log, Larch Wood, Stripped Larch Log, Stripped Larch Wood and Larch Planks.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Leaves and Larch Sapling were added in Java 3.20.0 Beta 1. Larch Leaves take on a shade of gold or green depending on where they grow, and drop saplings.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Stairs, Larch Slab, Larch Fence and Larch Fence Gate were added in Java 3.20.0 Beta 1.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Door, Larch Trapdoor, Larch Button and Larch Pressure Plate were added in Java 3.20.0 Beta 1.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Sign and Larch Hanging Sign were added in Java 3.20.0 Beta 1.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
+      {"date": "2026-11-17", "edition": "Java", "kind": "added", "text": "Larch Boat was added to the creative inventory.", "changelog": null, "commit": "daf52139b"},
+      {"date": "2026-11-17", "edition": "Java", "kind": "added", "text": "Larch Shelf was added for Minecraft 1.21.10 and newer; it is not available on 1.21.8 or older.", "changelog": null, "commit": "118462dd2"}
+    ]
+  }
+}

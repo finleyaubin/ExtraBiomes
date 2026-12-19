@@ -1,0 +1,286 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The black sand and full black sandstone block set was added to the Bedrock version, with the volcanic moss tundra terrain it decorates.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The black sand and black sandstone blocks were brought to the Java version.",
+    "changelog": "Java-v3.10.0",
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Snow no longer builds up on top of slabs and stairs, and it now passes through the black sandstone blocks the way dense cloud does.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Volcanic Moss Tundra gained a black sandstone and moss structure with a moss carpet on its floor.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Black Sand was added to the Bedrock version; it falls like sand, can be smelted into glass and can be crafted into TNT.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Black Sand was added to the Java version.",
+    "changelog": "Java-v3.10.0",
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Black Sand can be crafted by dyeing a batch of sand black.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": "1530d2499"
+   },
+   {
+    "date": "2026-09-16",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Black Sand gained height detail for texture packs that support it.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "86fcce7e6"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sand counts as sand in the sand tag, so mods and recipes that ask for sand accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sand counts as sand in the shared sand tag, so recipes from other mods that use sand accept it.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Black Sandstone was added to the Bedrock version, with recipes to cut, smooth, chisel and make it into slabs, stairs and walls.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Black Sandstone was added to the Java version.",
+    "changelog": "Java-v3.10.0",
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sandstone counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Cut Black Sandstone was added to the Bedrock version, with a stonecutter recipe to make it from Black Sandstone.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Cut Black Sandstone was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Smooth Black Sandstone was added to the Bedrock version, with a furnace recipe to make it from Black Sandstone.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Smooth Black Sandstone was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Chiseled Black Sandstone was added to the Bedrock version, crafted from two Black Sandstone Slabs or from Black Sandstone with a stonecutter.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Chiseled Black Sandstone was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Black Sandstone Slab was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Black Sandstone Slab was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sandstone Slab counts as a slab in the shared slab tags, so mods that ask for slabs accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sandstone Slab counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Black Sandstone Wall was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Black Sandstone Wall was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Black Sandstone Stairs was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Black Sandstone Stairs was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sandstone Stairs counts as a stair in the shared stair tags, so mods that ask for stairs accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Black Sandstone Stairs counts as sandstone in the shared sandstone tag, so recipes from other mods that use sandstone accept it.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Cut Black Sandstone Slab was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Cut Black Sandstone Slab was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Smooth Black Sandstone Slab was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Smooth Black Sandstone Slab was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   },
+   {
+    "date": "2026-08-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Smooth Black Sandstone Stairs was added to the Bedrock version, with crafting and stonecutter recipes.",
+    "changelog": "Bedrock-3.1.0-beta-2",
+    "commit": "f3ff1c799"
+   },
+   {
+    "date": "2026-08-16",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Smooth Black Sandstone Stairs was added to the Java version.",
+    "changelog": null,
+    "commit": "8a172712e"
+   }
+  ]
+ }
+}
