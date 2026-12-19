@@ -1,4 +1,4 @@
-"""Render the mod's mobs from their Java model classes and entity textures. No dependencies.
+"""Render the mod's mobs and boats from their Java model classes and entity textures. No dependencies.
 
 The model classes are generated code, so every part is a plain addOrReplaceChild(...) call with literal
 cubes and poses, which is read straight out of the source. Meshes are drawn in their rest pose.
@@ -46,6 +46,12 @@ MOBS = {
     "worm": ("Worm", [(label, [("worm.png", False)]) for label in
                       ("Normal", "Named Archie", "Named Archie (close-up)", "Named Ciaran")]),
 }
+BOAT_WOODS = ("mystic", "palm", "sky", "gilded_sky", "larch")
+# Item id -> model files in content/vanilla (the mod uses Minecraft's own boat model), and variants as above.
+BOATS = {f"{wood}{chest}_boat": (("ChestBoat", "Boat") if chest else ("Boat",),
+                                 [("", [(f"{chest[1:] + '_' if chest else ''}boat/boat_{wood}.png", False)])])
+         for wood in BOAT_WOODS for chest in ("", "_chest")}
+ENTITIES = {**MOBS, **BOATS}
 # Scale that setupAnim applies even when the mob is standing still.
 REST_SCALE = {"jellyfish": {"head": 1.5}}
 # Parts that setupAnim hides, by variant label, along with everything attached to them.
@@ -97,9 +103,15 @@ def cube_faces(u, v, x, y, z, w, h, d, grow, mirror):
     ]
 
 
+def model_source(entity):
+    if entity in BOATS:
+        return "".join((WIKI / f"content/vanilla/{name}Model.java").read_text() for name in BOATS[entity][0])
+    return (MODELS / f"{MOBS[entity][0]}Model.java").read_text()
+
+
 def load_model(mob, variant):
     """(faces in world space, texture width, texture height). World space is y up, facing +z."""
-    src = (MODELS / f"{MOBS[mob][0]}Model.java").read_text()
+    src = model_source(mob)
     size = re.search(r"LayerDefinition\.create\(meshdefinition, (\d+), (\d+)\)", src)
     transforms = {"partdefinition": [[1, 0, 0, 0], [0, -1, 0, 24], [0, 0, -1, 0]]}
     faces, hidden = [], set()
@@ -238,11 +250,11 @@ def still(raw, dest):
 
 
 def render(mob, out):
-    """Write every image for one mob into out/. Returns ({view: filename}, [(label, filename)])."""
+    """Write every image for one mob or boat into out/. Returns ({view: filename}, [(label, filename)])."""
     global JOB
-    cls, variants = MOBS[mob]
+    variants = ENTITIES[mob][1]
     variants = [v for v in variants if v[0] not in VIEWER_ONLY.get(mob, ())]
-    digest = hashlib.sha256(RENDER_VERSION.encode() + (MODELS / f"{cls}Model.java").read_bytes() + repr((variants, REST_SCALE.get(mob), CLIPPED.get(mob), sorted((k, sorted(v)) for k, v in HIDDEN.get(mob, {}).items()))).encode())
+    digest = hashlib.sha256(RENDER_VERSION.encode() + model_source(mob).encode() + repr((variants, REST_SCALE.get(mob), CLIPPED.get(mob), sorted((k, sorted(v)) for k, v in HIDDEN.get(mob, {}).items()))).encode())
     for _, layers in variants:
         for texture, _ in layers:
             digest.update((TEXTURES / texture).read_bytes())
@@ -272,19 +284,19 @@ def render(mob, out):
     return views, gallery
 
 
-def section(mob, name, out):
+def section(mob, name, out, folder="mobs", heading="##"):
     if os.environ.get("WIKI_SKIP_STRUCTURES"):
         return []
-    views, gallery = render(mob, out / "images/mobs")
+    views, gallery = render(mob, out / "images" / folder)
     labels = {"front-right": "Front right", "back-left": "Back left", "spin": "Rotating"}
-    lines = ["## 3D model", "", "<table>", "<tr>" + "".join(f"<th>{labels[v]}</th>" for v in views) + "</tr>",
-             "<tr>" + "".join(f'<td align="center"><img src="images/mobs/{f}" width="260" alt="{name}, {labels[v].lower()}"></td>'
+    lines = [f"{heading} 3D model", "", "<table>", "<tr>" + "".join(f"<th>{labels[v]}</th>" for v in views) + "</tr>",
+             "<tr>" + "".join(f'<td align="center"><img src="images/{folder}/{f}" width="260" alt="{name}, {labels[v].lower()}"></td>'
                               for v, f in views.items()) + "</tr>", "</table>", ""]
     gallery = [(label, f) for label, f in gallery if label not in SPOILERS.get(mob, ())]
     if len(gallery) > 1:
         lines += ["### Variants", "", "<table>"]
         for start in range(0, len(gallery), 4):
-            cells = "".join(f'<td align="center"><img src="images/mobs/{f}" width="180" alt="{name}, {label}"><br><sub>{label}</sub></td>'
+            cells = "".join(f'<td align="center"><img src="images/{folder}/{f}" width="180" alt="{name}, {label}"><br><sub>{label}</sub></td>'
                             for label, f in gallery[start:start + 4])
             lines.append(f"<tr>{cells}</tr>")
         lines += ["</table>", ""]

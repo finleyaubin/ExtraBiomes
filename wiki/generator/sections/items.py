@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 
 import extract
+import mob_models
 from site_model import Page
 
 SRC = extract.COMMON / "main/java/net/winepicfin/extrabiomes"
@@ -14,8 +15,7 @@ PAGES = {
     "Food": ["frogs_legs", "cooked_frogs_legs", "piranha", "cooked_piranha", "jellyfish_jam_bottle"],
     "Tools and Armour": ["frog_helmet", "razor_feather", "diamond_razor_feather", "netherite_razor_feather",
                          "bait", "jellyfishing_net_empty", "jellyfishing_net_full"],
-    "Boats": [f"{wood}{chest}_boat" for wood in ("mystic", "palm", "sky", "gilded_sky", "larch")
-              for chest in ("", "_chest")],
+    "Boats": list(mob_models.BOATS),
     "Spawn Eggs": [],
     "Other Items": None,
 }
@@ -189,6 +189,8 @@ def item_section(ctx, item_id, name, beta, info, sources):
         lines += [f"> **Beta.** This item isn't in a full release yet (the latest is {ctx.data['release']}) and may change.", ""]
     lines += [ctx.icon(item_id, name), "", "| | |", "|---|---|", f"| ID | `{item_id}` |"]
     lines += [f"| {k} | {v} |" for k, v in info["stats"]] + [""]
+    if short in mob_models.BOATS:
+        lines += mob_models.section(short, name, ctx.out, "boats", "###")
     recipes = sorted((r for r in ctx.data["recipes"] if r["result_id"] == item_id), key=lambda r: r["file"])
     get = info["notes"].get("get", []) + sources.get(item_id, [])
     if get or recipes:

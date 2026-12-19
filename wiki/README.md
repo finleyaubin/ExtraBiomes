@@ -14,7 +14,7 @@ python3 wiki/generator/render_github.py            # links in GitHub Wiki format
 - `generator/sections/*.py` each build one part of the wiki (biomes, structures, blocks, items, mobs, recipes, changelog). A section returns pages with a `parent`, and `render_github.py` builds the hierarchy, sidebar, breadcrumbs and link check from that.
 - `content/` holds everything handwritten or curated: biome and mob descriptions, the home page, block page configs (`content/groups/`), and which structures to render and which side is the front (`content/structures.json`).
 - The build also writes `build/viewer/`, the interactive 3D mob viewer (variant pickers, piranha size slider). A GitHub wiki can't run JavaScript, so this is published separately: its contents are the `gh-pages` branch, served by GitHub Pages, and the mob pages link to it.
-- `build/` is generated and gitignored. Structure renders are cached in `build/structure-cache/` and mob renders (drawn from the Java model classes, see `generator/mob_models.py`) in `build/mob-cache/`; the first build takes a while, later ones are quick. Set `WIKI_SKIP_STRUCTURES=1` to skip both.
+- `build/` is generated and gitignored. Structure renders are cached in `build/structure-cache/` and mob and boat renders (drawn from Java model classes, see `generator/mob_models.py`) in `build/mob-cache/`; the first build takes a while, later ones are quick. Set `WIKI_SKIP_STRUCTURES=1` to skip both.
 
 ## Notes
 
