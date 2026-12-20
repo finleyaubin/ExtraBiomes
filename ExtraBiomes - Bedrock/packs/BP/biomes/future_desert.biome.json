@@ -34,6 +34,19 @@
                     "sea_material": "minecraft:water"
                 }
             },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "top_material": "minecraft:white_concrete",
+                            "mid_material": "minecraft:white_concrete"
+                        },
+                        "height_range": [-64, "variable.sea_level"],
+                        "noise_frequency_scale": 0.03125,
+                        "noise_range": [-1.0, 1.0]
+                    }
+                ]
+            },
             "minecraft:tags": {
                 "tags": [
                     "caves",

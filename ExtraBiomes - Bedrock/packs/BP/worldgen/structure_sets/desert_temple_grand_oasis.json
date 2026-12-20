@@ -1,0 +1,21 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:structure_set": {
+        "description": {
+            "identifier": "extrabiomes:desert_temple_grand_oasis"
+        },
+        "placement": {
+            "type": "minecraft:random_spread",
+            "salt": 14357618,
+            "separation": 8,
+            "spacing": 32,
+            "spread_type": "linear"
+        },
+        "structures": [
+            {
+                "structure": "extrabiomes:desert_temple_grand_oasis",
+                "weight": 1
+            }
+        ]
+    }
+}

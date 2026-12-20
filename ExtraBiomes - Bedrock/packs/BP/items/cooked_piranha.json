@@ -19,7 +19,10 @@
                 "nutrition": 8,
                 "saturation_modifier": 0.7
             },
-            "is_meat": {}
+            "is_meat": {},
+            "minecraft:tags": {
+                "tags": ["minecraft:is_food", "minecraft:is_fish", "minecraft:is_cooked"]
+            }
         }
     }
 }

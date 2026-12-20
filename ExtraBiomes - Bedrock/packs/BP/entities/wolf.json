@@ -73,7 +73,11 @@
                         "cooked_porkchop",
                         "rabbit",
                         "cooked_rabbit",
-                        "rotten_flesh"
+                        "rotten_flesh",
+                        "extrabiomes:frogs_legs",
+                        "extrabiomes:cooked_frogs_legs",
+                        "extrabiomes:piranha",
+                        "extrabiomes:cooked_piranha"
                     ],
                     "pause_growth_items": ["golden_dandelion"],
                     "reset_growth_items": ["golden_dandelion"],
@@ -113,7 +117,11 @@
                         "cooked_porkchop",
                         "rabbit",
                         "cooked_rabbit",
-                        "rotten_flesh"
+                        "rotten_flesh",
+                        "extrabiomes:frogs_legs",
+                        "extrabiomes:cooked_frogs_legs",
+                        "extrabiomes:piranha",
+                        "extrabiomes:cooked_piranha"
                     ]
                 }
             },
@@ -730,6 +738,22 @@
                         "heal_amount": 10
                     },
                     {
+                        "item": "extrabiomes:frogs_legs",
+                        "heal_amount": 4
+                    },
+                    {
+                        "item": "extrabiomes:cooked_frogs_legs",
+                        "heal_amount": 12
+                    },
+                    {
+                        "item": "extrabiomes:piranha",
+                        "heal_amount": 8
+                    },
+                    {
+                        "item": "extrabiomes:cooked_piranha",
+                        "heal_amount": 16
+                    },
+                    {
                         "item": "rabbit_stew",
                         "heal_amount": 20
                     }
@@ -899,7 +923,11 @@
                     "muttonraw",
                     "muttoncooked",
                     "rabbit",
-                    "cooked_rabbit"
+                    "cooked_rabbit",
+                    "extrabiomes:frogs_legs",
+                    "extrabiomes:cooked_frogs_legs",
+                    "extrabiomes:piranha",
+                    "extrabiomes:cooked_piranha"
                 ]
             }
         },
@@ -949,6 +977,11 @@
                                 {
                                     "test": "has_biome_tag",
                                     "value": "cold"
+                                },
+                                {
+                                    "test": "has_biome_tag",
+                                    "operator": "not",
+                                    "value": "larch_forest"
                                 }
                             ]
                         },
@@ -1007,6 +1040,36 @@
                         },
                         "add": {
                             "component_groups": ["minecraft:wolf_chestnut"]
+                        }
+                    },
+                    {
+                        // ExtraBiomes: Taiga Spikes.
+                        "filters": {
+                            "test": "has_biome_tag",
+                            "value": "taiga_spikes"
+                        },
+                        "add": {
+                            "component_groups": ["minecraft:wolf_chestnut"]
+                        }
+                    },
+                    {
+                        // ExtraBiomes: Shattered Taiga Spikes.
+                        "filters": {
+                            "test": "has_biome_tag",
+                            "value": "shattered_taiga_spikes"
+                        },
+                        "add": {
+                            "component_groups": ["minecraft:wolf_ashen"]
+                        }
+                    },
+                    {
+                        // ExtraBiomes: Larch Forest.
+                        "filters": {
+                            "test": "has_biome_tag",
+                            "value": "larch_forest"
+                        },
+                        "add": {
+                            "component_groups": ["minecraft:wolf_snowy"]
                         }
                     },
                     {

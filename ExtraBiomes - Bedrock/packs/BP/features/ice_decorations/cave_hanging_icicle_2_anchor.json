@@ -1,0 +1,28 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/cave_hanging_icicle_2_anchor"
+        },
+        "places_block": {
+            "name": "minecraft:icicle",
+            "states": {
+                "attached_bit": false,
+                "dripstone_thickness": "frustum",
+                "hanging": true
+            }
+        },
+        "enforce_survivability_rules": false,
+        "enforce_placement_rules": false,
+        "may_replace": ["minecraft:air"],
+        "may_attach_to": {
+            "top": [
+                "minecraft:packed_ice",
+                "minecraft:blue_ice",
+                "minecraft:ice",
+                "minecraft:stone",
+                "minecraft:deepslate"
+            ]
+        }
+    }
+}

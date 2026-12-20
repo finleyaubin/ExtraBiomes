@@ -1,0 +1,12 @@
+{
+    "format_version": "1.21.40",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/glowing_pad_block"
+        },
+        "places_block": "minecraft:sea_lantern",
+        "enforce_survivability_rules": false,
+        "enforce_placement_rules": false,
+        "may_replace": ["minecraft:white_concrete_powder", "minecraft:white_concrete"]
+    }
+}

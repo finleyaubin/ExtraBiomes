@@ -1,0 +1,18 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "extrabiomes:desert_temple_volcanic_moss_tundra"
+        },
+        "elements": [
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/desert_temple/volcanic_moss_tundra",
+                    "projection": "rigid"
+                }
+            }
+        ]
+    }
+}

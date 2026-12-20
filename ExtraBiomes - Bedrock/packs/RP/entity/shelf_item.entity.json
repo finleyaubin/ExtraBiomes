@@ -1,0 +1,23 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "extrabiomes:shelf_item",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/entity/shelf_item"
+            },
+            "geometry": {
+                "default": "geometry.shelf_item"
+            },
+            "scripts": {
+                "scale": "0.4"
+            },
+            "render_controllers": [
+                "controller.render.shelf_item"
+            ]
+        }
+    }
+}

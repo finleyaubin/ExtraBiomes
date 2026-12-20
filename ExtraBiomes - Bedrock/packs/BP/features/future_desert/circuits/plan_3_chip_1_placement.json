@@ -1,0 +1,14 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_3_chip_1_placement"
+        },
+        "places_feature": "extrabiomes:future_desert/circuits/plan_3_chip_1_feature",
+        "iterations": 1,
+        "coordinate_eval_order": "xzy",
+        "x": -1,
+        "y": "query.heightmap(variable.worldx, variable.worldz) - 3",
+        "z": -13
+    }
+}

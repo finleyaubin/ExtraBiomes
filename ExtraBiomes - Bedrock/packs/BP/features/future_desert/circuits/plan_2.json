@@ -1,0 +1,14 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_2"
+        },
+        "early_out": "first_failure",
+        "features": [
+            "extrabiomes:future_desert/circuits/plan_2_chip_1_placement",
+            "extrabiomes:future_desert/circuits/plan_2_chip_2_placement",
+            "extrabiomes:future_desert/circuits/plan_2_traces"
+        ]
+    }
+}

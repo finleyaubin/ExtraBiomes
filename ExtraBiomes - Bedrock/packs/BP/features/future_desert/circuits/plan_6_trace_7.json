@@ -1,0 +1,17 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_6_trace_7"
+        },
+        "places_feature": "extrabiomes:future_desert/circuits/trace_block",
+        "iterations": 5,
+        "coordinate_eval_order": "xzy",
+        "x": {
+            "distribution": "fixed_grid",
+            "extent": [-4, 1]
+        },
+        "y": "query.heightmap(variable.worldx, variable.worldz) - 1",
+        "z": -6
+    }
+}

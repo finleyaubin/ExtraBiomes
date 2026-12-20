@@ -1,0 +1,64 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "loot_table",
+                    "name": "loot_tables/entities/desert_pyramid_brushable_block.json",
+                    "weight": 8
+                },
+                {
+                    "type": "item",
+                    "name": "extrabiomes:palm_sapling",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:melon_seeds",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:sugar_cane",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:cactus",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:lapis_lazuli",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:lily_pad",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:pufferfish",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:sea_pickle",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:nautilus_shell",
+                    "weight": 1
+                },
+                {
+                    "type": "item",
+                    "name": "minecraft:heart_of_the_sea",
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}
