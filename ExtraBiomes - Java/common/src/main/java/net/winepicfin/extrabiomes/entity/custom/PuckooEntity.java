@@ -139,6 +139,13 @@ public class PuckooEntity extends AbstractHorse {
             }
             return this.level().isClientSide ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
+        if (this.isTamed() && this.getAge() == 0 && this.canFallInLove() && this.isFood(stack)) {
+            if (!this.level().isClientSide()) {
+                this.usePlayerItem(player, hand, stack);
+                this.setInLove(player);
+            }
+            return this.level().isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+        }
         return super.mobInteract(player, hand);
     }
 
@@ -184,6 +191,12 @@ public class PuckooEntity extends AbstractHorse {
         return false;
     }
 
+
+    // AbstractHorse refuses every mate unless a subclass says otherwise.
+    @Override
+    public boolean canMate(@NotNull Animal partner) {
+        return partner != this && partner instanceof PuckooEntity other && this.canParent() && other.canParent();
+    }
 
     @Nullable
     @Override
