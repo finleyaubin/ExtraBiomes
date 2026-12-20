@@ -143,7 +143,8 @@ public class BiomeModifierApplicationGameTests {
                 EnvironmentAttributes.NATURAL_MOB_SPAWNS, EnvironmentAttributes.NATURAL_MOB_SPAWNS.defaultValue());
         var monsters = mobSpawnSettings.getMobsInCategory(MobCategory.MONSTER).unwrap().stream().map(spawnerData -> spawnerData.value().type()).toList();
         helper.assertTrue(monsters.equals(java.util.List.of(ModEntities.GIANT_TORTOISE.get())), Component.literal("Unexpected monsters " + monsters));
-        boolean piranhas = mobSpawnSettings.getMobsInCategory(MobCategory.WATER_AMBIENT).unwrap().stream()
+        boolean piranhas = mobSpawnSettings.definedCategories().contains(MobCategory.WATER_AMBIENT)
+                && mobSpawnSettings.getMobsInCategory(MobCategory.WATER_AMBIENT).unwrap().stream()
                 .anyMatch(spawnerData -> spawnerData.value().type() == ModEntities.PIRANHA.get());
         helper.assertTrue(!piranhas, Component.literal("Unexpected piranha spawn"));
     }
