@@ -44,7 +44,7 @@ public class ModItems {
     public static final RegistrySupplier<Item> JELLYFISH_JAM_BOTTLE = ITEMS.register("jellyfish_jam_bottle",()-> new JellyfishJamBottleItem(new Item.Properties().setId(itemId("jellyfish_jam_bottle")).food(ModFoods.JELLYFISH_JAM, ModFoods.JELLYFISH_JAM_CONSUMABLE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
     public static final RegistrySupplier<Item> JELLYFISHING_NET_EMPTY = ITEMS.register("jellyfishing_net_empty",()-> new Item(new Item.Properties().setId(itemId("jellyfishing_net_empty")).stacksTo(1)));
     public static final RegistrySupplier<Item> JELLYFISHING_NET_FULL = ITEMS.register("jellyfishing_net_full",()-> new JellyfishingNetItem(new Item.Properties().setId(itemId("jellyfishing_net_full")).stacksTo(1)));
-    public static final RegistrySupplier<Item> FROG_HELMET = ITEMS.register("frog_helmet",()-> ExtraBiomesExpectPlatform.createFrogHelmetItem(ModItemMaterials.FROG, ArmorType.HELMET, new Item.Properties().setId(itemId("frog_helmet")).durability(325)));
+    public static final RegistrySupplier<Item> FROG_HELMET = ITEMS.register("frog_helmet",()-> ExtraBiomesExpectPlatform.createFrogHelmetItem(ModItemMaterials.FROG, ArmorType.HELMET, frogHelmetProperties().setId(itemId("frog_helmet"))));
     public static final RegistrySupplier<Item> MYSTIC_SIGN = ITEMS.register("mystic_sign",()-> new SignItem(ModBlocks.MYSTIC_SIGN.get(),ModBlocks.MYSTIC_WALL_SIGN.get(), new Item.Properties().setId(itemId("mystic_sign")).stacksTo(16)));
     public static final RegistrySupplier<Item> MYSTIC_HANGING_SIGN = ITEMS.register("mystic_hanging_sign",()-> new HangingSignItem(ModBlocks.MYSTIC_HANGING_SIGN.get(),ModBlocks.MYSTIC_WALL_HANGING_SIGN.get(),new Item.Properties().setId(itemId("mystic_hanging_sign")).stacksTo(16)));
     public static final RegistrySupplier<Item> PALM_SIGN = ITEMS.register("palm_sign",()-> new SignItem(ModBlocks.PALM_SIGN.get(),ModBlocks.PALM_WALL_SIGN.get(), new Item.Properties().setId(itemId("palm_sign")).stacksTo(16)));
@@ -104,6 +104,16 @@ public class ModItems {
     public static final RegistrySupplier<Item> PIRANHA_SPAWN_EGG = ITEMS.register("piranha_spawn_egg",()->ExtraBiomesExpectPlatform.createSpawnEggItem(ModEntities.PIRANHA,0x444444, 0x251515,new Item.Properties().setId(itemId("piranha_spawn_egg"))));
     public static final RegistrySupplier<Item> HARPY_SPAWN_EGG = ITEMS.register("harpy_spawn_egg",()->ExtraBiomesExpectPlatform.createSpawnEggItem(ModEntities.HARPY,0x2319af, 0xe9c600,new Item.Properties().setId(itemId("harpy_spawn_egg"))));
 
+
+    // ArmorItem's constructor overwrites durability with the material's (55), so it is redirected here.
+    private static Item.Properties frogHelmetProperties() {
+        return new Item.Properties() {
+            @Override
+            public Item.Properties durability(int materialDurability) {
+                return super.durability(FrogHelmetEffects.HELMET_DURABILITY);
+            }
+        };
+    }
 
     private static ResourceKey<Item> itemId(String name) {
         return ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name));
