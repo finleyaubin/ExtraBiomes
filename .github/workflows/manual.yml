@@ -113,7 +113,7 @@ jobs:
           file_path: ${{ steps.build.outputs.FILENAME }}
           display_name: ${{ steps.build.outputs.FILENAME }}
           game_endpoint: "minecraft"
-          game_versions: "26.30"
+          game_versions: "26.60"
           project_id: "918166"
           release_type: ${{ contains(github.ref_name, '-beta') && 'beta' || contains(github.ref_name, '-alpha') && 'alpha' || 'release' }}
           changelog: ${{ steps.changelog.outputs.content }}

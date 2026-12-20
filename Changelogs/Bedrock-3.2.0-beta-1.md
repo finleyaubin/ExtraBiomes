@@ -96,6 +96,7 @@ Four new desert temples, one for each desert-like biome. Each temple chest has t
 ## Known Issues
 - Larch leaves don't change colour on Bedrock yet.
 - Shelves don't yet display items completely correctly.
+- Some ice crystals on the ground generate sideways.
 
 ## Languages
 - Larch wood and shelf names are translated into every language.
