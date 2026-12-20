@@ -1,5 +1,11 @@
 package net.winepicfin.extrabiomes.entity.custom;
 
+import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.util.RandomSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -49,6 +55,19 @@ public class GiantTortoiseEntity extends Monster {
 
     public void setCharging(boolean charging) {
         this.entityData.set(DATA_CHARGING, charging);
+    }
+
+    // Where it is the only monster it would otherwise fill the whole monster cap.
+    public static boolean checkGiantTortoiseSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level,
+                                                       EntitySpawnReason spawnType, BlockPos pos, RandomSource random) {
+        return Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random)
+                && !(level.getBiome(pos).is(ModBiomes.FUNGLE_JUNGLE) && hasEnoughTortoisesNearby(level, pos));
+    }
+
+    private static boolean hasEnoughTortoisesNearby(ServerLevelAccessor level, BlockPos pos) {
+        AABB nearby = new AABB(pos).inflate(GiantTortoiseTuning.FUNGLE_JUNGLE_DENSITY_RADIUS);
+        return level.getEntitiesOfClass(GiantTortoiseEntity.class, nearby, entity -> true).size()
+                >= GiantTortoiseTuning.FUNGLE_JUNGLE_DENSITY_LIMIT;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
