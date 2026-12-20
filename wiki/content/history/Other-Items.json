@@ -1,0 +1,212 @@
+{
+ "entries": {
+  "Worm": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Worms were added to the Bedrock addon, with their own model and an item form.",
+    "changelog": null,
+    "commit": "4bb9556e7"
+   },
+   {
+    "date": "2026-07-30",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Worms were brought over to the Java mod.",
+    "changelog": null,
+    "commit": "88995166f"
+   },
+   {
+    "date": "2026-08-22",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "A worm item can be right-clicked against a block to place a worm into the world, the same way a spawn egg works.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": "82d01e741"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Worms appear more often in rain, are rare in clear weather and always appear in thunderstorms.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-09-09",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Shift-right-clicking a worm picks it up as an item, and a renamed worm keeps its name.",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "c26f2f779"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Worms can be shift-clicked to pick them up as an item and keep their name, and the item places a worm again.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "f15ef36c6"
+   },
+   {
+    "date": "2026-10-03",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Two worms in a composter with compost breed, and the new worm drops out of the bottom. Worm items can be put straight into a composter.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": null
+   },
+   {
+    "date": "2026-10-10",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Two worms in a composter with compost breed, and the new worm drops out of the composter. Worm items can be put straight into a composter.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "78464becd"
+   },
+   {
+    "date": "2026-11-16",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The worm breeding easter egg was updated.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": null
+   }
+  ],
+  "Bucket Of Goo": [
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Bucket of Goo was added to the Java mod, with an advancement for collecting one.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   }
+  ],
+  "Pebble": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Pebbles were added to the Bedrock addon as small, medium and large stones you can place on the ground.",
+    "changelog": null,
+    "commit": "4bb9556e7"
+   },
+   {
+    "date": "2025-10-23",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Throwing pebbles works again in the Bedrock addon.",
+    "changelog": null,
+    "commit": "0a5301dfb"
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Pebbles were brought over to the Java mod.",
+    "changelog": null,
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Pebbles can be crafted from Cobblestone, and turned back into Cobblestone.",
+    "changelog": "Java-v3.10.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-08-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Breaking a pebble block now drops the pebble.",
+    "changelog": "Java-v3.10.0-beta-5",
+    "commit": "68d379b9c"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Small, medium and large pebbles each have their own selection size, and placing a pebble uses up exactly one from the stack.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-10-03",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Throwing a pebble needs a short charge: hold right-click and release, like a bow. Releasing early keeps the pebble.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": null
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Placing a pebble no longer wipes out redstone, levers and other small blocks, and pebbles no longer replace tree trunks in the world.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Pebbles can be found as extra loot in chests.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   }
+  ],
+  "Mossy Pebble": [
+   {
+    "date": "2025-10-23",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Throwing mossy pebbles works again in the Bedrock addon.",
+    "changelog": null,
+    "commit": "0a5301dfb"
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Mossy pebbles were brought over to the Java mod.",
+    "changelog": null,
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Puckoos can be tamed by feeding them a mossy pebble, as on Bedrock.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-08-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Breaking a mossy pebble block now drops the mossy pebble.",
+    "changelog": "Java-v3.10.0-beta-5",
+    "commit": "68d379b9c"
+   },
+   {
+    "date": "2026-09-12",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Puckoos actively seek out nearby mossy pebbles before eating them, and eat them reliably once they arrive.",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Mossy pebbles can be found as extra loot in chests.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   }
+  ]
+ }
+}

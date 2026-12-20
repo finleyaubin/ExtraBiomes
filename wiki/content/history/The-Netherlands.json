@@ -1,0 +1,102 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The Netherlands was added to Bedrock: tulip fields, wheat fields and windmills on the surface, with a mini Nether underground.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2026-07-09",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "After the world generation rewrite, The Netherlands stopped being flat and gained hills, and its underground Nether layer only reached a few blocks down.",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": null
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The Netherlands was ported to Java Edition with its tulip fields, wheat fields, windmill and underground Nether.",
+    "changelog": "Java-v3.10.0",
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-08-27",
+    "edition": "Java",
+    "kind": "added",
+    "text": "When the Create mod is installed, The Netherlands' windmill is generated as a working Create windmill with moving parts.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": "e28d8721d"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Netherlands' wheat fields and their hydration were reworked so the crops grow evenly, and the canal feature was removed.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": "f53c6a6c2"
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Netherlands gained its own Nether ores (coal, copper, emerald, iron, lapis and redstone) in place of the normal stone ores underground.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "c9f6d57a2"
+   },
+   {
+    "date": "2026-09-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Netherlands' underground Nether layer now runs all the way down to bedrock, with caves and ravines cutting through it and basalt and blackstone patches added.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "80c67ae1d"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The underground Nether layer of The Netherlands now runs all the way down to bedrock, with basalt and blackstone patches and hanging basalt pillars.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "4b3d90da5"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Lava springs were added in the Nether rock walls of The Netherlands, spilling out into lavafalls once a player gets near them.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": "5e5d2d42d"
+   },
+   {
+    "date": "2026-10-03",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The tulips in The Netherlands are now planted in neat colour stripes, as they are on Bedrock, instead of being scattered at random.",
+    "changelog": "Java-v3.10.0-beta-10",
+    "commit": "0416f03aa"
+   },
+   {
+    "date": "2026-10-08",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Netherlands became about seven times more common, so its tulip version now takes the larger share of the mutated and normal Netherlands.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": "c9e6f82dd"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Plains villages can now generate in The Netherlands.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "6f986b9af"
+   }
+  ]
+ }
+}

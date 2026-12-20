@@ -1,0 +1,50 @@
+{
+  "entries": {
+    "Frog Helmet": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Frog Helmet was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2026-08-05", "edition": "Java", "kind": "ported", "text": "Wolves can wear Frog Helmets in the Java edition too.", "changelog": null, "commit": "0dff2840b"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "The Frog Helmet now wears out with use instead of lasting forever.", "changelog": "Java-v3.10.0-beta-4", "commit": "42954d4af"},
+      {"date": "2026-10-03", "edition": "Java", "kind": "changed", "text": "The Frog Helmet can now be crafted in the Java edition, using the same recipe as Bedrock.", "changelog": "Java-v3.10.0-beta-10", "commit": "a36d888cc"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Frog Helmet came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Razor Feather": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Razor Feather was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-28", "edition": "Bedrock", "kind": "fixed", "text": "Fixed the Razor Feather item in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "5b38ee3c0"},
+      {"date": "2026-08-23", "edition": "Java", "kind": "added", "text": "Razor Feathers can be crafted in the Java edition.", "changelog": null, "commit": "8cd0b021b"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Razor Feather came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Diamond Razor Feather": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Diamond Razor Feather was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-28", "edition": "Bedrock", "kind": "fixed", "text": "Fixed the Diamond Razor Feather item in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "5b38ee3c0"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Diamond Razor Feather can be crafted in the Java edition from three Razor Feathers and a Diamond.", "changelog": "Java-v3.10.0-beta-2", "commit": "2566f3564"},
+      {"date": "2026-09-08", "edition": "Java", "kind": "changed", "text": "Rare and epic Sky City chests can now contain Diamond Razor Feathers.", "changelog": "Java-v3.10.0-beta-7", "commit": "5456f40c2"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Diamond Razor Feather came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Netherite Razor Feather": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Netherite Razor Feather was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-28", "edition": "Bedrock", "kind": "fixed", "text": "Fixed the Netherite Razor Feather item in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "5b38ee3c0"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Netherite Razor Feather can be crafted in the Java edition from eight Diamond Razor Feathers and a Netherite Ingot.", "changelog": "Java-v3.10.0-beta-2", "commit": "2566f3564"},
+      {"date": "2026-09-08", "edition": "Java", "kind": "changed", "text": "Rare and epic Sky City chests can now contain Netherite Razor Feathers.", "changelog": "Java-v3.10.0-beta-7", "commit": "5456f40c2"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Netherite Razor Feather came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Bait": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Bait was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-23", "edition": "Bedrock", "kind": "fixed", "text": "Fixed thrown Bait in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "0a5301dfb"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "Landed Bait can be picked up and thrown again, keeping whatever health it had left.", "changelog": "Java-v3.10.0-beta-4", "commit": "cf702e545"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "Thrown Bait now falls properly and floats at the water's surface, and landed Bait can be attacked, so it works as a decoy for Piranhas.", "changelog": "Java-v3.10.0-beta-3", "commit": null},
+      {"date": "2026-09-12", "edition": "Bedrock", "kind": "changed", "text": "Bait now lasts much longer, with 300 health instead of 90, and its damage bar matches what is left.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "f15ef36c6"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Bait came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Jellyfishing Net": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Jellyfishing Net was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-27", "edition": "Bedrock", "kind": "fixed", "text": "Fixed the Jellyfishing Net in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "38b0e0696"},
+      {"date": "2026-10-03", "edition": "Java", "kind": "changed", "text": "The Jellyfishing Net can now be crafted in the Java edition, using the same recipe as Bedrock.", "changelog": "Java-v3.10.0-beta-10", "commit": "a36d888cc"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Jellyfishing Net came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ],
+    "Jellyfish In A Jellyfishing Net": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "A Jellyfish caught in a Jellyfishing Net was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
+      {"date": "2025-10-27", "edition": "Bedrock", "kind": "fixed", "text": "Fixed catching and releasing Jellyfish with the net in the Bedrock edition.", "changelog": "Bedrock-3.0.0-beta-2", "commit": "38b0e0696"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Catching Jellyfish in a Jellyfishing Net came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+    ]
+  }
+}

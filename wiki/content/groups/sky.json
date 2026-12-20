@@ -1,0 +1,32 @@
+{
+  "title": "Sky Wood Set",
+  "parent": "Wood Types",
+  "order": 3,
+  "style": "table",
+  "photos": [
+    {
+      "url": "https://github.com/user-attachments/assets/91c04221-474a-4d05-bc35-f6a9d3931116",
+      "alt": "Sky and Gilded Sky wood textures"
+    }
+  ],
+  "blurb": "Wood from the sky trees that grow around the Sky City.",
+  "intro": "Wood from the sky trees that grow around the Sky City. Sky Saplings drop from Sky Leaves and grow new trees. Logs and wood can be stripped with an axe.",
+  "sections": [
+    {
+      "title": "Tree, logs and wood",
+      "match": "(stripped_)?sky_(log|wood)|sky_(leaves|sapling)"
+    },
+    {
+      "title": "Building blocks",
+      "match": "sky_(planks|stairs|slab|fence|fence_gate)"
+    },
+    {
+      "title": "Doors and redstone",
+      "match": "sky_(door|trapdoor|button|pressure_plate)"
+    },
+    {
+      "title": "Signs and shelves",
+      "match": "sky_(sign|hanging_sign|shelf)"
+    }
+  ]
+}

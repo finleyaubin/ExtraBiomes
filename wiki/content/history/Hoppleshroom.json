@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The mob first appeared in the Bedrock edition as the Hopping Spore.", "changelog": null, "commit": "b66fbdf3a"},
+      {"date": "2025-08-29", "edition": "Bedrock", "kind": "changed", "text": "Renamed from Hopping Spore to Hoppleshroom.", "changelog": "Bedrock-3.0.0-beta1", "commit": "f9cb56383"},
+      {"date": "2026-07-06", "edition": "Bedrock", "kind": "fixed", "text": "Fixed hoppleshrooms not spawning in the Bedrock edition.", "changelog": "Bedrock-3.0.0", "commit": "09cc88a96"},
+      {"date": "2026-07-07", "edition": "Bedrock", "kind": "added", "text": "Added a glowing variant of the hoppleshroom to its spawns.", "changelog": "Bedrock-3.0.0", "commit": "f8abc0990"},
+      {"date": "2026-07-30", "edition": "Java", "kind": "ported", "text": "Hoppleshrooms arrived in the Java edition as a new mob with their own spawn egg.", "changelog": "Java-v3.10.0-beta-1", "commit": "88995166f"},
+      {"date": "2026-08-22", "edition": "Java", "kind": "changed", "text": "Hoppleshrooms now take 12 less damage from falls.", "changelog": null, "commit": "83b9fc9e1"},
+      {"date": "2026-08-24", "edition": "Java", "kind": "fixed", "text": "Fixed how hoppleshrooms hop, so they move by hopping rather than walking.", "changelog": "Java-v3.10.0-beta-3", "commit": "8cdf4712e"},
+      {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "Hoppleshroom spawns are now chosen by biome tag, so mushroom biomes from other mods can get them too.", "changelog": "Java-v3.10.0-beta-4", "commit": "7f82f3000"},
+      {"date": "2026-09-23", "edition": "Java", "kind": "added", "text": "Hoppleshrooms got their own spawn egg picture in the Java edition.", "changelog": null, "commit": "1e094fd80"}
+    ]
+  }
+}

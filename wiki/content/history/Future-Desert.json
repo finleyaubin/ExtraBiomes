@@ -1,0 +1,54 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Future Desert was added to the Bedrock addon as a desert whose sand is white concrete, with small futuristic trees.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2024-01-29",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "Caves now generate underground in this biome.",
+    "changelog": null,
+    "commit": "07d635de9"
+   },
+   {
+    "date": "2026-07-19",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Future Desert was brought over to the Java edition as a first rough version of the biome.",
+    "changelog": null,
+    "commit": "41af6b52b"
+   },
+   {
+    "date": "2026-07-21",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The fog over the biome was changed to a pale blue-white colour.",
+    "changelog": null,
+    "commit": "44ac56c6d"
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Future Desert is bigger and easier to find.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Future Desert now has a circuit board design on its surface, with raised chips and copper or sea lantern traces.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   }
+  ]
+ }
+}

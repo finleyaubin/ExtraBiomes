@@ -1,0 +1,78 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The harpy first appeared in the Bedrock edition.",
+    "changelog": null,
+    "commit": "174042291"
+   },
+   {
+    "date": "2026-07-30",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The harpy was brought over to the Java edition with its own model and renderer.",
+    "changelog": null,
+    "commit": "88995166f"
+   },
+   {
+    "date": "2026-08-22",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Phantoms now swoop at harpies as well as players, as they do in the Bedrock edition.",
+    "changelog": null,
+    "commit": "0b56236b1"
+   },
+   {
+    "date": "2026-08-26",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Harpies now spawn from a fixed height of 192 blocks up, instead of being tied to the top of the terrain.",
+    "changelog": null,
+    "commit": "7f82f3000"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed harpies not spawning in the Java edition; they now appear high in the sky near players.",
+    "changelog": null,
+    "commit": "2c83294d0"
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The harpy spawn egg got its own custom look instead of a plain tinted egg.",
+    "changelog": null,
+    "commit": "aeb4bf580"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The harpy spawn egg got its own custom look in the Bedrock edition too.",
+    "changelog": null,
+    "commit": "e27f7ef8a"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The harpy was listed in the first official Java release, 3.10.0, as a flying mob that throws razor feathers at players.",
+    "changelog": "Java-v3.10.0",
+    "commit": "7ad146e4e"
+   },
+   {
+    "date": "2026-11-23",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The harpy's texture gained surface detail so that shaders can light it more realistically.",
+    "changelog": null,
+    "commit": "d67d7abcb"
+   }
+  ]
+ }
+}

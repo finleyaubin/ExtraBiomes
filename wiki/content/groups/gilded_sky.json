@@ -1,0 +1,32 @@
+{
+  "title": "Gilded Sky Wood Set",
+  "parent": "Wood Types",
+  "order": 4,
+  "style": "table",
+  "photos": [
+    {
+      "url": "https://github.com/user-attachments/assets/91c04221-474a-4d05-bc35-f6a9d3931116",
+      "alt": "Sky and Gilded Sky wood textures"
+    }
+  ],
+  "blurb": "A golden variant of sky wood, found in the Sky City.",
+  "intro": "A golden variant of sky wood, found in the Sky City. It has no sapling or leaves of its own. Logs and wood can be stripped with an axe.",
+  "sections": [
+    {
+      "title": "Logs and wood",
+      "match": "(stripped_)?gilded_sky_(log|wood)"
+    },
+    {
+      "title": "Building blocks",
+      "match": "gilded_sky_(planks|stairs|slab|fence|fence_gate)"
+    },
+    {
+      "title": "Doors and redstone",
+      "match": "gilded_sky_(door|trapdoor|button|pressure_plate)"
+    },
+    {
+      "title": "Signs and shelves",
+      "match": "gilded_sky_(sign|hanging_sign|shelf)"
+    }
+  ]
+}

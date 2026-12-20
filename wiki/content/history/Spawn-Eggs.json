@@ -1,0 +1,23 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2023-11-07", "edition": "Java", "kind": "added", "text": "The Puckoo spawn egg was added to the Forge version of the mod.", "changelog": null, "commit": "cade71621"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Giant Tortoise spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Jellyfish spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Piranha spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Tree Frog spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Hoppleshroom spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Harpy spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Worm spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "added", "text": "The Puckoo spawn egg was added in ExtraBiomes 3.10.0 beta 1, along with the mob.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Giant Tortoise spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Harpy spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Hoppleshroom spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Jellyfish spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Piranha spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Puckoo spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Tree Frog spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"},
+      {"date": "2026-10-01", "edition": "Bedrock", "kind": "changed", "text": "The Worm spawn egg now has its own custom icon instead of a recoloured default egg.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "e27f7ef8a"}
+    ]
+  }
+}

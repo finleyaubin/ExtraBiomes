@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Tree Frogs were added to the Bedrock version, hopping around and dropping frog's legs when they are killed.", "changelog": null, "commit": "174042291"},
+      {"date": "2026-07-30", "edition": "Java", "kind": "ported", "text": "Tree Frogs were brought over to the Java version of the mod.", "changelog": null, "commit": "88995166f"},
+      {"date": "2026-08-22", "edition": "Java", "kind": "added", "text": "Tree Frogs appeared in the first beta of the Java 3.10 release, each with its own spawn egg.", "changelog": "Java-v3.10.0-beta-1", "commit": null},
+      {"date": "2026-08-22", "edition": "Java", "kind": "fixed", "text": "Tree Frogs stopped losing health every time they landed from a hop; long falls still hurt them.", "changelog": null, "commit": "0b56236b1"},
+      {"date": "2026-08-24", "edition": "Java", "kind": "fixed", "text": "Tree Frog hopping was fixed in the 3.10 beta 3 update after play testing.", "changelog": "Java-v3.10.0-beta-3", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "Tree Frogs now spawn in whichever biomes are tagged as swamp or jungle, so biomes from other mods with those tags get them too.", "changelog": "Java-v3.10.0-beta-4", "commit": null},
+      {"date": "2026-09-23", "edition": "Bedrock", "kind": "changed", "text": "The Tree Frog spawn egg got its own picture in the Bedrock version.", "changelog": null, "commit": "1e094fd80"},
+      {"date": "2026-11-15", "edition": "Java", "kind": "changed", "text": "Tree Frogs swim with a breaststroke in the 3.20.0 beta 1 update, surging forward with each kick instead of leaping off the water's surface.", "changelog": "Java-v3.20.0-beta-1", "commit": "226d44335"},
+      {"date": "2026-11-15", "edition": "Java", "kind": "changed", "text": "Tree Frogs can now hop out of water in the 3.20.0 beta 1 update, instead of just bobbing in place.", "changelog": "Java-v3.20.0-beta-1", "commit": "00b4fa2f1"}
+    ]
+  }
+}

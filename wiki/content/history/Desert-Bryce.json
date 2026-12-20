@@ -1,0 +1,94 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Desert Bryce was added to the Bedrock version as a desert with towering Bryce pillars.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2025-10-10",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Desert Bryce was fixed so that it generates in the world.",
+    "changelog": null,
+    "commit": "cfe225cb2"
+   },
+   {
+    "date": "2026-08-07",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Bryce pillars in Desert Bryce were made less common.",
+    "changelog": null,
+    "commit": "9b6f1cf65"
+   },
+   {
+    "date": "2026-08-07",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Desert Bryce's pillars were brought in line with how they look in the Bedrock version.",
+    "changelog": null,
+    "commit": "6cee1ae63"
+   },
+   {
+    "date": "2026-08-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Bryce pillars were reshaped into sturdier, better-looking spires.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": "ccde2fee1"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Desert Bryce arrived in the Java version as a desert with towering Bryce pillars.",
+    "changelog": "Java-v3.10.0",
+    "commit": "7ad146e4e"
+   },
+   {
+    "date": "2026-11-16",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Desert Bryce was reworked: its pillars are now taller smooth sandstone with bands of other stone, and each is capped with sand.",
+    "changelog": "Java-v3.20.0-beta-1",
+    "commit": "11be18143"
+   },
+   {
+    "date": "2026-11-23",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Desert Bryce got its own desert temple, with four towers and dripstone spikes covering it.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "55220f0b9"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Bryce pillars no longer reach too far into the world while it generates, which had been causing errors.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "b7097fd26"
+   },
+   {
+    "date": "2026-11-29",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Desert Bryce was made bigger and easier to find.",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Rabbits now spawn in Desert Bryce.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   }
+  ]
+ }
+}

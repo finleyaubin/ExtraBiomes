@@ -1,0 +1,822 @@
+{
+  "entries": {
+    "Black Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Blue Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Cyan Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Glow Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed the missing inventory icon of the small glow mushroom.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Green Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Orange Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Purple Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "White Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ],
+    "Yellow Mushroom": [
+      {
+        "date": "2022-11-03",
+        "edition": "Bedrock",
+        "kind": "added",
+        "text": "Added to the Bedrock version, with its own small mushroom and huge mushroom.",
+        "changelog": null,
+        "commit": "733af3fda"
+      },
+      {
+        "date": "2025-08-29",
+        "edition": "Bedrock",
+        "kind": "fixed",
+        "text": "Fixed the drops of the huge mushroom block: with Silk Touch you get the block, otherwise you can get the small mushroom.",
+        "changelog": "Bedrock-3.0.0",
+        "commit": "eb067dd4d"
+      },
+      {
+        "date": "2026-08-09",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushrooms now check they have room, so they no longer pile up on top of each other.",
+        "changelog": null,
+        "commit": "484cb0c49"
+      },
+      {
+        "date": "2026-08-23",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "The huge mushroom colours were rebalanced against the vanilla red and brown ones so the new colours show up better in Mushroom Fields and Dark Forest.",
+        "changelog": "Java-v3.10.0-beta-3",
+        "commit": "25cee38fb"
+      },
+      {
+        "date": "2026-08-28",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now only drop themselves with Silk Touch; otherwise they can drop the matching small mushroom, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-2",
+        "commit": null
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "The coloured small mushrooms now spawn in the world, including underground and on mycelium, instead of only the plain vanilla kind.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": "5456f40c2"
+      },
+      {
+        "date": "2026-09-08",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Fixed a crash when huge mushrooms were placed while Ars Nouveau was installed alongside the mod.",
+        "changelog": "Java-v3.10.0-beta-7",
+        "commit": null
+      },
+      {
+        "date": "2026-09-11",
+        "edition": "Bedrock",
+        "kind": "changed",
+        "text": "The small mushroom's clickable outline now matches its shape instead of filling a whole block.",
+        "changelog": "Bedrock-3.1.0-beta-3",
+        "commit": "e11a05e75"
+      },
+      {
+        "date": "2026-09-29",
+        "edition": "Java",
+        "kind": "fixed",
+        "text": "Mushrooms now appear in every mushroom biome they belong to, instead of being left out of some.",
+        "changelog": null,
+        "commit": "25c13936a"
+      },
+      {
+        "date": "2026-10-03",
+        "edition": "Java",
+        "kind": "changed",
+        "text": "Huge mushroom blocks now show the pore texture on sides that touched another block, like vanilla mushroom blocks.",
+        "changelog": "Java-v3.10.0-beta-10",
+        "commit": null
+      },
+      {
+        "date": "2026-10-20",
+        "edition": "Java",
+        "kind": "ported",
+        "text": "The huge coloured mushrooms arrived in the Java version with its first official release, 3.10.0.",
+        "changelog": "Java-v3.10.0",
+        "commit": null
+      }
+    ]
+  }
+}

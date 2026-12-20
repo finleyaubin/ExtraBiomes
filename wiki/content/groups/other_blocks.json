@@ -1,0 +1,26 @@
+{
+  "title": "Other Blocks",
+  "parent": "Blocks",
+  "order": 6,
+  "style": "infobox",
+  "photos": [],
+  "blurb": "Grass Stone, Stick Piles, Pebble Piles and Goo.",
+  "intro": "Blocks that don't belong to a larger set. Pebble piles are placed with the Pebble and Mossy Pebble items; adding more of the same item to a pile grows it, up to three. Goo is a fluid that replaces surface water in the Mystic Forest and is carried in a Bucket of Goo.",
+  "items": {
+    "pebble_block": "extrabiomes:pebble",
+    "mossy_pebble_block": "extrabiomes:mossy_pebble",
+    "goo_block": "extrabiomes:bucket_of_goo"
+  },
+  "found": {
+    "goo_block": {
+      "surface": [
+        "extrabiomes:mystic_forest"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "match": "(?P<name>grass_stone|stick_pile|pebble_block|mossy_pebble_block|goo_block)"
+    }
+  ]
+}

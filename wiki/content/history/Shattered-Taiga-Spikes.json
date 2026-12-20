@@ -1,0 +1,70 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Shattered Taiga Spikes first appeared in the Bedrock addon.",
+    "changelog": null,
+    "commit": "5e775d950"
+   },
+   {
+    "date": "2025-10-18",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The ice spikes in this biome are now built from structures, and a super tall spike variant was added (Bedrock 3.0.0 beta 1).",
+    "changelog": "Bedrock-3.0.0-beta1",
+    "commit": "09e4e388f"
+   },
+   {
+    "date": "2026-07-19",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Shattered Taiga Spikes arrived in the Java version, with extreme height differences between its hills (Java 3.10.0).",
+    "changelog": "Java-v3.10.0",
+    "commit": "41af6b52b"
+   },
+   {
+    "date": "2026-09-08",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Villages can now generate in Shattered Taiga Spikes (Java 3.10.0 beta 7).",
+    "changelog": "Java-v3.10.0-beta-7",
+    "commit": "5456f40c2"
+   },
+   {
+    "date": "2026-09-11",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Villages can now generate in Shattered Taiga Spikes (Bedrock 3.1.0 beta 3).",
+    "changelog": "Bedrock-3.1.0-beta-3",
+    "commit": "80d69c494"
+   },
+   {
+    "date": "2026-11-28",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Igloos can now generate in Shattered Taiga Spikes (Java 3.20.0 beta 2).",
+    "changelog": "Java-v3.20.0-beta-2",
+    "commit": "6f986b9af"
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Wolves in Shattered Taiga Spikes now have their own ashen coat instead of the plain default wolf (Java 3.20.0 beta 3).",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-12-13",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Icicles and ice crystals now appear on the ground and hanging from overhangs in Shattered Taiga Spikes (Minecraft 26.4 only, Java 3.20.0 beta 3).",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": "052ea07a5"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Mushrooms",
+  "parent": "Blocks",
+  "order": 2,
+  "style": "infobox",
+  "photos": [],
+  "blurb": "Nine new mushrooms and their huge mushroom blocks.",
+  "intro": "ExtraBiomes adds nine new mushrooms, each with its own huge mushroom. Using bone meal on a small mushroom grows the huge version.",
+  "sections": [
+    {
+      "match": "(?P<name>[a-z]+)_mushroom(_block)?"
+    }
+  ]
+}

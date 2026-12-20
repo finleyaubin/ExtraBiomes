@@ -1,0 +1,13 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Lush Mesa Bryce was added to the Bedrock edition as a lush mesa variant.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Jungle-biome mobs can now spawn in this biome in the Bedrock edition.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-08-07", "edition": "Java", "kind": "ported", "text": "The Bryce pillars from the Bedrock version were copied over to this biome in the Java edition.", "changelog": null, "commit": "6cee1ae63"},
+      {"date": "2026-08-07", "edition": "Java", "kind": "changed", "text": "Bryce pillars became less common in this biome and the other Bryce biomes.", "changelog": null, "commit": "9b6f1cf65"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "The Bryce pillars were reworked to form sturdier, better-shaped spires.", "changelog": "Java-v3.10.0-beta-4", "commit": "ccde2fee1"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Lush Mesa Bryce arrived in the Java edition in version 3.10.0 as a lush mesa with Bryce pillars.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"},
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "In version 3.20.0 Beta 2 this biome was made bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"}
+    ]
+  }
+}

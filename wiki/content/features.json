@@ -1,0 +1,1147 @@
+[
+  {
+    "page": "Trees",
+    "intro": "Trees that generate in ExtraBiomes biomes.",
+    "features": [
+      {
+        "name": "Charred trees",
+        "ids": [
+          "charred_placed"
+        ],
+        "text": "Dead trees with basalt trunks and no leaves.",
+        "renders": [
+          {
+            "glob": "examples/charred-*",
+            "name": "Charred tree"
+          }
+        ]
+      },
+      {
+        "name": "Future trees",
+        "ids": [
+          "future_tree_*"
+        ],
+        "text": "White trees that grow in two heights.",
+        "renders": [
+          {
+            "glob": "future/*",
+            "name": "Future tree"
+          }
+        ]
+      },
+      {
+        "name": "Giant jungle trees",
+        "ids": [
+          "select_giant_jungle_tree"
+        ],
+        "text": "Huge jungle trees, in three variants.",
+        "renders": [
+          {
+            "glob": "floating_jungle/giant_tree_*",
+            "name": "Giant Tree"
+          }
+        ]
+      },
+      {
+        "name": "Larch trees",
+        "ids": [
+          "larch_forest_trees",
+          "larch_forest_young_trees"
+        ],
+        "text": "Larches, both full grown and young, with some young spruce mixed in.",
+        "renders": [
+          {
+            "glob": "examples/larch-*",
+            "name": "Larch"
+          },
+          {
+            "glob": "examples/tall_larch-*",
+            "name": "Tall larch"
+          },
+          {
+            "glob": "examples/young_larch-*",
+            "name": "Young larch"
+          },
+          {
+            "glob": "examples/young_spruce-*",
+            "name": "Young spruce"
+          }
+        ]
+      },
+      {
+        "name": "Mystic trees",
+        "ids": [
+          "mystic_placed"
+        ],
+        "text": "The trees of the Mystic Forest.",
+        "renders": [
+          {
+            "glob": "examples/mystic-*",
+            "name": "Mystic tree"
+          },
+          {
+            "glob": "examples/mystic_large-*",
+            "name": "Large mystic tree"
+          }
+        ]
+      },
+      {
+        "name": "Palm trees",
+        "ids": [
+          "palm_placed",
+          "grand_oasis_palm_placed"
+        ],
+        "text": "Palm trees, in several shapes.",
+        "renders": [
+          {
+            "glob": "palm/*",
+            "name": "Palm Tree"
+          }
+        ]
+      },
+      {
+        "name": "Tropical island trees",
+        "ids": [],
+        "found": "[Tropical Island]({Tropical Island})",
+        "text": "Jungle trees that grow on the grassy parts of a Tropical Island: trees with cocoa, mega jungle trees and fallen logs.",
+        "renders": [
+          {
+            "glob": "examples/jungle_tree_with_cocoa",
+            "name": "Jungle tree with cocoa"
+          },
+          {
+            "glob": "examples/mega_jungle_tree",
+            "name": "Mega jungle tree"
+          },
+          {
+            "glob": "examples/fallen_jungle_tree",
+            "name": "Fallen jungle tree"
+          }
+        ]
+      },
+      {
+        "name": "Sky trees",
+        "ids": [],
+        "found": "nowhere naturally; grown from a Sky Sapling",
+        "text": "Trees with blue trunks and teal leaves.",
+        "renders": [
+          {
+            "glob": "examples/sky_tree",
+            "name": "Sky tree"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Giant Mushrooms",
+    "intro": "Huge mushrooms, above and below ground.",
+    "features": [
+      {
+        "name": "Cave mushrooms",
+        "ids": [
+          "select_mushroom_underground"
+        ],
+        "text": "Huge mushrooms in a range of colours, growing in the caves under ExtraBiomes biomes.",
+        "renders": [
+          {
+            "glob": "mushroom/huge_black_mushroom*",
+            "name": "Huge Black Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_blue_mushroom*",
+            "name": "Huge Blue Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_brown_mushroom*",
+            "name": "Huge Brown Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_cyan_mushroom*",
+            "name": "Huge Cyan Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_green_mushroom*",
+            "name": "Huge Green Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_orange_mushroom*",
+            "name": "Huge Orange Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_purple_mushroom*",
+            "name": "Huge Purple Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_red_mushroom*",
+            "name": "Huge Red Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_white_mushroom*",
+            "name": "Huge White Mushroom"
+          },
+          {
+            "glob": "mushroom/huge_yellow_mushroom*",
+            "name": "Huge Yellow Mushroom"
+          }
+        ]
+      },
+      {
+        "name": "Huge glow mushrooms",
+        "ids": [
+          "huge_glow_mushroom_underground"
+        ],
+        "text": "Huge glowing mushrooms that light up caves.",
+        "renders": [
+          {
+            "file": "mushroom/huge_glow_mushroom",
+            "name": "Huge Glow Mushroom"
+          }
+        ]
+      },
+      {
+        "name": "Fungle Jungle mushrooms",
+        "ids": [
+          "mushroom_island_huge_mushroom"
+        ],
+        "text": "Huge mushrooms growing on the surface of the Fungle Jungle.",
+        "renders": [
+          {
+            "glob": "examples/huge_black_mushroom",
+            "name": "Black mushroom"
+          },
+          {
+            "glob": "examples/huge_blue_mushroom",
+            "name": "Blue mushroom"
+          },
+          {
+            "glob": "examples/huge_brown_mushroom1",
+            "name": "Brown mushroom"
+          },
+          {
+            "glob": "examples/huge_cyan_mushroom",
+            "name": "Cyan mushroom"
+          },
+          {
+            "glob": "examples/huge_glow_mushroom",
+            "name": "Glow mushroom"
+          },
+          {
+            "glob": "examples/huge_green_mushroom",
+            "name": "Green mushroom"
+          },
+          {
+            "glob": "examples/huge_orange_mushroom",
+            "name": "Orange mushroom"
+          },
+          {
+            "glob": "examples/huge_purple_mushroom",
+            "name": "Purple mushroom"
+          },
+          {
+            "glob": "examples/huge_red_mushroom1",
+            "name": "Red mushroom"
+          },
+          {
+            "glob": "examples/huge_white_mushroom",
+            "name": "White mushroom"
+          },
+          {
+            "glob": "examples/huge_yellow_mushroom",
+            "name": "Yellow mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_brown_mushroom",
+            "name": "Vanilla brown mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_red_mushroom",
+            "name": "Vanilla red mushroom"
+          }
+        ]
+      },
+      {
+        "name": "Swamp mushrooms",
+        "ids": [
+          "swamp_huge_mushroom"
+        ],
+        "text": "Huge mushrooms growing in darker and wetter biomes.",
+        "renders": [
+          {
+            "glob": "examples/huge_black_mushroom",
+            "name": "Black mushroom"
+          },
+          {
+            "glob": "examples/huge_blue_mushroom",
+            "name": "Blue mushroom"
+          },
+          {
+            "glob": "examples/huge_brown_mushroom1",
+            "name": "Brown mushroom"
+          },
+          {
+            "glob": "examples/huge_cyan_mushroom",
+            "name": "Cyan mushroom"
+          },
+          {
+            "glob": "examples/huge_glow_mushroom",
+            "name": "Glow mushroom"
+          },
+          {
+            "glob": "examples/huge_green_mushroom",
+            "name": "Green mushroom"
+          },
+          {
+            "glob": "examples/huge_orange_mushroom",
+            "name": "Orange mushroom"
+          },
+          {
+            "glob": "examples/huge_purple_mushroom",
+            "name": "Purple mushroom"
+          },
+          {
+            "glob": "examples/huge_red_mushroom1",
+            "name": "Red mushroom"
+          },
+          {
+            "glob": "examples/huge_white_mushroom",
+            "name": "White mushroom"
+          },
+          {
+            "glob": "examples/huge_yellow_mushroom",
+            "name": "Yellow mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_brown_mushroom",
+            "name": "Vanilla brown mushroom"
+          },
+          {
+            "glob": "examples/vanilla_huge_red_mushroom",
+            "name": "Vanilla red mushroom"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Rocks and Pillars",
+    "intro": "Boulders, spires and other rock formations on the surface.",
+    "features": [
+      {
+        "name": "Boulders and pebbles",
+        "ids": [
+          "select_boulder"
+        ],
+        "text": "Patches of stone, andesite, diorite, granite, calcite, tuff, cobblestone, mossy cobblestone or blackstone, with pebbles scattered on them.",
+        "renders": [
+          {
+            "glob": "boulder/small_pebble",
+            "name": "Small pebbles"
+          },
+          {
+            "glob": "boulder/pebble",
+            "name": "Pebbles"
+          },
+          {
+            "glob": "boulder/large_pebble",
+            "name": "Large pebbles"
+          },
+          {
+            "glob": "boulder/small_mossy_pebble",
+            "name": "Small mossy pebbles"
+          },
+          {
+            "glob": "boulder/mossy_pebble",
+            "name": "Mossy pebbles"
+          },
+          {
+            "glob": "boulder/large_mossy_pebble",
+            "name": "Large mossy pebbles"
+          }
+        ]
+      },
+      {
+        "name": "Bryce pillars",
+        "ids": [
+          "bryce_pillars_*"
+        ],
+        "text": "Tall, narrow hoodoos like those in Bryce Canyon. They are sandstone in Desert Bryce, banded terracotta in the Bryce mesas, stone in Jungle Pillars and stone and tuff in the shattered biomes.",
+        "renders": [
+          {
+            "glob": "examples/bryce_pillars_sand",
+            "name": "Bryce pillars (sand)"
+          },
+          {
+            "glob": "examples/bryce_pillars_stone",
+            "name": "Bryce pillars (stone)"
+          },
+          {
+            "glob": "examples/bryce_pillars_terracotta",
+            "name": "Bryce pillars (terracotta)"
+          },
+          {
+            "glob": "examples/bryce_pillars_tuff",
+            "name": "Bryce pillars (tuff)"
+          }
+        ]
+      },
+      {
+        "name": "Stone pillars",
+        "ids": [
+          "select_stone_pillars"
+        ],
+        "text": "Large weathered columns of stone.",
+        "renders": [
+          {
+            "glob": "examples/stone_pillar_2",
+            "name": "Stone Pillar 1"
+          },
+          {
+            "glob": "examples/stone_pillar_3",
+            "name": "Stone Pillar 2"
+          }
+        ]
+      },
+      {
+        "name": "Mud stalagmites",
+        "ids": [
+          "desert_bryce_*_mud_stalagmite"
+        ],
+        "text": "Short and tall dripstone spikes that rise from packed mud.",
+        "renders": [
+          {
+            "glob": "examples/mud_stalagmites",
+            "name": "Mud stalagmites"
+          }
+        ]
+      },
+      {
+        "name": "Glacial erratics",
+        "ids": [
+          "glacier_erratic",
+          "larch_forest_erratic"
+        ],
+        "text": "Lone boulders left behind by ice. Andesite on the Glacier, and granite, diorite or andesite in the Larch Forest.",
+        "renders": [
+          {
+            "glob": "examples/erratic_glacier",
+            "name": "Glacier erratic"
+          },
+          {
+            "glob": "examples/erratic_larch",
+            "name": "Larch Forest erratic"
+          }
+        ]
+      },
+      {
+        "name": "Moraines",
+        "ids": [
+          "glacier_moraine"
+        ],
+        "text": "Seams of gravel running through the ice and snow.",
+        "renders": [
+          {
+            "glob": "examples/moraine",
+            "name": "Moraine"
+          }
+        ]
+      },
+      {
+        "name": "Mossy rocks",
+        "ids": [
+          "larch_forest_mossy_rock"
+        ],
+        "text": "Mossy cobblestone boulders on the forest floor.",
+        "renders": [
+          {
+            "glob": "examples/mossy_rock",
+            "name": "Mossy rock"
+          }
+        ]
+      },
+      {
+        "name": "Volcanic rock formations",
+        "ids": [
+          "volcanic_moss_tundra/select_rock_formation"
+        ],
+        "text": "Boulders, pillars and elephant rocks scattered across the tundra.",
+        "renders": [
+          {
+            "glob": "volcanic_moss_tundra/boulder_*",
+            "name": "Volcanic Boulder"
+          },
+          {
+            "glob": "volcanic_moss_tundra/pillar_*",
+            "name": "Volcanic Pillar"
+          },
+          {
+            "glob": "volcanic_moss_tundra/elephant_rock_*",
+            "name": "Elephant Rock"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Ice and Snow",
+    "intro": "Frozen terrain features.",
+    "features": [
+      {
+        "name": "Glacier ice",
+        "ids": [
+          "glacier_ice",
+          "glacier_packed_ice",
+          "glacier_top_ice",
+          "glacier_blue_ice",
+          "glacier_finish"
+        ],
+        "text": "Ice, packed ice and blue ice replace much of the ground, from the surface down through the caves. Exposed water underground freezes, and lava is lined with basalt.",
+        "renders": [
+          {
+            "glob": "examples/glacier_ice",
+            "name": "Glacier ice, without the stone around it"
+          }
+        ]
+      },
+      {
+        "name": "Crevasses",
+        "ids": [
+          "glacier_crevasse"
+        ],
+        "text": "Narrow, winding cracks up to around 30 blocks deep, partly lined with blue ice. A thin snow bridge can cross them, so watch your step.",
+        "renders": [
+          {
+            "glob": "examples/crevasse",
+            "name": "Crevasse, cut open"
+          }
+        ]
+      },
+      {
+        "name": "Ice-encased chests",
+        "ids": [
+          "glacier_ice_encased_loot"
+        ],
+        "text": "A loot chest buried underground, sealed inside a 3×3×3 cube of ice.",
+        "loot": [
+          "extrabiomes:chests/ice_vault"
+        ],
+        "renders": [
+          {
+            "glob": "examples/ice_encased_chest",
+            "name": "Ice-encased chest, cut open"
+          }
+        ]
+      },
+      {
+        "name": "Snow drifts",
+        "ids": [
+          "select_snow_drift"
+        ],
+        "text": "Wind-shaped banks of snow, in sixteen variants ranging from low mounds to enormous spires.",
+        "renders": [
+          {
+            "glob": "glacier/snow_drift_*",
+            "name": "Snow drift"
+          }
+        ]
+      },
+      {
+        "name": "Snow patches",
+        "ids": [
+          "larch_forest_snow_patch"
+        ],
+        "text": "Ragged patches of snow below the snowline, like a first snowfall.",
+        "renders": [
+          {
+            "glob": "examples/snow_patch",
+            "name": "Snow patch"
+          }
+        ]
+      },
+      {
+        "name": "Icicles and ice crystals",
+        "ids": [
+          "*_icicle*",
+          "*_ice_crystal"
+        ],
+        "text": "Icicles and ice crystals, on the ground, under overhangs and in the glacier's caves.",
+        "renders": [
+          {
+            "glob": "examples/icicles",
+            "name": "Icicles and ice crystals"
+          }
+        ]
+      },
+      {
+        "name": "Ice spikes",
+        "ids": [
+          "select_taiga_spike"
+        ],
+        "text": "Large spikes of ice, in three variants.",
+        "renders": [
+          {
+            "glob": "taigaspike/*",
+            "name": "Ice Spike"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Water and Lava",
+    "intro": "Lakes, streams, volcanoes and fire.",
+    "features": [
+      {
+        "name": "Kettle lakes",
+        "ids": [
+          "larch_forest_kettle_lake"
+        ],
+        "text": "Small lakes left in hollows in the forest floor.",
+        "renders": [
+          {
+            "glob": "examples/kettle_lake",
+            "name": "Kettle lake"
+          }
+        ]
+      },
+      {
+        "name": "Oasis puddles",
+        "ids": [
+          "oasis_puddle_scatter"
+        ],
+        "text": "Pools of water in the desert.",
+        "renders": [
+          {
+            "file": "structurescatter/oasis_puddle",
+            "name": "Oasis Puddle"
+          }
+        ]
+      },
+      {
+        "name": "Glacier ponds and pools",
+        "ids": [
+          "glacier_surface_pond",
+          "glacier_meltwater_pool"
+        ],
+        "text": "Ponds on the surface lined with blue ice, and meltwater pools underground lined with smooth basalt.",
+        "renders": [
+          {
+            "glob": "examples/glacier_surface_pond",
+            "name": "Surface pond"
+          },
+          {
+            "glob": "examples/glacier_meltwater_pool",
+            "name": "Meltwater pool"
+          }
+        ]
+      },
+      {
+        "name": "Meltwater streams",
+        "ids": [
+          "glacier_meltwater_stream"
+        ],
+        "text": "Streams that run downhill over the Glacier. They end in a plunge pool, sometimes with a geyser, or drop into a cavern below the ice.",
+        "renders": [
+          {
+            "glob": "examples/meltwater_stream",
+            "name": "Meltwater stream"
+          }
+        ]
+      },
+      {
+        "name": "Glacier lava",
+        "ids": [
+          "glacier_lava_pool",
+          "glacier_ceiling_lavafall",
+          "glacier_magma_fissure"
+        ],
+        "text": "Underground lava pools, lavafalls pouring from cave ceilings, and veins of magma. Basalt keeps the lava away from the ice.",
+        "renders": [
+          {
+            "glob": "examples/glacier_lava_pool",
+            "name": "Lava pool"
+          },
+          {
+            "glob": "examples/glacier_lavafall",
+            "name": "Ceiling lavafall, without the stone around it"
+          },
+          {
+            "glob": "examples/glacier_magma_fissure",
+            "name": "Magma fissures, without the stone around them"
+          }
+        ]
+      },
+      {
+        "name": "Lava rivers",
+        "ids": [
+          "volcanic_moss_tundra/lava_river_*",
+          "volcanic_moss_tundra/lava_flow_kickstart",
+          "volcanic_moss_tundra/basalt_bank"
+        ],
+        "text": "Rivers of lava with magma banks and clusters of basalt columns alongside.",
+        "renders": [
+          {
+            "glob": "examples/lava_river",
+            "name": "Lava river"
+          }
+        ]
+      },
+      {
+        "name": "Volcanoes",
+        "ids": [
+          "volcanic_moss_tundra/select_volcano"
+        ],
+        "text": "Volcanoes rising out of the tundra, in two variants.",
+        "renders": [
+          {
+            "glob": "volcanic_moss_tundra/volcano_*",
+            "name": "Volcano"
+          }
+        ]
+      },
+      {
+        "name": "Burning ground",
+        "ids": [
+          "charred/burnt_basalt",
+          "charred/burnt_magma",
+          "charred/scatter_fire",
+          "charred/smoking_ground"
+        ],
+        "text": "Basalt, magma, open fires and smoking campfires across the Charred Forest floor.",
+        "renders": [
+          {
+            "glob": "examples/burning_ground",
+            "name": "Burning ground"
+          }
+        ]
+      },
+      {
+        "name": "Goo",
+        "ids": [
+          "mystic_goo_conversion_placed"
+        ],
+        "text": "Surface water in the Mystic Forest is replaced with goo, down to 16 blocks deep.",
+        "renders": [
+          {
+            "glob": "examples/goo",
+            "name": "Goo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Plants and Ground Cover",
+    "intro": "Grass, flowers, moss and everything else that covers the ground.",
+    "features": [
+      {
+        "name": "Jungle floor",
+        "ids": [
+          "grass_floor",
+          "grass_floor_upper"
+        ],
+        "text": "Grass cover in the jungle-like biomes and lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/jungle_floor",
+            "name": "Jungle floor"
+          }
+        ]
+      },
+      {
+        "name": "Lush grass",
+        "ids": [
+          "lush_grass",
+          "lush_grass_placed"
+        ],
+        "text": "Grass growing over the lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/lush_grass",
+            "name": "Lush grass"
+          }
+        ]
+      },
+      {
+        "name": "Stick piles",
+        "ids": [
+          "select_stick_pile"
+        ],
+        "text": "Heaps of fallen sticks.",
+        "renders": [
+          {
+            "glob": "boulder/big_stick_pile*",
+            "name": "Stick pile"
+          }
+        ]
+      },
+      {
+        "name": "Dead bushes",
+        "ids": [
+          "grand_oasis_dead_bush_placed"
+        ],
+        "text": "Dead bushes on the oasis sand.",
+        "renders": [
+          {
+            "glob": "examples/dead_bushes",
+            "name": "Dead bushes"
+          }
+        ]
+      },
+      {
+        "name": "Dry grass",
+        "ids": [
+          "*_short_dry_grass*",
+          "*_tall_dry_grass*"
+        ],
+        "text": "Short and tall dry grass.",
+        "renders": [
+          {
+            "glob": "examples/dry_grass",
+            "name": "Dry grass"
+          }
+        ]
+      },
+      {
+        "name": "Double tall grass",
+        "ids": [
+          "moorland_double_tall_grass_placed"
+        ],
+        "text": "Tall grass across the moors.",
+        "renders": [
+          {
+            "glob": "examples/double_tall_grass",
+            "name": "Double tall grass"
+          }
+        ]
+      },
+      {
+        "name": "Water lilies",
+        "ids": [
+          "moorland_waterlily_placed"
+        ],
+        "text": "Lily pads on moorland water.",
+        "renders": [
+          {
+            "glob": "examples/water_lilies",
+            "name": "Water lilies"
+          }
+        ]
+      },
+      {
+        "name": "Moss and bushes",
+        "ids": [
+          "moss/*"
+        ],
+        "text": "Moss carpet, tall grass and small jungle bushes on the Tropical Island.",
+        "renders": [
+          {
+            "glob": "examples/moss_and_bushes",
+            "name": "Moss and bushes"
+          }
+        ]
+      },
+      {
+        "name": "Island grass",
+        "ids": [
+          "tropical/island_grass_floor"
+        ],
+        "text": "Grass cover on the Tropical Island.",
+        "renders": [
+          {
+            "glob": "examples/island_grass",
+            "name": "Island grass"
+          }
+        ]
+      },
+      {
+        "name": "Melons",
+        "ids": [
+          "tropical/tropical_melon"
+        ],
+        "text": "Melons growing wild.",
+        "renders": [
+          {
+            "glob": "examples/melons",
+            "name": "Melons"
+          }
+        ]
+      },
+      {
+        "name": "Bamboo",
+        "ids": [
+          "shatteredswamp/shattered_swamp_bamboo"
+        ],
+        "text": "Bamboo growing through the Shattered Swamp.",
+        "renders": [
+          {
+            "glob": "examples/bamboo",
+            "name": "Bamboo"
+          }
+        ]
+      },
+      {
+        "name": "Mycelium floor",
+        "ids": [
+          "mushroom_surface_mycelium_floor"
+        ],
+        "text": "Mycelium covering the ground of the Fungle Jungle.",
+        "renders": [
+          {
+            "glob": "examples/mycelium_floor",
+            "name": "Mycelium floor"
+          }
+        ]
+      },
+      {
+        "name": "Mystic plants",
+        "ids": [
+          "mystic_flowers_placed",
+          "mystic_grass_placed",
+          "mystic_*_mushroom_placed"
+        ],
+        "text": "The flowers, grass and small mushrooms of the Mystic Forest.",
+        "renders": [
+          {
+            "glob": "examples/mystic_plants",
+            "name": "Mystic plants"
+          }
+        ]
+      },
+      {
+        "name": "Tulip fields",
+        "ids": [
+          "netherlands_tulip_field"
+        ],
+        "text": "Fields of tulips.",
+        "renders": [
+          {
+            "glob": "examples/tulip_field",
+            "name": "Tulip field"
+          }
+        ]
+      },
+      {
+        "name": "Wheat fields",
+        "ids": [
+          "netherlands_wheat_floor"
+        ],
+        "text": "Fields of wheat.",
+        "renders": [
+          {
+            "glob": "examples/wheat_field",
+            "name": "Wheat field"
+          }
+        ]
+      },
+      {
+        "name": "Volcanic moss",
+        "ids": [
+          "volcanic_moss_tundra/elevation_moss",
+          "volcanic_moss_tundra/high_elevation_moss_floor"
+        ],
+        "text": "Moss that takes over the ground at higher elevations.",
+        "renders": [
+          {
+            "glob": "examples/volcanic_moss",
+            "name": "Volcanic moss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Landmarks",
+    "intro": "The big or unusual things worth going to look for. Full buildings are under [Structures](Structures).",
+    "features": [
+      {
+        "name": "Floating islands",
+        "ids": [
+          "select_floating_island"
+        ],
+        "text": "Islands hanging in the air, from small islets to whole archipelagos. Some have a ruin or a temple on them.",
+        "renders": [
+          {
+            "glob": "floating_jungle/islet_small_*",
+            "name": "Small islet"
+          },
+          {
+            "glob": "floating_jungle/islet_large_*",
+            "name": "Large islet"
+          },
+          {
+            "glob": "floating_jungle/islet_temple",
+            "name": "Islet temple"
+          },
+          {
+            "glob": "floating_jungle/archipelago_[0-9]",
+            "name": "Archipelago"
+          },
+          {
+            "glob": "floating_jungle/archipelago_ruin",
+            "name": "Archipelago Ruin"
+          }
+        ]
+      },
+      {
+        "name": "Jellycoral",
+        "ids": [
+          "jellycoral_*"
+        ],
+        "text": "Coral formations in four variants.",
+        "renders": [
+          {
+            "glob": "jellycoral/*",
+            "name": "Jellycoral"
+          }
+        ]
+      },
+      {
+        "name": "Circuit boards",
+        "ids": [
+          "future_desert_circuit_board"
+        ],
+        "text": "Copper traces set into the white dunes of the Future Desert, connecting raised microchips. The chip cores can be redstone, gold, honey, glowstone, sea lanterns or slime.",
+        "renders": [
+          {
+            "glob": "examples/circuit_board",
+            "name": "Circuit board"
+          }
+        ]
+      },
+      {
+        "name": "Fossils",
+        "ids": [
+          "oasis/select_fossil"
+        ],
+        "text": "Spines and skulls lying exposed on the sand. They use the same bones as vanilla fossils, but you don't have to dig for them.",
+        "renders": [
+          {
+            "glob": "examples/fossil_skull_1",
+            "name": "Fossil skull 1"
+          },
+          {
+            "glob": "examples/fossil_skull_2",
+            "name": "Fossil skull 2"
+          },
+          {
+            "glob": "examples/fossil_skull_3",
+            "name": "Fossil skull 3"
+          },
+          {
+            "glob": "examples/fossil_skull_4",
+            "name": "Fossil skull 4"
+          },
+          {
+            "glob": "examples/fossil_spine_1",
+            "name": "Fossil spine 1"
+          },
+          {
+            "glob": "examples/fossil_spine_2",
+            "name": "Fossil spine 2"
+          },
+          {
+            "glob": "examples/fossil_spine_3",
+            "name": "Fossil spine 3"
+          },
+          {
+            "glob": "examples/fossil_spine_4",
+            "name": "Fossil spine 4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Caves and Ores",
+    "intro": "Underground decoration and ores.",
+    "features": [
+      {
+        "name": "Cave vines",
+        "ids": [
+          "cave_vine"
+        ],
+        "text": "Vines hanging in the caves under jungle-like biomes and lush mesas.",
+        "renders": [
+          {
+            "glob": "examples/cave_vines",
+            "name": "Cave vines, without the ceiling they hang from"
+          }
+        ]
+      },
+      {
+        "name": "Glacier cave pillars",
+        "ids": [
+          "glacier_snow_pillar",
+          "glacier_basalt_pillar"
+        ],
+        "text": "Snow pillars rising from cave floors and basalt pillars hanging from cave ceilings.",
+        "renders": [
+          {
+            "glob": "examples/glacier_snow_pillars",
+            "name": "Snow pillars"
+          },
+          {
+            "glob": "examples/glacier_basalt_pillars",
+            "name": "Hanging basalt pillars"
+          }
+        ]
+      },
+      {
+        "name": "Netherrack underground",
+        "ids": [
+          "netherlands_basalt_*",
+          "netherlands_blackstone_blobs"
+        ],
+        "text": "The ground under The Netherlands is netherrack. These add blobs of basalt and blackstone to it, and basalt pillars in its caves.",
+        "renders": [
+          {
+            "glob": "examples/netherrack_underground",
+            "name": "Basalt and blackstone, without the netherrack around them"
+          }
+        ]
+      },
+      {
+        "name": "Netherrack ores",
+        "ids": [
+          "netherlands_*_ore"
+        ],
+        "text": "Coal, copper, diamond, emerald, gold, iron, lapis, quartz and redstone ore, all generating in the netherrack under The Netherlands.",
+        "renders": [
+          {
+            "glob": "examples/nether_coal_ore",
+            "name": "Nether coal ore"
+          },
+          {
+            "glob": "examples/nether_copper_ore",
+            "name": "Nether copper ore"
+          },
+          {
+            "glob": "examples/nether_diamond_ore",
+            "name": "Nether diamond ore"
+          },
+          {
+            "glob": "examples/nether_gold_ore",
+            "name": "Nether gold ore"
+          },
+          {
+            "glob": "examples/nether_iron_ore",
+            "name": "Nether iron ore"
+          },
+          {
+            "glob": "examples/nether_lapis_ore",
+            "name": "Nether lapis ore"
+          },
+          {
+            "glob": "examples/nether_quartz_ore",
+            "name": "Nether quartz ore"
+          },
+          {
+            "glob": "examples/nether_redstone_ore",
+            "name": "Nether redstone ore"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "The nether ores were added on Bedrock, where they appear in the underground part of The Netherlands.",
+    "changelog": null,
+    "commit": "8e729ba82"
+   },
+   {
+    "date": "2025-08-29",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed the ores' look in the world so they display properly on Bedrock.",
+    "changelog": null,
+    "commit": "13e8a2154"
+   },
+   {
+    "date": "2026-07-07",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed the time it takes to mine these ores.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": "1d32f43e9"
+   },
+   {
+    "date": "2026-10-01",
+    "edition": "Bedrock",
+    "kind": "changed",
+    "text": "The ore veins now reach all the way down to the bottom of the world.",
+    "changelog": "Bedrock-3.1.0-beta-4",
+    "commit": null
+   },
+   {
+    "date": "2026-12-12",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Other mods' machines and recipes now accept these as the matching ore, such as coal or iron.",
+    "changelog": "Java-v3.20.0-beta-3",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Coal Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Coal Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Iron Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Iron Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Lapis Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Lapis Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Copper Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Copper Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Emerald Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Emerald Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   },
+   {
+    "date": "2026-09-25",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "Nether Redstone Ore: Ported to Java, where it replaces the normal stone ore in The Netherlands.",
+    "changelog": "Java-v3.10.0-beta-8",
+    "commit": "aadf6038b"
+   },
+   {
+    "date": "2026-10-05",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Nether Redstone Ore: Added to the common ore tags so recipes and other mods that ask for nether ores accept it.",
+    "changelog": "Java-v3.10.0-beta-11",
+    "commit": null
+   }
+  ]
+ }
+}

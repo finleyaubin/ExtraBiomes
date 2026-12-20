@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Cold Mesa Bryce is added to the Bedrock edition as a cold mesa with Bryce pillars.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "fixed", "text": "Cold Mesa Bryce now generates in Bedrock worlds.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2025-10-10", "edition": "Bedrock", "kind": "changed", "text": "Cold Mesa Bryce now also takes over parts of Ice Plains and Snowy Slopes in Bedrock worlds.", "changelog": null, "commit": "cfe225cb2"},
+      {"date": "2026-06-03", "edition": "Bedrock", "kind": "added", "text": "Cold Mesa Bryce gets its own water, grass and foliage colours in Bedrock.", "changelog": null, "commit": "1ee530739"},
+      {"date": "2026-07-05", "edition": "Bedrock", "kind": "changed", "text": "Cold Mesa Bryce now spawns the cold-coat farm animals, cold frogs, snow foxes and white rabbits that the vanilla cold biomes have.", "changelog": null, "commit": "b097231ae"},
+      {"date": "2026-08-07", "edition": "Java", "kind": "ported", "text": "The Java Edition version of Cold Mesa Bryce gets the same Bryce pillars as the Bedrock version.", "changelog": null, "commit": "6cee1ae63"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "The Bryce pillars that give this biome its look are reworked for sturdier, better-shaped spires.", "changelog": "Java-v3.10.0-beta-4", "commit": "076262da1"},
+      {"date": "2026-10-20", "edition": "Java", "kind": "added", "text": "Cold Mesa Bryce is released in Java Edition as a cold mesa with Bryce pillars.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"},
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Cold Mesa Bryce is now bigger and easier to find in the world.", "changelog": "Java-v3.20.0-beta-2", "commit": "8dfe222bf"}
+    ]
+  }
+}

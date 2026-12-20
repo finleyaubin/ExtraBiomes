@@ -1,0 +1,15 @@
+{
+  "entries": {
+    "_page": [
+      {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "Jungle Pillars first appeared in the Bedrock version as a jungle with towering stone pillars.", "changelog": null, "commit": "5e775d950"},
+      {"date": "2025-09-02", "edition": "Bedrock", "kind": "fixed", "text": "Jungle Pillars generated in Bedrock worlds again, using the newer world generation system.", "changelog": null, "commit": "5bbe7655e"},
+      {"date": "2026-07-19", "edition": "Java", "kind": "ported", "text": "Jungle Pillars was ported to the Java version of the mod.", "changelog": "Java-v3.10.0", "commit": "41af6b52b"},
+      {"date": "2026-08-20", "edition": "Java", "kind": "fixed", "text": "Jungle Pillars was rarely found in new worlds because the Fungle Jungle biome was taking up its space; it now generates reliably.", "changelog": null, "commit": "b1212a914"},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "The stone pillars are capped with grass, so jungle trees and plants can grow on top of them.", "changelog": "Java-v3.10.0-beta-3", "commit": null},
+      {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "The stone pillars are sunk into the ground instead of sitting on top of it.", "changelog": "Java-v3.10.0-beta-4", "commit": null},
+      {"date": "2026-09-08", "edition": "Java", "kind": "added", "text": "The pillars gained weathering: mixed stone colours, moss, vines, grass patches and the occasional sapling, bamboo, azalea or fern growing on their exposed faces.", "changelog": "Java-v3.10.0-beta-7", "commit": "3722afd8a"},
+      {"date": "2026-09-11", "edition": "Bedrock", "kind": "added", "text": "The pillars gained the same weathered look as the Java version.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "80d69c494"},
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Jungle Pillars is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+    ]
+  }
+}

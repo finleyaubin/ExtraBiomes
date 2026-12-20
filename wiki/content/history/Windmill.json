@@ -1,0 +1,78 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2022-11-03",
+    "edition": "Bedrock",
+    "kind": "added",
+    "text": "Windmills were added to The Netherlands in the Bedrock edition.",
+    "changelog": null,
+    "commit": "975e8cd4b"
+   },
+   {
+    "date": "2026-07-09",
+    "edition": "Bedrock",
+    "kind": "fixed",
+    "text": "Fixed a Bedrock bug where the windmill had a duplicate internal identifier.",
+    "changelog": "Bedrock-3.0.0",
+    "commit": null
+   },
+   {
+    "date": "2026-07-24",
+    "edition": "Java",
+    "kind": "ported",
+    "text": "The windmill was brought over to the Java edition in The Netherlands.",
+    "changelog": null,
+    "commit": "b9cc0ba01"
+   },
+   {
+    "date": "2026-07-28",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "The Java windmill was updated.",
+    "changelog": null,
+    "commit": "01e15eba6"
+   },
+   {
+    "date": "2026-08-23",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Windmills no longer float over uneven ground; they now sit on the terrain.",
+    "changelog": "Java-v3.10.0-beta-3",
+    "commit": "25cee38fb"
+   },
+   {
+    "date": "2026-08-27",
+    "edition": "Java",
+    "kind": "added",
+    "text": "With Create installed, The Netherlands generates a working Create-powered windmill instead of the plain one.",
+    "changelog": "Java-v3.10.0-beta-4",
+    "commit": "e28d8721d"
+   },
+   {
+    "date": "2026-08-29",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Fixed windmills being missing their chest loot.",
+    "changelog": "Java-v3.10.0-beta-5",
+    "commit": "043f1ef48"
+   },
+   {
+    "date": "2026-09-01",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "In the Create version, belts and other moving parts downstream of the windmill's bearing now spin instead of staying frozen.",
+    "changelog": "Java-v3.10.0-beta-6",
+    "commit": "424de4396"
+   },
+   {
+    "date": "2026-10-20",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Windmills in The Netherlands reached Java players in the 3.10.0 release, with moving parts when Create is installed.",
+    "changelog": "Java-v3.10.0",
+    "commit": "7ad146e4e"
+   }
+  ]
+ }
+}
