@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.winepicfin.extrabiomes.block.ModBlocks;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
+import net.winepicfin.extrabiomes.entity.custom.projectile.MossyPebbleProjectileEntity;
 import net.winepicfin.extrabiomes.entity.custom.projectile.PebbleProjectileEntity;
 import net.winepicfin.extrabiomes.item.ModItems;
 
@@ -49,7 +51,9 @@ public class PebbleItem extends Item {
         }
         if (!level.isClientSide()) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-            PebbleProjectileEntity pebbleEntity = new PebbleProjectileEntity(level, player);
+            ThrowableItemProjectile pebbleEntity = itemstack.is(ModItems.MOSSY_PEBBLE.get())
+                    ? new MossyPebbleProjectileEntity(level, player)
+                    : new PebbleProjectileEntity(level, player);
             pebbleEntity.setItem(itemstack);
             pebbleEntity.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
             level.addFreshEntity(pebbleEntity);
@@ -95,7 +99,9 @@ public class PebbleItem extends Item {
             level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
             ItemStack itemstack = context.getItemInHand();
             if (player instanceof ServerPlayer) {
-                itemstack.shrink(1);
+                if (!player.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
                 return level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
             } else {
                 return InteractionResult.FAIL;

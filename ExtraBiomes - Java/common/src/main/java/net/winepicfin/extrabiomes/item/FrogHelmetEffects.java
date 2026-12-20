@@ -2,6 +2,7 @@ package net.winepicfin.extrabiomes.item;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * Shared status-effect constants for the frog helmet, worn by either a player or a wolf. The
@@ -23,6 +24,8 @@ public final class FrogHelmetEffects {
     /** Effect duration, in ticks, for a wolf wearing the frog helmet. */
     public static final int WOLF_EFFECT_DURATION_TICKS = 220;
 
+    public static final int HELMET_DURABILITY = 325;
+
     private static final int AMPLIFIER = 1;
     private static final boolean AMBIENT = false;
     private static final boolean VISIBLE = false;
@@ -37,6 +40,17 @@ public final class FrogHelmetEffects {
 
     public static MobEffectInstance playerJumpBoost() {
         return new MobEffectInstance(MobEffects.JUMP_BOOST, PLAYER_EFFECT_DURATION_TICKS, AMPLIFIER, AMBIENT, VISIBLE, SHOW_ICON);
+    }
+
+    public static void applyToPlayer(Player player) {
+        addIfMissing(player, playerWaterBreathing());
+        addIfMissing(player, playerJumpBoost());
+    }
+
+    private static void addIfMissing(Player player, MobEffectInstance effect) {
+        if (!player.hasEffect(effect.getEffect())) {
+            player.addEffect(effect);
+        }
     }
 
     public static MobEffectInstance wolfWaterBreathing() {
