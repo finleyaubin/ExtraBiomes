@@ -92,9 +92,14 @@ public abstract class CommonRecipes extends RecipeProvider {
         razorFeatherRecipes(pWriter);
         stickPileRecipes(pWriter);
         woodRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModBlocks.MYSTIC_LOG.get(), ModBlocks.MYSTIC_WOOD.get(), ModBlocks.STRIPPED_MYSTIC_LOG.get(), ModBlocks.STRIPPED_MYSTIC_WOOD.get(), ModBlocks.MYSTIC_STAIRS.get(), ModBlocks.MYSTIC_SLAB.get(), ModBlocks.MYSTIC_BUTTON.get(), ModBlocks.MYSTIC_PRESSURE_PLATE.get(), ModBlocks.MYSTIC_FENCE_GATE.get(), ModBlocks.MYSTIC_FENCE.get(), ModBlocks.MYSTIC_DOOR.get(), ModBlocks.MYSTIC_TRAPDOOR.get(),ModBlocks.MYSTIC_SIGN.get(), ModBlocks.MYSTIC_SHELF.get());
+        hangingSign(pWriter, ModBlocks.STRIPPED_MYSTIC_LOG.get(), ModBlocks.MYSTIC_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModBlocks.PALM_LOG.get(), ModBlocks.PALM_WOOD.get(), ModBlocks.STRIPPED_PALM_LOG.get(), ModBlocks.STRIPPED_PALM_WOOD.get(), ModBlocks.PALM_STAIRS.get(), ModBlocks.PALM_SLAB.get(), ModBlocks.PALM_BUTTON.get(), ModBlocks.PALM_PRESSURE_PLATE.get(), ModBlocks.PALM_FENCE_GATE.get(), ModBlocks.PALM_FENCE.get(), ModBlocks.PALM_DOOR.get(), ModBlocks.PALM_TRAPDOOR.get(), ModBlocks.PALM_SIGN.get(), ModBlocks.PALM_SHELF.get());
+        hangingSign(pWriter, ModBlocks.STRIPPED_PALM_LOG.get(), ModBlocks.PALM_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModBlocks.SKY_LOG.get(), ModBlocks.SKY_WOOD.get(), ModBlocks.STRIPPED_SKY_LOG.get(), ModBlocks.STRIPPED_SKY_WOOD.get(), ModBlocks.SKY_STAIRS.get(), ModBlocks.SKY_SLAB.get(), ModBlocks.SKY_BUTTON.get(), ModBlocks.SKY_PRESSURE_PLATE.get(), ModBlocks.SKY_FENCE_GATE.get(), ModBlocks.SKY_FENCE.get(), ModBlocks.SKY_DOOR.get(), ModBlocks.SKY_TRAPDOOR.get(),ModBlocks.SKY_SIGN.get(), ModBlocks.SKY_SHELF.get());
+        hangingSign(pWriter, ModBlocks.STRIPPED_SKY_LOG.get(), ModBlocks.SKY_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.LARCH_PLANKS.get(), ModBlocks.LARCH_LOG.get(), ModBlocks.LARCH_WOOD.get(), ModBlocks.STRIPPED_LARCH_LOG.get(), ModBlocks.STRIPPED_LARCH_WOOD.get(), ModBlocks.LARCH_STAIRS.get(), ModBlocks.LARCH_SLAB.get(), ModBlocks.LARCH_BUTTON.get(), ModBlocks.LARCH_PRESSURE_PLATE.get(), ModBlocks.LARCH_FENCE_GATE.get(), ModBlocks.LARCH_FENCE.get(), ModBlocks.LARCH_DOOR.get(), ModBlocks.LARCH_TRAPDOOR.get(),ModBlocks.LARCH_SIGN.get(), ModBlocks.LARCH_SHELF.get());
+        hangingSign(pWriter, ModBlocks.STRIPPED_LARCH_LOG.get(), ModBlocks.LARCH_HANGING_SIGN.get());
+        planks(pWriter, List.of(ModBlocks.GILDED_SKY_LOG.get(), ModBlocks.GILDED_SKY_WOOD.get(), ModBlocks.STRIPPED_GILDED_SKY_LOG.get(), ModBlocks.STRIPPED_GILDED_SKY_WOOD.get()), ModBlocks.GILDED_SKY_PLANKS.get());
         boatRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModItems.MYSTIC_BOAT.get(), ModItems.MYSTIC_CHEST_BOAT.get());
         boatRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModItems.PALM_BOAT.get(), ModItems.PALM_CHEST_BOAT.get());
         boatRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModItems.SKY_BOAT.get(), ModItems.SKY_CHEST_BOAT.get());
@@ -121,7 +126,8 @@ public abstract class CommonRecipes extends RecipeProvider {
                         ModBlocks.SKY_DOOR.get(),
                         ModBlocks.SKY_TRAPDOOR.get(),
                         ModBlocks.SKY_SIGN.get(),
-                        ModBlocks.SKY_SHELF.get()
+                        ModBlocks.SKY_SHELF.get(),
+                        ModBlocks.SKY_HANGING_SIGN.get()
                 ), List.of(
                         ModBlocks.GILDED_SKY_PLANKS.get(),
                         ModBlocks.GILDED_SKY_LOG.get(),
@@ -135,7 +141,8 @@ public abstract class CommonRecipes extends RecipeProvider {
                         ModBlocks.GILDED_SKY_DOOR.get(),
                         ModBlocks.GILDED_SKY_TRAPDOOR.get(),
                         ModBlocks.GILDED_SKY_SIGN.get(),
-                        ModBlocks.GILDED_SKY_SHELF.get()
+                        ModBlocks.GILDED_SKY_SHELF.get(),
+                        ModBlocks.GILDED_SKY_HANGING_SIGN.get()
                 ));
     }
 
@@ -309,6 +316,18 @@ public abstract class CommonRecipes extends RecipeProvider {
                 .pattern(" $ ")
                 .define('&', ingredient)
                 .define('$', Items.STICK)
+                .unlockedBy(getHasName(ingredient), has(ingredient))
+                .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient));
+    }
+
+    private void hangingSign(RecipeOutput recipeOutput, Block ingredient, Block output) {
+        shaped(RecipeCategory.DECORATIONS, output, 6)
+                .pattern("$ $")
+                .pattern("&&&")
+                .pattern("&&&")
+                .define('&', ingredient)
+                .define('$', Items.IRON_CHAIN)
+                .group("hanging_sign")
                 .unlockedBy(getHasName(ingredient), has(ingredient))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient));
     }
