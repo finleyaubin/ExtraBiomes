@@ -24,7 +24,6 @@ import "./blocks/dense_cloud_effect.js";
 import "./blocks/dense_cloud_farm.js";
 import "./blocks/worldgen_block_updates.js";
 import "./blocks/larch_leaf_shade.js";
-import "./blocks/composting.js";
 import "./blocks/stairs.js"
 import { LeafDecay } from "./blocks/leaf_decay.js";
 import "./entities/worm.js";
