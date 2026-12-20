@@ -71,6 +71,8 @@ public class BiomeModifierApplicationGameTests {
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.VEGETAL_DECORATION, MushroomFeatures.MUSHROOM_ISLAND_HUGE_MUSHROOM_PLACED_KEY);
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY);
         assertHasFeature(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE), GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY);
+        assertHasSpawn(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE), MobCategory.CREATURE, ModEntities.HOPPLESHROOM.get());
+        assertOnlyTortoiseIsHostile(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE));
         assertHasSpawn(helper, mushroomFields, MobCategory.CREATURE, ModEntities.HOPPLESHROOM.get());
 
         LOGGER.info("[BiomeModifierApplicationGameTests] mushroomFieldsGetsHugeMushroomsAndSpawns: passed");
@@ -140,5 +142,17 @@ public class BiomeModifierApplicationGameTests {
         boolean present = settings.getMobsInCategory(category).unwrap().stream()
                 .anyMatch(spawnerData -> spawnerData.value().type() == expected);
         helper.assertTrue(present, Component.literal("Expected " + category + " spawn of " + expected + " but it was missing"));
+    }
+
+    private static void assertOnlyTortoiseIsHostile(GameTestHelper helper, Biome biome) {
+        EnvironmentAttributeMap.Entry<MobSpawnSettings, ?> entry = biome.getAttributes().get(EnvironmentAttributes.NATURAL_MOB_SPAWNS);
+        MobSpawnSettings settings = entry != null
+                ? entry.applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS.defaultValue())
+                : EnvironmentAttributes.NATURAL_MOB_SPAWNS.defaultValue();
+        var monsters = settings.getMobsInCategory(MobCategory.MONSTER).unwrap().stream().map(spawnerData -> spawnerData.value().type()).toList();
+        helper.assertTrue(monsters.equals(java.util.List.of(ModEntities.GIANT_TORTOISE.get())), Component.literal("Unexpected monsters " + monsters));
+        boolean piranhas = settings.getMobsInCategory(MobCategory.WATER_AMBIENT).unwrap().stream()
+                .anyMatch(spawnerData -> spawnerData.value().type() == ModEntities.PIRANHA.get());
+        helper.assertTrue(!piranhas, Component.literal("Unexpected piranha spawn"));
     }
 }
