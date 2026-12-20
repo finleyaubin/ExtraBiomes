@@ -20,6 +20,7 @@ import net.winepicfin.extrabiomes.entity.ModEntities;
 import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.MobSpawnWeightTuning;
 import net.winepicfin.extrabiomes.worldgen.ModPlacedFeatures;
+import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.winepicfin.extrabiomes.worldgen.features.boulder.BoulderFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
@@ -37,6 +38,7 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_MUSHROOM_FIELDS_HUGE_MUSHROOMS = registerKey("add_mushroom_fields_huge_mushrooms");
     public static final ResourceKey<BiomeModifier> ADD_MUSHROOM_FIELDS_SMALL_MUSHROOMS = registerKey("add_mushroom_fields_small_mushrooms");
     public static final ResourceKey<BiomeModifier> ADD_DARK_FOREST_HUGE_MUSHROOMS = registerKey("add_dark_forest_huge_mushrooms");
+    public static final ResourceKey<BiomeModifier> ADD_FUNGLE_JUNGLE_MYCELIUM_PATCHES = registerKey("add_fungle_jungle_mycelium_patches");
 
     // Mob spawns ported from the Bedrock spawn_rules biome tags, applied to the matching vanilla
     // (and mod) biomes. Uses the vanilla biome tags, which this mod's datagen already folds its own
@@ -96,6 +98,10 @@ public class ModBiomeModifiers {
         context.register(ADD_MUSHROOM_FIELDS_SMALL_MUSHROOMS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES),
                 HolderSet.direct(placedFeatures.getOrThrow(MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY)),
+                GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+        context.register(ADD_FUNGLE_JUNGLE_MYCELIUM_PATCHES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.FUNGLE_JUNGLE)),
+                HolderSet.direct(placedFeatures.getOrThrow(MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY)),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS));
         context.register(ADD_DARK_FOREST_HUGE_MUSHROOMS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(ModTags.Biomes.GETS_SWAMP_HUGE_MUSHROOMS),
