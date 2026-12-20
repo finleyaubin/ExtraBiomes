@@ -13,9 +13,11 @@ A bug fix beta.
 - Added crafting recipes for hanging signs. ([#566](https://github.com/finleyaubin/ExtraBiomes/issues/566))
 - Placing a pebble in Creative no longer uses it up. ([#559](https://github.com/finleyaubin/ExtraBiomes/issues/559))
 - Thrown mossy pebbles are now their own projectile instead of a regular pebble. ([#560](https://github.com/finleyaubin/ExtraBiomes/issues/560))
-- The Frog Helmet now has its intended durability of 325, up from 55. ([#562](https://github.com/finleyaubin/ExtraBiomes/issues/562))
-- The Frog Helmet now gives Water Breathing and Jump Boost when worn. Previously it gave neither. ([#563](https://github.com/finleyaubin/ExtraBiomes/issues/563))
+- The Frog Helmet now has its intended durability of 325, up from 55 (1.21.3 and up). ([#562](https://github.com/finleyaubin/ExtraBiomes/issues/562))
+- The Frog Helmet now gives Water Breathing and Jump Boost when worn (1.21.4 and older, where it gave neither). ([#563](https://github.com/finleyaubin/ExtraBiomes/issues/563))
+- The Frog Helmet now gives Jump Boost even if you already have Water Breathing. ([#563](https://github.com/finleyaubin/ExtraBiomes/issues/563))
 - Fixed some stripped woods not burning. ([#556](https://github.com/finleyaubin/ExtraBiomes/issues/556))
+- Fixed shelves not burning on NeoForge (1.21.10 and up). ([#557](https://github.com/finleyaubin/ExtraBiomes/issues/557))
 
 ## World generation
 - Like mushroom islands, Fungle Jungles no longer spawn hostile mobs. Zombies, skeletons, creepers, harpies, piranhas and the like are gone; only Giant Tortoises remain, and no more than a couple at a time.
