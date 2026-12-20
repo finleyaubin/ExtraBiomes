@@ -77,6 +77,8 @@ public class BiomeModifierApplicationGameTests {
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.VEGETAL_DECORATION, MushroomFeatures.MUSHROOM_ISLAND_HUGE_MUSHROOM_PLACED_KEY);
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY);
         assertHasFeature(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE), GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY);
+        assertHasSpawn(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE), MobCategory.CREATURE, ModEntities.HOPPLESHROOM.get());
+        assertOnlyTortoiseIsHostile(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE));
         assertHasSpawn(helper, mushroomFields, MobCategory.CREATURE, ModEntities.HOPPLESHROOM.get());
 
         LOGGER.info("[BiomeModifierApplicationGameTests] mushroomFieldsGetsHugeMushroomsAndSpawns: passed");
@@ -142,5 +144,13 @@ public class BiomeModifierApplicationGameTests {
         boolean present = biome.getMobSettings().getMobs(category).unwrap().stream()
                 .anyMatch(spawnerData -> spawnerData.type == expected);
         helper.assertTrue(present, "Expected " + category + " spawn of " + expected + " but it was missing");
+    }
+
+    private static void assertOnlyTortoiseIsHostile(GameTestHelper helper, Biome biome) {
+        var monsters = biome.getMobSettings().getMobs(MobCategory.MONSTER).unwrap().stream().map(spawnerData -> spawnerData.type).toList();
+        helper.assertTrue(monsters.equals(java.util.List.of(ModEntities.GIANT_TORTOISE.get())), "Unexpected monsters " + monsters);
+        boolean piranhas = biome.getMobSettings().getMobs(MobCategory.WATER_AMBIENT).unwrap().stream()
+                .anyMatch(spawnerData -> spawnerData.type == ModEntities.PIRANHA.get());
+        helper.assertTrue(!piranhas, "Unexpected piranha spawn");
     }
 }
