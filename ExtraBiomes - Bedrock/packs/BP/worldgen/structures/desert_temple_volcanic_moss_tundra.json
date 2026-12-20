@@ -1,0 +1,27 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:jigsaw": {
+        "description": {
+            "identifier": "extrabiomes:desert_temple_volcanic_moss_tundra"
+        },
+        "step": "surface_structures",
+        "heightmap_projection": "ocean_floor",
+        "liquid_settings": "ignore_waterlogging",
+        "start_height": {
+            "type": "constant",
+            "value": {
+                "absolute": -16
+            }
+        },
+        "max_depth": 1,
+        "terrain_adaptation": "beard_thin",
+        "start_pool": "extrabiomes:desert_temple_volcanic_moss_tundra",
+        "max_distance_from_center": 80,
+        "biome_filters": [
+            {
+                "test": "has_biome_tag",
+                "value": "volcanic_moss_tundra"
+            }
+        ]
+    }
+}

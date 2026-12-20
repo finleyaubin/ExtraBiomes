@@ -1,0 +1,30 @@
+{
+    "format_version": "1.21.60",
+    "minecraft:item": {
+        "description": {
+            "identifier": "extrabiomes:larch_sapling",
+            "menu_category": {
+                "group": "minecraft:itemGroup.name.sapling",
+                "category": "nature"
+            }
+        },
+        "components": {
+            "minecraft:compostable": {
+                "composting_chance": 30
+            },
+            "minecraft:icon": "extrabiomes:larch_sapling",
+            "minecraft:fuel": {
+                "duration": 5
+            },
+            "minecraft:block_placer": {
+                "block": "extrabiomes:larch_sapling_block",
+                "use_on": [
+                    "minecraft:dirt",
+                    "minecraft:grass_block",
+                    "minecraft:farmland",
+                    "minecraft:sand"
+                ]
+            }
+        }
+    }
+}

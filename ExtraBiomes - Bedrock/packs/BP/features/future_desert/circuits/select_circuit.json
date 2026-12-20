@@ -1,0 +1,16 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/select_circuit"
+        },
+        "features": [
+            ["extrabiomes:future_desert/circuits/plan_1", 1],
+            ["extrabiomes:future_desert/circuits/plan_2", 1],
+            ["extrabiomes:future_desert/circuits/plan_3", 1],
+            ["extrabiomes:future_desert/circuits/plan_4", 1],
+            ["extrabiomes:future_desert/circuits/plan_5", 1],
+            ["extrabiomes:future_desert/circuits/plan_6", 1]
+        ]
+    }
+}

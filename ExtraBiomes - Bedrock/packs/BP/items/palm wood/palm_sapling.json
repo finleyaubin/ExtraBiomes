@@ -1,17 +1,18 @@
 {
-    "format_version": "1.20.20",
+    "format_version": "1.21.60",
     "minecraft:item": {
         "description": {
             "identifier": "extrabiomes:palm_sapling",
             "menu_category": {
-                "group": "itemGroup.name.sapling",
-                "category": "Nature"
+                "group": "minecraft:itemGroup.name.sapling",
+                "category": "nature"
             }
         },
         "components": {
-            "minecraft:icon": {
-                "texture": "extrabiomes:palm_sapling"
+            "minecraft:compostable": {
+                "composting_chance": 30
             },
+            "minecraft:icon": "extrabiomes:palm_sapling",
             "minecraft:fuel": {
                 "duration": 5
             },
@@ -19,7 +20,7 @@
                 "block": "extrabiomes:palm_sapling_block",
                 "use_on": [
                     "minecraft:dirt",
-                    "minecraft:grass",
+                    "minecraft:grass_block",
                     "minecraft:farmland",
                     "minecraft:sand"
                 ]

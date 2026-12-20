@@ -1,0 +1,14 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:ice_decorations/select_cave_standing_icicle"
+        },
+        "features": [
+            ["extrabiomes:ice_decorations/cave_standing_icicle_1_attached", 1],
+            ["extrabiomes:ice_decorations/cave_standing_icicle_2_attached", 1],
+            ["extrabiomes:ice_decorations/cave_standing_icicle_3_attached", 1],
+            ["extrabiomes:ice_decorations/cave_standing_icicle_4_attached", 1]
+        ]
+    }
+}

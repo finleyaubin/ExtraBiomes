@@ -17,7 +17,7 @@
         },
         "distribution": {
             "iterations": 1,
-            "scatter_chance": 10,
+            "scatter_chance": 14,
             "x": {
                 "distribution": "uniform",
                 "extent": [0, 16]

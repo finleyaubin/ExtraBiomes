@@ -1,0 +1,28 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:aggregate_feature": {
+        "description": {
+            "identifier": "extrabiomes:future_desert/circuits/plan_1_traces"
+        },
+        "early_out": "none",
+        "features": [
+            "extrabiomes:future_desert/circuits/plan_1_trace_1",
+            "extrabiomes:future_desert/circuits/plan_1_trace_2",
+            "extrabiomes:future_desert/circuits/plan_1_trace_3",
+            "extrabiomes:future_desert/circuits/plan_1_trace_4",
+            "extrabiomes:future_desert/circuits/plan_1_trace_5",
+            "extrabiomes:future_desert/circuits/plan_1_trace_6",
+            "extrabiomes:future_desert/circuits/plan_1_trace_7",
+            "extrabiomes:future_desert/circuits/plan_1_trace_8",
+            "extrabiomes:future_desert/circuits/plan_1_trace_9",
+            "extrabiomes:future_desert/circuits/plan_1_trace_10",
+            "extrabiomes:future_desert/circuits/plan_1_trace_11",
+            "extrabiomes:future_desert/circuits/plan_1_trace_12",
+            "extrabiomes:future_desert/circuits/plan_1_trace_13",
+            "extrabiomes:future_desert/circuits/plan_1_trace_14",
+            "extrabiomes:future_desert/circuits/plan_1_trace_15",
+            "extrabiomes:future_desert/circuits/plan_1_pad_1",
+            "extrabiomes:future_desert/circuits/plan_1_pad_2"
+        ]
+    }
+}

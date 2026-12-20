@@ -41,11 +41,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -71,11 +71,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -105,7 +105,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -135,7 +135,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -152,7 +152,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -162,7 +162,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -172,12 +172,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -211,11 +211,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -241,11 +241,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -275,7 +275,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -305,7 +305,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -322,7 +322,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -332,7 +332,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -342,12 +342,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -381,11 +381,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -411,11 +411,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -445,7 +445,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -475,7 +475,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -492,7 +492,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -502,7 +502,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -512,12 +512,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -555,11 +555,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -585,11 +585,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -619,7 +619,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -649,7 +649,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -666,7 +666,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -676,7 +676,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -686,12 +686,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -725,11 +725,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -755,11 +755,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -789,7 +789,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -819,7 +819,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -836,7 +836,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -846,7 +846,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -856,12 +856,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -895,11 +895,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -925,11 +925,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -959,7 +959,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -989,7 +989,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1006,7 +1006,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1016,7 +1016,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1026,12 +1026,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1065,11 +1065,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1095,11 +1095,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1129,7 +1129,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1159,7 +1159,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1176,7 +1176,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1186,7 +1186,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1196,12 +1196,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1239,11 +1239,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1269,11 +1269,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1303,7 +1303,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1333,7 +1333,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1350,7 +1350,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1360,7 +1360,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1370,12 +1370,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1409,11 +1409,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1439,11 +1439,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1473,7 +1473,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1503,7 +1503,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1520,7 +1520,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1530,7 +1530,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1540,12 +1540,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1579,11 +1579,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1609,11 +1609,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1643,7 +1643,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1673,7 +1673,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1690,7 +1690,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1700,7 +1700,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1710,12 +1710,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1753,11 +1753,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1783,11 +1783,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1817,7 +1817,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1847,7 +1847,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -1864,7 +1864,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1874,7 +1874,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -1884,12 +1884,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -1923,11 +1923,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1953,11 +1953,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -1987,7 +1987,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2017,7 +2017,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2034,7 +2034,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2044,7 +2044,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2054,12 +2054,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -2093,11 +2093,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -2123,11 +2123,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -2157,7 +2157,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2187,7 +2187,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2204,7 +2204,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2214,7 +2214,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2224,12 +2224,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
@@ -2263,11 +2263,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -2293,11 +2293,11 @@
                                     "uv_size": [2, 1]
                                 },
                                 "up": {
-                                    "uv": [2, 0],
+                                    "uv": [0, 0],
                                     "uv_size": [16, 2]
                                 },
                                 "down": {
-                                    "uv": [18, 2],
+                                    "uv": [0, 2],
                                     "uv_size": [16, -2]
                                 }
                             }
@@ -2327,7 +2327,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2357,7 +2357,7 @@
                                     "uv_size": [-16, 1]
                                 },
                                 "down": {
-                                    "uv": [17, 7],
+                                    "uv": [0, 7],
                                     "uv_size": [16, -1]
                                 }
                             }
@@ -2374,7 +2374,7 @@
                             "size": [16, 2, 2],
                             "uv": {
                                 "north": {
-                                    "uv": [2, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2384,7 +2384,7 @@
                                     "material_instance": "log_side"
                                 },
                                 "south": {
-                                    "uv": [20, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
@@ -2394,12 +2394,12 @@
                                     "material_instance": "log_side"
                                 },
                                 "up": {
-                                    "uv": [2, 3],
+                                    "uv": [0, 3],
                                     "uv_size": [16, 2],
                                     "material_instance": "log_side"
                                 },
                                 "down": {
-                                    "uv": [18, 5],
+                                    "uv": [0, 5],
                                     "uv_size": [16, -2],
                                     "material_instance": "log_side"
                                 }
