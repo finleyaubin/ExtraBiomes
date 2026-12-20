@@ -19,18 +19,19 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.winepicfin.extrabiomes.fabric.fluid.ModFluids;
-import net.winepicfin.extrabiomes.fabric.mixin.WoodTypeAccessor;
 import net.winepicfin.extrabiomes.item.custom.ExtraBiomesSpawnEggItem;
 
 import java.util.function.Supplier;
 
 // Fabric's counterpart to forge/.../platform/forge/ExtraBiomesExpectPlatformImpl.java. Unlike
-// Forge, plain vanilla Minecraft (Fabric's compile target) never patches WoodType.register,
+// Forge, plain vanilla Minecraft (Fabric's compile target) never patches
 // TreeDecoratorType/TrunkPlacerType, or LiquidBlock/BucketItem to widen/add anything - they're
 // already public/directly constructible, so most of these are simpler here than on Forge. Only
 // the log/stick-pile block and the fluid need genuinely different (not just simpler) Fabric-side
@@ -46,7 +47,8 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static WoodType registerWoodType(WoodType woodType) {
-        return WoodTypeAccessor.invokeRegister(woodType);
+        // 26.4 removed vanilla's wood type registry.
+        return woodType;
     }
 
     public static <P extends TreeDecorator> TreeDecoratorType<P> createTreeDecoratorType(MapCodec<P> codec) {
@@ -57,16 +59,20 @@ public class ExtraBiomesExpectPlatformImpl {
         return net.winepicfin.extrabiomes.fabric.mixin.TrunkPlacerTypeAccessor.invokeNew(codec);
     }
 
+    public static <P extends FoliagePlacer> FoliagePlacerType<P> createFoliagePlacerType(MapCodec<P> codec) {
+        return net.winepicfin.extrabiomes.fabric.mixin.FoliagePlacerTypeAccessor.invokeNew(codec);
+    }
+
     public static <T extends BlockEntity> BlockEntityType<T> createBlockEntityType(BlockEntityType.BlockEntitySupplier<T> factory, Block... validBlocks) {
         return FabricBlockEntityTypeBuilder.create(factory::create, validBlocks).build();
     }
 
     public static LiquidBlock createGooLiquidBlock(BlockBehaviour.Properties properties) {
-        return new LiquidBlock((FlowingFluid) ModFluids.SOURCE_GOO.get(), properties);
+        return new LiquidBlock((FlowingFluid) ModFluids.GOO.get(), properties);
     }
 
     public static Item createBucketOfGooItem(Item.Properties properties) {
-        return new BucketItem(ModFluids.SOURCE_GOO.get(), properties);
+        return new BucketItem(ModFluids.GOO.get(), properties);
     }
 
     public static Item createFrogHelmetItem(ArmorMaterial material, ArmorType type, Item.Properties properties) {

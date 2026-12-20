@@ -33,9 +33,11 @@ public class ModSurfaceRules {
     // Depth split for sand-topped biomes: top material for the shallow band, foundation for the deeper band below it, then normal stone resumes.
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
+    private static final int SEA_LEVEL = 63;
 
     private static final MaterialRule DIRT = makeStateRule(Blocks.DIRT);
     private static final MaterialRule GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
+    private static final MaterialRule GRAVEL = makeStateRule(Blocks.GRAVEL);
     private static final MaterialRule STONE = makeStateRule(Blocks.STONE);
     private static final MaterialRule SAND = makeStateRule(Blocks.SAND);
     private static final MaterialRule RED_SAND = makeStateRule(Blocks.RED_SAND);
@@ -49,6 +51,7 @@ public class ModSurfaceRules {
     // waiting on random ticks to notice the buried water pockets one at a time.
     private static final MaterialRule FARMLAND = MaterialRules.state(Blocks.FARMLAND.defaultBlockState().setValue(FarmlandBlock.MOISTURE, 7));
     private static final MaterialRule MUD = makeStateRule(Blocks.MUD);
+    private static final MaterialRule COARSE_DIRT = makeStateRule(Blocks.COARSE_DIRT);
     private static final MaterialRule PODZOL = makeStateRule(Blocks.PODZOL);
     private static final MaterialRule PACKED_MUD = makeStateRule(Blocks.PACKED_MUD);
     private static final MaterialRule MYCELIUM = makeStateRule(Blocks.MYCELIUM);
@@ -149,12 +152,20 @@ public class ModSurfaceRules {
         MaterialRule grassOverStone = MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                 MaterialRules.sequence(MaterialRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), STONE));
 
+        MaterialRule lushMesaTop = MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
+                MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                        MaterialRules.sequence(MaterialRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), GRAVEL)));
+
         MaterialCondition clearOfBedrock = clearOfBedrock();
         MaterialRule depthBands = depthBands();
         // Our rules run before vanilla's bedrock rule, so it's repeated here (same gradient name = same bedrock pattern) or netherrack would replace it.
         MaterialRule netherrackDownToBedrock = MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)), BEDROCK),
                 NETHERRACK);
+
+        // Where this doesn't match, at sea level and below, the solid foundation rule takes the top blocks too.
+        MaterialRule powderAboveSeaLevel = MaterialRules.ifTrue(
+                MaterialRules.yBlockCheck(VerticalAnchor.absolute(SEA_LEVEL), 0), WHITE_CONCRETE_POWDER);
 
         return MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.CHARRED_FOREST),
@@ -170,33 +181,22 @@ public class ModSurfaceRules {
 
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.LUSH_MESA),
                         MaterialRules.ifTrue(clearOfBedrock, MaterialRules.sequence(
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                                        MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), GRASS_BLOCK)),
+                                lushMesaTop,
                                 depthBands,
                                 MaterialRules.bandlands()))),
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.LUSH_MESA_BRYCE),
                         MaterialRules.ifTrue(clearOfBedrock, MaterialRules.sequence(
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                                        MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), GRASS_BLOCK)),
+                                lushMesaTop,
                                 depthBands,
                                 MaterialRules.bandlands()))),
 
                 // These sand rules previously had no depth guard (just isBiome(X) -> SAND), which replaced the entire column including load-bearing stone and collapsed the chunk on load.
-                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.DESERT_BRYCE), sandOverFoundation(SAND, SANDSTONE)),
-                // red_sand is checked only at the very top block (Bedrock's top_material scope); sandstone matches anywhere in the band (mid_material scope).
-                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.GRAND_OASIS),
-                        MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), MaterialRules.sequence(
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
-                                        MaterialRules.sequence(
-                                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.15, 0.3), RED_SAND)),
-                                                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.45, 0.58), SANDSTONE),
-                                                SAND)),
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(FOUNDATION_DEPTH, false, CaveSurface.FLOOR), SANDSTONE)))),
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.DESERT_BRYCE), patchySandOverSandstone(PACKED_MUD, -0.35, -0.15, 0.3, 0.6)),
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.GRAND_OASIS), patchySandOverSandstone(RED_SAND, 0.15, 0.3, 0.45, 0.58)),
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.TROPICAL_ISLAND), sandOverFoundation(SAND, SANDSTONE)),
 
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.FUTURE_DESERT),
-                        sandOverFoundation(WHITE_CONCRETE_POWDER, WHITE_CONCRETE)),
+                        sandOverFoundation(powderAboveSeaLevel, WHITE_CONCRETE)),
 
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.GLACIER),
                         MaterialRules.sequence(
@@ -216,20 +216,31 @@ public class ModSurfaceRules {
                                 grassOverStone)))),
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.JUNGLE_PILLARS), grassOverStone),
                 // mud patch is sequenced before grassOverStone so it takes priority when its noise band matches.
-                // abovePreliminarySurface() keeps the patch off cave floors, since stoneDepthCheck/ON_FLOOR alone also match those underground.
+                // abovePreliminarySurface() keeps mud, podzol and grass off cave floors, since stoneDepthCheck/ON_FLOOR alone also match those underground.
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.MOORLANDS),
-                        MaterialRules.sequence(
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                                        MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                        MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                                MaterialRules.sequence(
+                                        MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
+                                                MaterialRules.ifTrue(isAtOrBelowWaterLevel,
+                                                        MaterialRules.sequence(
+                                                                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
+                                                                moorlandPodzol()))),
+                                        grassOverStone))),
+
+                // No base rule needed (vanilla default grass/dirt); only brown heath patches are added. abovePreliminarySurface() keeps them off cave floors.
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.LARCH_FOREST),
+                        MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
+                                MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                                        MaterialRules.ifTrue(isAtOrBelowWaterLevel,
                                                 MaterialRules.sequence(
-                                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
-                                                        moorlandPodzol()))),
-                                grassOverStone)),
+                                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
+                                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
 
                 // No base rule needed (Bedrock top/mid already match vanilla default grass/dirt); only the mycelium noise patch is added.
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.FUNGLE_JUNGLE),
                         MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM))),
+                                MaterialRules.ifTrue(isAtOrBelowWaterLevel,
+                                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM)))),
 
                 // No base rule needed (top/mid already match vanilla default); two noise bands split nearly the whole range between packed_mud and mud.
                 // abovePreliminarySurface() keeps these off cave floors, since ON_FLOOR alone also matches underground cave floors.
@@ -285,6 +296,17 @@ public class ModSurfaceRules {
         return MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR), top),
                 MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(FOUNDATION_DEPTH, false, CaveSurface.FLOOR), foundation)));
+    }
+
+    // The top patch only replaces the very top block (Bedrock's top_material scope); sandstone patches fill the whole top band (mid_material scope).
+    private static MaterialRule patchySandOverSandstone(MaterialRule topPatch, double topPatchMinNoise, double topPatchMaxNoise, double sandstoneMinNoise, double sandstoneMaxNoise)
+    {
+        MaterialRule patchyTop = MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
+                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, topPatchMinNoise, topPatchMaxNoise), topPatch)),
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, sandstoneMinNoise, sandstoneMaxNoise), SANDSTONE),
+                SAND);
+        return sandOverFoundation(patchyTop, SANDSTONE);
     }
 
     // Big podzol blobs; a larger-scale noise widens them in "dense" regions and shrinks them in "sparse" ones, like Bedrock's per-region podzol count.

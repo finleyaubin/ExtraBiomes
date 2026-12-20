@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -210,7 +209,7 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
 
     // Lets BaitItem re-throw a partially-bitten bait (picked up via interact()) starting from the durability it had left, instead of resetting to full.
     public void setHealth(int health) {
-        this.entityData.set(DATA_HEALTH, Mth.clamp(health, 1, MAX_HEALTH));
+        this.entityData.set(DATA_HEALTH, Math.clamp(health, 1, MAX_HEALTH));
     }
 
     public int getMaxHealth() {

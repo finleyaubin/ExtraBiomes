@@ -1,6 +1,7 @@
 package net.winepicfin.extrabiomes.platform.neoforge;
 
 import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.BucketItem;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -42,7 +45,7 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static WoodType registerWoodType(WoodType woodType) {
-        return WoodType.register(woodType);
+        return woodType;
     }
 
     // TreeDecoratorType/TrunkPlacerType's constructors are private in vanilla 1.20.6, and NeoForge
@@ -71,6 +74,17 @@ public class ExtraBiomesExpectPlatformImpl {
         }
     }
 
+    @SuppressWarnings("unchecked")
+    public static <P extends FoliagePlacer> FoliagePlacerType<P> createFoliagePlacerType(MapCodec<P> codec) {
+        try {
+            Constructor<FoliagePlacerType> constructor = FoliagePlacerType.class.getDeclaredConstructor(MapCodec.class);
+            constructor.setAccessible(true);
+            return (FoliagePlacerType<P>) constructor.newInstance(codec);
+        } catch (ReflectiveOperationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     // Same private-constructor-via-reflection idiom as createTreeDecoratorType/createTrunkPlacerType
     // above - BlockEntityType's constructor (and its own register() factory) went private in 1.21.2
     // with vanilla's bootstrap as the only intended caller, and NeoForge's AT doesn't widen it.
@@ -87,11 +101,11 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static LiquidBlock createGooLiquidBlock(BlockBehaviour.Properties properties) {
-        return new LiquidBlock(ModFluids.SOURCE_GOO.get(), properties);
+        return new LiquidBlock(ModFluids.GOO.get(), properties);
     }
 
     public static Item createBucketOfGooItem(Item.Properties properties) {
-        return new BucketItem(ModFluids.SOURCE_GOO.get(), properties);
+        return new BucketItem(ModFluids.GOO.get(), properties);
     }
 
     public static Item createFrogHelmetItem(ArmorMaterial material, ArmorType type, Item.Properties properties) {
@@ -106,7 +120,7 @@ public class ExtraBiomesExpectPlatformImpl {
         if (type == null) {
             throw new IllegalStateException("EntityType for spawn egg was null - registration order issue? ModEntities.register() must be called before ModItems.register()");
         }
-        return new SpawnEggItem(properties.spawnEgg(type));
+        return new SpawnEggItem(properties.spawns(type).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     }
 
     public static boolean isCreateLoaded() {

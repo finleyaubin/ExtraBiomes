@@ -1,0 +1,114 @@
+name: Staggered Java Release
+
+# Releases one version branch per run, then re-dispatches itself until the range is done. Cancel the run to stop.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Mod version, e.g. 3.20.0-beta-3'
+        required: true
+      from_mc:
+        description: 'First Minecraft version branch, e.g. 1.20.1'
+        required: true
+      to_mc:
+        description: 'Last Minecraft version branch, e.g. 26.4'
+        required: true
+      interval_hours:
+        description: 'Whole hours between releases'
+        required: true
+      dry_run:
+        description: 'Only check the branches and list what would be released'
+        type: boolean
+        default: false
+      not_before:
+        description: 'Leave at 0 (used by the pipeline to carry the wait between runs)'
+        default: '0'
+
+run-name: 'Staggered release ${{ inputs.version }} (${{ inputs.from_mc }} to ${{ inputs.to_mc }})'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: staggered-release-${{ inputs.version }}
+
+jobs:
+  release-next:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Release the next version branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+          FROM_MC: ${{ inputs.from_mc }}
+          TO_MC: ${{ inputs.to_mc }}
+          INTERVAL_HOURS: ${{ inputs.interval_hours }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          NOT_BEFORE: ${{ inputs.not_before }}
+        run: |
+          set -euo pipefail
+          [[ $INTERVAL_HOURS =~ ^[1-9][0-9]*$ ]] || { echo "::error::interval_hours must be a whole number above 0"; exit 1; }
+          for branch in "$FROM_MC" "$TO_MC"; do
+            git rev-parse -q --verify "origin/$branch" >/dev/null || { echo "::error::No branch $branch"; exit 1; }
+          done
+
+          redispatch() {
+            gh workflow run staggered-release.yml --ref "$GITHUB_REF_NAME" -f version="$VERSION" \
+              -f from_mc="$FROM_MC" -f to_mc="$TO_MC" -f interval_hours="$INTERVAL_HOURS" -f not_before="$1"
+          }
+
+          # A job is killed at 6 hours, so longer waits are handed on to a fresh run.
+          wait_seconds=$(( NOT_BEFORE - $(date +%s) ))
+          if (( wait_seconds > 19800 )); then
+            sleep 19800
+            redispatch "$NOT_BEFORE"
+            exit 0
+          fi
+          if (( wait_seconds > 0 )); then
+            echo "Next release at $(date -u -d "@$NOT_BEFORE")"
+            sleep "$wait_seconds"
+          fi
+          git fetch -q --tags origin
+
+          pending=()
+          for branch in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin | grep -E '^[0-9]+(\.[0-9]+)+$' | sort -rV); do
+            printf '%s\n' "$FROM_MC" "$branch" "$TO_MC" | sort -V -C || continue
+            git rev-parse -q --verify "refs/tags/Java-v$VERSION+mc$branch" >/dev/null && continue
+            pending+=("$branch")
+          done
+          if (( ${#pending[@]} == 0 )); then
+            echo "Nothing left to release"
+            exit 0
+          fi
+
+          # Every remaining branch is checked before the first tag, so a gap shows up now rather than days in.
+          ready=true
+          for branch in "${pending[@]}"; do
+            git cat-file -e "origin/$branch:Changelogs/Java-v$VERSION.md" 2>/dev/null \
+              || { echo "::error::$branch has no Changelogs/Java-v$VERSION.md"; ready=false; }
+            grep -qxF "mod_version=$VERSION" <(git show "origin/$branch:ExtraBiomes - Java/gradle.properties") \
+              || { echo "::error::$branch has a different mod_version in gradle.properties"; ready=false; }
+          done
+          echo "Still to release, in order: ${pending[*]}"
+          $ready || exit 1
+          [[ $DRY_RUN == true ]] && exit 0
+
+          tag="Java-v$VERSION+mc${pending[0]}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" "origin/${pending[0]}" -m "$tag"
+          git push origin "refs/tags/$tag"
+          # Tags pushed with GITHUB_TOKEN don't trigger workflows, so the release is started by hand.
+          run_url=$(gh workflow run java-release.yml --ref "$tag")
+          next=$(( $(date +%s) + INTERVAL_HOURS * 3600 ))
+          # GitHub answers 404 for a run it has only just created.
+          sleep 60
+          gh run watch "${run_url##*/}" --exit-status --interval 30
+          if (( ${#pending[@]} > 1 )); then
+            redispatch "$next"
+          fi

@@ -6,10 +6,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.TagFile;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.entity.animal.wolf.WolfVariant;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.winepicfin.extrabiomes.testutil.DatapackRegistries;
+import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureFeature;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -32,6 +36,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
 // Validates every authored (src/main/resources) and generated (src/generated/resources, from
@@ -79,6 +84,21 @@ class DatapackSchemaTest {
         }
     }
 
+    // A missing template is skipped silently in game, so nothing else catches a wrong id.
+    @Test
+    void everyScatteredStructureTemplateExists() {
+        List<String> missing = DatapackRegistries.get().lookupOrThrow(Registries.FEATURE).listElements()
+                .map(Holder.Reference::value)
+                .filter(SingleStructureFeature.class::isInstance)
+                .map(feature -> ((SingleStructureFeature) feature).structure())
+                .filter(id -> getClass().getResource("/data/" + id.getNamespace() + "/structure/" + id.getPath() + ".nbt") == null)
+                .map(Object::toString)
+                .sorted()
+                .toList();
+
+        assertEquals(List.of(), missing);
+    }
+
     private static void decode(Path file, Codec<?> codec, RegistryOps<JsonElement> ops, List<String> failures) {
         JsonElement json;
         try {
@@ -114,6 +134,7 @@ class DatapackSchemaTest {
         ADVANCEMENT(Advancement.CODEC, "advancement"),
         RECIPE(Recipe.CODEC, "recipe"),
         TAG(TagFile.CODEC, "tags"),
+        WOLF_VARIANT(WolfVariant.DIRECT_CODEC, "wolf_variant"),
         // Sentinels, never matched against a folder prefix directly.
         SKIP(null),
         UNKNOWN(null);
@@ -136,6 +157,11 @@ class DatapackSchemaTest {
             // deliberately out of scope here (see DatapackRegistries).
             // The neoforge namespace's data_maps/* use NeoForge's own data map codecs, so they are skipped for the same reason.
             if (relativePath.getName(0).toString().equals("neoforge") || relativePath.getName(1).toString().equals("neoforge")) {
+                return SKIP;
+            }
+            // Sable's own formats; its codecs aren't on the test classpath.
+            String folder = relativePath.getName(1).toString();
+            if (folder.equals("floating_materials") || folder.equals("physics_block_properties")) {
                 return SKIP;
             }
             for (Route route : values()) {

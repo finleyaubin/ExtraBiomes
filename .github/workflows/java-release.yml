@@ -106,7 +106,7 @@ jobs:
 
       # Minecraft 26.1 requires Java 25 - same reasoning as gradle-build.yml.
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: 25
           distribution: 'temurin'
@@ -331,7 +331,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
         run: |
-          pip install --quiet pillow
+          pip install --quiet -r ../tools/requirements.txt
           python3 ../tools/render_slides.py /tmp/changelog.md \
             --version "${{ needs.prepare.outputs.VERSION }}" --edition Java --out /tmp/slides
 

@@ -5,7 +5,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
+import terrablender.api.ModifiedVanillaOverworldBuilder;
 import terrablender.api.ParameterUtils;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
@@ -15,7 +17,7 @@ import java.util.function.Consumer;
 
 /**
  * A small fourth region for the two "vast but spaced out" frozen biomes, Glacier and Volcanic Moss
- * Tundra. Registered with the Rare region's weight (see {@link ModTerrablender}), so each patch is
+ * Tundra, plus Larch Forest on vanilla Grove's COOL-band slopes. Registered with the Rare region's weight (see {@link ModTerrablender}), so each patch is
  * large but they turn up about as seldom as the Rare region's biomes.
  * <p>
  * Why its own region: both want wide, smooth-noise boxes (FROZEN temperature, COAST-MID_INLAND, every
@@ -31,6 +33,9 @@ import java.util.function.Consumer;
  * they never overlap, and by continentalness from Shattered Taiga Spikes (FAR_INLAND only).
  */
 public class ModOverworldRegionFrozen extends Region {
+    // A fitness penalty: raising it shrinks a biome without reshaping its climate box.
+    private static final float GLACIER_SIZE_PENALTY = 0.025F;
+
     public ModOverworldRegionFrozen(Identifier name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
@@ -47,6 +52,7 @@ public class ModOverworldRegionFrozen extends Region {
                 .erosion(ParameterUtils.Erosion.FULL_RANGE)
                 .depth(ParameterUtils.Depth.FULL_RANGE)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .offset(GLACIER_SIZE_PENALTY)
                 .build().forEach(point -> builder.add(point, ModBiomes.GLACIER));
 
         // Volcanic Moss Tundra - replace_biomes amount 0.5; takes the drier half of the frozen humidity range.
@@ -59,6 +65,21 @@ public class ModOverworldRegionFrozen extends Region {
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
                 .build().forEach(point -> builder.add(point, ModBiomes.VOLCANIC_MOSS_TUNDRA));
 
-        builder.build().forEach(mapper::accept);
+        addLarchForestOverGrove(builder);
+
+        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
+    }
+
+    // Reuses vanilla Grove's own climate points so Larch Forest lands on exactly the slopes Grove would, but only the COOL band: FROZEN belongs to Glacier and Volcanic Moss Tundra here, and NEUTRAL is left to Grove so larch stays uncommon.
+    private static void addLarchForestOverGrove(VanillaParameterOverlayBuilder builder) {
+        long warmestFrozenTemperature = ParameterUtils.Temperature.FROZEN.parameter().max();
+        long warmestCoolTemperature = ParameterUtils.Temperature.COOL.parameter().max();
+
+        new ModifiedVanillaOverworldBuilder().build().stream()
+                .filter(vanillaPoint -> vanillaPoint.getSecond() == Biomes.GROVE)
+                .map(Pair::getFirst)
+                .filter(grovePoint -> grovePoint.temperature().max() > warmestFrozenTemperature)
+                .filter(grovePoint -> grovePoint.temperature().max() <= warmestCoolTemperature)
+                .forEach(grovePoint -> builder.add(grovePoint, ModBiomes.LARCH_FOREST));
     }
 }

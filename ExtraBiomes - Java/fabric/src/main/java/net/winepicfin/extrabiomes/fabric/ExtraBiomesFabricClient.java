@@ -1,14 +1,30 @@
 package net.winepicfin.extrabiomes.fabric;
 
+import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.server.packs.PackType;
+import net.winepicfin.extrabiomes.block.ModBlocks;
+import net.winepicfin.extrabiomes.client.color.LarchLeavesColormap;
+import net.winepicfin.extrabiomes.client.color.LarchLeavesTintSource;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -59,22 +75,18 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         DenseCloudSteam.init();
         ParticleProviderRegistry.getInstance().register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
-        // No Fabric equivalent of Forge's Sheets.addWoodType is needed here: Fabric API's
-        // WoodTypeRegistry-backed registration (see platform/fabric/ExtraBiomesExpectPlatformImpl)
-        // runs during mod init, before Sheets' own static sign/hanging-sign material maps are
-        // built (they're populated lazily off WoodType.values() the first time Sheets is touched,
-        // which happens no earlier than resource/model reload), so our wood types are already
-        // present by then.
-
         // BlockRenderLayerMap (both the fluid-translucency and block-cutout calls formerly here)
         // is gone in 26.1 - chunk render layer is now derived automatically from sprite
         // transparency, so there's nothing left to register.
-        FluidRenderingRegistry.register(ModFluids.SOURCE_GOO.get(), ModFluids.FLOWING_GOO.get(),
+        FluidRenderingRegistry.register(ModFluids.GOO.get(),
                 new FluidModel.Unbaked(
                         new Material(GooFluid.STILL_TEXTURE, true),
                         new Material(GooFluid.FLOWING_TEXTURE, true),
                         new Material(GooFluid.OVERLAY_TEXTURE, true),
                         BlockTintSources.constant(0xFFFFFFFF)));
+
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(LarchLeavesColormap.RELOAD_LISTENER_ID, new LarchLeavesColormap.ReloadListener());
+        BlockColorRegistry.register(List.of(new LarchLeavesTintSource()), ModBlocks.LARCH_LEAVES.get());
 
         registerBlockEntityRenderer(ModBlockEntities.MOD_SIGN.get(), StandingSignRenderer::new);
         registerBlockEntityRenderer(ModBlockEntities.MOD_HANGING_SIGN.get(), HangingSignRenderer::new);
@@ -96,29 +108,33 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_CHEST_BOAT, BoatModel::createChestBoatModel);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_BOAT, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_CHEST_BOAT, BoatModel::createChestBoatModel);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_BOAT, BoatModel::createBoatModel);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_CHEST_BOAT, BoatModel::createChestBoatModel);
 
-        EntityRendererRegistry.register(ModEntities.PUCKOO.get(), PuckooRenderer::new);
-        EntityRendererRegistry.register(ModEntities.WORM.get(), WormRenderer::new);
-        EntityRendererRegistry.register(ModEntities.TREEFROG.get(), TreefrogRenderer::new);
-        EntityRendererRegistry.register(ModEntities.HOPPLESHROOM.get(), HoppleshroomRenderer::new);
-        EntityRendererRegistry.register(ModEntities.GIANT_TORTOISE.get(), GiantTortoiseRenderer::new);
-        EntityRendererRegistry.register(ModEntities.JELLYFISH.get(), JellyfishRenderer::new);
-        EntityRendererRegistry.register(ModEntities.PIRANHA.get(), PiranhaRenderer::new);
-        EntityRendererRegistry.register(ModEntities.HARPY.get(), HarpyRenderer::new);
-        EntityRendererRegistry.register(ModEntities.PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
-        EntityRendererRegistry.register(ModEntities.MOSSY_PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
-        EntityRendererRegistry.register(ModEntities.RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-        EntityRendererRegistry.register(ModEntities.DIAMOND_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-        EntityRendererRegistry.register(ModEntities.NETHERITE_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-        EntityRendererRegistry.register(ModEntities.BAIT_PROJECTILE.get(), BaitRenderer::new);
-        EntityRendererRegistry.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT));
-        EntityRendererRegistry.register(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT));
-        EntityRendererRegistry.register(ModEntities.PALM_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_BOAT));
-        EntityRendererRegistry.register(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT));
-        EntityRendererRegistry.register(ModEntities.SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_BOAT));
-        EntityRendererRegistry.register(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT));
-        EntityRendererRegistry.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT));
-        EntityRendererRegistry.register(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT));
+        registerEntityRenderer(ModEntities.PUCKOO.get(), PuckooRenderer::new);
+        registerEntityRenderer(ModEntities.WORM.get(), WormRenderer::new);
+        registerEntityRenderer(ModEntities.TREEFROG.get(), TreefrogRenderer::new);
+        registerEntityRenderer(ModEntities.HOPPLESHROOM.get(), HoppleshroomRenderer::new);
+        registerEntityRenderer(ModEntities.GIANT_TORTOISE.get(), GiantTortoiseRenderer::new);
+        registerEntityRenderer(ModEntities.JELLYFISH.get(), JellyfishRenderer::new);
+        registerEntityRenderer(ModEntities.PIRANHA.get(), PiranhaRenderer::new);
+        registerEntityRenderer(ModEntities.HARPY.get(), HarpyRenderer::new);
+        registerEntityRenderer(ModEntities.PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
+        registerEntityRenderer(ModEntities.MOSSY_PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
+        registerEntityRenderer(ModEntities.RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
+        registerEntityRenderer(ModEntities.DIAMOND_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
+        registerEntityRenderer(ModEntities.NETHERITE_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
+        registerEntityRenderer(ModEntities.BAIT_PROJECTILE.get(), BaitRenderer::new);
+        registerEntityRenderer(ModEntities.MYSTIC_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT));
+        registerEntityRenderer(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT));
+        registerEntityRenderer(ModEntities.PALM_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_BOAT));
+        registerEntityRenderer(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT));
+        registerEntityRenderer(ModEntities.SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_BOAT));
+        registerEntityRenderer(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT));
+        registerEntityRenderer(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT));
+        registerEntityRenderer(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT));
+        registerEntityRenderer(ModEntities.LARCH_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.LARCH_BOAT));
+        registerEntityRenderer(ModEntities.LARCH_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.LARCH_CHEST_BOAT));
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityType == EntityTypes.WOLF && entityRenderer instanceof WolfRenderer wolfRenderer) {
@@ -135,18 +151,12 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         // correct mapping with a fully-transparent one, rendering the eggs invisible).
     }
 
-    // Fabric API's BlockEntityRendererRegistry.register requires the renderer's own type parameter
-    // to be a supertype of the block entity type parameter (BlockEntityRendererProvider<? super E>)
-    // - javac can't resolve that wildcard directly against a SignRenderer/HangingSignRenderer
-    // (typed to the vanilla SignBlockEntity/HangingSignBlockEntity superclass) method reference in
-    // one inference step, so this narrows it manually. Safe at runtime: ModSignBlockEntity/
-    // ModHangingSignBlockEntity are plain subclasses adding no new rendered state, so a renderer
-    // built for the vanilla supertype works unchanged on ours.
-    @SuppressWarnings("unchecked")
-    private static <E extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.world.level.block.entity.BlockEntity,
-            RS extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void registerBlockEntityRenderer(
-            net.minecraft.world.level.block.entity.BlockEntityType<E> type,
-            net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<S, RS> provider) {
-        BlockEntityRendererRegistry.register(type, (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<E, RS>) provider);
+    private static <T extends Entity> void registerEntityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, provider);
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, type, provider);
     }
 }

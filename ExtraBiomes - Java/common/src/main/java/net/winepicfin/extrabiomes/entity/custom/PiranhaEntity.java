@@ -75,7 +75,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
     }
 
     private static double lerp(float scale, double atMin, double atMax) {
-        float fraction = Mth.clamp((scale - PiranhaTuning.SIZE_MIN_SCALE)
+        float fraction = Math.clamp((scale - PiranhaTuning.SIZE_MIN_SCALE)
                 / (PiranhaTuning.SIZE_MAX_SCALE - PiranhaTuning.SIZE_MIN_SCALE), 0.0F, 1.0F);
         return Mth.lerp(fraction, atMin, atMax);
     }

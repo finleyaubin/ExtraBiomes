@@ -121,6 +121,8 @@ tasks.register("mergeGeneratedData", Sync) {
     dependsOn "runDataClient", "runDataServer"
     from layout.buildDirectory.dir("datagen/client")
     from layout.buildDirectory.dir("datagen/server")
+    // Both halves write identical copies of the datapack registry entries.
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     into project(':common').file('src/generated/resources')
     preserve {
         include 'data/c/**'

@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -78,10 +78,10 @@ public class BiomeMapGameTests {
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) overworld.generator();
         LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+        RandomState randomState = RandomState.createForTesting(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
 
         Climate.Sampler climateSampler = randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED);
-        BiomeResolver resolver = biomeSource.createResolver(climateSampler);
+        NoiseBiomeResolver resolver = biomeSource.createResolver(climateSampler);
 
         int cells = Math.max(1, (radius * 2) / step);
         int minX = centerX - cells * step / 2;
@@ -99,7 +99,7 @@ public class BiomeMapGameTests {
                 int z = minZ + row * step + step / 2;
                 int y = 64;
                 if (surface) {
-                    y = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
+                    y = generator.getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, randomState);
                 }
                 Holder<Biome> biome = resolver.getNoiseBiome(x >> 2, y >> 2, z >> 2);
                 String id = biome.unwrapKey().map(k -> k.identifier().toString()).orElse("unknown");

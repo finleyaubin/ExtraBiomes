@@ -1,7 +1,7 @@
 package net.winepicfin.extrabiomes.datagen;
 
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.winepicfin.extrabiomes.worldgen.biomes.surface.ModNoiseParameters;
@@ -13,6 +13,7 @@ import net.winepicfin.extrabiomes.worldgen.features.oasis.OasisFossilFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.boulder.BoulderFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moss.MossFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mystic.MysticFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.glacier.GlacierFeatures;
@@ -26,6 +27,7 @@ import net.winepicfin.extrabiomes.worldgen.features.floatingjungle.FloatingJungl
 import net.winepicfin.extrabiomes.worldgen.features.taigaspike.TaigaSpikeFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.charred.CharredForestFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.future.FutureTreeFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.shatteredswamp.ShatteredSwampFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.tropical.TropicalIslandFeatures;
@@ -33,18 +35,10 @@ import net.winepicfin.extrabiomes.worldgen.features.brycepillars.BryceMesaPillar
 import net.winepicfin.extrabiomes.worldgen.features.palm.PalmTreeFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.VolcanicMossTundraFeatures;
 
-// event.createWorldRegistryObjects(BUILDER) (DataGenerators) wires this straight into NeoForge's
-// GatherDataEvent - no per-loader provider subclass needed any more (see DatapackBuiltinEntriesProvider.forWorldLayer).
 public class ModWorldGenProvider {
-    // NOTE: RegistrySetBuilder.add() must only be called ONCE per registry - calling it repeatedly for
-    // the same registry (as this used to, ~17 times each for CONFIGURED_FEATURE/PLACED_FEATURE) makes
-    // RegistrySetBuilder.createState() insert that registry key more than once into its internal
-    // per-registry lookup map, which throws "Multiple entries with same key: minecraft:worldgen/..."
-    // the moment any datagen provider touches these registries (e.g. runData's biome tag provider).
-    // Each registry therefore gets exactly one .add() call below, with all of this mod's bootstrap
-    // methods for that registry chained together inside a single lambda.
-    public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.FEATURE, context -> {
+    // Each registry may only be added once, so its bootstrap methods share one lambda.
+    public static void register(DatapackRegistryGatherer gatherer) {
+        gatherer.add(Registries.FEATURE, context -> {
                 ModConfigureFeatures.bootstrap(context);
                 OasisPuddleFeature.bootstrapConfigured(context);
                 OasisFossilFeatures.bootstrapConfigured(context);
@@ -64,11 +58,13 @@ public class ModWorldGenProvider {
                 UndergroundJungleFeatures.bootstrapConfigured(context);
                 CharredForestFeatures.bootstrapConfigured(context);
                 FutureTreeFeatures.bootstrapConfigured(context);
+                FutureDesertFeatures.bootstrapConfigured(context);
                 ShatteredSwampFeatures.bootstrapConfigured(context);
                 TropicalIslandFeatures.bootstrapConfigured(context);
                 BryceMesaPillarFeatures.bootstrapConfigured(context);
                 PalmTreeFeatures.bootstrapConfigured(context);
                 VolcanicMossTundraFeatures.bootstrapConfigured(context);
+                LarchForestFeatures.bootstrapConfigured(context);
             })
             .add(Registries.PLACED_FEATURE, context -> {
                 ModPlacedFeatures.bootstrap(context);
@@ -90,10 +86,12 @@ public class ModWorldGenProvider {
                 UndergroundJungleFeatures.bootstrapPlaced(context);
                 CharredForestFeatures.bootstrapPlaced(context);
                 FutureTreeFeatures.bootstrapPlaced(context);
+                FutureDesertFeatures.bootstrapPlaced(context);
                 ShatteredSwampFeatures.bootstrapPlaced(context);
                 TropicalIslandFeatures.bootstrapPlaced(context);
                 BryceMesaPillarFeatures.bootstrapPlaced(context);
                 VolcanicMossTundraFeatures.bootstrapPlaced(context);
+                LarchForestFeatures.bootstrapPlaced(context);
             })
             .add(Registries.TEMPLATE_POOL, WindmillStructures::bootstrapTemplatePool)
             .add(Registries.STRUCTURE, WindmillStructures::bootstrapStructure)
@@ -101,4 +99,5 @@ public class ModWorldGenProvider {
             .add(Registries.NOISE, ModNoiseParameters::bootstrap)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
             .add(Registries.BIOME, ModBiomes::boostrap);
+    }
 }

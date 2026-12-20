@@ -90,7 +90,7 @@ public class PebbleItem extends Item {
                 return InteractionResult.FAIL;
             }
             blockstate1 = blockstate1.setValue(BlockStateProperties.WATERLOGGED, existing.getFluidState().getType() == Fluids.WATER);
-            level.playSound(player, blockpos1, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+            level.playSound(player, blockpos1, SoundEvents.STONE.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
             level.setBlock(blockpos1, blockstate1, 11);
             level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
             ItemStack itemstack = context.getItemInHand();

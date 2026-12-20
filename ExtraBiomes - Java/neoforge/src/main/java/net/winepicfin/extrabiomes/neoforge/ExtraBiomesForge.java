@@ -3,18 +3,24 @@ package net.winepicfin.extrabiomes.neoforge;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.client.renderer.entity.BoatRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.winepicfin.extrabiomes.entity.client.ModModelLayers;
 import net.neoforged.api.distmarker.Dist;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.advancements.ModCriteriaTriggers;
@@ -34,7 +40,6 @@ import net.winepicfin.extrabiomes.entity.client.PuckooRenderer;
 import net.winepicfin.extrabiomes.entity.client.RazorFeatherRenderer;
 import net.winepicfin.extrabiomes.entity.client.TreefrogRenderer;
 import net.winepicfin.extrabiomes.entity.client.WormRenderer;
-import net.winepicfin.extrabiomes.neoforge.fluid.ModFluidTypes;
 import net.winepicfin.extrabiomes.neoforge.fluid.ModFluids;
 import net.winepicfin.extrabiomes.item.ModCreativeModeTabs;
 import net.winepicfin.extrabiomes.item.ModItems;
@@ -50,7 +55,10 @@ import net.winepicfin.extrabiomes.entity.custom.GlacierSnowGolemSpawner;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.ModVolcanicPlacementModifiers;
 import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillarsFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
+import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
+import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import org.slf4j.Logger;
 import terrablender.api.MaterialRuleManager;
@@ -77,7 +85,6 @@ public class ExtraBiomesForge
         ModGameTests.register(modEventBus);
         ModCreativeModeTabs.register();
         ModFluids.register();
-        ModFluidTypes.register(modEventBus);
         ModEntities.register();
         ModItems.register();
         ModBlocks.register();
@@ -86,6 +93,7 @@ public class ExtraBiomesForge
         ModParticles.register();
         ModCriteriaTriggers.register();
         ModTrunkPlacerTypes.register();
+        ModFoliagePlacerTypes.register();
         ModTreeDecoratorTypes.register();
         ModStructureScatterFeatures.register();
         ModStructureTypes.register();
@@ -93,12 +101,15 @@ public class ExtraBiomesForge
         GlacierSnowGolemSpawner.register();
         ModBrycePillarsFeatures.register();
         MoorlandFeatures.register();
+        LarchForestFeatures.register();
+        FutureDesertFeatures.register();
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> event.modify(BlockEntityTypes.HANGING_SIGN, ModBlockEntities.hangingSignBlocks()));
         modEventBus.addListener((ModConfigEvent event) -> ForgeConfig.load());
 
         // Unlike forge/'s ExtraBiomesForge, no NeoForge.EVENT_BUS.register(this) call here -
@@ -220,31 +231,39 @@ public class ExtraBiomesForge
     public static class ClientModEvents
     {
         @SubscribeEvent
-        public static void onClientSetup(FMLClientSetupEvent event) {
-            // Sheets.addWoodType() is gone in 26.2 - vanilla's Sheets no longer manages sign
-            // sprites/atlases at all, so custom sign wood types need no separate registration here.
-            EntityRenderers.register(ModEntities.PUCKOO.get(), PuckooRenderer::new);
-            EntityRenderers.register(ModEntities.WORM.get(), WormRenderer::new);
-            EntityRenderers.register(ModEntities.TREEFROG.get(), TreefrogRenderer::new);
-            EntityRenderers.register(ModEntities.HOPPLESHROOM.get(), HoppleshroomRenderer::new);
-            EntityRenderers.register(ModEntities.GIANT_TORTOISE.get(), GiantTortoiseRenderer::new);
-            EntityRenderers.register(ModEntities.JELLYFISH.get(), JellyfishRenderer::new);
-            EntityRenderers.register(ModEntities.PIRANHA.get(), PiranhaRenderer::new);
-            EntityRenderers.register(ModEntities.HARPY.get(), HarpyRenderer::new);
-            EntityRenderers.register(ModEntities.PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
-            EntityRenderers.register(ModEntities.MOSSY_PEBBLE_PROJECTILE.get(), ThrownItemRenderer::new);
-            EntityRenderers.register(ModEntities.RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-            EntityRenderers.register(ModEntities.DIAMOND_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-            EntityRenderers.register(ModEntities.NETHERITE_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
-            EntityRenderers.register(ModEntities.BAIT_PROJECTILE.get(), BaitRenderer::new);
-            EntityRenderers.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT));
-            EntityRenderers.register(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT));
-            EntityRenderers.register(ModEntities.PALM_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_BOAT));
-            EntityRenderers.register(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT));
-            EntityRenderers.register(ModEntities.SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_BOAT));
-            EntityRenderers.register(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT));
-            EntityRenderers.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT));
-            EntityRenderers.register(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT));
+        public static void registerEntityRenderers(RegisterEvent event) {
+            event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+                registerEntityRenderer(helper, ModEntities.PUCKOO, PuckooRenderer::new);
+                registerEntityRenderer(helper, ModEntities.WORM, WormRenderer::new);
+                registerEntityRenderer(helper, ModEntities.TREEFROG, TreefrogRenderer::new);
+                registerEntityRenderer(helper, ModEntities.HOPPLESHROOM, HoppleshroomRenderer::new);
+                registerEntityRenderer(helper, ModEntities.GIANT_TORTOISE, GiantTortoiseRenderer::new);
+                registerEntityRenderer(helper, ModEntities.JELLYFISH, JellyfishRenderer::new);
+                registerEntityRenderer(helper, ModEntities.PIRANHA, PiranhaRenderer::new);
+                registerEntityRenderer(helper, ModEntities.HARPY, HarpyRenderer::new);
+                registerEntityRenderer(helper, ModEntities.PEBBLE_PROJECTILE, ThrownItemRenderer::new);
+                registerEntityRenderer(helper, ModEntities.MOSSY_PEBBLE_PROJECTILE, ThrownItemRenderer::new);
+                registerEntityRenderer(helper, ModEntities.RAZOR_FEATHER, RazorFeatherRenderer::new);
+                registerEntityRenderer(helper, ModEntities.DIAMOND_RAZOR_FEATHER, RazorFeatherRenderer::new);
+                registerEntityRenderer(helper, ModEntities.NETHERITE_RAZOR_FEATHER, RazorFeatherRenderer::new);
+                registerEntityRenderer(helper, ModEntities.BAIT_PROJECTILE, BaitRenderer::new);
+                registerEntityRenderer(helper, ModEntities.MYSTIC_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT));
+                registerEntityRenderer(helper, ModEntities.MYSTIC_CHEST_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT));
+                registerEntityRenderer(helper, ModEntities.PALM_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_BOAT));
+                registerEntityRenderer(helper, ModEntities.PALM_CHEST_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT));
+                registerEntityRenderer(helper, ModEntities.SKY_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_BOAT));
+                registerEntityRenderer(helper, ModEntities.SKY_CHEST_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT));
+                registerEntityRenderer(helper, ModEntities.GILDED_SKY_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT));
+                registerEntityRenderer(helper, ModEntities.GILDED_SKY_CHEST_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT));
+                registerEntityRenderer(helper, ModEntities.LARCH_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.LARCH_BOAT));
+                registerEntityRenderer(helper, ModEntities.LARCH_CHEST_BOAT, ctx -> new BoatRenderer(ctx, ModModelLayers.LARCH_CHEST_BOAT));
+            });
+        }
+
+        private static <T extends Entity> void registerEntityRenderer(
+                RegisterEvent.RegisterHelper<EntityRendererProvider<?>> helper,
+                RegistrySupplier<? extends EntityType<? extends T>> type, EntityRendererProvider<T> renderer) {
+            helper.register(type.getId(), renderer);
         }
     }
 }

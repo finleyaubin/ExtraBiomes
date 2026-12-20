@@ -26,12 +26,12 @@ public class StickPileBlock extends RotatedPillarBlock {
     }
 
     @Override
-    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return StickPileTuning.FLAMMABILITY;
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+    public int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return StickPileTuning.FIRE_SPREAD_SPEED;
     }
 }

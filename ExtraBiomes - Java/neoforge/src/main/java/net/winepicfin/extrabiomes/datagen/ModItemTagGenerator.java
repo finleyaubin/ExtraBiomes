@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.minecraft.tags.ItemTags;
 import dev.architectury.registry.registries.RegistrySupplier;
-import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -28,7 +27,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
     private static final TagKey<Item> ITEM_SLABS = TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace("slabs"));
 
     public ModItemTagGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider, ExtraBiomes.MOD_ID);
+        super(packOutput, lookupProvider);
     }
 
     @Override
@@ -38,6 +37,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_FENCE.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_FENCE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.PALM_FENCE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_FENCE.get().asItem().builtInRegistryHolder().key()
         );
@@ -45,6 +45,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.FENCE_GATES).add(
                 ModBlocks.MYSTIC_FENCE_GATE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_FENCE_GATE.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_FENCE_GATE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.PALM_FENCE_GATE.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_FENCE_GATE.get().asItem().builtInRegistryHolder().key()
         );
@@ -58,6 +59,10 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 ModBlocks.STRIPPED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.STRIPPED_SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_LOG.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.STRIPPED_LARCH_LOG.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_WOOD.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.STRIPPED_LARCH_WOOD.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.STRIPPED_GILDED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
@@ -76,6 +81,10 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 ModBlocks.STRIPPED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.STRIPPED_SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_LOG.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.STRIPPED_LARCH_LOG.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_WOOD.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.STRIPPED_LARCH_WOOD.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.STRIPPED_GILDED_SKY_LOG.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_WOOD.get().asItem().builtInRegistryHolder().key(),
@@ -88,11 +97,13 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.LEAVES).add(
                 ModBlocks.MYSTIC_LEAVES.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_LEAVES.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_LEAVES.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.PALM_LEAVES.get().asItem().builtInRegistryHolder().key()
         );
         this.tag(ItemTags.PLANKS).add(
                 ModBlocks.MYSTIC_PLANKS.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.SKY_PLANKS.get().asItem().builtInRegistryHolder().key(),
+                ModBlocks.LARCH_PLANKS.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.PALM_PLANKS.get().asItem().builtInRegistryHolder().key(),
                 ModBlocks.GILDED_SKY_PLANKS.get().asItem().builtInRegistryHolder().key()
         );
@@ -109,14 +120,22 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(itemKeys(ModTagContents.WOODEN_PRESSURE_PLATES));
         this.tag(ItemTags.WOODEN_DOORS).add(itemKeys(ModTagContents.WOODEN_DOORS));
         this.tag(ItemTags.WOODEN_TRAPDOORS).add(itemKeys(ModTagContents.WOODEN_TRAPDOORS));
+        this.tag(ItemTags.WOODEN_SHELVES).add(itemKeys(ModTagContents.WOODEN_SHELVES));
         this.tag(ItemTags.SIGNS).add(ModTagContents.SIGN_ITEMS.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new));
         this.tag(ItemTags.HANGING_SIGNS).add(ModTagContents.HANGING_SIGN_ITEMS.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new));
         this.tag(ItemTags.SAPLINGS).add(itemKeys(ModTagContents.SAPLINGS));
         this.tag(ItemTags.SAND).add(itemKeys(ModTagContents.SAND));
 
-        this.tag(Tags.Items.STRIPPED_LOGS).add(itemKeys(ModTagContents.STRIPPED_LOGS));
-        this.tag(Tags.Items.STRIPPED_WOODS).add(itemKeys(ModTagContents.STRIPPED_WOODS));
-        this.tag(Tags.Items.ORES).add(itemKeys(ModTagContents.ORES));
+        this.tag(Tags.BlockItems.STRIPPED_LOGS.item()).add(itemKeys(ModTagContents.STRIPPED_LOGS));
+        this.tag(Tags.BlockItems.STRIPPED_WOODS.item()).add(itemKeys(ModTagContents.STRIPPED_WOODS));
+        this.tag(Tags.BlockItems.ORES.item()).add(itemKeys(ModTagContents.ORES));
+        this.tag(Tags.Items.MUSHROOMS).add(itemKeys(ModTagContents.MUSHROOMS));
+        ModTagContents.CONVENTIONAL_BLOCK_TAGS.forEach((path, blocks) ->
+                this.tag(ModTagContents.conventionalTag(Registries.ITEM, path)).add(itemKeys(blocks)));
+        ModTagContents.CONVENTIONAL_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, path))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace(path)))
+                .add(items.stream().map(RegistrySupplier::getKey).toArray(ResourceKey[]::new)));
     }
 
     @SuppressWarnings("unchecked")

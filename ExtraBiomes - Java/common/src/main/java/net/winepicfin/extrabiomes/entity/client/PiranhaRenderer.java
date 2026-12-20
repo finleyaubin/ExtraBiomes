@@ -31,7 +31,7 @@ public class PiranhaRenderer extends MobRenderer<PiranhaEntity, PiranhaRenderSta
     public void extractRenderState(PiranhaEntity entity, PiranhaRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.isBiting = entity.isBiting();
-        state.variant = Mth.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
+        state.variant = Math.clamp(entity.getVariant(), 0, TEXTURES.length - 1);
     }
 
     @Override
