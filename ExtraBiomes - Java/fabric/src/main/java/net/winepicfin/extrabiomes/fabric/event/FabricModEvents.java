@@ -42,7 +42,7 @@ public class FabricModEvents {
         SpawnPlacementsAccessor.invokeRegister(ModEntities.HOPPLESHROOM.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules);
         SpawnPlacementsAccessor.invokeRegister(ModEntities.GIANT_TORTOISE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules);
+                GiantTortoiseEntity::checkGiantTortoiseSpawnRules);
         SpawnPlacementsAccessor.invokeRegister(ModEntities.JELLYFISH.get(), JellyfishEntity.SPAWN_PLACEMENT, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JellyfishEntity::checkJellyfishSpawnRules);
         SpawnPlacementsAccessor.invokeRegister(ModEntities.PIRANHA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
