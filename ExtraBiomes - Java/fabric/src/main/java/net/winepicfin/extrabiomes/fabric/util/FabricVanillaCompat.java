@@ -28,7 +28,7 @@ public class FabricVanillaCompat {
         registerFlammable(ModBlocks.MYSTIC_WOOD.get(), 5, 20);
         registerFlammable(ModBlocks.STRIPPED_MYSTIC_LOG.get(), 5, 20);
         registerFlammable(ModBlocks.MYSTIC_LEAVES.get(), 30, 60);
-        registerFlammable(ModBlocks.STRIPPED_PALM_WOOD.get(), 5, 20);
+        registerFlammable(ModBlocks.STRIPPED_MYSTIC_WOOD.get(), 5, 20);
         registerFlammable(ModBlocks.MYSTIC_SAPLING.get(), 5, 20);
         registerFlammable(ModBlocks.MYSTIC_STAIRS.get(), 5, 20);
         registerFlammable(ModBlocks.MYSTIC_SLAB.get(), 5, 20);
@@ -62,7 +62,7 @@ public class FabricVanillaCompat {
         registerFlammable(ModBlocks.SKY_WOOD.get(), 5, 20);
         registerFlammable(ModBlocks.STRIPPED_SKY_LOG.get(), 5, 20);
         registerFlammable(ModBlocks.SKY_LEAVES.get(), 30, 60);
-        registerFlammable(ModBlocks.STRIPPED_PALM_WOOD.get(), 5, 20);
+        registerFlammable(ModBlocks.STRIPPED_SKY_WOOD.get(), 5, 20);
         registerFlammable(ModBlocks.SKY_SAPLING.get(), 5, 20);
         registerFlammable(ModBlocks.SKY_STAIRS.get(), 5, 20);
         registerFlammable(ModBlocks.SKY_SLAB.get(), 5, 20);
@@ -77,6 +77,8 @@ public class FabricVanillaCompat {
         registerFlammable(ModBlocks.GILDED_SKY_PLANKS.get(), 5, 5);
         registerFlammable(ModBlocks.GILDED_SKY_LOG.get(), 5, 20);
         registerFlammable(ModBlocks.GILDED_SKY_WOOD.get(), 5, 20);
+        registerFlammable(ModBlocks.STRIPPED_GILDED_SKY_LOG.get(), 5, 20);
+        registerFlammable(ModBlocks.STRIPPED_GILDED_SKY_WOOD.get(), 5, 20);
         registerFlammable(ModBlocks.GILDED_SKY_STAIRS.get(), 5, 20);
         registerFlammable(ModBlocks.GILDED_SKY_SLAB.get(), 5, 20);
         registerFlammable(ModBlocks.GILDED_SKY_BUTTON.get(), 5, 20);
