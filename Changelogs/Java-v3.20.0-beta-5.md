@@ -7,8 +7,6 @@ A bug fix beta.
 - Piranhas no longer heal to full health when the world is reloaded. ([#558](https://github.com/finleyaubin/ExtraBiomes/issues/558))
 - Worm names are no longer case sensitive. ([#565](https://github.com/finleyaubin/ExtraBiomes/issues/565))
 - Removed extra bat spawning in the Charred Forest. ([#570](https://github.com/finleyaubin/ExtraBiomes/issues/570))
-- Like mushroom islands, Fungle Jungles no longer spawn hostile mobs, apart from Giant Tortoises.
-- Hoppleshrooms are now common in Fungle Jungles.
 
 ## Items and blocks
 - Gilded Sky logs and wood, including stripped ones, can now be crafted into Gilded Sky Planks. ([#567](https://github.com/finleyaubin/ExtraBiomes/issues/567))
@@ -20,6 +18,8 @@ A bug fix beta.
 - Fixed some stripped woods not burning. ([#556](https://github.com/finleyaubin/ExtraBiomes/issues/556))
 
 ## World generation
+- Like mushroom islands, Fungle Jungles no longer spawn hostile mobs. Zombies, skeletons, creepers, harpies, piranhas and the like are gone; only Giant Tortoises remain, and no more than a couple at a time.
+- Hoppleshrooms are now the most common animal in Fungle Jungles.
 - Fungle Jungles now have patches of mycelium with mushrooms on the surface. ([#571](https://github.com/finleyaubin/ExtraBiomes/issues/571))
 - Emerald ore now generates in The Netherlands. ([#573](https://github.com/finleyaubin/ExtraBiomes/issues/573))
 - The largest stone pillar now generates, and the other two appear more often. ([#574](https://github.com/finleyaubin/ExtraBiomes/issues/574))
