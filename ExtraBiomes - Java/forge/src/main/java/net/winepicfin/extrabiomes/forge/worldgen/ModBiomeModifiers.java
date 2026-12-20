@@ -53,6 +53,7 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_JELLYFISH_BEACH = registerKey("add_spawn_jellyfish_beach");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_HARPY = registerKey("add_spawn_harpy");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_WORM = registerKey("add_spawn_worm");
+    public static final ResourceKey<BiomeModifier> REMOVE_FUNGLE_JUNGLE_HOSTILE_SPAWNS = registerKey("remove_fungle_jungle_hostile_spawns");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_PUCKOO_BEACH = registerKey("add_spawn_puckoo_beach");
 
     private static final TagKey<Biome> IS_OVERWORLD = TagKey.create(Registries.BIOME, ResourceLocation.parse("minecraft:is_overworld"));
@@ -175,6 +176,9 @@ public class ModBiomeModifiers {
         context.register(ADD_SPAWN_HARPY, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
                 biomes.getOrThrow(IS_OVERWORLD),
                 List.of(new MobSpawnSettings.SpawnerData(ModEntities.HARPY.get(), MobSpawnWeightTuning.HARPY, 1, 1))));
+        context.register(REMOVE_FUNGLE_JUNGLE_HOSTILE_SPAWNS, new ForgeBiomeModifiers.RemoveSpawnsBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.FUNGLE_JUNGLE)),
+                HolderSet.direct(ModEntities.HARPY.get().builtInRegistryHolder(), ModEntities.PIRANHA.get().builtInRegistryHolder())));
         context.register(ADD_SPAWN_WORM, new ForgeBiomeModifiers.AddSpawnsBiomeModifier(
                 biomes.getOrThrow(IS_OVERWORLD),
                 List.of(new MobSpawnSettings.SpawnerData(ModEntities.WORM.get(), MobSpawnWeightTuning.WORM, 1, 3))));
