@@ -1,8 +1,7 @@
 package net.winepicfin.extrabiomes.fabric.item.custom;
 
-import com.google.common.collect.ImmutableMap;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -10,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.winepicfin.extrabiomes.fabric.entity.client.armour.FrogHelmetRenderer;
 import net.winepicfin.extrabiomes.item.FrogHelmetEffects;
-import net.winepicfin.extrabiomes.item.ModItemMaterials;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.RenderProvider;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -18,7 +16,6 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -30,47 +27,15 @@ import java.util.function.Supplier;
 public final class FrogHelmetItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
-    public static final Map<ArmorMaterial, MobEffectInstance> MATERIAL_MOB_EFFECT_INSTANCE_MAP = (new ImmutableMap.Builder<ArmorMaterial, MobEffectInstance>()).put(ModItemMaterials.FROG, FrogHelmetEffects.playerWaterBreathing())
-            .build();
-
     public FrogHelmetItem(ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
     }
 
+    // The inventory slot index passed in is relative to the armor list, so identify the worn helmet by stack.
     @Override
     public void inventoryTick(ItemStack stack, Level world, Entity entity, int slotId, boolean isSelected) {
-        if (!world.isClientSide() && slotId == 39 && entity instanceof Player player) {
-            if (hasHelmetOn(player)) {
-                evaluateArmorEffects(player);
-            }
-        }
-    }
-
-    private boolean hasHelmetOn(Player player) {
-        ItemStack helmet = player.getInventory().getArmor(3);
-        return !helmet.isEmpty();
-    }
-
-    private void evaluateArmorEffects(Player player) {
-        for (Map.Entry<ArmorMaterial, MobEffectInstance> entry : MATERIAL_MOB_EFFECT_INSTANCE_MAP.entrySet()) {
-            ArmorMaterial mapArmourMaterial = entry.getKey();
-            MobEffectInstance mapStatusEffect = entry.getValue();
-            if (hasFrogHelmetOn(mapArmourMaterial, player)) {
-                addStatusEffectForMaterial(player, mapArmourMaterial, mapStatusEffect);
-            }
-        }
-    }
-
-    private boolean hasFrogHelmetOn(ArmorMaterial material, Player player) {
-        ArmorItem helmet = ((ArmorItem) player.getInventory().getArmor(3).getItem());
-        return helmet.getMaterial() == material;
-    }
-
-    private void addStatusEffectForMaterial(Player player, ArmorMaterial mapArmourMaterial, MobEffectInstance mapStatusEffect) {
-        boolean hasPlayerEffect = player.hasEffect(mapStatusEffect.getEffect());
-        if (hasFrogHelmetOn(mapArmourMaterial, player) && !hasPlayerEffect) {
-            player.addEffect(new MobEffectInstance(mapStatusEffect));
-            player.addEffect(FrogHelmetEffects.playerJumpBoost());
+        if (!world.isClientSide() && entity instanceof Player player && player.getItemBySlot(EquipmentSlot.HEAD) == stack) {
+            FrogHelmetEffects.applyToPlayer(player);
         }
     }
 
