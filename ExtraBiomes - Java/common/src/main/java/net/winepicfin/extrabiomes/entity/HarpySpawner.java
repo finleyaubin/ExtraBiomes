@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.entity;
 
+import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,6 +57,9 @@ public final class HarpySpawner {
         }
 
         BlockPos pos = new BlockPos(x, surfaceY, z);
+        if (level.getBiome(pos).is(ModBiomes.FUNGLE_JUNGLE)) {
+            return;
+        }
         if (!HarpyEntity.checkHarpySpawnRules(ModEntities.HARPY.get(), level, EntitySpawnReason.NATURAL, pos, random)) {
             return;
         }
