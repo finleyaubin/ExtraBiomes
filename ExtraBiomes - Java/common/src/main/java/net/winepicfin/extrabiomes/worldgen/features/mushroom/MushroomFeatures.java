@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.worldgen.features.mushroom;
 
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -166,6 +167,7 @@ public class MushroomFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MYCELIUM_FLOOR_KEY = cfKey("mycelium_floor");
     /** Bedrock's {@code mushroom_surface_mycelium_floor_feature.json} distribution. */
     public static final ResourceKey<PlacedFeature> MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY = pfKey("mushroom_surface_mycelium_floor");
+    public static final ResourceKey<PlacedFeature> FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY = pfKey("fungle_jungle_mycelium_patch");
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         registerStructure(context, HUGE_BLACK_MUSHROOM_KEY, "huge_black_mushroom", Optional.empty());
@@ -356,6 +358,12 @@ public class MushroomFeatures {
                 CountPlacement.of(24),
                 InSquarePlacement.spread(),
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(60)),
+                BiomeFilter.biome());
+
+        register(context, FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY, configuredFeatures.getOrThrow(MYCELIUM_FLOOR_KEY),
+                RarityFilter.onAverageOnceEvery(3),
+                InSquarePlacement.spread(),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
                 BiomeFilter.biome());
     }
 
