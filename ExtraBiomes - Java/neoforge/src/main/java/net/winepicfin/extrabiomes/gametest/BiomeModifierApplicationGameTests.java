@@ -68,6 +68,7 @@ public class BiomeModifierApplicationGameTests {
 
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.VEGETAL_DECORATION, MushroomFeatures.MUSHROOM_ISLAND_HUGE_MUSHROOM_PLACED_KEY);
         assertHasFeature(helper, mushroomFields, GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY);
+        assertHasFeature(helper, biome(helper, ModBiomes.FUNGLE_JUNGLE), GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY);
         assertHasSpawn(helper, mushroomFields, MobCategory.CREATURE, ModEntities.HOPPLESHROOM.get());
 
         LOGGER.info("[BiomeModifierApplicationGameTests] mushroomFieldsGetsHugeMushroomsAndSpawns: passed");
