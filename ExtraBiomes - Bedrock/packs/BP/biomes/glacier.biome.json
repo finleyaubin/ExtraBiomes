@@ -29,7 +29,7 @@
                     {
                         "dimension": "minecraft:overworld",
                         "targets": ["minecraft:ice_plains"],
-                        "amount": 0.525,
+                        "amount": 0.7,
                         "noise_frequency_scale": 0.2
                     }
                 ]
