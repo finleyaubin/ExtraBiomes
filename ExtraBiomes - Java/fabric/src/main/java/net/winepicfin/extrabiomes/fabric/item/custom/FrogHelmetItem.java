@@ -2,7 +2,6 @@ package net.winepicfin.extrabiomes.fabric.item.custom;
 
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,24 +39,11 @@ public final class FrogHelmetItem extends ArmorItem implements GeoItem {
         super(material, type, properties);
     }
 
+    // The slot argument counts within one inventory list, so the helmet slot is matched by stack instead.
     @Override
     public void inventoryTick(ItemStack stack, Level world, Entity entity, int slotId, boolean isSelected) {
-        if (!world.isClientSide() && slotId == 39 && entity instanceof Player player) {
-            if (hasFrogHelmetOn(player)) {
-                evaluateArmorEffects(player);
-            }
-        }
-    }
-
-    private boolean hasFrogHelmetOn(Player player) {
-        return player.getInventory().getArmor(3).getItem() instanceof FrogHelmetItem;
-    }
-
-    private void evaluateArmorEffects(Player player) {
-        MobEffectInstance waterBreathing = FrogHelmetEffects.playerWaterBreathing();
-        if (!player.hasEffect(waterBreathing.getEffect())) {
-            player.addEffect(waterBreathing);
-            player.addEffect(FrogHelmetEffects.playerJumpBoost());
+        if (!world.isClientSide() && entity instanceof Player player && player.getItemBySlot(EquipmentSlot.HEAD) == stack) {
+            FrogHelmetEffects.applyToPlayer(player);
         }
     }
 
