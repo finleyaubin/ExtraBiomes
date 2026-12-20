@@ -1,5 +1,7 @@
 package net.winepicfin.extrabiomes.worldgen.features.netherlands;
 
+import net.minecraft.world.level.levelgen.feature.BlockReplacement;
+import net.minecraft.world.level.levelgen.feature.ReplaceBlockFeature;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -66,7 +68,7 @@ public class NetherlandsOreFeatures {
         context.register(COAL_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_COAL_ORE.get().defaultBlockState(), 17));
         context.register(COPPER_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_COPPER_ORE.get().defaultBlockState(), 9));
         context.register(DIAMOND_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_DIAMOND_ORE.get().defaultBlockState(), 8));
-        context.register(EMERALD_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_EMERALD_ORE.get().defaultBlockState(), 1));
+        context.register(EMERALD_ORE_KEY, new ReplaceBlockFeature(List.of(BlockReplacement.replace(replaceNetherrack, ModBlocks.NETHER_EMERALD_ORE.get().defaultBlockState()))));
         context.register(GOLD_ORE_KEY, new OreFeature(replaceNetherrack, Blocks.NETHER_GOLD_ORE.defaultBlockState(), 9));
         context.register(IRON_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_IRON_ORE.get().defaultBlockState(), 9));
         context.register(LAPIS_ORE_KEY, new OreFeature(replaceNetherrack, ModBlocks.NETHER_LAPIS_ORE.get().defaultBlockState(), 3));
