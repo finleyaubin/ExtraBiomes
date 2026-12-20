@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.worldgen;
 
+import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
@@ -47,6 +48,8 @@ public class FabricBiomeModifiers {
                 GenerationStep.Decoration.VEGETAL_DECORATION, MushroomFeatures.MUSHROOM_ISLAND_HUGE_MUSHROOM_PLACED_KEY);
         BiomeModifications.addFeature(BiomeSelectors.tag(ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY);
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(ModBiomes.FUNGLE_JUNGLE),
+                GenerationStep.Decoration.LOCAL_MODIFICATIONS, MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY);
         BiomeModifications.addFeature(BiomeSelectors.tag(ModTags.Biomes.GETS_SWAMP_HUGE_MUSHROOMS),
                 GenerationStep.Decoration.VEGETAL_DECORATION, MushroomFeatures.SWAMP_HUGE_MUSHROOM_PLACED_KEY);
 
