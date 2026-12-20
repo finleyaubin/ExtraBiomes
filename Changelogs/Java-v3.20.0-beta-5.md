@@ -7,6 +7,8 @@ A bug fix beta.
 - Piranhas no longer heal to full health when the world is reloaded. ([#558](https://github.com/finleyaubin/ExtraBiomes/issues/558))
 - Worm names are no longer case sensitive. ([#565](https://github.com/finleyaubin/ExtraBiomes/issues/565))
 - Removed extra bat spawning in the Charred Forest. ([#570](https://github.com/finleyaubin/ExtraBiomes/issues/570))
+- Like mushroom islands, Fungle Jungles no longer spawn hostile mobs, apart from Giant Tortoises.
+- Hoppleshrooms are now common in Fungle Jungles.
 
 ## Items and blocks
 - Gilded Sky logs and wood, including stripped ones, can now be crafted into Gilded Sky Planks. ([#567](https://github.com/finleyaubin/ExtraBiomes/issues/567))
