@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.fabric.item.custom;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -37,21 +36,13 @@ public final class FrogHelmetItem extends Item implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public FrogHelmetItem(ArmorMaterial material, ArmorType type, Properties properties) {
-        super(properties.humanoidArmor(material, type));
+        super(properties.humanoidArmor(material, type).durability(FrogHelmetEffects.HELMET_DURABILITY));
     }
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
         if (slot == EquipmentSlot.HEAD && entity instanceof Player player) {
-            evaluateArmorEffects(player);
-        }
-    }
-
-    private void evaluateArmorEffects(Player player) {
-        MobEffectInstance waterBreathing = FrogHelmetEffects.playerWaterBreathing();
-        if (!player.hasEffect(waterBreathing.getEffect())) {
-            player.addEffect(waterBreathing);
-            player.addEffect(FrogHelmetEffects.playerJumpBoost());
+            FrogHelmetEffects.applyToPlayer(player);
         }
     }
 
