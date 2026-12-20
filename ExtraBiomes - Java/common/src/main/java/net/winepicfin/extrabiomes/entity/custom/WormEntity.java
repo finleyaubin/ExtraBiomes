@@ -185,7 +185,7 @@ public class WormEntity extends Animal {
     }
 
     public boolean isArchie() {
-        return this.hasCustomName() && "Archie".equals(Objects.requireNonNull(this.getCustomName()).getString());
+        return this.hasCustomName() && "Archie".equalsIgnoreCase(Objects.requireNonNull(this.getCustomName()).getString());
     }
 
     public boolean isCiaran() {
