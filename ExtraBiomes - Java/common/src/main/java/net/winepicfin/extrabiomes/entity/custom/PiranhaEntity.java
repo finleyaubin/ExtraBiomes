@@ -196,7 +196,6 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
     private void setSizeScale(float scale) {
         this.entityData.set(DATA_SIZE, scale);
         this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthForScale(scale));
-        this.setHealth((float) this.getAttributeValue(Attributes.MAX_HEALTH));
         this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(attackDamageForScale(scale));
         this.getAttribute(Attributes.SCALE).setBaseValue(scale);
         this.refreshDimensions();
@@ -224,6 +223,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
                                         @Nullable SpawnGroupData data) {
         this.setVariant(this.random.nextInt(VARIANT_COUNT));
         this.setSizeScale(rollWeightedScale(this.random));
+        this.setHealth(this.getMaxHealth());
         return super.finalizeSpawn(level, difficulty, type, data);
     }
 
