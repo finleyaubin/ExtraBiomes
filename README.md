@@ -60,7 +60,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
-    <img style="border-radius:12px;" width="700" alt="Desert Bryce" src="https://github.com/user-attachments/assets/ffd4c843-aa69-4fab-b176-daa3614c24d1" />
+        <img style="border-radius:12px;" width="700" alt="Desert Bryce" src="https://github.com/user-attachments/assets/47d6dd3a-9dbf-4318-912a-375e7e038f9f" />
     <br/>
     <i>
     A desert biome with towering Bryce pillars
@@ -140,10 +140,10 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
-    <img style="border-radius:12px;" width="700" alt="Future Desert" src="https://github.com/user-attachments/assets/d9f4b5ce-053e-4932-a324-9dc07f16891b" />
+    <img style="border-radius:12px;" width="700" alt="Future Desert" src="https://github.com/user-attachments/assets/55165c3a-d982-4337-824e-1a0b7bb77369" />
     <br/>
     <i>
-     The futuristic desert is a very rare custom desert biome with white concrete being used as sand with little futuristic trees, This biome was the first biome added before I was even planning to make it into what ExtraBiomes is today.
+     The future desert is a rare custom desert biome with white concrete being used as sand with little futuristic trees, This biome was the first biome added before I was even planning to make it into what ExtraBiomes is today. since initially adding this Biome it now has a circuit board like pattern on the floor and custom desert temples now spawn here. 
     </i>
   </td>
   </tr>
@@ -174,6 +174,16 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
     <br/>
     <i>
     The Jellyfish Fields is a reference to the jellyfish fields in the cartoon SpongeBob. The jellyfish mob spawns here, the floor is covered with moss and there are custom corral structures and sea pickles covering the floor.
+    </i>
+  </td>
+  </tr>
+
+  <tr>
+    <td align="center">
+      <img style="border-radius:12px;" width="700" alt="Larch Forest" src="https://github.com/user-attachments/assets/b75b2d7d-8074-4b6c-872b-e2172ade902d" />
+      <br/>
+    <i>
+    The Larch forest biome spawns in cooler climates, it adds a new larch wood type with beautiful golden leaves that change shade based on the blocks world position, this can vary between golden and green. this biome also adds in some large and small spruce trees. 
     </i>
   </td>
   </tr>
@@ -432,11 +442,18 @@ High above the mountains, the Sky City generates as a jigsaw structure: floating
 ## Blocks
 Around 100 new blocks and 30+ items, including three full wood sets (mystic, palm, and sky, each with planks, doors, stairs, fences, trapdoors, and boats), 12 colors of mushrooms with matching huge mushroom variants, dense cloud bricks, pebbles, and nether ore variants.
 <p align="center">
-<img style="border-radius:12px;" width="800" alt="All of the blocks added by the mod" src="https://github.com/user-attachments/assets/b664a534-c310-4971-bcfc-e02434d9d464" />
+<img style="border-radius:12px;" width="800" alt="All of the blocks added by the mod" src="https://github.com/user-attachments/assets/37fc29bd-7bed-4c54-9e94-e18a149d5e5a" />
 </p>
 
+# Wiki
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki">
+  <img style="border-radius:12px;" width="100%" alt="Extrabiomes Wiki Title" src="https://github.com/finleyaubin/ExtraBiomes/wiki/images/title.png", title="Click to go to the Wiki" />
+</a>
 
-## credits
+**Extrabiomes Now has a wiki!**
+currently I am using github pages to host this but may move to wiki.gg to make it easy for people to edit
+
+# credits
 most screenshots were taken on bedrock using [prizma RTX](https://www.curseforge.com/minecraft-bedrock/texture-packs/prizma-pbr-deferred-pack) 
 a few screenshots were taken on java with [rethinking Voxels](https://modrinth.com/shader/rethinking-voxels) or [Bliss Shaders](https://www.curseforge.com/minecraft/shaders/bliss-shader)
 
