@@ -98,7 +98,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
                 ModBiomes.DEEP_DARK_FOREST, ModBiomes.MYSTIC_FOREST, ModBiomes.SHATTERED_SWAMP);
 
         this.tag(ModTags.Biomes.IS_WETLAND).addTag(ConventionalBiomeTags.SWAMP).add(ModBiomes.MOORLANDS);
-        this.tag(ModTags.Biomes.SPAWNS_HOPPLESHROOM).addTag(ConventionalBiomeTags.MUSHROOM).add(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST);
+        this.tag(ModTags.Biomes.SPAWNS_HOPPLESHROOM).addTag(ConventionalBiomeTags.MUSHROOM).add(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST).add(ModBiomes.FUNGLE_JUNGLE);
         this.tag(ModTags.Biomes.SPAWNS_JELLYFISH).add(ModBiomes.JELLYFISH_FIELDS);
 
         ConventionalBiomeTagContents.TAGS.forEach((path, biomes) -> {
