@@ -202,6 +202,7 @@ Mods that spawn mobs, or place structures and features based on these tags can n
 ## Fixes
 ### Mobs
 - Tamed Puckoos can now be bred again with mossy pebbles. ([#564](https://github.com/finleyaubin/ExtraBiomes/issues/564))
+- Riders now sit on the Puckoo's back instead of floating above it.
 - Piranhas no longer heal to full health when the world is reloaded. ([#558](https://github.com/finleyaubin/ExtraBiomes/issues/558))
 - Worm names are no longer case sensitive. ([#565](https://github.com/finleyaubin/ExtraBiomes/issues/565))
 - Removed extra bat spawning in the Charred Forest. ([#570](https://github.com/finleyaubin/ExtraBiomes/issues/570))
