@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.neoforge.worldgen;
 
+import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -39,6 +40,7 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_MUSHROOM_FIELDS_HUGE_MUSHROOMS = registerKey("add_mushroom_fields_huge_mushrooms");
     public static final ResourceKey<BiomeModifier> ADD_MUSHROOM_FIELDS_SMALL_MUSHROOMS = registerKey("add_mushroom_fields_small_mushrooms");
     public static final ResourceKey<BiomeModifier> ADD_DARK_FOREST_HUGE_MUSHROOMS = registerKey("add_dark_forest_huge_mushrooms");
+    public static final ResourceKey<BiomeModifier> ADD_FUNGLE_JUNGLE_MYCELIUM_PATCHES = registerKey("add_fungle_jungle_mycelium_patches");
 
     // Mob spawns ported from the Bedrock spawn_rules biome tags, applied to the matching vanilla
     // (and mod) biomes. Uses the vanilla biome tags, which this mod's datagen already folds its own
@@ -53,6 +55,7 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_JELLYFISH_BEACH = registerKey("add_spawn_jellyfish_beach");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_HARPY = registerKey("add_spawn_harpy");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_WORM = registerKey("add_spawn_worm");
+    public static final ResourceKey<BiomeModifier> REMOVE_FUNGLE_JUNGLE_HOSTILE_SPAWNS = registerKey("remove_fungle_jungle_hostile_spawns");
     public static final ResourceKey<BiomeModifier> ADD_SPAWN_PUCKOO_BEACH = registerKey("add_spawn_puckoo_beach");
 
     private static final TagKey<Biome> IS_OVERWORLD = TagKey.create(Registries.BIOME, Identifier.parse("minecraft:is_overworld"));
@@ -98,6 +101,10 @@ public class ModBiomeModifiers {
         context.register(ADD_MUSHROOM_FIELDS_SMALL_MUSHROOMS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES),
                 HolderSet.direct(placedFeatures.getOrThrow(MushroomFeatures.MUSHROOM_SURFACE_MYCELIUM_FLOOR_PLACED_KEY)),
+                GenerationStep.Decoration.LOCAL_MODIFICATIONS));
+        context.register(ADD_FUNGLE_JUNGLE_MYCELIUM_PATCHES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.FUNGLE_JUNGLE)),
+                HolderSet.direct(placedFeatures.getOrThrow(MushroomFeatures.FUNGLE_JUNGLE_MYCELIUM_PATCH_PLACED_KEY)),
                 GenerationStep.Decoration.LOCAL_MODIFICATIONS));
         context.register(ADD_DARK_FOREST_HUGE_MUSHROOMS, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(ModTags.Biomes.GETS_SWAMP_HUGE_MUSHROOMS),
@@ -170,6 +177,9 @@ public class ModBiomeModifiers {
         context.register(ADD_SPAWN_HARPY, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(IS_OVERWORLD),
                 new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.HARPY.get(), UniformInt.of(1, 1)), MobSpawnWeightTuning.HARPY)));
+        context.register(REMOVE_FUNGLE_JUNGLE_HOSTILE_SPAWNS, new BiomeModifiers.RemoveSpawnsBiomeModifier(
+                HolderSet.direct(biomes.getOrThrow(ModBiomes.FUNGLE_JUNGLE)),
+                HolderSet.direct(ModEntities.HARPY.get().builtInRegistryHolder(), ModEntities.PIRANHA.get().builtInRegistryHolder())));
         context.register(ADD_SPAWN_WORM, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(IS_OVERWORLD),
                 new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.WORM.get(), UniformInt.of(1, 3)), MobSpawnWeightTuning.WORM)));
