@@ -177,7 +177,7 @@ The Mystic Forest is a fantasy-style swamp biome, with a mystic tree which spawn
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Overhauled Mushroom Island</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Mushrooms"><img width="1920" alt="Overhauled Mushroom Island" src="https://github.com/user-attachments/assets/4ffbaeaa-b181-47c4-a1d7-0c69a265989a" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungal-Caves"><img width="1920" alt="Overhauled Mushroom Island" src="https://github.com/user-attachments/assets/4ffbaeaa-b181-47c4-a1d7-0c69a265989a" /></a>
 <br/>
 The vanilla Mushroom Island has been overhauled with a load of new mushroom types.
 </td>
