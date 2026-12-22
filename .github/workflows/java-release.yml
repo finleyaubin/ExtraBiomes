@@ -529,8 +529,13 @@ jobs:
               sleep 6
             done
             [ "$STATUS" = "FINISHED" ] || { echo "::error::$NAME never reached FINISHED (last: $STATUS)"; exit 1; }
-            call -X POST "$API/$IG_USER_ID/media_publish" \
-              -d "creation_id=$CONTAINER" -d "access_token=$IG_TOKEN" >/dev/null \
-              || { echo "::error::$NAME publish failed"; exit 1; }
+            # Meta can report a container FINISHED before media_publish will accept it (subcode 2207027).
+            DELAY=10
+            until call -X POST "$API/$IG_USER_ID/media_publish" \
+              -d "creation_id=$CONTAINER" -d "access_token=$IG_TOKEN" >/dev/null; do
+              [ "$DELAY" -le 160 ] || { echo "::error::$NAME publish failed"; exit 1; }
+              sleep "$DELAY"
+              DELAY=$((DELAY * 2))
+            done
             echo "published $NAME"
           done
