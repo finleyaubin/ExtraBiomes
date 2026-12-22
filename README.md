@@ -1,4 +1,4 @@
-# ExtraBiomes
+# ExtraBiomes: Minecraft biome mod for Java and Bedrock
 <p align="center">
 <img style="border-radius:12px;" width="800" alt="floating jungle cover" src="https://github.com/user-attachments/assets/9981b7e4-8225-4aec-9a5a-ac8c9f538964" />
 
@@ -22,7 +22,7 @@ ExtraBiomes is a world generation addon/mod for Minecraft, available for both Be
 - [Modrinth](https://modrinth.com/mod/extrabiome)
 - [GitHub Releases](https://github.com/finleyaubin/ExtraBiomes/releases)
 
-The Java port is currently in beta and supports Minecraft 1.20.1 through 26.3 (1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3). It requires [architectury-api](https://github.com/architectury/architectury-api), [TerraBlender](https://modrinth.com/mod/terrablender) and [GeckoLib](https://modrinth.com/mod/geckolib) as dependencies. It can also be compiled from source by cloning this repo.
+The Java version is a mod for Fabric, NeoForge (1.20.2 and up) and Forge (1.20.1 and 1.20.2 only) that supports Minecraft 1.20.1 through 26.4.1 (1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1). It requires [architectury-api](https://github.com/architectury/architectury-api), [TerraBlender](https://modrinth.com/mod/terrablender) and [GeckoLib](https://modrinth.com/mod/geckolib) as dependencies. It can also be compiled from source by cloning this repo.
 
 #### Compatibility 
 Compatibility has been tested with [the mods in this grid](https://github.com/finleyaubin/ExtraBiomes/tree/compat-grid) however if you happen to run into a feature cycle out of order bug, create a github issue, stating the mod and versions and I will look into it, but in the meantime using [Feature Recycler](https://www.curseforge.com/minecraft/mc-mods/feature-recycler) will solve it
@@ -31,6 +31,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 <table>
   <tr>
     <td align="center">
+    <h3>Cold Mesa</h3>
     <img style="border-radius:12px;" width="700" alt="Cold Mesa" src="https://github.com/user-attachments/assets/820681b2-b5dc-42e1-8dd9-91ee2cee4210" />
     <br/>
     <i>
@@ -41,6 +42,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Cold Mesa Plateau</h3>
     <img style="border-radius:12px;" width="700" alt="Cold Mesa Plateau" src="https://github.com/user-attachments/assets/54740b3e-ef1a-4e1a-b849-f28b3caa433e" />
     <br/>
     <i>These frozen mountain biomes were once mesa plateau's but as glacial erosion wore them down they became stunning peaks.
@@ -50,6 +52,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Cold Mesa Bryce</h3>
     <img style="border-radius:12px;" width="700" alt="Cold Mesa Bryce" src="https://github.com/user-attachments/assets/d7de1b26-4cbe-40e6-a53c-8a4ea95d73f6" />
     <br/>
     <i>
@@ -60,6 +63,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+        <h3>Desert Bryce</h3>
         <img style="border-radius:12px;" width="700" alt="Desert Bryce" src="https://github.com/user-attachments/assets/47d6dd3a-9dbf-4318-912a-375e7e038f9f" />
     <br/>
     <i>
@@ -70,6 +74,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Deep Dark Forest</h3>
     <img style="border-radius:12px;" width="700" alt="Deep Dark Forest" src="https://github.com/user-attachments/assets/9baed5de-de75-4b0d-82d6-04d4913b24a1" />
     <br/>
     <i>
@@ -80,6 +85,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Jungle Marsh</h3>
     <img style="border-radius:12px;" width="700" alt="Jungle Marsh" src="https://github.com/user-attachments/assets/0ae25be8-3c0b-4d26-862c-161f072a22a5" />
     <br/>
     <i>
@@ -90,6 +96,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Jungle Pillars</h3>
     <img style="border-radius:12px;" width="700" alt="Jungle Pillars" src="https://github.com/user-attachments/assets/2dfcdfb4-b3ab-4067-a173-7663a088f583" />
     <br/>
     <i>
@@ -100,6 +107,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Lush Mesa</h3>
     <img style="border-radius:12px;" width="700" alt="Lush Mesa" src="https://github.com/user-attachments/assets/e69bc456-c199-4618-b1a4-d91b3f5596fc" />
     <br/>
     <i>
@@ -110,6 +118,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Lush Mesa Bryce</h3>
     <img style="border-radius:12px;" width="700" alt="Lush Mesa Bryce" src="https://github.com/user-attachments/assets/36c129c0-9503-4045-8f8e-93c690c0bbf5" />
     <br/>
     <i>
@@ -120,6 +129,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Floating Jungle</h3>
     <img style="border-radius:12px;" width="700" alt="Floating Jungle" src="https://github.com/user-attachments/assets/511beffc-2fac-4ef4-863e-f3364cf06411" />
     <br/>
     <i>
@@ -130,6 +140,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Fungle Jungle</h3>
     <img style="border-radius:12px;" width="700" alt="Fungle Jungle" src="https://github.com/user-attachments/assets/0b5c0ed2-c45b-4252-b914-2a62bace8f64" />
     <br/>
     <i>
@@ -140,6 +151,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Future Desert</h3>
     <img style="border-radius:12px;" width="700" alt="Future Desert" src="https://github.com/user-attachments/assets/55165c3a-d982-4337-824e-1a0b7bb77369" />
     <br/>
     <i>
@@ -150,6 +162,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Glacier</h3>
     <img style="border-radius:12px;" width="700" alt="Glacier" src="https://github.com/user-attachments/assets/00ea95fb-e94e-4706-946e-1d13ae3be8b2" />
     <br/>
     <i>
@@ -160,6 +173,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Grand Oasis</h3>
     <img style="border-radius:12px;" width="700" alt="Grand Oasis" src="https://github.com/user-attachments/assets/bc939897-99bf-45ba-a4a5-6fca7aeca888" />
     <br/>
     <i>
@@ -170,6 +184,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Jellyfish Fields</h3>
     <img style="border-radius:12px;" width="700" alt="Jellyfish Fields" src="https://github.com/user-attachments/assets/24e1ca1e-77e0-4456-818b-085445e2c0a8" />
     <br/>
     <i>
@@ -180,6 +195,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+      <h3>Larch Forest</h3>
       <img style="border-radius:12px;" width="700" alt="Larch Forest" src="https://github.com/user-attachments/assets/b75b2d7d-8074-4b6c-872b-e2172ade902d" />
       <br/>
     <i>
@@ -190,6 +206,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Moorlands</h3>
     <img style="border-radius:12px;" width="700" alt="Moorlands" src="https://github.com/user-attachments/assets/47cf6939-09be-45c2-8a35-47614b1d7ca5" />
     <br/>
     <i>
@@ -200,6 +217,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Mystic Forest</h3>
     <img style="border-radius:12px;" width="700" alt="Mystic Forest" src="https://github.com/user-attachments/assets/2671bb52-9708-4bf4-be85-c76f6f331285" />
     <br/>
     <i>
@@ -210,6 +228,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Overhauled Mushroom Island</h3>
     <img style="border-radius:12px;" width="700" alt="Overhauled Mushroom Island" src="https://github.com/user-attachments/assets/4ffbaeaa-b181-47c4-a1d7-0c69a265989a" />
     <br/>
     <i>
@@ -220,6 +239,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Shattered Swamp</h3>
     <img style="border-radius:12px;" width="700" alt="Shattered Swamp" src="https://github.com/user-attachments/assets/9b6aeb36-cfe6-4a0e-83f6-fb07a229e3ac" />
     <br/>
     <i>
@@ -230,6 +250,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Taiga Spikes</h3>
     <img style="border-radius:12px;" width="700" alt="Taiga Spikes" src="https://github.com/user-attachments/assets/b08e14ef-1040-46e4-b62d-3ad507ac3b64" />
     <br/>
     <i>
@@ -240,6 +261,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Shattered Taiga Spikes</h3>
     <img style="border-radius:12px;" width="700" alt="Shattered Taiga Spikes" src="https://github.com/user-attachments/assets/6c07a708-dbfd-4c12-8370-87f25b3df6b0" />
     <br/>
     <i>
@@ -249,6 +271,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>The Netherlands</h3>
     <img style="border-radius:12px;" width="700" alt="The Netherlands" src="https://github.com/user-attachments/assets/8e7191b1-aed9-4c4b-9487-70b068475db9" />
     <br/>
     <i>
@@ -259,6 +282,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>The Netherlands Mutated</h3>
     <img style="border-radius:12px;" width="700" alt="The Netherlands Mutated" src="https://github.com/user-attachments/assets/a2460a47-17e6-4c56-ad25-89808be76d00" />
     <br/>
     <i>
@@ -269,6 +293,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Charred Forest</h3>
     <img style="border-radius:12px;" width="700" alt="Charred Forest" src="https://github.com/user-attachments/assets/a37e2d0c-5bab-48b9-95af-b511298f8f83" />
     <br/>
     <i>The Charred Forest is a biome found in warm climates where it was so hot that all of the vegetation was burnt to a smouldering pile of basalt. Very little has survived here, and there are still remnants of fire and smoke throughout the biome
@@ -278,6 +303,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Tropical Island</h3>
     <img style="border-radius:12px;" width="700" alt="Tropical Island" src="https://github.com/user-attachments/assets/0adcf10e-aff7-4e7e-b168-02d5f6839b96" />
     <br/>
     <i>
@@ -288,6 +314,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Volcanic Moss Tundra</h3>
     <img style="border-radius:12px;" width="700" alt="Volcanic Moss Tundra" src="https://github.com/user-attachments/assets/a73b9cf4-dfc8-49ef-8f75-a94f43913b95" />
     <br/>
     <i>
@@ -301,6 +328,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 <table>
   <tr>
     <td align="center">
+    <h3>Deep Dark Green</h3>
     <img style="border-radius:12px;" width="700" alt="Deep Dark Green" src="https://github.com/user-attachments/assets/5f077190-24fb-4633-93ae-b8a29d4f5fe0" />
     <br/>
     <i>
@@ -311,6 +339,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Fungal Caves</h3>
     <img style="border-radius:12px;" width="700" alt="Fungal Caves" src="https://github.com/user-attachments/assets/5657894a-a994-4334-abd4-82a3c58de211" />
     <br/>
     <i>
@@ -321,6 +350,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Fungle Jungle Caves</h3>
     <img style="border-radius:12px;" width="700" alt="Fungle Jungle Caves" src="https://github.com/user-attachments/assets/374323fc-91c8-43fd-b499-485341da61f6" />
     <br/>
     <i>
@@ -331,6 +361,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Glacial Caves</h3>
     <img style="border-radius:12px;" width="700" alt="Glacial Caves" src="https://github.com/user-attachments/assets/bfa9304a-39a0-405d-9d6d-bd9327b3ee90" />
     <br/>
     <i>
@@ -341,6 +372,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Underground Jungle</h3>
     <img style="border-radius:12px;" width="700" alt="Underground Jungle" src="https://github.com/user-attachments/assets/52bbdd41-c808-4059-807d-8115e110ad3f" />
     <br/>
     <i>
@@ -351,6 +383,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+    <h3>Underground Lush Mesa</h3>
     <img style="border-radius:12px;" width="700" alt="Underground Lush Mesa" src="https://github.com/user-attachments/assets/0d385186-07e8-42ee-981e-e0187426b8f0" />
     <br/>
     <i>
@@ -361,6 +394,7 @@ Compatibility has been tested with [the mods in this grid](https://github.com/fi
 
   <tr>
     <td align="center">
+     <h3>Underground Mesa</h3>
      <img style="border-radius:12px;" width="700" alt="Underground Mesa" src="https://github.com/user-attachments/assets/519f15d9-3894-46d2-bd1f-01960e3caf8b" />
      <br/>
      <i>
@@ -447,11 +481,11 @@ Around 100 new blocks and 30+ items, including three full wood sets (mystic, pal
 
 # Wiki
 <a href="https://github.com/finleyaubin/ExtraBiomes/wiki">
-  <img style="border-radius:12px;" width="100%" alt="Extrabiomes Wiki Title" src="https://github.com/finleyaubin/ExtraBiomes/wiki/images/title.png", title="Click to go to the Wiki" />
+  <img style="border-radius:12px;" width="100%" alt="Extrabiomes Wiki Title" src="https://github.com/finleyaubin/ExtraBiomes/wiki/images/title.png" title="Click to go to the Wiki" />
 </a>
 
-**Extrabiomes Now has a wiki!**
-currently I am using github pages to host this but may move to wiki.gg to make it easy for people to edit
+**ExtraBiomes now has a wiki!** [Read the ExtraBiomes wiki](https://github.com/finleyaubin/ExtraBiomes/wiki) for biomes, mobs, blocks and recipes.
+A move to wiki.gg is planned, to make it easier for people to edit.
 
 # credits
 most screenshots were taken on bedrock using [prizma RTX](https://www.curseforge.com/minecraft-bedrock/texture-packs/prizma-pbr-deferred-pack) 
