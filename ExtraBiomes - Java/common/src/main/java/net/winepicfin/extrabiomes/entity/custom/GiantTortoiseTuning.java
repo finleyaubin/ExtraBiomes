@@ -13,4 +13,7 @@ public final class GiantTortoiseTuning {
 
     private GiantTortoiseTuning() {
     }
+
+    public static final int FUNGLE_JUNGLE_DENSITY_RADIUS = 64;
+    public static final int FUNGLE_JUNGLE_DENSITY_LIMIT = 2;
 }
