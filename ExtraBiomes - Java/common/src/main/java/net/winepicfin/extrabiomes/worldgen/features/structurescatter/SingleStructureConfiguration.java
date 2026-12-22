@@ -147,7 +147,7 @@ public record SingleStructureConfiguration(Identifier structure, Optional<Rotati
 
     // Stone-pillar-style use: required solid floor restricted to a specific set of blocks, sunk into real stone rather than anchored to the dirt/grass surface, with noise-based weathering/vegetation.
     public SingleStructureConfiguration(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean requireGroundedFloor, List<Block> requiredFloorBlocks, boolean embedInStone, boolean weatheredVariation) {
-        this(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, embedInStone, weatheredVariation, false, false);
+        this(structure, rotation, groundOffset, true, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, embedInStone, weatheredVariation, false, false);
     }
 
     // Snow-drift-style use: low, wide template draped over the terrain column by column.
