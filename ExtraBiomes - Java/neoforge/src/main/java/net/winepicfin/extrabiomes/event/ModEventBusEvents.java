@@ -42,7 +42,7 @@ public class ModEventBusEvents {
         event.register(ModEntities.HOPPLESHROOM.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(ModEntities.GIANT_TORTOISE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+                GiantTortoiseEntity::checkGiantTortoiseSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         // NO_RESTRICTIONS - unlike newer versions, 1.20.2's SpawnPlacements.Type has no custom-type
         // hook, so both the beach (ON_GROUND) and open-water (IN_WATER) position checks are done by
         // hand inside checkJellyfishSpawnRules instead.
