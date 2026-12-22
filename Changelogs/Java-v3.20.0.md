@@ -1,8 +1,6 @@
 # ExtraBiomes for Java Edition v3.20.0
 The second big release of ExtraBiomes for Java Edition! It brings a brand new Larch Forest biome with its own wood set, four desert temples, shelves for ExtraBiomes' wood types, a reworked Desert Bryce and Future Desert, Minecraft 26.4 support, much better compatibility with other mods, Welsh translations and a lot of bug fixes :)
 
-<img width="100%" alt="Larch Forest" src="https://github.com/user-attachments/assets/4f81362d-56f7-42a0-a5ca-6d918fa20420" />
-
 ## Supported versions and Requirements
 - Minecraft 1.20.1, 1.20.2, 1.20.4, 1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 or 26.4.1.
 - Fabric (every version), NeoForge (1.20.2 and up) or Forge (1.20.1 and 1.20.2).
@@ -12,6 +10,8 @@ The second big release of ExtraBiomes for Java Edition! It brings a brand new La
 
 ## World Generation
 ### Larch Forest
+<img width="100%" alt="Larch Forest" src="https://github.com/user-attachments/assets/4f81362d-56f7-42a0-a5ca-6d918fa20420" />
+
 - New biome: the **Larch Forest**. It generates in the frozen TerraBlender region, on the same cold climate as vanilla Groves, but without being frozen.
 - Larch trees have their own custom shape: a pointed spire on top, branches that widen as you go down, and drooping tips. There are tall and young variants too.
 - Larch leaves change colour depending on where they are. The biome's temperature decides whether they're gold or green, and their position in the world picks the exact shade, so a forest blends from one colour into the other.
@@ -50,6 +50,8 @@ The second big release of ExtraBiomes for Java Edition! It brings a brand new La
 - The frostbite now spawns in the Glacier, both on the surface and in its caves.
 
 ### Fungle Jungle
+<img width="100%" alt="Hoppleshrooms in a Fungle Jungle" src="https://github.com/user-attachments/assets/1183bcbf-1e92-4cc3-8c74-92e85858339e" />
+
 - Fungle Jungles now have patches of mycelium with mushrooms on the surface. ([#571](https://github.com/finleyaubin/ExtraBiomes/issues/571))
 - Hoppleshrooms are now the most common animal in Fungle Jungles.
 - To match mushroom islands not spawning monsters, Giant Tortoises are now the only monster that spawns in the Fungle Jungle, and no more than a couple at a time.
@@ -159,8 +161,6 @@ More vanilla structures can now generate in ExtraBiomes biomes:
 - Rabbits now spawn in Desert Bryce, and the zombie nautilus gets its coral look in the warm ocean biomes.
 - Wolves in the ExtraBiomes taiga biomes now get their own coats instead of all being the default pale wolf: chestnut wolves in the Taiga Spikes, ashen wolves in the Shattered Taiga Spikes and snowy wolves in the Larch Forest.
 
-<img width="100%" alt="Mob fixes" src="https://github.com/user-attachments/assets/1183bcbf-1e92-4cc3-8c74-92e85858339e" />
-
 ## Food
 - Food stats now match the Bedrock version:
   - Frog's Legs and Cooked Frog's Legs are a bit more filling.
@@ -219,7 +219,7 @@ Mods that spawn mobs, or place structures and features based on these tags can n
 - Reduced the sky sapling's growth check area as it was way too large and made it hard to farm.
 
 ### World generation
-- On 26.3 and up, Moorlands tall grass wasn't generating, and structures weren't treating grass, podzol and mud as soil. Minecraft 26.3 changed what counts as dirt, and it's now fixed.
+- On 26.3, Moorlands tall grass wasn't generating, and structures weren't treating grass, podzol and mud as soil. Minecraft 26.3 changed what counts as dirt, and it's now fixed.
 - Emerald ore now generates in The Netherlands. ([#573](https://github.com/finleyaubin/ExtraBiomes/issues/573))
 - The largest stone pillar now generates again, and the other two appear more often. ([#574](https://github.com/finleyaubin/ExtraBiomes/issues/574))
 - Grand Oasis bones generate again.
