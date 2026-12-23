@@ -33,7 +33,7 @@ public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.ENTITY_TYPE);
 
     public static final RegistrySupplier<EntityType<PuckooEntity>> PUCKOO = ENTITIES.register("puckoo",
-            () -> EntityType.Builder.of(PuckooEntity::new, MobCategory.CREATURE).sized(0.8f, 1f).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "puckoo"))));
+            () -> EntityType.Builder.of(PuckooEntity::new, MobCategory.CREATURE).sized(0.8f, 1f).passengerAttachments(0.7f).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "puckoo"))));
     public static final RegistrySupplier<EntityType<WormEntity>> WORM = ENTITIES.register("worm",
             () -> EntityType.Builder.of(WormEntity::new, MobCategory.CREATURE).sized(0.3f, 0.2f).build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "worm"))));
     public static final RegistrySupplier<EntityType<TreefrogEntity>> TREEFROG = ENTITIES.register("treefrog",
