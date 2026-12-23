@@ -12,7 +12,8 @@
       {"date": "2026-10-05", "edition": "Java", "kind": "fixed", "text": "Axes stripped the Gilded Sky Log and Gilded Sky Wood again on the newest NeoForge versions, and Gilded Sky Door and Gilded Sky Button were added to the wooden block tags so recipes accept them.", "changelog": "Java-v3.10.0-beta-11", "commit": "50f7e7db4"},
       {"date": "2026-10-28", "edition": "Java", "kind": "added", "text": "Gilded Sky Shelf was added to the Java mod as a wooden shelf that works like the vanilla shelves.", "changelog": "Java-v3.20.0-beta-1", "commit": "30a82b99b"},
       {"date": "2026-11-16", "edition": "Java", "kind": "changed", "text": "The Gilded Sky wood textures got more contrast, so the grain of Gilded Sky Log and Gilded Sky Planks stands out better.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
-      {"date": "2026-11-23", "edition": "Java", "kind": "fixed", "text": "The gold on Gilded Sky Log and the other Gilded Sky blocks now shines evenly instead of looking like a mirror.", "changelog": "Java-v3.20.0-beta-2", "commit": "d67d7abcb"}
+      {"date": "2026-11-23", "edition": "Java", "kind": "fixed", "text": "The gold on Gilded Sky Log and the other Gilded Sky blocks now shines evenly instead of looking like a mirror.", "changelog": "Java-v3.20.0-beta-2", "commit": "d67d7abcb"},
+      {"date": "2026-12-20", "edition": "Java", "kind": "fixed", "text": "Gilded Sky logs and wood, including stripped ones, can be crafted into Gilded Sky Planks.", "changelog": "Java-v3.20.0-beta-5", "commit": "9085e9bf4"}
     ]
   }
 }

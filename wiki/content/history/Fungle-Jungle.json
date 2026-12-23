@@ -9,7 +9,9 @@
       {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Fungle Jungle arrived in the Java version, with mycelium, new mushrooms and hoppleshrooms.", "changelog": "Java-v3.10.0", "commit": null},
       {"date": "2026-11-28", "edition": "Java", "kind": "changed", "text": "Vanilla jungle temples can now generate in Fungle Jungle.", "changelog": "Java-v3.20.0-beta-2", "commit": "6f986b9af"},
       {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "Fixed podzol, mud, coarse dirt and mycelium patches appearing underwater in Fungle Jungle.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
-      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Fungle Jungle is bigger and easier to find in Java Edition 3.20.0 Beta 2.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"}
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Fungle Jungle is bigger and easier to find in Java Edition 3.20.0 Beta 2.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"},
+      {"date": "2026-12-20", "edition": "Java", "kind": "added", "text": "Patches of mycelium with mushrooms appear on the surface.", "changelog": "Java-v3.20.0-beta-5", "commit": "549c37439"},
+      {"date": "2026-12-20", "edition": "Java", "kind": "changed", "text": "Giant Tortoises are the only monster that spawns, and Hoppleshrooms are the most common animal.", "changelog": "Java-v3.20.0-beta-5", "commit": "d24eda7cb"}
     ]
   }
 }

@@ -883,9 +883,10 @@
       {
         "name": "Mycelium floor",
         "ids": [
-          "mushroom_surface_mycelium_floor"
+          "mushroom_surface_mycelium_floor",
+          "fungle_jungle_mycelium_patch"
         ],
-        "text": "Mycelium covering the ground of the Fungle Jungle.",
+        "text": "Mycelium covering the ground of the Fungle Jungle, with patches and their mushrooms on the surface.",
         "renders": [
           {
             "glob": "examples/mycelium_floor",

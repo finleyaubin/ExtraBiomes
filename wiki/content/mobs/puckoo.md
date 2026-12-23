@@ -1,4 +1,4 @@
-<img src="https://github.com/user-attachments/assets/10488ce4-9c84-419a-b18c-ef23c84210bd" width="100%" alt="Saddled Puckoos">
+<img src="https://github.com/user-attachments/assets/6b64bf8f-7194-4e36-8413-2305b8ffcdec" width="100%" alt="Puckoo in game">
 
 The Puckoo is a chicken, koi and duck hybrid that likes eating the moss off pebbles. Its concept was submitted by a friend of the mod's author, in the concept art below. They can be tamed, saddled and ridden like a horse. They are fast but have a hard time jumping.
 

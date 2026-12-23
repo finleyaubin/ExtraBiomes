@@ -48,7 +48,7 @@ def sky_city(ctx):
     ours = [biome_link(ctx, stem) for stem, b in ctx.data["biomes"].items()
             if "extrabiomes:has_structure/sky_city" in b["tags"]]
     body = ["A city of buildings on cloud islands, joined by paths.", "",
-            *shot("Sky City", "a4748f97-ffcc-4d73-a02e-485e7ecce3f5"),
+            *shot("Sky City", "ca1ea023-df90-4280-ab1e-0c569a10a671"),
             "## Where it generates", "", "| | |", "|---|---|",
             f"| Biomes | Any biome in {groups}" + (f", which includes {', '.join(ours)}" if ours else "") + " |",
             f"| Height | Starts at Y {s['start_height']['absolute']} |",

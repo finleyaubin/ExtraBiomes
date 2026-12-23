@@ -18,7 +18,7 @@ ExtraBiomes is a world generation mod for Minecraft, available for Java and Bedr
 
 Download the mod from [Modrinth](https://modrinth.com/mod/extrabiome), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/extrabiomes) or [GitHub Releases](https://github.com/finleyaubin/ExtraBiomes/releases).
 
-The Java version is in beta and needs these mods installed alongside it:
+The Java version needs these mods installed alongside it:
 
 - [Architectury API](https://github.com/architectury/architectury-api)
 - [TerraBlender](https://modrinth.com/mod/terrablender)

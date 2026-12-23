@@ -88,6 +88,14 @@
     "text": "The worm breeding easter egg was updated.",
     "changelog": "Java-v3.20.0-beta-1",
     "commit": null
+   },
+   {
+    "date": "2026-12-20",
+    "edition": "Java",
+    "kind": "changed",
+    "text": "Capital letters no longer matter when naming a worm for the easter egg.",
+    "changelog": "Java-v3.20.0-beta-5",
+    "commit": "b0c2a6002"
    }
   ]
  }

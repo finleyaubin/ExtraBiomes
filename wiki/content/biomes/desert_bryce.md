@@ -1,3 +1,3 @@
-![Desert Bryce](https://github.com/user-attachments/assets/ffd4c843-aa69-4fab-b176-daa3614c24d1)
+![Desert Bryce](https://github.com/user-attachments/assets/47d6dd3a-9dbf-4318-912a-375e7e038f9f)
 
 A [desert](https://minecraft.wiki/w/Desert) biome with towering Bryce pillars

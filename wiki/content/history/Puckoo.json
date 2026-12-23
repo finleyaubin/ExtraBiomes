@@ -96,6 +96,22 @@
         "text": "Puckoos can have saddles equipped again on newer Minecraft versions.",
         "changelog": "Java-v3.10.0-beta-9",
         "commit": "0014c0e8a"
+      },
+      {
+       "date": "2026-12-20",
+       "edition": "Java",
+       "kind": "fixed",
+       "text": "Tamed Puckoos can be bred again with Mossy Pebbles.",
+       "changelog": "Java-v3.20.0-beta-5",
+       "commit": "b0c2a6002"
+      },
+      {
+       "date": "2026-12-22",
+       "edition": "Java",
+       "kind": "fixed",
+       "text": "Riders sit on the Puckoo's back instead of floating above it.",
+       "changelog": "Java-v3.20.0",
+       "commit": "cf270509c"
       }
     ]
   }
