@@ -189,6 +189,12 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
     }
 
 
+    // AbstractHorse's default sits the rider well above the model's back.
+    @Override
+    protected float getPassengersRidingOffsetY(EntityDimensions dimensions, float scale) {
+        return 0.7f * scale;
+    }
+
     // AbstractHorse refuses every mate unless a subclass says otherwise.
     @Override
     public boolean canMate(@NotNull Animal partner) {
