@@ -13,8 +13,8 @@ on:
       to_mc:
         description: 'Last Minecraft version branch, e.g. 26.4'
         required: true
-      interval_hours:
-        description: 'Whole hours between releases'
+      interval_minutes:
+        description: 'Whole minutes between releases'
         required: true
       dry_run:
         description: 'Only check the branches and list what would be released'
@@ -47,19 +47,19 @@ jobs:
           VERSION: ${{ inputs.version }}
           FROM_MC: ${{ inputs.from_mc }}
           TO_MC: ${{ inputs.to_mc }}
-          INTERVAL_HOURS: ${{ inputs.interval_hours }}
+          INTERVAL_MINUTES: ${{ inputs.interval_minutes }}
           DRY_RUN: ${{ inputs.dry_run }}
           NOT_BEFORE: ${{ inputs.not_before }}
         run: |
           set -euo pipefail
-          [[ $INTERVAL_HOURS =~ ^[1-9][0-9]*$ ]] || { echo "::error::interval_hours must be a whole number above 0"; exit 1; }
+          [[ $INTERVAL_MINUTES =~ ^[1-9][0-9]*$ ]] || { echo "::error::interval_minutes must be a whole number above 0"; exit 1; }
           for branch in "$FROM_MC" "$TO_MC"; do
             git rev-parse -q --verify "origin/$branch" >/dev/null || { echo "::error::No branch $branch"; exit 1; }
           done
 
           redispatch() {
             gh workflow run staggered-release.yml --ref "$GITHUB_REF_NAME" -f version="$VERSION" \
-              -f from_mc="$FROM_MC" -f to_mc="$TO_MC" -f interval_hours="$INTERVAL_HOURS" -f not_before="$1"
+              -f from_mc="$FROM_MC" -f to_mc="$TO_MC" -f interval_minutes="$INTERVAL_MINUTES" -f not_before="$1"
           }
 
           # A job is killed at 6 hours, so longer waits are handed on to a fresh run.
@@ -105,7 +105,7 @@ jobs:
           git push origin "refs/tags/$tag"
           # Tags pushed with GITHUB_TOKEN don't trigger workflows, so the release is started by hand.
           run_url=$(gh workflow run java-release.yml --ref "$tag")
-          next=$(( $(date +%s) + INTERVAL_HOURS * 3600 ))
+          next=$(( $(date +%s) + INTERVAL_MINUTES * 60 ))
           # GitHub answers 404 for a run it has only just created.
           sleep 60
           gh run watch "${run_url##*/}" --exit-status --interval 30
