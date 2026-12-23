@@ -88,6 +88,14 @@
     "text": "Raw and cooked piranha now count as fish and as food for wolves, and raw piranha is safe to eat raw.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": null
+   },
+   {
+    "date": "2026-12-20",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Piranhas no longer heal to full health when the world is reloaded.",
+    "changelog": "Java-v3.20.0-beta-5",
+    "commit": "b0c2a6002"
    }
   ]
  }

@@ -9,7 +9,8 @@
       {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Door, Larch Trapdoor, Larch Button and Larch Pressure Plate were added in Java 3.20.0 Beta 1.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
       {"date": "2026-11-16", "edition": "Java", "kind": "added", "text": "Larch Sign and Larch Hanging Sign were added in Java 3.20.0 Beta 1.", "changelog": "Java-v3.20.0-beta-1", "commit": null},
       {"date": "2026-11-17", "edition": "Java", "kind": "added", "text": "Larch Boat was added to the creative inventory.", "changelog": null, "commit": "daf52139b"},
-      {"date": "2026-11-17", "edition": "Java", "kind": "added", "text": "Larch Shelf was added for Minecraft 1.21.10 and newer; it is not available on 1.21.8 or older.", "changelog": null, "commit": "118462dd2"}
+      {"date": "2026-11-17", "edition": "Java", "kind": "added", "text": "Larch Shelf was added for Minecraft 1.21.10 and newer; it is not available on 1.21.8 or older.", "changelog": null, "commit": "118462dd2"},
+      {"date": "2026-12-20", "edition": "Bedrock", "kind": "ported", "text": "The larch wood set came to the Bedrock add-on in version 3.2.0, without buttons, pressure plates or signs.", "changelog": "Bedrock-3.2.0-beta-1", "commit": "e02bb33e8"}
     ]
   }
 }
