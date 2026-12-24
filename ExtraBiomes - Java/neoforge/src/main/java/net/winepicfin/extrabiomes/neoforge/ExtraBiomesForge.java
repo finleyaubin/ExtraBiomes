@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.entity.client.ModModelLayers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -205,6 +206,8 @@ public class ExtraBiomesForge
     {
         event.enqueueWork(() ->
         {
+            // TerraBlender's own config isn't loaded yet when our config event fires.
+            Config.load();
             // Register our surface rules
             SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, ExtraBiomes.MOD_ID, ModSurfaceRules.makeRules());
             // addSurfaceRules above only reaches biomes namespaced "extrabiomes" - this instead
