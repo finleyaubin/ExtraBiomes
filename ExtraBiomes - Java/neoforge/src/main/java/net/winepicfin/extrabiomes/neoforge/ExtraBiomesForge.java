@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.entity.client.ModModelLayers;
 import net.neoforged.api.distmarker.Dist;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -209,6 +210,8 @@ public class ExtraBiomesForge
     {
         event.enqueueWork(() ->
         {
+            // TerraBlender's own config isn't loaded yet when our config event fires.
+            Config.load();
             // Register our surface rules. TerraBlender's RuleBuilder is now a
             // Function<RegistryAccess, MaterialRule> - it calls this lazily during world load (when
             // a biome lookup actually exists), rather than taking a pre-built MaterialRule here.
