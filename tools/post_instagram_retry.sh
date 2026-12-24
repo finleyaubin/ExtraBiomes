@@ -96,8 +96,13 @@ for slide in $(ls "$WORK"/slides/*.jpg | sort -V); do
     sleep 6
   done
   [ "$STATUS" = "FINISHED" ] || { echo "ERROR: $NAME never reached FINISHED (last: $STATUS)" >&2; exit 1; }
-  call -X POST "$API/$IG_USER_ID/media_publish" \
-    -d "creation_id=$CONTAINER" -d "access_token=$IG_TOKEN" >/dev/null \
-    || { echo "ERROR: $NAME publish failed" >&2; exit 1; }
+  # Meta can report a container FINISHED before media_publish will accept it (subcode 2207027).
+  DELAY=10
+  until call -X POST "$API/$IG_USER_ID/media_publish" \
+    -d "creation_id=$CONTAINER" -d "access_token=$IG_TOKEN" >/dev/null; do
+    [ "$DELAY" -le 160 ] || { echo "ERROR: $NAME publish failed" >&2; exit 1; }
+    sleep "$DELAY"
+    DELAY=$((DELAY * 2))
+  done
   echo "published $NAME"
 done
