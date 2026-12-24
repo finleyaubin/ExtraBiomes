@@ -48,6 +48,5 @@ public class ForgeConfig
         Config.secondaryBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : SECONDARYBIOMEWEIGHT.get();
         Config.rareBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : RAREBIOMEWEIGHT.get();
         Config.weakerPiranhas = WEAKERPIRANHAS.get();
-        Config.load();
     }
 }
