@@ -1,5 +1,5 @@
 {
-    "format_version": "1.17.0",
+    "format_version": "1.26.20",
     "minecraft:single_block_feature": {
         "description": {
             "identifier": "extrabiomes:ice_decorations/cave_ice_crystal"
@@ -10,7 +10,7 @@
                 "minecraft:block_face": "up"
             }
         },
-        "enforce_survivability_rules": false,
+        "enforce_survivability_rules": true,
         "enforce_placement_rules": false,
         "may_replace": ["minecraft:air"],
         "may_attach_to": {
