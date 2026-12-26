@@ -204,6 +204,11 @@ final class FeatureExampleScenes {
             placed("surface_ice_crystal", 0, 0, 0, 2);
         });
         scene("kettle_lake", 32, 12, GRASS_BLOCK, none, () -> feature("larch_forest_kettle_lake", 16, -2, 16));
+        scene("crystal_spire", 24, 5, GRASS_BLOCK, none, () -> feature("crystal_spire", 12, 0, 12));
+        scene("crystal_outcrop", 12, 5, GRASS_BLOCK, none, () -> {
+            feature("crystal_outcrop", 3, 0, 3);
+            feature("crystal_outcrop", 8, 0, 8);
+        });
         scene("glacier_surface_pond", 32, 12, SNOW_BLOCK, none, () -> feature("glacier_surface_pond", 16, -2, 16));
         scene("glacier_meltwater_pool", 32, 12, STONE, none, () -> feature("glacier_meltwater_pool", 16, -2, 16));
         scene("meltwater_stream", 32, 8, PACKED_ICE, none, () -> {

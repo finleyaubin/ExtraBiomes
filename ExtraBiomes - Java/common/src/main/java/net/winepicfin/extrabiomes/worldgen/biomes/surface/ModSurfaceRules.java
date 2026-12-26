@@ -34,6 +34,10 @@ public class ModSurfaceRules {
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
     private static final int SEA_LEVEL = 63;
+    private static final double TUFF_EDGE = 0.22;
+    private static final double CALCITE_EDGE = 0.4;
+    private static final double AMETHYST_EDGE = 0.8;
+    private static final double DITHER_WIDTH = 0.08;
 
     private static final MaterialRule DIRT = makeStateRule(Blocks.DIRT);
     private static final MaterialRule GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
@@ -57,6 +61,10 @@ public class ModSurfaceRules {
     private static final MaterialRule MYCELIUM = makeStateRule(Blocks.MYCELIUM);
     private static final MaterialRule GRASS_STONE = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.GRASS_STONE.get());
     private static final MaterialRule MOSS_BLOCK = makeStateRule(Blocks.MOSS_BLOCK);
+    private static final MaterialRule CALCITE = makeStateRule(Blocks.CALCITE);
+    private static final MaterialRule TUFF = makeStateRule(Blocks.TUFF);
+    private static final MaterialRule SMOOTH_BASALT = makeStateRule(Blocks.SMOOTH_BASALT);
+    private static final MaterialRule AMETHYST_BLOCK = makeStateRule(Blocks.AMETHYST_BLOCK);
     private static final MaterialRule SANDSTONE = makeStateRule(Blocks.SANDSTONE);
     private static final MaterialRule BLACK_SAND = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.BLACK_SAND.get());
     private static final MaterialRule BLACK_SANDSTONE = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.BLACK_SANDSTONE.get());
@@ -236,6 +244,8 @@ public class ModSurfaceRules {
                                                         MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
                                                         MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
 
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.CRYSTAL_VALLEY), exposedGeode()),
+
                 // No base rule needed (Bedrock top/mid already match vanilla default grass/dirt); only the mycelium noise patch is added.
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.FUNGLE_JUNGLE),
                         MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
@@ -317,6 +327,40 @@ public class ModSurfaceRules {
                 MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.PODZOL_REGION, -0.2, 0.2),
                         MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.PODZOL_PATCH, 0.2, 1.0), PODZOL)),
                 MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.PODZOL_PATCH, 0.4, 1.0), PODZOL));
+    }
+
+    // Layered like a cut-open amethyst geode; the rest stays vanilla grass.
+    private static MaterialRule exposedGeode() {
+        MaterialCondition inCalcite = MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, CALCITE_EDGE);
+        MaterialCondition inTuff = MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, TUFF_EDGE);
+        MaterialCondition onVein = MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -0.05, 0.05);
+
+        return MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(),
+                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
+                        MaterialRules.sequence(
+                                ditheredPatch(AMETHYST_EDGE, AMETHYST_BLOCK),
+                                MaterialRules.ifTrue(inCalcite, MaterialRules.sequence(
+                                        MaterialRules.ifTrue(onVein, SMOOTH_BASALT),
+                                        CALCITE)),
+                                MaterialRules.ifTrue(inTuff, MaterialRules.ifTrue(randomBlocks("geode_basalt_fleck", 0.2), SMOOTH_BASALT)),
+                                ditheredPatch(TUFF_EDGE, TUFF))));
+    }
+
+    private static MaterialRule ditheredPatch(double edge, MaterialRule material) {
+        return MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge + DITHER_WIDTH), material),
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge),
+                        MaterialRules.ifTrue(randomBlocks("geode_dither", 0.67), material)),
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge - DITHER_WIDTH),
+                        MaterialRules.ifTrue(randomBlocks("geode_dither", 0.33), material)));
+    }
+
+    // A vertical gradient is the only per-block random condition; stretched this tall, its odds barely change with height.
+    private static MaterialCondition randomBlocks(String name, double chance) {
+        int gradientHeight = 2000;
+        int typicalSurfaceY = 90;
+        int top = typicalSurfaceY + (int) (gradientHeight * chance);
+        return MaterialRules.verticalGradient("extrabiomes_" + name, VerticalAnchor.absolute(top - gradientHeight), VerticalAnchor.absolute(top));
     }
 
     private static MaterialRule makeStateRule(Block block)
