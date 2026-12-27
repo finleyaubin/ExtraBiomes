@@ -121,7 +121,7 @@ def main():
                 broken.append(f"  {f.name} -> {t}")
     print(f"{len(pages)} pages -> {OUT}")
     if broken:
-        print(f"{len(broken)} broken links:\n" + "\n".join(broken[:40]))
+        sys.exit(f"{len(broken)} broken links:\n" + "\n".join(broken[:40]))
 
 
 if __name__ == "__main__":
