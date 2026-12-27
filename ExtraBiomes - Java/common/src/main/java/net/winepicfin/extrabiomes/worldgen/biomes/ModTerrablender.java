@@ -17,6 +17,7 @@ public class ModTerrablender {
         Regions.register(new ModOverworldRegionSecondary(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID,"overworld_secondary"), Config.secondaryBiomeWeight));
         Regions.register(new ModOverworldRegionRare(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID,"overworld_rare"), Config.rareBiomeWeight));
         Regions.register(new ModOverworldRegionFrozen(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID,"overworld_frozen"), Config.frozenBiomeWeight));
-        Regions.register(new ModOverworldRegionCrystalValley(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "overworld_crystal_valley"), Config.rareBiomeWeight));
+        // Half weight: with this region to itself, Crystal Valley would otherwise outnumber the other rare biomes.
+        Regions.register(new ModOverworldRegionCrystalValley(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "overworld_crystal_valley"), Config.rareBiomeWeight / 2));
     }
 }
