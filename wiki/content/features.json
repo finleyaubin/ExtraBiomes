@@ -814,9 +814,10 @@
         "ids": [
           "crystal_valley_flowers",
           "crystal_valley_small_mushrooms",
-          "crystal_valley_undergrowth"
+          "crystal_valley_undergrowth",
+          "crystal_valley_water_bed"
         ],
-        "text": "Drifts of pink petals, alliums, cornflowers, azure bluets and lilacs among thick grass and ferns, with small coloured mushrooms and the odd firefly bush.",
+        "text": "Drifts of pink petals, alliums, cornflowers, azure bluets and lilacs among thick grass and ferns, with small coloured mushrooms and the odd firefly bush. Seagrass and small amethyst crystals grow on the beds of its pools.",
         "renders": []
       },
       {
