@@ -361,8 +361,8 @@ public class ModBlockStateProvider implements DataProvider {
         blockStates.put(block, MultiVariantGenerator.dispatch(block, plainVariant(model)).with(
                 PropertyDispatch.modify(RotatedPillarBlock.AXIS)
                         .select(Direction.Axis.Y, BlockModelGenerators.NOP)
-                        .select(Direction.Axis.Z, X_ROT_90.then(UV_LOCK))
-                        .select(Direction.Axis.X, X_ROT_90.then(Y_ROT_90).then(UV_LOCK))));
+                        .select(Direction.Axis.Z, X_ROT_90)
+                        .select(Direction.Axis.X, X_ROT_90.then(Y_ROT_90))));
         delegateItemModel(block, model);
     }
 
