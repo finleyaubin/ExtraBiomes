@@ -605,7 +605,7 @@
   },
   {
     "page": "Crystals",
-    "intro": "Giant crystals of amethyst and glass, with the outcrops and obelisks that stand around them.",
+    "intro": "Giant crystals of amethyst, quartz and glass, with the outcrops and obelisks that stand around them.",
     "features": [
       {
         "name": "Crystal spires",
@@ -619,6 +619,14 @@
             "name": "Crystal spire"
           }
         ]
+      },
+      {
+        "name": "Quartz spires",
+        "ids": [
+          "quartz_spires"
+        ],
+        "text": "White quartz crystals as tall as the amethyst ones but rarer, lit from inside by sea lanterns.",
+        "renders": []
       },
       {
         "name": "Amethyst outcrops",
