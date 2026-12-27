@@ -51,6 +51,7 @@ public class FabricConfig {
         int rareBiomeWeight = readInt(properties, "rareBiomeWeight", Config.DEFAULT_RARE_BIOME_WEIGHT);
         int frozenBiomeWeight = readInt(properties, "frozenBiomeWeight", Config.DEFAULT_FROZEN_BIOME_WEIGHT);
         boolean weakerPiranhas = readBoolean(properties, "weakerPiranhas", Config.DEFAULT_WEAKER_PIRANHAS);
+        boolean biomeMusic = readBoolean(properties, "biomeMusic", Config.DEFAULT_BIOME_MUSIC);
 
         // Persist the real configured values, not the gametest override, so a gametest run
         // never overwrites a player's saved config with the forced test weight.
@@ -59,8 +60,9 @@ public class FabricConfig {
         properties.setProperty("rareBiomeWeight", String.valueOf(rareBiomeWeight));
         properties.setProperty("frozenBiomeWeight", String.valueOf(frozenBiomeWeight));
         properties.setProperty("weakerPiranhas", String.valueOf(weakerPiranhas));
+        properties.setProperty("biomeMusic", String.valueOf(biomeMusic));
         try (OutputStream out = Files.newOutputStream(CONFIG_PATH)) {
-            properties.store(out, "ExtraBiomes config - biomeWeight/secondaryBiomeWeight/rareBiomeWeight/frozenBiomeWeight control how frequently this mod's TerraBlender biome regions are picked (see ModTerrablender); weakerPiranhas makes piranhas deal less damage and spawn less often");
+            properties.store(out, "ExtraBiomes config - biomeWeight/secondaryBiomeWeight/rareBiomeWeight/frozenBiomeWeight control how frequently this mod's TerraBlender biome regions are picked (see ModTerrablender); weakerPiranhas makes piranhas deal less damage and spawn less often; biomeMusic=false plays Minecraft's own music in place of the music this mod adds to its biomes");
         } catch (IOException e) {
             LOGGER.error("Failed to write {}", CONFIG_PATH, e);
         }
@@ -70,6 +72,7 @@ public class FabricConfig {
         Config.rareBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : rareBiomeWeight;
         Config.frozenBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : frozenBiomeWeight;
         Config.weakerPiranhas = weakerPiranhas;
+        Config.biomeMusic = biomeMusic;
 
         Config.load();
     }
