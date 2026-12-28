@@ -1,0 +1,31 @@
+name: MCPEDL download badge
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: badges
+          path: badges
+      # MCPEDL downloads are counted by the Bedrock CurseForge project, so read the number off its badge.
+      - name: Draw the badge
+        run: |
+          count=$(curl -sSf 'https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads' | grep -oP '>\K[0-9]+(\.[0-9]+)?[KM]?(?=</text>)')
+          sed "s/{count}/$count/" .github/badges/mcpedl.template.svg > badges/mcpedl.svg
+      - name: Publish
+        working-directory: badges
+        run: |
+          git add mcpedl.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update MCPEDL download count'
+          git push

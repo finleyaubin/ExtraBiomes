@@ -11,7 +11,7 @@ ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock
 <a href="https://modrinth.com/mod/extrabiome"><img src="https://modfolio.creeperkatze.dev/modrinth/project/extrabiome/downloads?backgroundColor=241f31" alt="Extrabiomes" /></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/1663861/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
 <a href="https://www.curseforge.com/minecraft-bedrock/addons/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
-<a href="https://mcpedl.com/extrabiomes/"><img height="30" alt="MCPEDL downloads" src="https://img.shields.io/curseforge/dt/918166?label=MCPEDL%20downloads&labelColor=241f31&color=2E7D32" /></a>
+<a href="https://mcpedl.com/extrabiomes/"><img alt="MCPEDL downloads" src="https://raw.githubusercontent.com/finleyaubin/ExtraBiomes/badges/mcpedl.svg" /></a>
 <a href="https://modbay.org/mods/57-extrabiomes.html"><img alt="ModBay" src=".github/badges/modbay.svg" /></a>
 <a href="https://github.com/finleyaubin/ExtraBiomes/releases"><img alt="GitHub Releases" src=".github/badges/github.svg" /></a>
 </p>
