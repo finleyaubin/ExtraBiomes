@@ -223,7 +223,7 @@ public class ModSurfaceRules {
                                         SurfaceRules.sequence(
                                         SurfaceRules.ifTrue(isSubmerged,
                                                 SurfaceRules.sequence(
-                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.1, 0.3), MOSS_BLOCK),
+                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.1, 0.3), MOSS_BLOCK),
                                                         GRASS_STONE)),
                                 grassOverStone)))),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.JUNGLE_PILLARS), grassOverStone),
@@ -235,7 +235,7 @@ public class ModSurfaceRules {
                                         SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
                                                         SurfaceRules.sequence(
-                                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
+                                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
                                                                 moorlandPodzol()))),
                                         grassOverStone))),
 
@@ -245,8 +245,8 @@ public class ModSurfaceRules {
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                         SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
                                                 SurfaceRules.sequence(
-                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
-                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
+                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
+                                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.CRYSTAL_VALLEY), SurfaceRules.sequence(exposedGeode(), crystalShore())),
 
@@ -254,7 +254,7 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.FUNGLE_JUNGLE),
                         SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
-                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM)))),
+                                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM)))),
 
                 // No base rule needed (top/mid already match vanilla default); two noise bands split nearly the whole range between packed_mud and mud.
                 // abovePreliminarySurface() keeps these off cave floors, since ON_FLOOR alone also matches underground cave floors.
@@ -262,8 +262,8 @@ public class ModSurfaceRules {
                         SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                         SurfaceRules.sequence(
-                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.REGIONAL_BAND, 0.212, 1.0), PACKED_MUD),
-                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.REGIONAL_BAND, -0.115, 0.212), MUD))))),
+                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.REGIONAL_BAND, 0.212, 1.0), PACKED_MUD),
+                                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.REGIONAL_BAND, -0.115, 0.212), MUD))))),
 
                 // abovePreliminarySurface() keeps grass off cave floors, which ON_FLOOR alone also matches.
                 // No dirt fallback underwater: Bedrock's sea_floor_depth is 0 here, so sea floors are bare netherrack.
@@ -332,8 +332,8 @@ public class ModSurfaceRules {
     {
         SurfaceRules.RuleSource patchyTop = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, topPatchMinNoise, topPatchMaxNoise), topPatch)),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, sandstoneMinNoise, sandstoneMaxNoise), SANDSTONE),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, topPatchMinNoise, topPatchMaxNoise), topPatch)),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, sandstoneMinNoise, sandstoneMaxNoise), SANDSTONE),
                 SAND);
         return sandOverFoundation(patchyTop, SANDSTONE);
     }
@@ -341,18 +341,18 @@ public class ModSurfaceRules {
     // Big podzol blobs; a larger-scale noise widens them in "dense" regions and shrinks them in "sparse" ones, like Bedrock's per-region podzol count.
     private static SurfaceRules.RuleSource moorlandPodzol() {
         return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.PODZOL_REGION, 0.2, 1.0),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.PODZOL_PATCH, 0.0, 1.0), PODZOL)),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.PODZOL_REGION, -0.2, 0.2),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.PODZOL_PATCH, 0.2, 1.0), PODZOL)),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.PODZOL_PATCH, 0.4, 1.0), PODZOL));
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_REGION, 0.2, 1.0),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_PATCH, 0.0, 1.0), PODZOL)),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_REGION, -0.2, 0.2),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_PATCH, 0.2, 1.0), PODZOL)),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_PATCH, 0.4, 1.0), PODZOL));
     }
 
     // Layered like a cut-open amethyst geode; the rest stays vanilla grass.
     private static SurfaceRules.RuleSource exposedGeode() {
-        SurfaceRules.ConditionSource inCalcite = SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, CALCITE_EDGE);
-        SurfaceRules.ConditionSource inTuff = SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, TUFF_EDGE);
-        SurfaceRules.ConditionSource onVein = SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -0.05, 0.05);
+        SurfaceRules.ConditionSource inCalcite = SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, CALCITE_EDGE);
+        SurfaceRules.ConditionSource inTuff = SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, TUFF_EDGE);
+        SurfaceRules.ConditionSource onVein = SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -0.05, 0.05);
 
         return SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
@@ -367,9 +367,9 @@ public class ModSurfaceRules {
 
     private static SurfaceRules.RuleSource crystalShore() {
         return shore(SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -0.04, 0.04), AMETHYST_BLOCK),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.2), CALCITE),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), CLAY),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -0.04, 0.04), AMETHYST_BLOCK),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.2), CALCITE),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), CLAY),
                 SurfaceRules.ifTrue(randomBlocks("shore_gravel", 0.3), GRAVEL),
                 TUFF));
     }
@@ -389,17 +389,17 @@ public class ModSurfaceRules {
 
     private static SurfaceRules.RuleSource patchyMix(SurfaceRules.RuleSource base, SurfaceRules.RuleSource patch, SurfaceRules.RuleSource otherPatch) {
         return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.2), patch),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), otherPatch),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.2), patch),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), otherPatch),
                 base);
     }
 
     private static SurfaceRules.RuleSource ditheredPatch(double edge, SurfaceRules.RuleSource material) {
         return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge + DITHER_WIDTH), material),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge + DITHER_WIDTH), material),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge),
                         SurfaceRules.ifTrue(randomBlocks("geode_dither", 0.67), material)),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, edge - DITHER_WIDTH),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge - DITHER_WIDTH),
                         SurfaceRules.ifTrue(randomBlocks("geode_dither", 0.33), material)));
     }
 
