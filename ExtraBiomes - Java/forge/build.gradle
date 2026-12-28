@@ -15,6 +15,9 @@ sourceSets.main.java {
 }
 
 loom {
+    forge {
+        mixinConfig "extrabiomes.forge.mixins.json"
+    }
     // src/main/resources/META-INF/accesstransformer.cfg is picked up automatically by Loom's forge platform.
     runs {
         client {
