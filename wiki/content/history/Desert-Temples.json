@@ -16,7 +16,9 @@
     "text": "The desert temples were carried back to older Java versions, from 1.20.1 up to 26.2, in the same update.",
     "changelog": null,
     "commit": "aec71fe3a"
-   }
+   },
+   {"date": "2026-12-23", "edition": "Java", "kind": "added", "text": "The four desert temples were included in the Java 3.20.0 release.", "changelog": "Java-v3.20.0", "commit": null},
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "ported", "text": "The four desert temples were added to the Bedrock edition.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ],
   "Desert Bryce Temple": [
    {

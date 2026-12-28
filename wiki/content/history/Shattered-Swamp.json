@@ -64,7 +64,8 @@
     "text": "Shattered Swamp is bigger and easier to find.",
     "changelog": "Java-v3.20.0-beta-2",
     "commit": "8dfe222bf"
-   }
+   },
+   {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
   ]
  }
 }
