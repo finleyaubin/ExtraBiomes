@@ -1,20 +1,22 @@
 # ExtraBiomes, A Minecraft biome mod for Java and Bedrock
 <p align="center">
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki"><img width="800" alt="floating jungle cover" src="https://github.com/user-attachments/assets/9981b7e4-8225-4aec-9a5a-ac8c9f538964" /></a>
+<a href="https://youtu.be/b5b8vU2VRQ4"><img width="800" alt="ExtraBiomes video" src="https://img.youtube.com/vi/b5b8vU2VRQ4/maxresdefault.jpg" /></a>
 </p>
 
 ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock Edition**. It adds 28 new biomes to the overworld, with the mobs, blocks and structures to fill them, from burnt forests and jellyfish-filled oceans to a floating Sky City above the mountains.
 
+***
+
 <p align="center">
-<br>
-<a href="https://modrinth.com/mod/extrabiome"><img alt="Java on Modrinth" src="https://img.shields.io/badge/Java%20on%20Modrinth-00AF5C?style=flat&logo=modrinth&logoColor=white" /></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/extrabiomes"><img alt="Java on CurseForge" src="https://img.shields.io/badge/Java%20on%20CurseForge-F16436?style=flat&logo=curseforge&logoColor=white" /></a>
-<a href="https://www.curseforge.com/minecraft-bedrock/addons/extrabiomes"><img alt="Bedrock on CurseForge" src="https://img.shields.io/badge/Bedrock%20on%20CurseForge-F16436?style=flat&logo=curseforge&logoColor=white" /></a>
-<br>
-<a href="https://mcpedl.com/extrabiomes/"><img alt="MCPEDL" src="https://img.shields.io/badge/MCPEDL-2E7D32?style=flat" /></a>
-<a href="https://modbay.org/mods/57-extrabiomes.html"><img alt="ModBay" src="https://img.shields.io/badge/ModBay-37474F?style=flat" /></a>
-<a href="https://github.com/finleyaubin/ExtraBiomes/releases"><img alt="GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-181717?style=flat&logo=github&logoColor=white" /></a>
+<a href="https://modrinth.com/mod/extrabiome"><img src="https://modfolio.creeperkatze.dev/modrinth/project/extrabiome/downloads?backgroundColor=241f31" alt="Extrabiomes" /></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/1663861/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
+<a href="https://www.curseforge.com/minecraft-bedrock/addons/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
+<a href="https://mcpedl.com/extrabiomes/"><img alt="MCPEDL" src=".github/badges/mcpedl.svg" /></a>
+<a href="https://modbay.org/mods/57-extrabiomes.html"><img alt="ModBay" src=".github/badges/modbay.svg" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/releases"><img alt="GitHub Releases" src=".github/badges/github.svg" /></a>
 </p>
+
+***
 
 <p align="center">
 <br>
@@ -24,6 +26,7 @@ ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock
 </p>
 
 **[Read the ExtraBiomes wiki](https://github.com/finleyaubin/ExtraBiomes/wiki)** for biomes, mobs, blocks and recipes. A move to wiki.gg is planned, to make it easier for people to edit.
+***
 
 ## What's in it
 - 28 new overworld biomes, plus new cave biomes
