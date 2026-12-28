@@ -194,7 +194,7 @@ public class CrystalValleyFeatures {
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         // The live heightmap, unlike the _WG ones, sees the crystals, so the soil check keeps mushrooms off them.
                         HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.SUBSTRATE_OVERWORLD)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.DIRT)),
                         BiomeFilter.biome()));
 
         PlacementUtils.register(context, BLOSSOM_TREES_PLACED_KEY, configuredFeatures.getOrThrow(BLOSSOM_TREE_KEY),
@@ -235,7 +235,7 @@ public class CrystalValleyFeatures {
                 RandomOffsetPlacement.ofTriangle(7, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.SUBSTRATE_OVERWORLD))));
+                        BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.DIRT))));
     }
 
     private static BlockPredicate obeliskCornersReachGround() {
