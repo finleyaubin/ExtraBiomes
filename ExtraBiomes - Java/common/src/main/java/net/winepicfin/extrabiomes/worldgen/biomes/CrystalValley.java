@@ -4,11 +4,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.world.attribute.AmbientSounds;
-import net.minecraft.world.attribute.BackgroundMusic;
-import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.sounds.Musics;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.biome.AmbientMoodSettings;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
@@ -51,15 +50,15 @@ public class CrystalValley {
                 .temperature(BiomeClimateTuning.CRYSTAL_VALLEY.temperature())
                 .generationSettings(biomeBuilder.build())
                 .mobSpawnSettings(spawnBuilder.build())
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x5A3E7C)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, BiomeAppearanceTuning.CRYSTAL_VALLEY.skyColor())
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 0xB8A6D6)
-                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.MUSIC_BIOME_CRYSTAL_VALLEY.get())))
-                .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, AmbientSounds.LEGACY_CAVE_SETTINGS)
                 .specialEffects((new BiomeSpecialEffects.Builder())
                         .waterColor(BiomeAppearanceTuning.CRYSTAL_VALLEY.waterColor())
+                        .waterFogColor(0x5A3E7C)
+                        .skyColor(BiomeAppearanceTuning.CRYSTAL_VALLEY.skyColor())
+                        .fogColor(0xB8A6D6)
                         .foliageColorOverride(BiomeAppearanceTuning.CRYSTAL_VALLEY.foliageColor())
-                        .grassColorOverride(BiomeAppearanceTuning.CRYSTAL_VALLEY.grassColor()).build())
+                        .grassColorOverride(BiomeAppearanceTuning.CRYSTAL_VALLEY.grassColor())
+                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+                        .backgroundMusic(Musics.createGameMusic(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.MUSIC_BIOME_CRYSTAL_VALLEY.get()))).build())
                 .build();
     }
 }
