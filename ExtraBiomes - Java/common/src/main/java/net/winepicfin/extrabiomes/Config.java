@@ -11,6 +11,7 @@ public class Config
     public static final int DEFAULT_FROZEN_BIOME_WEIGHT = 20;
 
     public static final boolean DEFAULT_WEAKER_PIRANHAS = false;
+    public static final boolean DEFAULT_BIOME_MUSIC = true;
 
     public static int biomeWeight = DEFAULT_BIOME_WEIGHT;
     public static int secondaryBiomeWeight = DEFAULT_SECONDARY_BIOME_WEIGHT;
@@ -19,6 +20,9 @@ public class Config
 
     // When true, piranhas deal less attack damage and spawn less frequently (PiranhaTuning.WEAKER_DAMAGE_MULTIPLIER/WEAKER_SPAWN_CHANCE).
     public static boolean weakerPiranhas = DEFAULT_WEAKER_PIRANHAS;
+
+    // When false, biomes with music from this mod play vanilla's overworld music instead (BiomeMusic).
+    public static boolean biomeMusic = DEFAULT_BIOME_MUSIC;
 
     public static void load()
     {

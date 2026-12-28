@@ -132,7 +132,7 @@ public class TaigaSpikeFeatures {
         List<PlacementModifier> perSpikeModifiers = List.of(
                 BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(
                         BlockPos.ZERO,
-                        Blocks.AIR, Blocks.WATER, Blocks.SNOW, Blocks.GRASS_BLOCK, Blocks.SNOW_BLOCK, Blocks.DIRT, Blocks.STONE
+                        Blocks.AIR, Blocks.WATER, Blocks.SNOW, Blocks.GRASS_BLOCK, Blocks.SNOW_BLOCK, Blocks.DIRT, Blocks.STONE, Blocks.GRAVEL, Blocks.COARSE_DIRT
                 ))
         );
 
