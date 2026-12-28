@@ -43,7 +43,7 @@ import terrablender.api.SurfaceRuleManager;
 // by Forge/vanilla's own registry dependency graph, not call order) - so fluids must be
 // registered before blocks/items (ModBlocks.GOO/ModItems.BUCKET_OF_GOO resolve the concrete Fluid
 // via ExtraBiomesExpectPlatform at registration time), and entities before the biome modifiers/
-// attribute/spawn-placement registration below (all resolve concrete EntityTypes immediately,
+// attribute/spawn-placement registration below (all resolve concrete EntityType immediately,
 // unlike Forge's SpawnPlacementRegisterEvent/EntityAttributeCreationEvent).
 public class ExtraBiomesFabric implements ModInitializer {
     @Override
