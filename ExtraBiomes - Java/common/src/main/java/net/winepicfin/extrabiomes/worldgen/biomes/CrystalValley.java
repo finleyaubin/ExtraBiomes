@@ -35,6 +35,7 @@ public class CrystalValley {
         ModBiomes.globalOverworldGeneration(biomeBuilder);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, CrystalValleyFeatures.OBELISKS_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, CrystalValleyFeatures.CRYSTAL_SPIRES_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, CrystalValleyFeatures.QUARTZ_SPIRES_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, CrystalValleyFeatures.CRYSTAL_OUTCROPS_PLACED_KEY);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CrystalValleyFeatures.MUSHROOM_TREES_PLACED_KEY);
