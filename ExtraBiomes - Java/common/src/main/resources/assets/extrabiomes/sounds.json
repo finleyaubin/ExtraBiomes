@@ -26,5 +26,14 @@
       "extrabiomes:ambient/glacier/ice_cracking_1",
       "extrabiomes:ambient/glacier/ice_cracking_2"
     ]
+  },
+  "music.overworld.crystal_valley": {
+    "sounds": [
+      {
+        "name": "extrabiomes:music/game/crystal_cave",
+        "volume": 0.4,
+        "stream": true
+      }
+    ]
   }
 }
