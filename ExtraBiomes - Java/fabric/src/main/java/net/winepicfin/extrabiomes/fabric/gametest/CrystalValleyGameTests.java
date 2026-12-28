@@ -49,7 +49,7 @@ public class CrystalValleyGameTests {
         LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
 
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.createForTesting(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+        RandomState randomState = RandomState.create(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
         BlockPos origin = new BlockPos(0, 80, 0);
 
         Pair<BlockPos, Holder<Biome>> found = biomeSource.findClosestBiome3d(origin, SEARCH_RADIUS_BLOCKS, 32, 128,
