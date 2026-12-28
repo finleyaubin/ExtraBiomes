@@ -156,6 +156,14 @@
     "text": "Pebbles can be found as extra loot in chests.",
     "changelog": "Java-v3.20.0-beta-2",
     "commit": null
+   },
+   {
+    "date": "2026-12-20",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "Placing a Pebble in Creative no longer uses it up.",
+    "changelog": "Java-v3.20.0-beta-5",
+    "commit": "5c0d9c85b"
    }
   ],
   "Mossy Pebble": [
@@ -206,6 +214,14 @@
     "text": "Mossy pebbles can be found as extra loot in chests.",
     "changelog": "Java-v3.20.0-beta-2",
     "commit": null
+   },
+   {
+    "date": "2026-12-20",
+    "edition": "Java",
+    "kind": "fixed",
+    "text": "A thrown Mossy Pebble is now its own projectile instead of a regular Pebble.",
+    "changelog": "Java-v3.20.0-beta-5",
+    "commit": "5c0d9c85b"
    }
   ]
  }

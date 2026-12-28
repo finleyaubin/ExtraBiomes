@@ -26,7 +26,7 @@ def pages(ctx):
 
     body = [f"ExtraBiomes adds {total} blocks. Each page lists where its blocks generate, what they drop, "
             "whether they burn, their IDs and their recipes.", "",
-            f'<img src="{ASSETS}b664a534-c310-4971-bcfc-e02434d9d464" width="100%" alt="All of the blocks added by the mod">', "",
+            f'<img src="{ASSETS}37fc29bd-7bed-4c54-9e94-e18a149d5e5a" width="100%" alt="All of the blocks added by the mod">', "",
             f"The {len(wood)} wood sets ({wood_total} blocks) are under [Wood Types]({ctx.link('Wood Types')}). Everything else:", "",
             *index_table(ctx, top)]
     wood_body = ["Each wood type has logs, wood and stripped versions of both, planks, stairs, a slab, a fence and fence gate, "

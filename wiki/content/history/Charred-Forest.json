@@ -11,7 +11,8 @@
       {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Charred Forest was almost impossible to find, so it now has a much wider range of places to appear.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
       {"date": "2026-10-12", "edition": "Java", "kind": "fixed", "text": "Charred trees now grow from single saplings; before, saplings planted in the Charred Forest did not grow.", "changelog": "Java-v3.10.0-beta-12", "commit": "df15ed9b1"},
       {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "The Charred Forest is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
-      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens can now spawn with the warm coat here, like the other hot biomes.", "changelog": "Java-v3.20.0-beta-3", "commit": null}
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens can now spawn with the warm coat here, like the other hot biomes.", "changelog": "Java-v3.20.0-beta-3", "commit": null},
+      {"date": "2026-12-20", "edition": "Java", "kind": "fixed", "text": "Removed extra bat spawning.", "changelog": "Java-v3.20.0-beta-5", "commit": "296d7c209"}
     ]
   }
 }

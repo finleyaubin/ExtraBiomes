@@ -1,0 +1,101 @@
+name: Publish Wiki
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wiki.yml'
+      - 'wiki/**'
+      - 'Changelogs/**'
+      - 'ExtraBiomes - Java/**'
+      - 'ExtraBiomes - Bedrock/packs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancelled part-way, so the wiki and the mob viewer can't end up out of step.
+concurrency:
+  group: publish-wiki
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      # The wiki compares every version branch and release tag, so it needs the full history.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: published/wiki
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: published/viewer
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: 'temurin'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      # Both loaders are needed: some surface features only reach their biomes through NeoForge's tags.
+      - name: Generate mod data
+        working-directory: "ExtraBiomes - Java"
+        run: |
+          chmod +x gradlew
+          ./gradlew :neoforge:downloadAssets
+          ./gradlew :neoforge:runData
+          ./gradlew :fabric:mergeGeneratedData
+        timeout-minutes: 30
+
+      - name: Cache structure and mob renders
+        uses: actions/cache@v6
+        with:
+          path: |
+            wiki/build/structure-cache
+            wiki/build/mob-cache
+          key: wiki-renders-${{ hashFiles('wiki/generator/**', 'wiki/content/examples/**', 'wiki/content/structures.json', 'ExtraBiomes - Java/common/src/main/**/*.nbt', 'ExtraBiomes - Java/common/src/main/**/client/**', 'ExtraBiomes - Java/common/src/main/**/textures/entity/**') }}
+          restore-keys: wiki-renders-
+
+      - name: Build wiki
+        run: |
+          python wiki/generator/extract.py
+          python wiki/generator/render_github.py
+
+      - name: Publish wiki and mob viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          publish() {
+            rsync --archive --delete --exclude=.git "$1/" "$2/"
+            git -C "$2" add --all
+            if git -C "$2" diff --cached --quiet; then
+              echo "$2 is already up to date"
+              return
+            fi
+            git -C "$2" -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --quiet --message "Update from ${GITHUB_SHA::9}"
+            git -C "$2" push
+          }
+          publish wiki/build/github published/wiki
+          publish wiki/build/viewer published/viewer
+          # GitHub Pages doesn't rebuild by itself when a workflow's own token does the push.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

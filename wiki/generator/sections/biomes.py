@@ -165,6 +165,7 @@ def cave_form_pages(ctx):
         ],
         "Fungal Caves": [
             screenshot("Fungal Caves", "5657894a-a994-4334-abd4-82a3c58de211"), "",
+            screenshot("Overhauled Mushroom Island", "4ffbaeaa-b181-47c4-a1d7-0c69a265989a"), "",
             f"Generates under mushroom islands ({wiki_link('Mushroom Fields')}). Patches of mycelium cover the cave floors, growing small "
             f"and huge mushrooms in all the mod's colours. See [Giant Mushrooms]({ctx.link('Giant Mushrooms')}).", "",
             *show("mycelium_floor", "Mycelium floor"),
