@@ -42,6 +42,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
 
         this.tag(BiomeTags.IS_OVERWORLD)
                 .add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
+                        ModBiomes.CRYSTAL_VALLEY,
                         ModBiomes.DEEP_DARK_FOREST, ModBiomes.DEEP_DARK_GREEN, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE,
                         ModBiomes.FUNGLE_JUNGLE, ModBiomes.FUTURE_DESERT, ModBiomes.GLACIER, ModBiomes.GRAND_OASIS,
                         ModBiomes.JELLYFISH_FIELDS, ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.LARCH_FOREST,
@@ -69,7 +70,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
 
         this.tag(BiomeTags.HAS_TRAIL_RUINS).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.LARCH_FOREST);
         this.tag(BiomeTags.HAS_TRIAL_CHAMBERS).add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE,
-                ModBiomes.COLD_MESA_PLATEAU, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
+                ModBiomes.COLD_MESA_PLATEAU, ModBiomes.CRYSTAL_VALLEY, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
                 ModBiomes.FUTURE_DESERT, ModBiomes.GLACIER, ModBiomes.GRAND_OASIS, ModBiomes.JELLYFISH_FIELDS,
                 ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.LARCH_FOREST, ModBiomes.LUSH_MESA,
                 ModBiomes.LUSH_MESA_BRYCE, ModBiomes.MOORLANDS, ModBiomes.MYSTIC_FOREST, ModBiomes.SHATTERED_SWAMP,

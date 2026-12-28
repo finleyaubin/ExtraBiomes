@@ -96,7 +96,8 @@ public class ModOverworldRegion extends Region {
             ModBiomes.GRAND_OASIS, ModBiomes.LUSH_MESA, ModBiomes.FUNGLE_JUNGLE, ModBiomes.SHATTERED_SWAMP, ModBiomes.JUNGLE_MARSH,
             ModBiomes.DEEP_DARK_FOREST, ModBiomes.THE_NETHERLANDS_MUTATED, ModBiomes.MYSTIC_FOREST,
             ModBiomes.MOORLANDS, ModBiomes.VOLCANIC_MOSS_TUNDRA, ModBiomes.TROPICAL_ISLAND, ModBiomes.COLD_MESA,
-            ModBiomes.LARCH_FOREST, ModBiomes.JELLYFISH_FIELDS, ModBiomes.THE_NETHERLANDS, ModBiomes.GLACIER);
+            ModBiomes.LARCH_FOREST, ModBiomes.JELLYFISH_FIELDS, ModBiomes.THE_NETHERLANDS, ModBiomes.GLACIER,
+            ModBiomes.CRYSTAL_VALLEY);
 
     public ModOverworldRegion(Identifier name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
