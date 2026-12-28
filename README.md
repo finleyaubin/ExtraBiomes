@@ -3,7 +3,7 @@
 <a href="https://github.com/finleyaubin/ExtraBiomes/wiki"><img width="800" alt="floating jungle cover" src="https://github.com/user-attachments/assets/9981b7e4-8225-4aec-9a5a-ac8c9f538964" /></a>
 </p>
 
-ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock Edition**. It adds 26 new biomes to the overworld, with the mobs, blocks and structures to fill them, from burnt forests and jellyfish-filled oceans to a floating Sky City above the mountains.
+ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock Edition**. It adds 28 new biomes to the overworld, with the mobs, blocks and structures to fill them, from burnt forests and jellyfish-filled oceans to a floating Sky City above the mountains.
 
 <p align="center">
 <br>
@@ -26,7 +26,7 @@ ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock
 **[Read the ExtraBiomes wiki](https://github.com/finleyaubin/ExtraBiomes/wiki)** for biomes, mobs, blocks and recipes. A move to wiki.gg is planned, to make it easier for people to edit.
 
 ## What's in it
-- 26 new overworld biomes, plus new cave biomes
+- 28 new overworld biomes, plus new cave biomes
 - The Sky City, floating above the mountains
 - New mobs, from rideable Puckoos to piranhas and harpies
 - Around 100 new blocks and 30+ items, including three wood sets

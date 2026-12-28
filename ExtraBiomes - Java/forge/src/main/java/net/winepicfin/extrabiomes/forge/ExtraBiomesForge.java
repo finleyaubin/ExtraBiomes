@@ -45,6 +45,7 @@ import net.winepicfin.extrabiomes.forge.worldgen.ModSpawnCaps;
 import net.winepicfin.extrabiomes.util.ModWoodTypes;
 import net.winepicfin.extrabiomes.worldgen.biomes.surface.ModSurfaceRules;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalValleyFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.netherlands.NetherlandsWheatFeatures;
@@ -99,6 +100,7 @@ public class ExtraBiomesForge
         ModBrycePillarsFeatures.register();
         MoorlandFeatures.register();
         LarchForestFeatures.register();
+        CrystalValleyFeatures.register();
         FutureDesertFeatures.register();
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();

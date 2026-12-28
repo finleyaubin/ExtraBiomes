@@ -24,6 +24,7 @@ public class ModBiomes
     public static final ResourceKey<Biome> COLD_MESA = register("cold_mesa");
     public static final ResourceKey<Biome> COLD_MESA_BRYCE = register("cold_mesa_bryce");
     public static final ResourceKey<Biome> COLD_MESA_PLATEAU = register("cold_mesa_plateau");
+    public static final ResourceKey<Biome> CRYSTAL_VALLEY = register("crystal_valley");
     public static final ResourceKey<Biome> DEEP_DARK_FOREST = register("deep_dark_forest");
     public static final ResourceKey<Biome> DEEP_DARK_GREEN = register("deep_dark_green");
     public static final ResourceKey<Biome> DESERT_BRYCE = register("desert_bryce");
@@ -59,6 +60,7 @@ public class ModBiomes
         context.register(COLD_MESA, new ColdMesa().Register(context));
         context.register(COLD_MESA_BRYCE, new ColdMesaBryce().Register(context));
         context.register(COLD_MESA_PLATEAU, new ColdMesaPlateau().Register(context));
+        context.register(CRYSTAL_VALLEY, new CrystalValley().Register(context));
         context.register(DEEP_DARK_FOREST, new DeepDarkForest().Register(context));
         context.register(DEEP_DARK_GREEN, new DeepDarkGreen().Register(context));
         context.register(DESERT_BRYCE, new DesertBryce().Register(context));
