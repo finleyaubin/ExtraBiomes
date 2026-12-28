@@ -1,29 +1,32 @@
 # ExtraBiomes, A Minecraft biome mod for Java and Bedrock
 <p align="center">
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki"><img width="800" alt="floating jungle cover" src="https://github.com/user-attachments/assets/9981b7e4-8225-4aec-9a5a-ac8c9f538964" /></a>
+<a href="https://youtu.be/b5b8vU2VRQ4"><img width="800" alt="ExtraBiomes video" src="docs/images/video_cover.jpg" /></a>
 </p>
 
 ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock Edition**. It adds 28 new biomes to the overworld, with the mobs, blocks and structures to fill them, from burnt forests and jellyfish-filled oceans to a floating Sky City above the mountains.
 
+***
+
 <p align="center">
-<br>
-<a href="https://modrinth.com/mod/extrabiome"><img alt="Java on Modrinth" src="https://img.shields.io/badge/Java%20on%20Modrinth-00AF5C?style=flat&logo=modrinth&logoColor=white" /></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/extrabiomes"><img alt="Java on CurseForge" src="https://img.shields.io/badge/Java%20on%20CurseForge-F16436?style=flat&logo=curseforge&logoColor=white" /></a>
-<a href="https://www.curseforge.com/minecraft-bedrock/addons/extrabiomes"><img alt="Bedrock on CurseForge" src="https://img.shields.io/badge/Bedrock%20on%20CurseForge-F16436?style=flat&logo=curseforge&logoColor=white" /></a>
-<br>
-<a href="https://mcpedl.com/extrabiomes/"><img alt="MCPEDL" src="https://img.shields.io/badge/MCPEDL-2E7D32?style=flat" /></a>
-<a href="https://modbay.org/mods/57-extrabiomes.html"><img alt="ModBay" src="https://img.shields.io/badge/ModBay-37474F?style=flat" /></a>
-<a href="https://github.com/finleyaubin/ExtraBiomes/releases"><img alt="GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-181717?style=flat&logo=github&logoColor=white" /></a>
+<a href="https://modrinth.com/mod/extrabiome"><img src="https://modfolio.creeperkatze.dev/modrinth/project/extrabiome/downloads?backgroundColor=241f31" alt="Extrabiomes" /></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/1663861/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
+<a href="https://www.curseforge.com/minecraft-bedrock/addons/extrabiomes"><img src="https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads?backgroundColor=241f31" alt="ExtraBiomes" /></a>
+<a href="https://mcpedl.com/extrabiomes/"><img alt="MCPEDL downloads" src="https://raw.githubusercontent.com/finleyaubin/ExtraBiomes/badges/mcpedl.svg" /></a>
+<a href="https://modbay.org/mods/57-extrabiomes.html"><img alt="ModBay" src="docs/images/badges/modbay.svg" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/releases"><img alt="GitHub Releases" src="docs/images/badges/github.svg" /></a>
 </p>
+
+***
 
 <p align="center">
 <br>
 <a href="https://github.com/finleyaubin/ExtraBiomes/wiki">
-  <img width="50%" alt="Extrabiomes Wiki Title" src="https://github.com/finleyaubin/ExtraBiomes/wiki/images/title.png" title="Click to go to the Wiki" />
+  <img width="50%" alt="Extrabiomes Wiki Title" src="docs/images/extrabiomes_wiki_title.png" title="Click to go to the Wiki" />
 </a>
 </p>
 
 **[Read the ExtraBiomes wiki](https://github.com/finleyaubin/ExtraBiomes/wiki)** for biomes, mobs, blocks and recipes. A move to wiki.gg is planned, to make it easier for people to edit.
+***
 
 ## What's in it
 - 28 new overworld biomes, plus new cave biomes
@@ -43,7 +46,7 @@ You can also compile it from source by cloning the [GitHub repo](https://github.
 ### Bedrock
 Turn on these experiments:
 <p align="center">
-<a href="https://github.com/user-attachments/assets/449765af-892a-45fe-ab0c-0705d6872ba0"><img width="240" alt="Required Experiments" src="https://github.com/user-attachments/assets/449765af-892a-45fe-ab0c-0705d6872ba0" /></a>
+<a href="docs/images/required_experiments.jpg"><img width="240" alt="Required Experiments" src="docs/images/required_experiments.jpg" /></a>
 </p>
 
 ## Overworld Surface Biomes
@@ -51,13 +54,13 @@ Turn on these experiments:
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Cold Mesa</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa"><img width="1920" alt="Cold Mesa" src="https://github.com/user-attachments/assets/820681b2-b5dc-42e1-8dd9-91ee2cee4210" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa"><img width="1920" alt="Cold Mesa" src="docs/images/cold_mesa.jpg" /></a>
 <br/>
 Ever wondered what would happen to a mesa biome over the winter? Well, this is it, the frozen mesa, and it is just that, in most ways, it is very similar to the regular mesa, just in a cooler climate, and also the underground mesa generates here.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Cold Mesa Plateau</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa-Plateau"><img width="1920" alt="Cold Mesa Plateau" src="https://github.com/user-attachments/assets/54740b3e-ef1a-4e1a-b849-f28b3caa433e" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa-Plateau"><img width="1920" alt="Cold Mesa Plateau" src="docs/images/cold_mesa_plateau.jpg" /></a>
 <br/>
 These frozen mountain biomes were once mesa plateaus, but as glacial erosion wore them down they became stunning peaks.
 </td>
@@ -65,13 +68,13 @@ These frozen mountain biomes were once mesa plateaus, but as glacial erosion wor
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Cold Mesa Bryce</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa-Bryce"><img width="1920" alt="Cold Mesa Bryce" src="https://github.com/user-attachments/assets/d7de1b26-4cbe-40e6-a53c-8a4ea95d73f6" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Cold-Mesa-Bryce"><img width="1920" alt="Cold Mesa Bryce" src="docs/images/cold_mesa_bryce.jpg" /></a>
 <br/>
 Also like the frozen mesa plateau, this is a variant of the frozen mesa, but instead of being a big flat hill, this is essentially the regular frozen mesa, but with the Bryce pillars.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Desert Bryce</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Desert-Bryce"><img width="1920" alt="Desert Bryce" src="https://github.com/user-attachments/assets/47d6dd3a-9dbf-4318-912a-375e7e038f9f" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Desert-Bryce"><img width="1920" alt="Desert Bryce" src="docs/images/desert_bryce.jpg" /></a>
 <br/>
 A desert biome with towering Bryce pillars.
 </td>
@@ -79,13 +82,13 @@ A desert biome with towering Bryce pillars.
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Deep Dark Forest</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Deep-Dark-Forest"><img width="1920" alt="Deep Dark Forest" src="https://github.com/user-attachments/assets/9baed5de-de75-4b0d-82d6-04d4913b24a1" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Deep-Dark-Forest"><img width="1920" alt="Deep Dark Forest" src="docs/images/deep_dark_forest.jpg" /></a>
 <br/>
 The deep dark forest is a once beautiful forest biome, now corrupted by sculk.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Jungle Marsh</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jungle-Marsh"><img width="1920" alt="Jungle Marsh" src="https://github.com/user-attachments/assets/0ae25be8-3c0b-4d26-862c-161f072a22a5" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jungle-Marsh"><img width="1920" alt="Jungle Marsh" src="docs/images/jungle_marsh.jpg" /></a>
 <br/>
 The jungle marsh is a swamp-like biome found inside jungles. Mushrooms, and swamp trees will spawn here, as well as tiny jungle trees in shallow areas, tree stumps below the water level and lots of piranhas spawn here, so watch out in the water!
 </td>
@@ -93,13 +96,13 @@ The jungle marsh is a swamp-like biome found inside jungles. Mushrooms, and swam
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Jungle Pillars</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jungle-Pillars"><img width="1920" alt="Jungle Pillars" src="https://github.com/user-attachments/assets/2dfcdfb4-b3ab-4067-a173-7663a088f583" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jungle-Pillars"><img width="1920" alt="Jungle Pillars" src="docs/images/jungle_pillars.jpg" /></a>
 <br/>
 This biome is a jungle with gigantic pillars of stone shooting up through the skyline.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Lush Mesa</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Lush-Mesa"><img width="1920" alt="Lush Mesa" src="https://github.com/user-attachments/assets/e69bc456-c199-4618-b1a4-d91b3f5596fc" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Lush-Mesa"><img width="1920" alt="Lush Mesa" src="docs/images/lush_mesa.jpg" /></a>
 <br/>
 When a mesa becomes humid enough to support a jungle biome, a jungle can start to spread over the mesa to form a lush mesa. In this biome, there is a lower section where a jungle spawns; however, at higher levels, it is still too dry for a jungle to spread.
 </td>
@@ -107,13 +110,13 @@ When a mesa becomes humid enough to support a jungle biome, a jungle can start t
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Lush Mesa Bryce</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Lush-Mesa-Bryce"><img width="1920" alt="Lush Mesa Bryce" src="https://github.com/user-attachments/assets/36c129c0-9503-4045-8f8e-93c690c0bbf5" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Lush-Mesa-Bryce"><img width="1920" alt="Lush Mesa Bryce" src="docs/images/lush_mesa_bryce.jpg" /></a>
 <br/>
 The lush mesa Bryce is one of my favourite biomes so far in ExtraBiomes, it is very similar to the regular lush mesa; however, this has the Bryce pillars from mesa Bryce biomes, as well as lots of little lakes throughout the biome, which look really nice!
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Floating Jungle</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Floating-Jungle"><img width="1920" alt="Floating Jungle" src="https://github.com/user-attachments/assets/511beffc-2fac-4ef4-863e-f3364cf06411" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Floating-Jungle"><img width="1920" alt="Floating Jungle" src="docs/images/floating_jungle.jpg" /></a>
 <br/>
 The floating jungle is a jungle biome found at the tallest peaks of the world, and above those peaks the jungle floats: sky islands of grass and stone hang in the air with vines, roots and waterfalls trailing from their undersides, wisps of cloud drifting beneath them. Some islands are joined by giant log canopy bridges, and on the rarest archipelagos an overgrown ruin holds a chest of loot.
 </td>
@@ -121,13 +124,13 @@ The floating jungle is a jungle biome found at the tallest peaks of the world, a
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Fungle Jungle</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungle-Jungle"><img width="1920" alt="Fungle Jungle" src="https://github.com/user-attachments/assets/0b5c0ed2-c45b-4252-b914-2a62bace8f64" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungle-Jungle"><img width="1920" alt="Fungle Jungle" src="docs/images/fungle_jungle.jpg" /></a>
 <br/>
 The fungal jungle emerges when a jungle meets a Mushroom Island, with patches of mycelium spread across the ground letting hoppleshrooms and mushrooms live here, and the dense jungle around their clearings contains large numbers of new mushrooms.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Future Desert</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Future-Desert"><img width="1920" alt="Future Desert" src="https://github.com/user-attachments/assets/55165c3a-d982-4337-824e-1a0b7bb77369" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Future-Desert"><img width="1920" alt="Future Desert" src="docs/images/future_desert.jpg" /></a>
 <br/>
 The future desert is a rare custom desert biome with white concrete being used as sand with little futuristic trees. This biome was the first biome added before I was even planning to make it into what ExtraBiomes is today. since initially adding this biome, it now has a circuit board like pattern on the floor and custom desert temples now spawn here.
 </td>
@@ -135,13 +138,13 @@ The future desert is a rare custom desert biome with white concrete being used a
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Glacier</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Glacier"><img width="1920" alt="Glacier" src="https://github.com/user-attachments/assets/00ea95fb-e94e-4706-946e-1d13ae3be8b2" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Glacier"><img width="1920" alt="Glacier" src="docs/images/glacier.jpg" /></a>
 <br/>
 The glacier is an extremely deep block of ice stretching from the top of the glacier which is the height of your average hill all the way down to bedrock, with the lower layers containing Ice Caves where Lapis has a higher chance of spawning.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Grand Oasis</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Grand-Oasis"><img width="1920" alt="Grand Oasis" src="https://github.com/user-attachments/assets/bc939897-99bf-45ba-a4a5-6fca7aeca888" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Grand-Oasis"><img width="1920" alt="Grand Oasis" src="docs/images/grand_oasis.jpg" /></a>
 <br/>
 The Grand Oasis is a desert variant, with streaks of red sand running through, lots of palm trees, hidden treasure, and the bones of giants.
 </td>
@@ -149,13 +152,13 @@ The Grand Oasis is a desert variant, with streaks of red sand running through, l
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Jellyfish Fields</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jellyfish-Fields"><img width="1920" alt="Jellyfish Fields" src="https://github.com/user-attachments/assets/24e1ca1e-77e0-4456-818b-085445e2c0a8" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jellyfish-Fields"><img width="1920" alt="Jellyfish Fields" src="docs/images/jellyfish_fields.jpg" /></a>
 <br/>
 The Jellyfish Fields is a reference to the jellyfish fields in the cartoon SpongeBob. The jellyfish mob spawns here, the floor is covered with moss and there are custom coral structures and sea pickles covering the floor.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Larch Forest</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Larch-Forest"><img width="1920" alt="Larch Forest" src="https://github.com/user-attachments/assets/b75b2d7d-8074-4b6c-872b-e2172ade902d" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Larch-Forest"><img width="1920" alt="Larch Forest" src="docs/images/larch_forest.jpg" /></a>
 <br/>
 The larch forest biome spawns in cooler climates, it adds a new larch wood type with beautiful golden leaves that change shade based on the block's world position, this can vary between golden and green. This biome also adds in some large and small spruce trees.
 </td>
@@ -163,13 +166,13 @@ The larch forest biome spawns in cooler climates, it adds a new larch wood type 
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Moorlands</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Moorlands"><img width="1920" alt="Moorlands" src="https://github.com/user-attachments/assets/47cf6939-09be-45c2-8a35-47614b1d7ca5" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Moorlands"><img width="1920" alt="Moorlands" src="docs/images/moorlands.jpg" /></a>
 <br/>
 The moorlands biome is a hilly lowlands biome, covered in long grass and podzol, with lots of lakes dotted around the land. Lots of animals will spawn here as it is a perfect environment for a lot of wildlife.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Mystic Forest</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Mystic-Forest"><img width="1920" alt="Mystic Forest" src="https://github.com/user-attachments/assets/2671bb52-9708-4bf4-be85-c76f6f331285" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Mystic-Forest"><img width="1920" alt="Mystic Forest" src="docs/images/mystic_forest.jpg" /></a>
 <br/>
 The Mystic Forest is a fantasy-style swamp biome, with a mystic tree which spawns there which is a custom wood type with a purple hue, and the leaves glow, there is also a purple fog in the biome, and there is a glowing purple goo on the floor.
 </td>
@@ -177,13 +180,13 @@ The Mystic Forest is a fantasy-style swamp biome, with a mystic tree which spawn
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Overhauled Mushroom Island</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungal-Caves"><img width="1920" alt="Overhauled Mushroom Island" src="https://github.com/user-attachments/assets/4ffbaeaa-b181-47c4-a1d7-0c69a265989a" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungal-Caves"><img width="1920" alt="Overhauled Mushroom Island" src="docs/images/overhauled_mushroom_island.jpg" /></a>
 <br/>
 The vanilla Mushroom Island has been overhauled with a load of new mushroom types.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Shattered Swamp</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Shattered-Swamp"><img width="1920" alt="Shattered Swamp" src="https://github.com/user-attachments/assets/9b6aeb36-cfe6-4a0e-83f6-fb07a229e3ac" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Shattered-Swamp"><img width="1920" alt="Shattered Swamp" src="docs/images/shattered_swamp.jpg" /></a>
 <br/>
 The shattered swamp is a variant of the swamp, with terrain generation similar to that of a swamp. It once had generation similar to that of the shattered savanna biome; however, it now has stone and tuff pillars towering through, there are patches of moss on the ground and bamboo throughout, and the new mushrooms.
 </td>
@@ -191,13 +194,13 @@ The shattered swamp is a variant of the swamp, with terrain generation similar t
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Taiga Spikes</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Taiga-Spikes"><img width="1920" alt="Taiga Spikes" src="https://github.com/user-attachments/assets/b08e14ef-1040-46e4-b62d-3ad507ac3b64" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Taiga-Spikes"><img width="1920" alt="Taiga Spikes" src="docs/images/taiga_spikes.jpg" /></a>
 <br/>
 The taiga spikes biome is a variation of the ice spikes biome that contains everything you would find in a snowy taiga biome, in my opinion, this is a massive upgrade to the vanilla ice spikes biome, giving it so much more life than the vanilla ice spikes.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Shattered Taiga Spikes</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Shattered-Taiga-Spikes"><img width="1920" alt="Shattered Taiga Spikes" src="https://github.com/user-attachments/assets/6c07a708-dbfd-4c12-8370-87f25b3df6b0" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Shattered-Taiga-Spikes"><img width="1920" alt="Shattered Taiga Spikes" src="docs/images/shattered_taiga_spikes.jpg" /></a>
 <br/>
 This biome is the Ice Spikes biome but with taiga trees, taller pillars and tuff and stone pillars.
 </td>
@@ -205,13 +208,13 @@ This biome is the Ice Spikes biome but with taiga trees, taller pillars and tuff
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>The Netherlands</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/The-Netherlands"><img width="1920" alt="The Netherlands" src="https://github.com/user-attachments/assets/8e7191b1-aed9-4c4b-9487-70b068475db9" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/The-Netherlands"><img width="1920" alt="The Netherlands" src="docs/images/the_netherlands.jpg" /></a>
 <br/>
 The Netherlands is based on the real-life Netherlands on the surface, full of tulip fields, windmills and wheat fields, but underground is a mini nether in the overworld. On Java Edition, if the Create mod is installed, the windmill will also have moving parts.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>The Netherlands Mutated</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/The-Netherlands-Mutated"><img width="1920" alt="The Netherlands Mutated" src="https://github.com/user-attachments/assets/a2460a47-17e6-4c56-ad25-89808be76d00" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/The-Netherlands-Mutated"><img width="1920" alt="The Netherlands Mutated" src="docs/images/the_netherlands_mutated.jpg" /></a>
 <br/>
 Like the Netherlands but with wheat fields instead of tulips.
 </td>
@@ -219,13 +222,13 @@ Like the Netherlands but with wheat fields instead of tulips.
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Charred Forest</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Charred-Forest"><img width="1920" alt="Charred Forest" src="https://github.com/user-attachments/assets/a37e2d0c-5bab-48b9-95af-b511298f8f83" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Charred-Forest"><img width="1920" alt="Charred Forest" src="docs/images/charred_forest.jpg" /></a>
 <br/>
 The Charred Forest is a biome found in warm climates where it was so hot that all of the vegetation was burnt to a smouldering pile of basalt. Very little has survived here, and there are still remnants of fire and smoke throughout the biome.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Tropical Island</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Tropical-Island"><img width="1920" alt="Tropical Island" src="https://github.com/user-attachments/assets/0adcf10e-aff7-4e7e-b168-02d5f6839b96" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Tropical-Island"><img width="1920" alt="Tropical Island" src="docs/images/tropical_island.jpg" /></a>
 <br/>
 The tropical island biomes can be found in warm oceans. They are sandy islands covered with grass and vegetation like moss carpets and melons, as well as palm trees which are a custom tree type that can be found here and they are surrounded by coral.
 </td>
@@ -233,7 +236,7 @@ The tropical island biomes can be found in warm oceans. They are sandy islands c
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Volcanic Moss Tundra</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Volcanic-Moss-Tundra"><img width="1920" alt="Volcanic Moss Tundra" src="https://github.com/user-attachments/assets/a73b9cf4-dfc8-49ef-8f75-a94f43913b95" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Volcanic-Moss-Tundra"><img width="1920" alt="Volcanic Moss Tundra" src="docs/images/volcanic_moss_tundra.jpg" /></a>
 <br/>
 The volcanic moss tundra is a biome inspired by the landscapes found in Iceland. They feature black sand and black sandstone floors, with blackstone rocks scattering the landscape. moss grows more the higher up you go in the biome, and magma flows with basalt walls can be found here.
 </td>
@@ -245,13 +248,13 @@ The volcanic moss tundra is a biome inspired by the landscapes found in Iceland.
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Deep Dark Green</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Deep-Dark-Green"><img width="1920" alt="Deep Dark Green" src="https://github.com/user-attachments/assets/5f077190-24fb-4633-93ae-b8a29d4f5fe0" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Deep-Dark-Green"><img width="1920" alt="Deep Dark Green" src="docs/images/deep_dark_green.jpg" /></a>
 <br/>
 This is a sub-biome to the deep dark, where the deep dark is competing with the underground jungle.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Fungal Caves</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungal-Caves"><img width="1920" alt="Fungal Caves" src="https://github.com/user-attachments/assets/5657894a-a994-4334-abd4-82a3c58de211" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungal-Caves"><img width="1920" alt="Fungal Caves" src="docs/images/fungal_caves.jpg" /></a>
 <br/>
 The caves underneath the mushroom island have had an overhaul.
 </td>
@@ -259,13 +262,13 @@ The caves underneath the mushroom island have had an overhaul.
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Fungle Jungle Caves</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungle-Jungle-Caves"><img width="1920" alt="Fungle Jungle Caves" src="https://github.com/user-attachments/assets/374323fc-91c8-43fd-b499-485341da61f6" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Fungle-Jungle-Caves"><img width="1920" alt="Fungle Jungle Caves" src="docs/images/fungle_jungle_caves.jpg" /></a>
 <br/>
 Jungle caves with giant mushrooms and Hoppleshrooms.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Glacial Caves</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Glacier"><img width="1920" alt="Glacial Caves" src="https://github.com/user-attachments/assets/bfa9304a-39a0-405d-9d6d-bd9327b3ee90" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Glacier"><img width="1920" alt="Glacial Caves" src="docs/images/glacial_caves.jpg" /></a>
 <br/>
 Ice caves beneath a glacier.
 </td>
@@ -273,13 +276,13 @@ Ice caves beneath a glacier.
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Underground Jungle</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Jungle"><img width="1920" alt="Underground Jungle" src="https://github.com/user-attachments/assets/52bbdd41-c808-4059-807d-8115e110ad3f" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Jungle"><img width="1920" alt="Underground Jungle" src="docs/images/underground_jungle.jpg" /></a>
 <br/>
 The underground jungle and its variants are inspired by the underground jungles from Terraria and spawn under all types of jungle biomes.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Underground Lush Mesa</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Lush-Mesa"><img width="1920" alt="Underground Lush Mesa" src="https://github.com/user-attachments/assets/0d385186-07e8-42ee-981e-e0187426b8f0" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Lush-Mesa"><img width="1920" alt="Underground Lush Mesa" src="docs/images/underground_lush_mesa.jpg" /></a>
 <br/>
 The underground lush mesa generates below lush mesa biomes, it is like the underground jungle, and like the underground mesa, the underground lush mesa is made from terracotta instead of stone.
 </td>
@@ -287,7 +290,7 @@ The underground lush mesa generates below lush mesa biomes, it is like the under
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Underground Mesa</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Mesa"><img width="1920" alt="Underground Mesa" src="https://github.com/user-attachments/assets/519f15d9-3894-46d2-bd1f-01960e3caf8b" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Underground-Mesa"><img width="1920" alt="Underground Mesa" src="docs/images/underground_mesa.jpg" /></a>
 <br/>
 The caves underneath the mesa now continue the terracotta downwards.
 </td>
@@ -297,7 +300,7 @@ The caves underneath the mesa now continue the terracotta downwards.
 ## Overworld Aerospace Biomes
 ### Sky City
 <p align="center">
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Sky-City"><img width="800" alt="Sky City" src="https://github.com/user-attachments/assets/ca1ea023-df90-4280-ab1e-0c569a10a671" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Sky-City"><img width="800" alt="Sky City" src="docs/images/sky_city.jpg" /></a>
 </p>
 
 High above the mountains, the Sky City generates as a jigsaw structure: floating islands connected by cloud paths, with houses, towers, and fountains built from sky wood and with dense cloud brick that you float onto, and harpies defending it.
@@ -307,14 +310,14 @@ High above the mountains, the Sky City generates as a jigsaw structure: floating
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Puckoo</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Puckoo"><img width="49%" alt="Puckoo concept art" src="https://github.com/user-attachments/assets/6de7ce15-268c-418e-a579-2eb0b09f34f8" /></a>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Puckoo"><img width="49%" alt="Puckoo in game" src="https://github.com/user-attachments/assets/6b64bf8f-7194-4e36-8413-2305b8ffcdec" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Puckoo"><img width="49%" alt="Puckoo concept art" src="docs/images/puckoo_concept_art.png" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Puckoo"><img width="49%" alt="Puckoo in game" src="docs/images/puckoo_in_game.png" /></a>
 <br/>
 The Puckoo is a mob whose concept was submitted to me by a friend of mine (who wishes not to be named) in the concept art you see below. They can also be tamed, saddled and ridden like a horse. They are fast but have a hard time jumping.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Giant tortoise</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Giant-Tortoise"><img width="1920" alt="Giant tortoise" src="https://github.com/user-attachments/assets/e34a1293-ae86-485e-900b-a15aaeed3ab7" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Giant-Tortoise"><img width="1920" alt="Giant tortoise" src="docs/images/giant_tortoise.png" /></a>
 <br/>
 The giant tortoise is a mob that can be found in Jungle biomes, underground jungles, and lush mesas. This is a very tough mob to encounter, especially in the early game, so be careful when in the Jungles. The giant tortoise attacks by spinning a ball towards you and charging into you, using its sharp shell to do damage to the player. This mob can also jump up to 10 blocks in the air in a spinning mode. These mobs are also great swimmers and drop scutes when killed.
 </td>
@@ -322,13 +325,13 @@ The giant tortoise is a mob that can be found in Jungle biomes, underground jung
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Jellyfish</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jellyfish"><img width="1920" alt="Jellyfish" src="https://github.com/user-attachments/assets/83730e57-e780-4ddd-bec2-2cc36826302a" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Jellyfish"><img width="1920" alt="Jellyfish" src="docs/images/jellyfish.png" /></a>
 <br/>
 Jellyfish are a mob that will spawn in jellyfish fields and, less commonly, warm oceans and come in 2 colours, pink and purple. Getting near it can cause it to sting you, and you can catch it in a jellyfish net, or click it with a glass bottle to give you a jar of jellyfish jam.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Treefrogs</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Tree-Frog"><img width="1920" alt="Treefrog" src="https://github.com/user-attachments/assets/07f860e3-f1e0-49bb-95de-63aee756d5ef" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Tree-Frog"><img width="1920" alt="Treefrog" src="docs/images/treefrog.png" /></a>
 <br/>
 Treefrogs can be found in jungle biomes and their variants, as well as in swamps/mangrove swamps, these mobs are different to normal frogs, they can jump higher, and also they drop frog's legs when killed which either can be cooked or be used to make a frog hat which can be worn by both you and your dog.
 </td>
@@ -336,13 +339,13 @@ Treefrogs can be found in jungle biomes and their variants, as well as in swamps
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Worm</h3>
-<a href="https://www.youtube.com/watch?v=T6y0DBW_iJ4"><img width="1920" alt="Worm video" src="https://img.youtube.com/vi/T6y0DBW_iJ4/0.jpg" /></a>
+<a href="https://www.youtube.com/watch?v=T6y0DBW_iJ4"><img width="1920" alt="Worm video" src="docs/images/worm_video.jpg" /></a>
 <br/>
 The worm mob can be found throughout the overworld, but most commonly in the rain or thunderstorms, and can be used to craft bait which is a throwable item that can be used to lure the piranha mob away from you so you don't get eaten when crossing the waters inside jungle biomes, lush mesa biomes and the underground jungle biomes too.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Harpy</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Harpy"><img width="1920" alt="Harpy" src="https://github.com/user-attachments/assets/5958faac-e056-458a-8a1a-0d38fe74f170" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Harpy"><img width="1920" alt="Harpy" src="docs/images/harpy.png" /></a>
 <br/>
 The harpy mob can be found in the sky city, either by spawning in or from the spawners that can be found inside of the towers in the sky city, the harpy is a flying mob and will attack you by throwing a volley of razor feathers at you. Razor feathers are a throwing knife-like weapon, which deals a moderate amount of damage when they hit you. On death the harpies will drop razor feathers which are thrown on use like a snowball and will spin through the air, however, they can be picked up where they land and also can be upgraded to a diamond and netherite version.
 </td>
@@ -350,13 +353,13 @@ The harpy mob can be found in the sky city, either by spawning in or from the sp
 <tr>
 <td align="center" valign="top" width="50%">
 <h3>Piranhas</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Piranha"><img width="1920" alt="Piranha" src="https://github.com/user-attachments/assets/d75d684a-3e81-46ef-97a0-71ec1a060946" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Piranha"><img width="1920" alt="Piranha" src="docs/images/piranha.png" /></a>
 <br/>
 The piranha is a dangerous hostile mob that spawns throughout the different jungle biomes that can be found in ExtraBiomes as well as rarely in mangrove swamps. An individual piranha will barely hurt you; however, these mobs will spawn in very large groups, and that can lead to you being eaten up very quickly if you fall into piranha-infested waters. Try to avoid falling in, and if you do fall into piranha-infested waters, make sure you have some bait with you. Bait can be crafted from worms, and once thrown, piranhas will prefer to eat it over eating you, and so you will be able to swim to safety.
 </td>
 <td align="center" valign="top" width="50%">
 <h3>Hoppleshroom</h3>
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Hoppleshroom"><img width="1920" alt="Hoppleshroom" src="https://github.com/user-attachments/assets/8242721b-5baa-4bcb-9cca-3728b71540b8" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Hoppleshroom"><img width="1920" alt="Hoppleshroom" src="docs/images/hoppleshroom.png" /></a>
 <br/>
 Hoppleshrooms are mobs that can be found around the mushroom island, fungal jungle, underground mushroom island and warped and crimson forests. The hoppleshrooms are little mushrooms that come in 12 different colours, they will hop around the mushroom/fungus biomes making a squeaky sound and spreading a dusting of spores behind them, these spores then have a chance to grow a mushroom. The hoppleshrooms also have baby versions and can be bred by feeding hoppleshrooms any mushroom, however, they refuse to pathfind towards a mate so you may need to give them a nudge into another one.
 </td>
@@ -366,7 +369,7 @@ Hoppleshrooms are mobs that can be found around the mushroom island, fungal jung
 ## Blocks
 Around 100 new blocks and 30+ items, including three full wood sets (mystic, palm and sky, each with planks, doors, stairs, fences, trapdoors and boats), 12 colours of mushrooms with matching huge mushroom variants, dense cloud bricks, pebbles and nether ore variants.
 <p align="center">
-<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Blocks"><img width="800" alt="All of the blocks added by the mod" src="https://github.com/user-attachments/assets/37fc29bd-7bed-4c54-9e94-e18a149d5e5a" /></a>
+<a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Blocks"><img width="800" alt="All of the blocks added by the mod" src="docs/images/all_of_the_blocks_added_by_the_mod.png" /></a>
 </p>
 
 ## Compatibility
