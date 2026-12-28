@@ -17,3 +17,6 @@ CLAUDE.md
 
 # Output of tools/biome_map.py
 /tools/biome_maps/
+
+# Obsidian editor settings
+/.obsidian/
