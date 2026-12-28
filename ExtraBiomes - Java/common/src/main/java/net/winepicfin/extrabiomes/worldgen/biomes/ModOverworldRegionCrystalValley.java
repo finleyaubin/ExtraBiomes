@@ -41,6 +41,6 @@ public class ModOverworldRegionCrystalValley extends Region {
         points.add(Pair.of(new Climate.ParameterPoint(everywhere, everywhere, everywhere, everywhere, everywhere, everywhere, 0L),
                 DEFERRED_PLACEHOLDER));
 
-        ModOverworldRegion.mapRiversAndPriorities(points, mapper);
+        ModOverworldRegion.mapWithSharedBiomes(points, mapper);
     }
 }
