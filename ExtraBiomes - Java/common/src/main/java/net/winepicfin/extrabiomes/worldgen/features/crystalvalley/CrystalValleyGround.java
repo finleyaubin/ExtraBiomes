@@ -31,6 +31,6 @@ final class CrystalValleyGround {
 
     static boolean isGround(WorldGenLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.is(BlockTags.SUBSTRATE_OVERWORLD) || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(Blocks.CALCITE) || state.is(Blocks.SMOOTH_BASALT);
+        return state.is(BlockTags.DIRT) || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(Blocks.CALCITE) || state.is(Blocks.SMOOTH_BASALT);
     }
 }
