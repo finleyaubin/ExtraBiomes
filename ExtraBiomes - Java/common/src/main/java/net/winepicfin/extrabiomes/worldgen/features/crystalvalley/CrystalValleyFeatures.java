@@ -56,6 +56,7 @@ public class CrystalValleyFeatures {
     }
 
     public static final ResourceKey<Feature> CRYSTAL_SPIRE_KEY = featureKey("crystal_spire");
+    public static final ResourceKey<Feature> QUARTZ_SPIRE_KEY = featureKey("quartz_spire");
     public static final ResourceKey<Feature> CRYSTAL_OUTCROP_KEY = featureKey("crystal_outcrop");
     public static final ResourceKey<Feature> OBELISK_KEY = featureKey("crystal_valley_obelisk");
     public static final ResourceKey<Feature> MUSHROOM_TREE_KEY = featureKey("crystal_valley_mushroom_tree");
@@ -66,6 +67,7 @@ public class CrystalValleyFeatures {
     public static final ResourceKey<Feature> UNDERGROWTH_KEY = featureKey("crystal_valley_undergrowth");
 
     public static final ResourceKey<PlacedFeature> CRYSTAL_SPIRES_PLACED_KEY = placedKey("crystal_spires");
+    public static final ResourceKey<PlacedFeature> QUARTZ_SPIRES_PLACED_KEY = placedKey("quartz_spires");
     public static final ResourceKey<PlacedFeature> CRYSTAL_OUTCROPS_PLACED_KEY = placedKey("crystal_outcrops");
     public static final ResourceKey<PlacedFeature> OBELISKS_PLACED_KEY = placedKey("crystal_valley_obelisks");
     public static final ResourceKey<PlacedFeature> MUSHROOM_TREES_PLACED_KEY = placedKey("crystal_valley_mushroom_trees");
@@ -76,6 +78,7 @@ public class CrystalValleyFeatures {
     public static final ResourceKey<PlacedFeature> UNDERGROWTH_PLACED_KEY = placedKey("crystal_valley_undergrowth");
 
     private static final int CHUNKS_PER_SPIRE = 6;
+    private static final int CHUNKS_PER_QUARTZ_SPIRE = 12;
     private static final int CHUNKS_PER_OBELISK = 160;
     private static final int OBELISK_FOUNDATION_DEPTH = 4;
     private static final int OBELISK_BASE_REACH = 3;
@@ -95,11 +98,16 @@ public class CrystalValleyFeatures {
         BlockState amethyst = Blocks.AMETHYST_BLOCK.defaultBlockState();
         BlockState purpleGlass = Blocks.STAINED_GLASS.purple().defaultBlockState();
         BlockState magentaGlass = Blocks.STAINED_GLASS.magenta().defaultBlockState();
+        BlockState quartz = Blocks.QUARTZ_BLOCK.defaultBlockState();
+        BlockState whiteGlass = Blocks.STAINED_GLASS.white().defaultBlockState();
         BlockState bud = Blocks.AMETHYST_CLUSTER.defaultBlockState();
 
         context.register(CRYSTAL_SPIRE_KEY, new CrystalClusterFeature(
                 amethyst, Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState(), List.of(amethyst, purpleGlass, magentaGlass), bud,
                 13, 22, 2.8F, 3, 5, 8));
+        context.register(QUARTZ_SPIRE_KEY, new CrystalClusterFeature(
+                quartz, Blocks.SEA_LANTERN.defaultBlockState(), List.of(quartz, whiteGlass, Blocks.SMOOTH_QUARTZ.defaultBlockState()), bud,
+                13, 22, 2.8F, 3, 5, 4));
         context.register(CRYSTAL_OUTCROP_KEY, new CrystalClusterFeature(
                 amethyst, amethyst, List.of(amethyst, amethyst, purpleGlass), bud,
                 3, 6, 1.0F, 1, 3, 4));
@@ -157,12 +165,8 @@ public class CrystalValleyFeatures {
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
         HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-        PlacementUtils.register(context, CRYSTAL_SPIRES_PLACED_KEY, configuredFeatures.getOrThrow(CRYSTAL_SPIRE_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_SPIRE),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome()));
+        PlacementUtils.register(context, CRYSTAL_SPIRES_PLACED_KEY, configuredFeatures.getOrThrow(CRYSTAL_SPIRE_KEY), oneSpireEvery(CHUNKS_PER_SPIRE));
+        PlacementUtils.register(context, QUARTZ_SPIRES_PLACED_KEY, configuredFeatures.getOrThrow(QUARTZ_SPIRE_KEY), oneSpireEvery(CHUNKS_PER_QUARTZ_SPIRE));
 
         PlacementUtils.register(context, CRYSTAL_OUTCROPS_PLACED_KEY, configuredFeatures.getOrThrow(CRYSTAL_OUTCROP_KEY),
                 List.of(
@@ -208,6 +212,14 @@ public class CrystalValleyFeatures {
                         BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.WATER))));
         PlacementUtils.register(context, UNDERGROWTH_PLACED_KEY, configuredFeatures.getOrThrow(UNDERGROWTH_KEY),
                 plantPatches(UNDERGROWTH_PATCHES_PER_CHUNK, PLANTS_PER_UNDERGROWTH_PATCH));
+    }
+
+    private static List<PlacementModifier> oneSpireEvery(int chunks) {
+        return List.of(
+                RarityFilter.onAverageOnceEvery(chunks),
+                InSquarePlacement.spread(),
+                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
+                BiomeFilter.biome());
     }
 
     private static List<PlacementModifier> plantPatches(int patchesPerChunk, int plantsPerPatch) {
