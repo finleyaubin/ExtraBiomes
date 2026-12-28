@@ -11,7 +11,9 @@
       {"date": "2026-10-08", "edition": "Java", "kind": "changed", "text": "Jungle Marsh was moved back into the rarer group of biomes, so it turns up less often.", "changelog": null, "commit": "60891589e"},
       {"date": "2026-10-20", "edition": "Java", "kind": "added", "text": "Jungle Marsh was included in the Java 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": null},
       {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Jungle temples can now generate in Jungle Marsh.", "changelog": "Java-v3.20.0-beta-2", "commit": "8dfe222bf"},
-      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Jungle Marsh is a little smaller.", "changelog": "Java-v3.20.0-beta-2", "commit": "58ad2b712"}
+      {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "Jungle Marsh is a little smaller.", "changelog": "Java-v3.20.0-beta-2", "commit": "58ad2b712"},
+      {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "Jungle Marshes are a bit bigger and more common.", "changelog": "Java-v3.30.0-beta-1", "commit": null},
+      {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
     ]
   }
 }

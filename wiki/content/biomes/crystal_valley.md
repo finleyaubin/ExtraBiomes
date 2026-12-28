@@ -1,3 +1,9 @@
 Crystal Valley is a mild valley of teal grass that follows inland rivers, where giant crystals of amethyst and stained glass lean out of the ground and scattered huge mushrooms stand in for the trees.
 
+<img width="100%" alt="Crystal Valley" src="https://github.com/user-attachments/assets/ce8e72cf-0ea0-4a6a-8068-217a302bf9dc" />
+
 The crystals are the biome's landmark: clusters of six-sided shards around one tall central crystal, with a glow showing through the glass near the tips and amethyst clusters growing at their feet. Rarer spires of white quartz stand among them. Smaller amethyst outcrops are scattered between them, and the mushrooms keep to purple, blue, cyan and white, with the odd cherry or mystic tree between them. The ground is thick with grass, ferns, pink petals and purple and blue flowers, dotted with small mushrooms in the same colours as the huge ones. Patches of bare rock break up the grass like cut-open geodes, crumbling from tuff into basalt-veined calcite, with amethyst at the heart of the biggest, and now and then a towering calcite and tuff obelisk, its sides lettered in amethyst glyphs, stands over the crystals. Pools and riverbanks are lined with tuff, gravel, clay and calcite, with seams of amethyst running through them.
+
+It is a rare biome: look along the banks of rivers inland, in mild and fairly damp country. Rabbits and foxes live here alongside the usual farm animals.
+
+The valley has its own background music, ["Crystal Cave (song18)"](https://opengameart.org/content/crystal-cave-song18) by [cynicmusic](https://cynicmusic.com/) ([pixelsphere.org](http://pixelsphere.org) / The Cynic Project), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). To hear the normal overworld music instead, turn off the `biomeMusic` option in the mod's config.

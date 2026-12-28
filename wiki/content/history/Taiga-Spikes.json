@@ -88,7 +88,10 @@
     "text": "Taiga Spikes gained icicles that hang from overhangs, short icicles on the surface and ice crystals scattered across the ground (Minecraft 26.4 only).",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": "052ea07a5"
-   }
+   },
+   {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null},
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "added", "text": "Icicles and scattered ice crystals were added to the Bedrock edition.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null},
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "added", "text": "Chestnut wolves can now spawn here on Bedrock.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ]
  }
 }

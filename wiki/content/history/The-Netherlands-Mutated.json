@@ -9,7 +9,8 @@
       {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Netherlands Mutated is less common, because it and The Netherlands swapped terrain bands and the tulip version now takes the larger share.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
       {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "Released in Java 3.10.0 as the wheat field version of The Netherlands, with the tulips swapped for wheat.", "changelog": "Java-v3.10.0", "commit": null},
       {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Plains villages can now generate in The Netherlands Mutated.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
-      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "The Netherlands Mutated is slightly smaller after the biome placement rebalance.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "The Netherlands Mutated is slightly smaller after the biome placement rebalance.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-12-22", "edition": "Java", "kind": "added", "text": "Emerald ore now generates here.", "changelog": "Java-v3.20.0-beta-5", "commit": null}
     ]
   }
 }

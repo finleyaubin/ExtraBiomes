@@ -12,7 +12,8 @@
       {"date": "2026-10-10", "edition": "Bedrock", "kind": "changed", "text": "Jellyfish on beaches only appear between heights 62 and 64, so they wash up at the water's edge.", "changelog": "Bedrock-3.1.0-beta-4", "commit": "78464becd"},
       {"date": "2026-10-12", "edition": "Java", "kind": "fixed", "text": "Fixed jellyfish drowning; a bug had made them die after washing up on beaches, and they can breathe underwater again.", "changelog": "Java-v3.10.0-beta-12", "commit": "aff6127cc"},
       {"date": "2026-10-26", "edition": "Java", "kind": "changed", "text": "Jellyfish Jam now cures poison instead of giving it to you, matching Bedrock.", "changelog": "Java-v3.20.0-beta-1", "commit": "2048f5f8c"},
-      {"date": "2026-10-27", "edition": "Java", "kind": "changed", "text": "A jellyfish can't be milked again for 30 seconds after it has been milked, matching Bedrock, and a bottle used during that wait no longer fills with water.", "changelog": "Java-v3.20.0-beta-1", "commit": "2b5d26722"}
+      {"date": "2026-10-27", "edition": "Java", "kind": "changed", "text": "A jellyfish can't be milked again for 30 seconds after it has been milked, matching Bedrock, and a bottle used during that wait no longer fills with water.", "changelog": "Java-v3.20.0-beta-1", "commit": "2b5d26722"},
+      {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "Jellyfish on Bedrock now have a 30 second cooldown after being milked.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
     ]
   }
 }

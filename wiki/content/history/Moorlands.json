@@ -104,7 +104,8 @@
     "text": "Moorlands is bigger and easier to find. Rivers now flow through most ExtraBiomes biomes, but Moorlands is the exception and stays vast.",
     "changelog": "Java-v3.20.0-beta-2",
     "commit": "81b912f8a"
-   }
+   },
+   {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
   ]
  }
 }

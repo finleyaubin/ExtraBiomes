@@ -96,7 +96,8 @@
     "text": "Cows, pigs and chickens in the Glacier can now spawn with a cold coat in the Java version.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": "12e03cc00"
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "added", "text": "Glacier caves on Bedrock gained icicles and ice crystals, and the frostbite now spawns there and on the surface.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ]
  }
 }
