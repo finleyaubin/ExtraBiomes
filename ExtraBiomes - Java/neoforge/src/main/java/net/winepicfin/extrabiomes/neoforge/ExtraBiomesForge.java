@@ -45,6 +45,8 @@ import net.winepicfin.extrabiomes.neoforge.util.ModVanillaCompat;
 import net.winepicfin.extrabiomes.neoforge.worldgen.ModSpawnCaps;
 import net.winepicfin.extrabiomes.util.ModWoodTypes;
 import net.winepicfin.extrabiomes.worldgen.biomes.surface.ModSurfaceRules;
+import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
+import net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalValleyFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.netherlands.NetherlandsWheatFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mystic.MysticFeatures;
@@ -106,6 +108,7 @@ public class ExtraBiomesForge
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
+        CrystalValleyFeatures.register();
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);

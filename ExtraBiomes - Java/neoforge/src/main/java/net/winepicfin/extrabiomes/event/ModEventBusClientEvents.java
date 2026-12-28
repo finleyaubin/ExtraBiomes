@@ -23,6 +23,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.SelectMusicEvent;
+import net.winepicfin.extrabiomes.client.BiomeMusic;
 import net.winepicfin.extrabiomes.client.DenseCloudSteam;
 import net.winepicfin.extrabiomes.client.SteamParticle;
 import net.winepicfin.extrabiomes.particle.ModParticles;
@@ -49,6 +51,11 @@ public class ModEventBusClientEvents {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(DenseCloudSteam::init);
+    }
+
+    @SubscribeEvent
+    public static void selectMusic(SelectMusicEvent event) {
+        event.setMusic(BiomeMusic.applyConfig(event.getMusic()));
     }
 
     @SubscribeEvent
