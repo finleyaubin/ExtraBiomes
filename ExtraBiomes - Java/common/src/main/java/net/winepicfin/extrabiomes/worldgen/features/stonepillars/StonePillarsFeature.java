@@ -77,9 +77,9 @@ public class StonePillarsFeature {
 
     private static final int GROUND_OFFSET = -5; // query.above_top_solid(worldx, worldz) - 5
 
-    // Bedrock's constraints.block_intersection.block_allowlist, checked against each pillar's real post-rotation footprint.
+    // Bedrock's constraints.block_intersection.block_allowlist, plus the shore's mossy blocks, checked against each pillar's real post-rotation footprint.
     private static final List<net.minecraft.world.level.block.Block> ALLOWED_FLOOR_BLOCKS =
-            List.of(Blocks.AIR, Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.WATER, Blocks.STONE);
+            List.of(Blocks.AIR, Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.WATER, Blocks.STONE, Blocks.MOSSY_COBBLESTONE, Blocks.MOSS_BLOCK);
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         context.register(STONE_PILLAR_1_KEY, new ConfiguredFeature<>(
