@@ -19,6 +19,7 @@ import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.particle.ModParticles;
 import net.winepicfin.extrabiomes.sound.ModSounds;
 import net.winepicfin.extrabiomes.worldgen.biomes.surface.ModSurfaceRules;
+import net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalValleyFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillarsFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
@@ -72,6 +73,7 @@ public class ExtraBiomesFabric implements ModInitializer {
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
+        CrystalValleyFeatures.register();
 
         FabricVanillaCompat.register();
         FabricModEvents.register();
