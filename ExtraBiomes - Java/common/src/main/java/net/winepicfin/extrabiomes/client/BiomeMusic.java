@@ -1,8 +1,9 @@
 package net.winepicfin.extrabiomes.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.sounds.MusicInfo;
 import net.minecraft.sounds.Music;
-import net.minecraft.world.attribute.BackgroundMusic;
+import net.minecraft.sounds.Musics;
 import net.minecraft.world.entity.player.Abilities;
 import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -14,15 +15,15 @@ public final class BiomeMusic {
     }
 
     @Nullable
-    public static Music applyConfig(@Nullable Music selected) {
-        if (Config.biomeMusic || selected == null || !isFromThisMod(selected)) {
+    public static MusicInfo applyConfig(@Nullable MusicInfo selected) {
+        if (Config.biomeMusic || selected == null || selected.music() == null || !isFromThisMod(selected.music())) {
             return selected;
         }
         Abilities abilities = Minecraft.getInstance().player.getAbilities();
-        return BackgroundMusic.OVERWORLD.select(abilities.instabuild && abilities.mayfly, false).orElseThrow();
+        return new MusicInfo(abilities.instabuild && abilities.mayfly ? Musics.CREATIVE : Musics.GAME, selected.volume());
     }
 
     private static boolean isFromThisMod(Music music) {
-        return music.sound().value().location().getNamespace().equals(ExtraBiomes.MOD_ID);
+        return music.event().value().location().getNamespace().equals(ExtraBiomes.MOD_ID);
     }
 }
