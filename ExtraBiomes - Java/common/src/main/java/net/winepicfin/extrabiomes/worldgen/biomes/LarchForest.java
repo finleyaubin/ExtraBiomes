@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
 
 /**
- * Autumn larch forest on the mountain slopes vanilla gives to Grove (issue #388). Java-only: there is
+ * Autumn larch forest of cool, far inland country (issue #388). Java-only: there is
  * no Bedrock counterpart yet.
  */
 public class LarchForest {

@@ -138,7 +138,7 @@ public class ModOverworldRegionRare extends Region {
                 .temperature(ParameterUtils.Temperature.WARM)
                 .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.WET, ParameterUtils.Humidity.HUMID))
                 .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.COAST, ParameterUtils.Continentalness.MID_INLAND))
-                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_4, ParameterUtils.Erosion.EROSION_6))
+                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_3, ParameterUtils.Erosion.EROSION_6))
                 .depth(ParameterUtils.Depth.FULL_RANGE)
                 .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
                 .build().forEach(point -> builder.add(point, ModBiomes.JUNGLE_MARSH));
@@ -167,6 +167,6 @@ public class ModOverworldRegionRare extends Region {
 
         // Glacier and Volcanic Moss Tundra live in ModOverworldRegionFrozen (beta 11).
 
-        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
+        ModOverworldRegion.mapWithSharedBiomes(builder.build(), mapper);
     }
 }

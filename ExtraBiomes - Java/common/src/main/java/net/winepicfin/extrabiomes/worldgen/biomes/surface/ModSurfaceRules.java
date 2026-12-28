@@ -17,7 +17,7 @@ import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
  * and foundation_material. Java's default deep-terrain material is already stone, so a rule
  * is only added below when a biome's top/mid materials differ from vanilla's default
  * grass_block-over-dirt. Biomes whose Bedrock top/mid already match that default (dirt
- * forests, jungles, plains-like biomes, etc.) intentionally have no entry here.
+ * forests, jungles, plains-like biomes, etc.) only get a {@code shore} entry, for their water beds and banks.
  * <p>
  * Some biomes additionally have a "minecraft:surface_material_adjustments" component: one or
  * more patchy top/mid/sea_floor material overrides gated by a Perlin noise band. Those are
@@ -30,6 +30,10 @@ public class ModSurfaceRules {
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
     private static final int SEA_LEVEL = 63;
+    private static final double TUFF_EDGE = 0.22;
+    private static final double CALCITE_EDGE = 0.4;
+    private static final double AMETHYST_EDGE = 0.8;
+    private static final double DITHER_WIDTH = 0.08;
 
     private static final SurfaceRules.RuleSource DIRT = makeStateRule(Blocks.DIRT);
     private static final SurfaceRules.RuleSource GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
@@ -53,6 +57,13 @@ public class ModSurfaceRules {
     private static final SurfaceRules.RuleSource MYCELIUM = makeStateRule(Blocks.MYCELIUM);
     private static final SurfaceRules.RuleSource GRASS_STONE = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.GRASS_STONE.get());
     private static final SurfaceRules.RuleSource MOSS_BLOCK = makeStateRule(Blocks.MOSS_BLOCK);
+    private static final SurfaceRules.RuleSource CALCITE = makeStateRule(Blocks.CALCITE);
+    private static final SurfaceRules.RuleSource CLAY = makeStateRule(Blocks.CLAY);
+    private static final SurfaceRules.RuleSource TUFF = makeStateRule(Blocks.TUFF);
+    private static final SurfaceRules.RuleSource SMOOTH_BASALT = makeStateRule(Blocks.SMOOTH_BASALT);
+    private static final SurfaceRules.RuleSource AMETHYST_BLOCK = makeStateRule(Blocks.AMETHYST_BLOCK);
+    private static final SurfaceRules.RuleSource MOSSY_COBBLESTONE = makeStateRule(Blocks.MOSSY_COBBLESTONE);
+    private static final SurfaceRules.RuleSource BLACKSTONE = makeStateRule(Blocks.BLACKSTONE);
     private static final SurfaceRules.RuleSource SANDSTONE = makeStateRule(Blocks.SANDSTONE);
     private static final SurfaceRules.RuleSource BLACK_SAND = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.BLACK_SAND.get());
     private static final SurfaceRules.RuleSource BLACK_SANDSTONE = makeStateRule(net.winepicfin.extrabiomes.block.ModBlocks.BLACK_SANDSTONE.get());
@@ -142,15 +153,18 @@ public class ModSurfaceRules {
         SurfaceRules.ConditionSource isSubmerged = SurfaceRules.not(SurfaceRules.waterBlockCheck(0, 0));
 
         // grass on exposed land, dirt underwater -> used by biomes with a dirt mid layer (default vanilla behaviour)
-        SurfaceRules.RuleSource grassOverDirt = SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+        SurfaceRules.RuleSource grassOverDirt = SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                 SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), DIRT));
         // grass on exposed land, bare stone underneath -> used by biomes whose Bedrock mid_material is stone (no dirt layer)
-        SurfaceRules.RuleSource grassOverStone = SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+        SurfaceRules.RuleSource grassOverStone = SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                 SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), STONE));
 
-        SurfaceRules.RuleSource lushMesaTop = SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+        SurfaceRules.RuleSource lushMesaTop = SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                         SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), GRAVEL)));
+
+        SurfaceRules.RuleSource mudShore = shore(patchyMix(MUD, MOSS_BLOCK, CLAY));
+        SurfaceRules.RuleSource taigaSpikeShore = shore(patchyMix(GRAVEL, COARSE_DIRT, STONE));
 
         SurfaceRules.ConditionSource clearOfBedrock = clearOfBedrock();
         SurfaceRules.RuleSource depthBands = depthBands();
@@ -165,7 +179,9 @@ public class ModSurfaceRules {
 
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.CHARRED_FOREST),
-                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                        shore(patchyMix(TUFF, BLACKSTONE, SMOOTH_BASALT))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.CHARRED_FOREST),
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), DIRT))),
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.COLD_MESA),
@@ -196,14 +212,14 @@ public class ModSurfaceRules {
 
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.GLACIER),
                         SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SNOW_BLOCK),
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), SNOW_BLOCK),
                                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(4, false, CaveSurface.FLOOR), ICE))),
 
                 // moss_block patch is sequenced before the grass_stone sea floor so it takes priority when its noise band matches.
                 // abovePreliminarySurface() keeps grass, grass stone and moss off cave floors, which ON_FLOOR alone also matches.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.JELLYFISH_FIELDS),
                         SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                         SurfaceRules.sequence(
                                         SurfaceRules.ifTrue(isSubmerged,
                                                 SurfaceRules.sequence(
@@ -216,7 +232,7 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.MOORLANDS),
                         SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                 SurfaceRules.sequence(
-                                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
                                                         SurfaceRules.sequence(
                                                                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.50, 0.6), MUD),
@@ -225,23 +241,25 @@ public class ModSurfaceRules {
 
                 // No base rule needed (vanilla default grass/dirt); only brown heath patches are added. abovePreliminarySurface() keeps them off cave floors.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.LARCH_FOREST),
-                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                         SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
                                                 SurfaceRules.sequence(
                                                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.3, 0.6), PODZOL),
                                                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.4, 1.0), COARSE_DIRT)))))),
 
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.CRYSTAL_VALLEY), SurfaceRules.sequence(exposedGeode(), crystalShore())),
+
                 // No base rule needed (Bedrock top/mid already match vanilla default grass/dirt); only the mycelium noise patch is added.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.FUNGLE_JUNGLE),
-                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel,
                                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.2, 0.4), MYCELIUM)))),
 
                 // No base rule needed (top/mid already match vanilla default); two noise bands split nearly the whole range between packed_mud and mud.
                 // abovePreliminarySurface() keeps these off cave floors, since ON_FLOOR alone also matches underground cave floors.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.DEEP_DARK_FOREST),
-                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                         SurfaceRules.sequence(
                                                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.REGIONAL_BAND, 0.212, 1.0), PACKED_MUD),
@@ -251,7 +269,7 @@ public class ModSurfaceRules {
                 // No dirt fallback underwater: Bedrock's sea_floor_depth is 0 here, so sea floors are bare netherrack.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.THE_NETHERLANDS),
                         SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                         SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK))),
                                 netherrackDownToBedrock)),
@@ -265,7 +283,7 @@ public class ModSurfaceRules {
                 // floors fall through to netherrack, matching Bedrock's sea_floor_depth of 0.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.THE_NETHERLANDS_MUTATED),
                         SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                                         SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                                                 SurfaceRules.ifTrue(isAtOrBelowWaterLevel, FARMLAND))),
                                 netherrackDownToBedrock)),
@@ -273,9 +291,24 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.VOLCANIC_MOSS_TUNDRA),
                         sandOverFoundation(BLACK_SAND, BLACK_SANDSTONE)),
 
+                // Shores come after the rules above, so they only fill what those leave as plain dirt.
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
+                        ModBiomes.JUNGLE_MARSH, ModBiomes.MYSTIC_FOREST), mudShore),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.SHATTERED_SWAMP),
+                        shore(patchyMix(MUD, TUFF, CLAY))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.DEEP_DARK_FOREST),
+                        shore(patchyMix(MUD, MOSS_BLOCK, MOSSY_COBBLESTONE))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.LARCH_FOREST),
+                        shore(patchyMix(GRAVEL, COARSE_DIRT, MOSSY_COBBLESTONE))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES), taigaSpikeShore),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.JUNGLE_PILLARS),
+                        shore(patchyMix(STONE, MOSSY_COBBLESTONE, MOSS_BLOCK))),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.MOORLANDS),
+                        shore(patchyMix(GRAVEL, MUD, MOSSY_COBBLESTONE))),
+
                 // Reference vanilla jungle rule kept from the original file.
                 SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.JUNGLE),
-                        SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, grassOverDirt)))
+                        SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), grassOverDirt)))
         );
     }
 
@@ -298,7 +331,7 @@ public class ModSurfaceRules {
     private static SurfaceRules.RuleSource patchySandOverSandstone(SurfaceRules.RuleSource topPatch, double topPatchMinNoise, double topPatchMaxNoise, double sandstoneMinNoise, double sandstoneMaxNoise)
     {
         SurfaceRules.RuleSource patchyTop = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR,
+                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, topPatchMinNoise, topPatchMaxNoise), topPatch)),
                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, sandstoneMinNoise, sandstoneMaxNoise), SANDSTONE),
                 SAND);
@@ -313,6 +346,69 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_REGION, -0.2, 0.2),
                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_PATCH, 0.2, 1.0), PODZOL)),
                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.PODZOL_PATCH, 0.4, 1.0), PODZOL));
+    }
+
+    // Layered like a cut-open amethyst geode; the rest stays vanilla grass.
+    private static SurfaceRules.RuleSource exposedGeode() {
+        SurfaceRules.ConditionSource inCalcite = SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, CALCITE_EDGE);
+        SurfaceRules.ConditionSource inTuff = SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, TUFF_EDGE);
+        SurfaceRules.ConditionSource onVein = SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -0.05, 0.05);
+
+        return SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
+                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
+                        SurfaceRules.sequence(
+                                ditheredPatch(AMETHYST_EDGE, AMETHYST_BLOCK),
+                                SurfaceRules.ifTrue(inCalcite, SurfaceRules.sequence(
+                                        SurfaceRules.ifTrue(onVein, SMOOTH_BASALT),
+                                        CALCITE)),
+                                SurfaceRules.ifTrue(inTuff, SurfaceRules.ifTrue(randomBlocks("geode_basalt_fleck", 0.2), SMOOTH_BASALT)),
+                                ditheredPatch(TUFF_EDGE, TUFF))));
+    }
+
+    private static SurfaceRules.RuleSource crystalShore() {
+        return shore(SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -0.04, 0.04), AMETHYST_BLOCK),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.2), CALCITE),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), CLAY),
+                SurfaceRules.ifTrue(randomBlocks("shore_gravel", 0.3), GRAVEL),
+                TUFF));
+    }
+
+    // Dry land keeps its own top block but is lined below the waterline, so the banks' submerged sides don't show dirt.
+    private static SurfaceRules.RuleSource shore(SurfaceRules.RuleSource mix) {
+        SurfaceRules.ConditionSource belowWaterline = SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(SEA_LEVEL), 0));
+        SurfaceRules.ConditionSource underTopBlock = SurfaceRules.not(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR));
+        SurfaceRules.ConditionSource underwater = SurfaceRules.not(SurfaceRules.waterBlockCheck(0, 0));
+
+        return SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
+                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(underwater, mix),
+                                SurfaceRules.ifTrue(underTopBlock, SurfaceRules.ifTrue(belowWaterline, mix)))));
+    }
+
+    private static SurfaceRules.RuleSource patchyMix(SurfaceRules.RuleSource base, SurfaceRules.RuleSource patch, SurfaceRules.RuleSource otherPatch) {
+        return SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.2), patch),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -Double.MAX_VALUE, -0.3), otherPatch),
+                base);
+    }
+
+    private static SurfaceRules.RuleSource ditheredPatch(double edge, SurfaceRules.RuleSource material) {
+        return SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge + DITHER_WIDTH), material),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge),
+                        SurfaceRules.ifTrue(randomBlocks("geode_dither", 0.67), material)),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, edge - DITHER_WIDTH),
+                        SurfaceRules.ifTrue(randomBlocks("geode_dither", 0.33), material)));
+    }
+
+    // A vertical gradient is the only per-block random condition; stretched this tall, its odds barely change with height.
+    private static SurfaceRules.ConditionSource randomBlocks(String name, double chance) {
+        int gradientHeight = 2000;
+        int typicalSurfaceY = 90;
+        int top = typicalSurfaceY + (int) (gradientHeight * chance);
+        return SurfaceRules.verticalGradient("extrabiomes_" + name, VerticalAnchor.absolute(top - gradientHeight), VerticalAnchor.absolute(top));
     }
 
     private static SurfaceRules.RuleSource makeStateRule(Block block)
