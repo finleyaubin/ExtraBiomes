@@ -22,7 +22,7 @@ a couple of MADLAD3718's RTX assets from https://mcpedl.com/defined-pbr-an-rtx-r
 and members of the MCPEDL community and the bedrock addon's discord: https://discord.gg/NGeNhZpvzV for helping me out with some parts of the addon
 
 # Java Only
-Crystal Valley music: "Crystal Cave (song18)" by cynicmusic (CC0) https://opengameart.org/content/crystal-cave-song18
+Crystal Valley music: ["Crystal Cave (song18)"](https://opengameart.org/content/crystal-cave-song18) by [cynicmusic](https://cynicmusic.com/) ([pixelsphere.org](http://pixelsphere.org) / The Cynic Project), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 I got started with java modding by using tutorials from [Modding by Kaupenjoe](https://www.youtube.com/c/tkaupenjoe) a lot of the early java code was made by following these tutorials and adapting them for my needs.
 
