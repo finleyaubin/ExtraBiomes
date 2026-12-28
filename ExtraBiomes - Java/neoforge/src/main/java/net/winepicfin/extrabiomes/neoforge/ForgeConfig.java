@@ -39,6 +39,10 @@ public class ForgeConfig
             .comment("When true, piranhas deal less attack damage and spawn less frequently, the default value is " + Config.DEFAULT_WEAKER_PIRANHAS)
             .define("Weaker Piranhas", Config.DEFAULT_WEAKER_PIRANHAS);
 
+    private static final ModConfigSpec.BooleanValue BIOMEMUSIC = BUILDER
+            .comment("When false, Minecraft's own music plays in place of the music this mod adds to its biomes, the default value is " + Config.DEFAULT_BIOME_MUSIC)
+            .define("Biome Music", Config.DEFAULT_BIOME_MUSIC);
+
     // On the gametest server, a low weight makes narrow/rare biomes impractically hard to find
     // within a reasonable search radius (see BiomeGenerationGameTests), so force it high there
     // regardless of the configured value - real players never see this override.
@@ -54,5 +58,6 @@ public class ForgeConfig
         Config.rareBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : RAREBIOMEWEIGHT.get();
         Config.frozenBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : FROZENBIOMEWEIGHT.get();
         Config.weakerPiranhas = WEAKERPIRANHAS.get();
+        Config.biomeMusic = BIOMEMUSIC.get();
     }
 }
