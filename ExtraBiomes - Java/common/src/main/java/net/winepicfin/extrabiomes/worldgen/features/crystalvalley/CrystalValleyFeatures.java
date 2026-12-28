@@ -17,6 +17,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerBedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.blockpredicates.SolidPredicate;
@@ -61,6 +62,7 @@ public class CrystalValleyFeatures {
     public static final ResourceKey<Feature> BLOSSOM_TREE_KEY = featureKey("crystal_valley_blossom_tree");
     public static final ResourceKey<Feature> FLOWERS_KEY = featureKey("crystal_valley_flowers");
     public static final ResourceKey<Feature> SMALL_MUSHROOMS_KEY = featureKey("crystal_valley_small_mushrooms");
+    public static final ResourceKey<Feature> WATER_BED_KEY = featureKey("crystal_valley_water_bed");
     public static final ResourceKey<Feature> UNDERGROWTH_KEY = featureKey("crystal_valley_undergrowth");
 
     public static final ResourceKey<PlacedFeature> CRYSTAL_SPIRES_PLACED_KEY = placedKey("crystal_spires");
@@ -70,6 +72,7 @@ public class CrystalValleyFeatures {
     public static final ResourceKey<PlacedFeature> BLOSSOM_TREES_PLACED_KEY = placedKey("crystal_valley_blossom_trees");
     public static final ResourceKey<PlacedFeature> FLOWERS_PLACED_KEY = placedKey("crystal_valley_flowers");
     public static final ResourceKey<PlacedFeature> SMALL_MUSHROOMS_PLACED_KEY = placedKey("crystal_valley_small_mushrooms");
+    public static final ResourceKey<PlacedFeature> WATER_BED_PLACED_KEY = placedKey("crystal_valley_water_bed");
     public static final ResourceKey<PlacedFeature> UNDERGROWTH_PLACED_KEY = placedKey("crystal_valley_undergrowth");
 
     private static final int CHUNKS_PER_SPIRE = 6;
@@ -83,6 +86,8 @@ public class CrystalValleyFeatures {
     private static final int FLOWERS_PER_PATCH = 64;
     private static final int SMALL_MUSHROOM_PATCHES_PER_CHUNK = 3;
     private static final int SMALL_MUSHROOMS_PER_PATCH = 12;
+    private static final int WATER_BED_PATCHES_PER_CHUNK = 3;
+    private static final int WATER_BED_PLANTS_PER_PATCH = 24;
     private static final int UNDERGROWTH_PATCHES_PER_CHUNK = 8;
     private static final int PLANTS_PER_UNDERGROWTH_PATCH = 32;
 
@@ -122,6 +127,10 @@ public class CrystalValleyFeatures {
                 .add(ModBlocks.BLUE_MUSHROOM.get().defaultBlockState(), 3)
                 .add(ModBlocks.CYAN_MUSHROOM.get().defaultBlockState(), 2)
                 .add(ModBlocks.WHITE_MUSHROOM.get().defaultBlockState(), 1))));
+        context.register(WATER_BED_KEY, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                .add(Blocks.SEAGRASS.defaultBlockState(), 6)
+                .add(Blocks.MEDIUM_AMETHYST_BUD.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1)
+                .add(Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1))));
         context.register(UNDERGROWTH_KEY, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(Blocks.SHORT_GRASS.defaultBlockState(), 6)
                 .add(Blocks.FERN.defaultBlockState(), 3)
@@ -188,6 +197,15 @@ public class CrystalValleyFeatures {
                 plantPatches(FLOWER_PATCHES_PER_CHUNK, FLOWERS_PER_PATCH));
         PlacementUtils.register(context, SMALL_MUSHROOMS_PLACED_KEY, configuredFeatures.getOrThrow(SMALL_MUSHROOMS_KEY),
                 plantPatches(SMALL_MUSHROOM_PATCHES_PER_CHUNK, SMALL_MUSHROOMS_PER_PATCH));
+        PlacementUtils.register(context, WATER_BED_PLACED_KEY, configuredFeatures.getOrThrow(WATER_BED_KEY),
+                List.of(
+                        CountPlacement.of(WATER_BED_PATCHES_PER_CHUNK),
+                        InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+                        BiomeFilter.biome(),
+                        CountPlacement.of(WATER_BED_PLANTS_PER_PATCH),
+                        OffsetPlacement.ofTriangle(7, 2),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.WATER))));
         PlacementUtils.register(context, UNDERGROWTH_PLACED_KEY, configuredFeatures.getOrThrow(UNDERGROWTH_KEY),
                 plantPatches(UNDERGROWTH_PATCHES_PER_CHUNK, PLANTS_PER_UNDERGROWTH_PATCH));
     }

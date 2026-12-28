@@ -42,6 +42,7 @@ public class CrystalValley {
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CrystalValleyFeatures.FLOWERS_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CrystalValleyFeatures.SMALL_MUSHROOMS_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CrystalValleyFeatures.UNDERGROWTH_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, CrystalValleyFeatures.WATER_BED_PLACED_KEY);
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
         BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder, true);
 
