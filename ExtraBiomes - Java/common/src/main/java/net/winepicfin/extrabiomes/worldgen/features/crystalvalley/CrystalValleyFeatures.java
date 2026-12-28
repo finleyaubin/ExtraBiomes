@@ -108,9 +108,9 @@ public class CrystalValleyFeatures {
         context.register(CRYSTAL_SPIRE_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
                 amethyst, Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState(), List.of(amethyst, purpleGlass, magentaGlass), bud,
                 13, 22, 2.8F, 3, 5, 8)));
-        context.register(QUARTZ_SPIRE_KEY, new CrystalClusterFeature(
+        context.register(QUARTZ_SPIRE_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
                 quartz, Blocks.SEA_LANTERN.defaultBlockState(), List.of(quartz, whiteGlass, Blocks.SMOOTH_QUARTZ.defaultBlockState()), bud,
-                13, 22, 2.8F, 3, 5, 4));
+                13, 22, 2.8F, 3, 5, 4)));
         context.register(CRYSTAL_OUTCROP_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
                 amethyst, amethyst, List.of(amethyst, amethyst, purpleGlass), bud,
                 3, 6, 1.0F, 1, 3, 4)));
@@ -141,7 +141,7 @@ public class CrystalValleyFeatures {
         context.register(WATER_BED_KEY, new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(Blocks.SEAGRASS.defaultBlockState(), 6)
                 .add(Blocks.MEDIUM_AMETHYST_BUD.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1)
-                .add(Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1))));
+                .add(Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1)))));
         context.register(UNDERGROWTH_KEY, new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
                 .add(Blocks.SHORT_GRASS.defaultBlockState(), 6)
                 .add(Blocks.FERN.defaultBlockState(), 3)
