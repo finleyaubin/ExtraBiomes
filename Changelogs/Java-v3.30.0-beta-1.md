@@ -12,7 +12,7 @@ The first beta of the next update! This one adds a brand new biome, the Crystal 
 - Patches of bare rock look like cut-open geodes, going from tuff to calcite, with amethyst in the middle of the biggest ones.
 - In this biome you can find towering calcite and tuff obelisks.
 - The ground is covered in grass, ferns, pink petals and purple and blue flowers, with small purple, blue, cyan and white mushrooms. There are a few huge mushrooms in the same colours, and the odd cherry or mystic tree.
-- It has its own background music: "Crystal Cave" by cynicmusic. licensed under creative commons, but will need attribution if it comes up in youtube videos, so there is a config to disable it 
+- It has its own background music: "Crystal Cave" by cynicmusic. The music is CC0, so you don't need to credit it in videos, though the author appreciates it. There is a config option to turn it off.
 
 ### Larch Forest
 
