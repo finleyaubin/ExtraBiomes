@@ -1,6 +1,6 @@
 # ExtraBiomes, A Minecraft biome mod for Java and Bedrock
 <p align="center">
-<a href="https://youtu.be/b5b8vU2VRQ4"><img width="800" alt="ExtraBiomes video" src="https://img.youtube.com/vi/b5b8vU2VRQ4/maxresdefault.jpg" /></a>
+<a href="https://youtu.be/b5b8vU2VRQ4"><img width="800" alt="ExtraBiomes video" src=".github/images/video_cover.jpg" /></a>
 </p>
 
 ExtraBiomes is a world generation mod and addon for Minecraft **Java and Bedrock Edition**. It adds 28 new biomes to the overworld, with the mobs, blocks and structures to fill them, from burnt forests and jellyfish-filled oceans to a floating Sky City above the mountains.
