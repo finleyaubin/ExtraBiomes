@@ -11,6 +11,7 @@ import terrablender.api.Region;
 import terrablender.api.RegionType;
 import terrablender.api.VanillaParameterOverlayBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -238,20 +239,23 @@ public class ModOverworldRegion extends Region {
 
         // Volcanic Moss Tundra moved to ModOverworldRegionSecondary - its box overlapped Cold Mesa's above.
 
-        mapRiversAndPriorities(builder.build(), mapper);
+        mapWithSharedBiomes(builder.build(), mapper);
     }
 
     // Runs after build(), so TerraBlender's gap filling sees unchanged boxes. Splits the river band back to vanilla
-    // (Moorlands is left whole so it stays vast; Jellyfish Fields is ocean), then ranks every point.
-    static void mapRiversAndPriorities(List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points,
+    // (Moorlands and Larch Forest are left whole so they stay vast; Jellyfish Fields is ocean), then ranks every point.
+    static void mapWithSharedBiomes(List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points,
                                        Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         Climate.Parameter valley = ParameterUtils.Weirdness.VALLEY.parameter();
-        for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> entry : points) {
+        List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> allPoints = new ArrayList<>(points);
+        allPoints.addAll(larchForestPoints());
+        for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> entry : allPoints) {
             Climate.ParameterPoint point = entry.getFirst();
             ResourceKey<Biome> biome = entry.getSecond();
             Climate.Parameter weirdness = point.weirdness();
             boolean coversRivers = weirdness.min() < valley.min() && weirdness.max() > valley.max()
-                    && biome != DEFERRED_PLACEHOLDER && biome != ModBiomes.MOORLANDS && biome != ModBiomes.JELLYFISH_FIELDS;
+                    && biome != DEFERRED_PLACEHOLDER && biome != ModBiomes.MOORLANDS && biome != ModBiomes.LARCH_FOREST
+                    && biome != ModBiomes.JELLYFISH_FIELDS;
             if (!coversRivers) {
                 mapper.accept(ranked(point, weirdness, point.offset(), biome));
                 continue;
@@ -260,6 +264,18 @@ public class ModOverworldRegion extends Region {
             mapper.accept(ranked(point, new Climate.Parameter(valley.max(), weirdness.max()), point.offset(), biome));
             mapper.accept(ranked(point, valley, 0L, DEFERRED_PLACEHOLDER));
         }
+    }
+
+    // In every mod region, because a biome in only one is cut off at that region's edge (about 500 blocks across).
+    private static List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> larchForestPoints() {
+        return new ParameterUtils.ParameterPointListBuilder()
+                .temperature(ParameterUtils.Temperature.COOL)
+                .humidity(ParameterUtils.Humidity.NEUTRAL)
+                .continentalness(ParameterUtils.Continentalness.FAR_INLAND)
+                .erosion(ParameterUtils.Erosion.FULL_RANGE)
+                .depth(ParameterUtils.Depth.FULL_RANGE)
+                .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .build().stream().map(point -> Pair.of(point, ModBiomes.LARCH_FOREST)).toList();
     }
 
     // The rank is added to the offset (a fitness penalty in 1/10000ths), too small to move a biome's edge visibly.
