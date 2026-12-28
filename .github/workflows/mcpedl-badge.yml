@@ -18,7 +18,7 @@ jobs:
           ref: badges
           path: badges
       - name: Draw the badge
-        run: python3 .github/badges/draw_mcpedl_badge.py badges/mcpedl.svg
+        run: python3 .github/scripts/draw_mcpedl_badge.py badges/mcpedl.svg
       - name: Publish
         working-directory: badges
         run: |

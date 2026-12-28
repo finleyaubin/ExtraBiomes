@@ -7,7 +7,7 @@ from pathlib import Path
 
 CURSEFORGE_BADGE = ("https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads"
                     "?backgroundColor=241f31&color=5ccf61")
-ICON = Path(__file__).with_name("mcpedl-icon.png")
+ICON = Path(__file__).parents[2] / "docs/images/badges/mcpedl-icon.png"
 
 
 def draw_badge(curseforge_svg):
