@@ -99,10 +99,10 @@ public class CrystalValleyFeatures {
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         BlockState amethyst = Blocks.AMETHYST_BLOCK.defaultBlockState();
-        BlockState purpleGlass = Blocks.STAINED_GLASS.purple().defaultBlockState();
-        BlockState magentaGlass = Blocks.STAINED_GLASS.magenta().defaultBlockState();
+        BlockState purpleGlass = Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
+        BlockState magentaGlass = Blocks.MAGENTA_STAINED_GLASS.defaultBlockState();
         BlockState quartz = Blocks.QUARTZ_BLOCK.defaultBlockState();
-        BlockState whiteGlass = Blocks.STAINED_GLASS.white().defaultBlockState();
+        BlockState whiteGlass = Blocks.WHITE_STAINED_GLASS.defaultBlockState();
         BlockState bud = Blocks.AMETHYST_CLUSTER.defaultBlockState();
 
         context.register(CRYSTAL_SPIRE_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
