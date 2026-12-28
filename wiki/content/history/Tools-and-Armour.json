@@ -5,7 +5,8 @@
       {"date": "2026-08-05", "edition": "Java", "kind": "ported", "text": "Wolves can wear Frog Helmets in the Java edition too.", "changelog": null, "commit": "0dff2840b"},
       {"date": "2026-08-26", "edition": "Java", "kind": "changed", "text": "The Frog Helmet now wears out with use instead of lasting forever.", "changelog": "Java-v3.10.0-beta-4", "commit": "42954d4af"},
       {"date": "2026-10-03", "edition": "Java", "kind": "changed", "text": "The Frog Helmet can now be crafted in the Java edition, using the same recipe as Bedrock.", "changelog": "Java-v3.10.0-beta-10", "commit": "a36d888cc"},
-      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Frog Helmet came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"}
+      {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Frog Helmet came to the Java edition with the 3.10.0 release.", "changelog": "Java-v3.10.0", "commit": "7ad146e4e"},
+      {"date": "2026-12-20", "edition": "Java", "kind": "fixed", "text": "The Frog Helmet gives Water Breathing and Jump Boost on every version, and has its intended durability on 1.21.3 and up.", "changelog": "Java-v3.20.0-beta-5", "commit": "5c0d9c85b"}
     ],
     "Razor Feather": [
       {"date": "2022-11-03", "edition": "Bedrock", "kind": "added", "text": "The Razor Feather was added to the Bedrock edition.", "changelog": null, "commit": "174042291"},
