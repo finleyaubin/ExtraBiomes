@@ -48,7 +48,7 @@ public final class ConventionalBiomeTagContents {
             Map.entry("is_spooky", List.of(CHARRED_FOREST, DEEP_DARK_FOREST, DEEP_DARK_GREEN)),
             Map.entry("is_dead", List.of(CHARRED_FOREST)),
             Map.entry("is_aquatic", List.of(JELLYFISH_FIELDS, TROPICAL_ISLAND)),
-            Map.entry("is_floral", List.of(THE_NETHERLANDS, THE_NETHERLANDS_MUTATED)),
+            Map.entry("is_floral", List.of(THE_NETHERLANDS, THE_NETHERLANDS_MUTATED, CRYSTAL_VALLEY)),
             Map.entry("is_dark_forest", List.of(DEEP_DARK_FOREST)),
             Map.entry("is_tree/coniferous", List.of(DEEP_DARK_FOREST, LARCH_FOREST, SHATTERED_TAIGA_SPIKES, TAIGA_SPIKES)),
             Map.entry("is_tree/jungle", List.of(DEEP_DARK_GREEN, FLOATING_JUNGLE, FUNGLE_JUNGLE, JUNGLE_MARSH, JUNGLE_PILLARS,
