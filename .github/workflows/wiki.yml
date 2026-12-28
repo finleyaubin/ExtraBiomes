@@ -42,6 +42,12 @@ jobs:
           ref: gh-pages
           path: published/viewer
 
+      # Renders live on a branch because the Actions cache is over its size limit and evicts them.
+      - uses: actions/checkout@v7
+        with:
+          ref: wiki-render-cache
+          path: render-cache
+
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
@@ -65,19 +71,26 @@ jobs:
           ./gradlew :fabric:mergeGeneratedData
         timeout-minutes: 30
 
-      - name: Cache structure and mob renders
-        uses: actions/cache@v6
-        with:
-          path: |
-            wiki/build/structure-cache
-            wiki/build/mob-cache
-          key: wiki-renders-${{ hashFiles('wiki/generator/**', 'wiki/content/examples/**', 'wiki/content/structures.json', 'ExtraBiomes - Java/common/src/main/**/*.nbt', 'ExtraBiomes - Java/common/src/main/**/client/**', 'ExtraBiomes - Java/common/src/main/**/textures/entity/**') }}
-          restore-keys: wiki-renders-
+      - name: Restore structure and mob renders
+        run: |
+          mkdir -p wiki/build
+          rsync --archive --exclude=.git render-cache/ wiki/build/
 
       - name: Build wiki
         run: |
           python wiki/generator/extract.py
           python wiki/generator/render_github.py
+
+      # One rewritten commit, so old renders don't pile up in the history.
+      - name: Save structure and mob renders
+        run: |
+          rsync --archive wiki/build/structure-cache wiki/build/mob-cache render-cache/
+          git -C render-cache add --all
+          if git -C render-cache diff --cached --quiet; then exit 0; fi
+          git -C render-cache -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet --amend --message 'Saved wiki renders'
+          git -C render-cache push --force
 
       - name: Publish wiki and mob viewer
         env:
