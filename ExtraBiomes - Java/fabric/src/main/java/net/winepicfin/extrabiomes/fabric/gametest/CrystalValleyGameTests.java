@@ -49,12 +49,12 @@ public class CrystalValleyGameTests {
         LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
 
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(registryAccess.lookupOrThrow(Registries.NOISE), seed, generator.generatorSettings().value());
+        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.lookupOrThrow(Registries.NOISE), seed);
         BlockPos origin = new BlockPos(0, 80, 0);
 
         Pair<BlockPos, Holder<Biome>> found = biomeSource.findClosestBiome3d(origin, SEARCH_RADIUS_BLOCKS, 32, 128,
                 holder -> holder.unwrapKey().map(key -> key.identifier().equals(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "crystal_valley"))).orElse(false),
-                randomState, level);
+                randomState.sampler(), level);
 
         if (found == null) {
             LOGGER.error("[CrystalValleyGameTests] crystal_valley: NOT FOUND within {} blocks", SEARCH_RADIUS_BLOCKS);
