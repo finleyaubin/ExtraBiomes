@@ -17,11 +17,8 @@ jobs:
         with:
           ref: badges
           path: badges
-      # MCPEDL downloads are counted by the Bedrock CurseForge project, so read the number off its badge.
       - name: Draw the badge
-        run: |
-          count=$(curl -sSf 'https://modfolio.creeperkatze.dev/curseforge/project/918166/downloads' | grep -oP '>\K[0-9]+(\.[0-9]+)?[KM]?(?=</text>)')
-          sed "s/{count}/$count/" .github/badges/mcpedl.template.svg > badges/mcpedl.svg
+        run: python3 .github/badges/draw_mcpedl_badge.py badges/mcpedl.svg
       - name: Publish
         working-directory: badges
         run: |
