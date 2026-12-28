@@ -20,6 +20,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -197,7 +198,13 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "glacier_finish", new net.winepicfin.extrabiomes.worldgen.features.glacier.GlacierFinishFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "glacier_meltwater_stream", new net.winepicfin.extrabiomes.worldgen.features.glacier.MeltwaterStreamFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "glacier_cave_pillar", new net.winepicfin.extrabiomes.worldgen.features.glacier.CavePillarFeature(net.winepicfin.extrabiomes.worldgen.features.glacier.CavePillarFeature.Configuration.CODEC));
+        register(BuiltInRegistries.FEATURE, Registries.FEATURE, "crystal_cluster", new net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalClusterFeature(net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalClusterFeature.Configuration.CODEC));
         BuiltInRegistries.FEATURE.freeze();
+
+        setFrozen(BuiltInRegistries.SOUND_EVENT, false);
+        Identifier crystalValleyMusic = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "music.overworld.crystal_valley");
+        Registry.register(BuiltInRegistries.SOUND_EVENT, crystalValleyMusic, SoundEvent.createVariableRangeEvent(crystalValleyMusic));
+        BuiltInRegistries.SOUND_EVENT.freeze();
 
         setFrozen(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, false);
         register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, Registries.PLACEMENT_MODIFIER_TYPE, "river_noise_filter", (PlacementModifierType<RiverNoiseFilter>) () -> RiverNoiseFilter.CODEC);
