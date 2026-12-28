@@ -10,7 +10,7 @@ The first beta of the next update! This one adds a brand new biome, the Crystal 
 - New biome: the **Crystal Valley**. It's a rare biome of teal grass that follows inland rivers. ([#35](https://github.com/finleyaubin/ExtraBiomes/issues/35))
 - Giant glowing crystals of amethyst and stained glass lean out of the ground, with the odd large white quartz crystal among them.
 - Patches of bare rock look like cut-open geodes, going from tuff to calcite, with amethyst in the middle of the biggest ones.
-- in this biome you can dind towering calcite and tuff obelisks.
+- In this biome you can find towering calcite and tuff obelisks.
 - The ground is covered in grass, ferns, pink petals and purple and blue flowers, with small purple, blue, cyan and white mushrooms. There are a few huge mushrooms in the same colours, and the odd cherry or mystic tree.
 - It has its own background music: "Crystal Cave" by cynicmusic. licensed under creative commons, but will need attribution if it comes up in youtube videos, so there is a config to disable it 
 
