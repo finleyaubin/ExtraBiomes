@@ -9,30 +9,38 @@ import net.minecraft.world.level.biome.Climate;
 import terrablender.api.ParameterUtils;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
-import terrablender.api.VanillaParameterOverlayBuilder;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 // A Region of its own: editing an existing Region's boxes moves that Region's other biomes around.
 public class ModOverworldRegionCrystalValley extends Region {
+    // Rivers run where weirdness is near 0 (within 0.05); the rest of this band is the ground on either side of them.
+    private static final Climate.Parameter RIVER_BANKS = Climate.Parameter.span(-0.4F, 0.4F);
+
     public ModOverworldRegionCrystalValley(ResourceLocation name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
 
     @Override
     public void addBiomes(Registry<Biome> registry, Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
-        VanillaParameterOverlayBuilder builder = new VanillaParameterOverlayBuilder();
+        List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points = new ArrayList<>();
 
-        // Wider than the VALLEY weirdness slice, or mapRiversAndPriorities would not hand the rivers back to vanilla.
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.span(ParameterUtils.Temperature.COOL, ParameterUtils.Temperature.WARM))
                 .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.NEUTRAL, ParameterUtils.Humidity.HUMID))
-                .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.MID_INLAND, ParameterUtils.Continentalness.FAR_INLAND))
-                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_1, ParameterUtils.Erosion.EROSION_3))
+                .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.NEAR_INLAND, ParameterUtils.Continentalness.FAR_INLAND))
+                .erosion(ParameterUtils.Erosion.span(ParameterUtils.Erosion.EROSION_2, ParameterUtils.Erosion.EROSION_5))
                 .depth(ParameterUtils.Depth.FULL_RANGE)
-                .weirdness(ParameterUtils.Weirdness.span(ParameterUtils.Weirdness.LOW_SLICE_NORMAL_DESCENDING, ParameterUtils.Weirdness.LOW_SLICE_VARIANT_ASCENDING))
-                .build().forEach(point -> builder.add(point, ModBiomes.CRYSTAL_VALLEY));
+                .weirdness(RIVER_BANKS)
+                .build().forEach(point -> points.add(Pair.of(point, ModBiomes.CRYSTAL_VALLEY)));
 
-        ModOverworldRegion.mapRiversAndPriorities(builder.build(), mapper);
+        // VanillaParameterOverlayBuilder would let the biome spill far from its rivers, so vanilla fills the rest directly.
+        Climate.Parameter everywhere = Climate.Parameter.span(-2F, 2F);
+        points.add(Pair.of(new Climate.ParameterPoint(everywhere, everywhere, everywhere, everywhere, everywhere, everywhere, 0L),
+                DEFERRED_PLACEHOLDER));
+
+        ModOverworldRegion.mapRiversAndPriorities(points, mapper);
     }
 }
