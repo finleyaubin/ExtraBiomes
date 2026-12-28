@@ -87,6 +87,8 @@ tasks.register("mergeGeneratedData", Sync) {
     }
 }
 
+tasks.named("runDatagen") { finalizedBy "mergeGeneratedData" }
+
 // Not wired into :common:processResources: runDatagen needs :common:jar, so that would be a circular dependency.
 
 // Forge/NeoForge and Fabric write divergent content into that same shared directory for some
