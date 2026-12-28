@@ -68,6 +68,10 @@ def load_tags():
 def tag_id(expr):
     if expr == "IS_OVERWORLD":
         return "minecraft:is_overworld"
+    # A modifier aimed at one biome directly (HolderSet.direct(biomes.getOrThrow(ModBiomes.X))) is
+    # its own single-value set rather than a tag.
+    if expr.startswith("ModBiomes."):
+        return f"extrabiomes:{expr[len('ModBiomes.'):].lower()}"
     for prefix, namespace in [("ModTags.Biomes.", "extrabiomes"), ("BiomeTags.", "minecraft"),
                               ("Tags.Biomes.", "c")]:
         if expr.startswith(prefix):
@@ -93,8 +97,8 @@ def modifier_additions():
         fail(f"parsed {len(spawns)} of {src.count('.singleSpawn(')} spawn modifiers in {MODIFIERS.name}")
 
     feature_re = re.compile(
-        r"new BiomeModifiers\.AddFeaturesBiomeModifier\(\s*biomes\.getOrThrow\(([\w.]+)\),\s*"
-        r"HolderSet\.direct\((.*?)\),\s*GenerationStep", re.S)
+        r"new BiomeModifiers\.AddFeaturesBiomeModifier\(\s*(?:HolderSet\.direct\(\s*)?"
+        r"biomes\.getOrThrow\(([\w.]+)\)\s*\)?,\s*HolderSet\.direct\((.*?)\),\s*GenerationStep", re.S)
     features = []
     for tag, body in feature_re.findall(src):
         for key in re.findall(r"\.(\w+?)(?:_PLACED)?(?:_KEY)?\)", body):
