@@ -22,6 +22,7 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackCompatibility;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -195,7 +196,13 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "glacier_finish", net.winepicfin.extrabiomes.worldgen.features.glacier.GlacierFinishFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "glacier_meltwater_stream", net.winepicfin.extrabiomes.worldgen.features.glacier.MeltwaterStreamFeature.CODEC);
         register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "glacier_cave_pillar", net.winepicfin.extrabiomes.worldgen.features.glacier.CavePillarFeature.CODEC);
+        register(BuiltInRegistries.FEATURE_TYPE, Registries.FEATURE_TYPE, "crystal_cluster", net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalClusterFeature.CODEC);
         BuiltInRegistries.FEATURE_TYPE.freeze();
+
+        setFrozen(BuiltInRegistries.SOUND_EVENT, false);
+        Identifier crystalValleyMusic = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "music.overworld.crystal_valley");
+        Registry.register(BuiltInRegistries.SOUND_EVENT, crystalValleyMusic, SoundEvent.createVariableRangeEvent(crystalValleyMusic));
+        BuiltInRegistries.SOUND_EVENT.freeze();
 
         setFrozen(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, false);
         register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, Registries.PLACEMENT_MODIFIER_TYPE, "river_noise_filter", RiverNoiseFilter.CODEC);

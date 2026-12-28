@@ -102,6 +102,8 @@ tasks.register("mergeGeneratedData", Sync) {
     }
 }
 
+tasks.named("runDatagen") { finalizedBy "mergeGeneratedData" }
+
 // NOT wiring :common:processResources to dependsOn this task - see neoforge/build.gradle's
 // identical comment on why (a real circular dependency: runDatagen needs :common:jar, which
 // needs :common:classes, which already depends on :common:processResources). The "preserve"

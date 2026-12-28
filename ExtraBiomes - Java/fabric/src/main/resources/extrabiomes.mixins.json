@@ -15,6 +15,7 @@
     "WoodTypeAccessor"
   ],
   "client": [
+    "MinecraftMusicMixin",
     "WolfModelAccessor",
     "WolfRenderStateMixin",
     "WolfRendererMixin"
