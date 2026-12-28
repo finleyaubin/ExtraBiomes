@@ -320,6 +320,22 @@
             "name": "Vanilla red mushroom"
           }
         ]
+      },
+      {
+        "name": "Crystal Valley mushrooms",
+        "ids": [
+          "crystal_valley_mushroom_trees"
+        ],
+        "text": "Huge purple, blue, cyan and white mushrooms, grown as the Crystal Valley's trees.",
+        "renders": []
+      },
+      {
+        "name": "Crystal Valley blossom trees",
+        "ids": [
+          "crystal_valley_blossom_trees"
+        ],
+        "text": "The occasional cherry or mystic tree standing among the Crystal Valley's mushrooms.",
+        "renders": []
       }
     ]
   },
@@ -588,6 +604,59 @@
     ]
   },
   {
+    "page": "Crystals",
+    "intro": "Giant crystals of amethyst, quartz and glass, with the outcrops and obelisks that stand around them.",
+    "features": [
+      {
+        "name": "Crystal spires",
+        "ids": [
+          "crystal_spires"
+        ],
+        "text": "Clusters of giant leaning crystals with amethyst and stained glass faces, lit from inside near their tips, growing in the Crystal Valley.",
+        "renders": [
+          {
+            "glob": "examples/crystal_spire",
+            "name": "Crystal spire"
+          }
+        ]
+      },
+      {
+        "name": "Quartz spires",
+        "ids": [
+          "quartz_spires"
+        ],
+        "text": "White quartz crystals as tall as the amethyst ones but rarer, lit from inside by sea lanterns.",
+        "renders": []
+      },
+      {
+        "name": "Amethyst outcrops",
+        "ids": [
+          "crystal_outcrops"
+        ],
+        "text": "Small clusters of amethyst crystals ringed with amethyst buds, scattered across the Crystal Valley floor.",
+        "renders": [
+          {
+            "glob": "examples/crystal_outcrop",
+            "name": "Amethyst outcrop"
+          }
+        ]
+      },
+      {
+        "name": "Obelisks",
+        "ids": [
+          "crystal_valley_obelisks"
+        ],
+        "text": "Towering calcite obelisks ribbed with tuff bricks, lettered with amethyst glyphs on all four sides and topped with a crown of spires, standing alone in the Crystal Valley.",
+        "renders": [
+          {
+            "file": "crystal_valley/obelisk",
+            "name": "Obelisk"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "page": "Water and Lava",
     "intro": "Lakes, streams, volcanoes and fire.",
     "features": [
@@ -747,6 +816,17 @@
             "name": "Jungle floor"
           }
         ]
+      },
+      {
+        "name": "Crystal Valley plants",
+        "ids": [
+          "crystal_valley_flowers",
+          "crystal_valley_small_mushrooms",
+          "crystal_valley_undergrowth",
+          "crystal_valley_water_bed"
+        ],
+        "text": "Drifts of pink petals, alliums, cornflowers, azure bluets and lilacs among thick grass and ferns, with small coloured mushrooms and the odd firefly bush. Seagrass and small amethyst crystals grow on the beds of its pools.",
+        "renders": []
       },
       {
         "name": "Lush grass",
