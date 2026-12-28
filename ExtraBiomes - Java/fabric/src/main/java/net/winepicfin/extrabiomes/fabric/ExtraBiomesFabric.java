@@ -19,6 +19,7 @@ import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.particle.ModParticles;
 import net.winepicfin.extrabiomes.sound.ModSounds;
 import net.winepicfin.extrabiomes.worldgen.biomes.surface.ModSurfaceRules;
+import net.winepicfin.extrabiomes.worldgen.features.crystalvalley.CrystalValleyFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillarsFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.moorland.MoorlandFeatures;
@@ -42,7 +43,7 @@ import terrablender.api.SurfaceRuleManager;
 // by Forge/vanilla's own registry dependency graph, not call order) - so fluids must be
 // registered before blocks/items (ModBlocks.GOO/ModItems.BUCKET_OF_GOO resolve the concrete Fluid
 // via ExtraBiomesExpectPlatform at registration time), and entities before the biome modifiers/
-// attribute/spawn-placement registration below (all resolve concrete EntityTypes immediately,
+// attribute/spawn-placement registration below (all resolve concrete EntityType immediately,
 // unlike Forge's SpawnPlacementRegisterEvent/EntityAttributeCreationEvent).
 public class ExtraBiomesFabric implements ModInitializer {
     @Override
@@ -72,6 +73,7 @@ public class ExtraBiomesFabric implements ModInitializer {
         NetherlandsWheatFeatures.register();
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
+        CrystalValleyFeatures.register();
 
         FabricVanillaCompat.register();
         FabricModEvents.register();

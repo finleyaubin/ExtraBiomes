@@ -30,7 +30,7 @@ class RegionOverlapPriorityTest {
     void overlappingBiomesNeverTie() {
         ResourceLocation name = ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "test");
         for (Region region : List.of(new ModOverworldRegion(name, 1), new ModOverworldRegionSecondary(name, 1),
-                new ModOverworldRegionRare(name, 1))) {
+                new ModOverworldRegionRare(name, 1), new ModOverworldRegionCrystalValley(name, 1))) {
             List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points = new ArrayList<>();
             region.addBiomes(null, points::add);
             for (int i = 0; i < points.size(); i++) {
