@@ -165,11 +165,6 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                         SurfaceRules.sequence(SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK), GRAVEL)));
 
-        // Also goes ahead of swamp shores: swamps are flat enough that the waterside scatter would speckle their dry land.
-        SurfaceRules.RuleSource grassOnDryLand = SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
-                SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
-                        SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK)));
-
         SurfaceRules.RuleSource mudShore = shore(patchyMix(MUD, MOSS_BLOCK, CLAY));
         SurfaceRules.RuleSource taigaSpikeShore = shore(patchyMix(GRAVEL, COARSE_DIRT, STONE));
 
@@ -275,7 +270,11 @@ public class ModSurfaceRules {
                 // abovePreliminarySurface() keeps grass off cave floors, which ON_FLOOR alone also matches.
                 // No dirt fallback underwater: Bedrock's sea_floor_depth is 0 here, so sea floors are bare netherrack.
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.THE_NETHERLANDS),
-                        SurfaceRules.sequence(grassOnDryLand, netherrackDownToBedrock)),
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR),
+                                        SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
+                                                SurfaceRules.ifTrue(isAtOrBelowWaterLevel, GRASS_BLOCK))),
+                                netherrackDownToBedrock)),
 
                 // Top layer is FARMLAND, not DIRT, so the whole floor is tillable ground and NetherlandsWheatFeatures'
                 // crop scatter never has to convert terrain itself - it just needs a wheat block on top of every
@@ -295,14 +294,12 @@ public class ModSurfaceRules {
                         sandOverFoundation(BLACK_SAND, BLACK_SANDSTONE)),
 
                 // Shores come after the rules above, so they only fill what those leave as plain dirt.
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE), mudShore),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.JUNGLE_MARSH),
-                        SurfaceRules.sequence(grassOnDryLand, mudShore)),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.FLOATING_JUNGLE, ModBiomes.FUNGLE_JUNGLE,
+                        ModBiomes.JUNGLE_MARSH, ModBiomes.MYSTIC_FOREST), mudShore),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.SHATTERED_SWAMP),
-                        SurfaceRules.sequence(grassOnDryLand, shore(patchyMix(MUD, TUFF, CLAY)))),
+                        shore(patchyMix(MUD, TUFF, CLAY))),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.DEEP_DARK_FOREST),
                         shore(patchyMix(MUD, MOSS_BLOCK, MOSSY_COBBLESTONE))),
-                SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.MYSTIC_FOREST), mudShore),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.LARCH_FOREST),
                         shore(patchyMix(GRAVEL, COARSE_DIRT, MOSSY_COBBLESTONE))),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(biomes, ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES), taigaSpikeShore),
@@ -379,18 +376,17 @@ public class ModSurfaceRules {
                 TUFF));
     }
 
-    // Everything under the waterline is covered, not just pond beds, so the banks' submerged sides don't show dirt.
+    // Dry land keeps its own top block but is lined below the waterline, so the banks' submerged sides don't show dirt.
     private static SurfaceRules.RuleSource shore(SurfaceRules.RuleSource mix) {
         SurfaceRules.ConditionSource belowWaterline = SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(SEA_LEVEL), 0));
-        SurfaceRules.ConditionSource atWaterside = SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(SEA_LEVEL + 1), 0));
+        SurfaceRules.ConditionSource underTopBlock = SurfaceRules.not(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR));
         SurfaceRules.ConditionSource underwater = SurfaceRules.not(SurfaceRules.waterBlockCheck(0, 0));
 
         return SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(),
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR),
                         SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(belowWaterline, mix),
                                 SurfaceRules.ifTrue(underwater, mix),
-                                SurfaceRules.ifTrue(atWaterside, SurfaceRules.ifTrue(randomBlocks("shore_edge", 0.25), mix)))));
+                                SurfaceRules.ifTrue(underTopBlock, SurfaceRules.ifTrue(belowWaterline, mix)))));
     }
 
     private static SurfaceRules.RuleSource patchyMix(SurfaceRules.RuleSource base, SurfaceRules.RuleSource patch, SurfaceRules.RuleSource otherPatch) {
