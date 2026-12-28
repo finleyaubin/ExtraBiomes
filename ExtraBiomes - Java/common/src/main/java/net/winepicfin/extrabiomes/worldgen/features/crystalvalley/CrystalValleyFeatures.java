@@ -232,7 +232,7 @@ public class CrystalValleyFeatures {
                 HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                 BiomeFilter.biome(),
                 CountPlacement.of(plantsPerPatch),
-                OffsetPlacement.ofTriangle(7, 3),
+                RandomOffsetPlacement.ofTriangle(7, 3),
                 BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.SUBSTRATE_OVERWORLD))));
