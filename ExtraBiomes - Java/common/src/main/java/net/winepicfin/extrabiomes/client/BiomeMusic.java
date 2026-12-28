@@ -24,6 +24,6 @@ public final class BiomeMusic {
     }
 
     private static boolean isFromThisMod(Music music) {
-        return music.event().value().location().getNamespace().equals(ExtraBiomes.MOD_ID);
+        return music.getEvent().value().location().getNamespace().equals(ExtraBiomes.MOD_ID);
     }
 }
