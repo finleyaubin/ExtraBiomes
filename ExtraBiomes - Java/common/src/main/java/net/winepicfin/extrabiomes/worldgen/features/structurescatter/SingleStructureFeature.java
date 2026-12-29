@@ -99,6 +99,11 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
         return new SingleStructureFeature(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, true);
     }
 
+    // Sapling-grown trees: never overwrite whatever a player has built beside them.
+    public static SingleStructureFeature onlyReplacingAir(Identifier structure, BlockPos anchor) {
+        return new SingleStructureFeature(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, true);
+    }
+
     public SingleStructureFeature(Identifier structure, BlockPos anchor) {
         this(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, false);
     }
