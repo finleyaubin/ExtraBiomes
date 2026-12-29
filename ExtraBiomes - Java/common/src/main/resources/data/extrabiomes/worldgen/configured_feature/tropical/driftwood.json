@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "extrabiomes:single_structure",
+        "config": {
+          "require_grounded_floor": true,
+          "required_floor_blocks": [
+            "minecraft:sand"
+          ],
+          "structure": "extrabiomes:tropical_island/driftwood_2"
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "require_grounded_floor": true,
+              "required_floor_blocks": [
+                "minecraft:sand"
+              ],
+              "structure": "extrabiomes:tropical_island/driftwood_1"
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

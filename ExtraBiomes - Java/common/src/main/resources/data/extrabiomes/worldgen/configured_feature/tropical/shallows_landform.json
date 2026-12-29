@@ -1,0 +1,89 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "extrabiomes:single_structure",
+        "config": {
+          "anchor": [
+            14,
+            9,
+            14
+          ],
+          "structure": "extrabiomes:tropical_island/sea_stack_3"
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                14,
+                9,
+                14
+              ],
+              "structure": "extrabiomes:tropical_island/islet_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.25,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                14,
+                9,
+                14
+              ],
+              "structure": "extrabiomes:tropical_island/islet_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.33333334,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                14,
+                9,
+                14
+              ],
+              "structure": "extrabiomes:tropical_island/sea_stack_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                14,
+                9,
+                14
+              ],
+              "structure": "extrabiomes:tropical_island/sea_stack_2"
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

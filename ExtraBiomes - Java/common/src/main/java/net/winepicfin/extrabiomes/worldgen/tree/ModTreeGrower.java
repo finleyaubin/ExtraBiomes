@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 public abstract class ModTreeGrower extends AbstractTreeGrower {
     private Registry<ConfiguredFeature<?, ?>> features;
 
-    protected abstract ResourceKey<ConfiguredFeature<?, ?>> treeKey();
+    protected abstract ResourceKey<ConfiguredFeature<?, ?>> treeKey(Random random);
 
     @Override
     public boolean growTree(ServerLevel level, ChunkGenerator generator, BlockPos pos, BlockState state, Random random) {
@@ -24,6 +24,6 @@ public abstract class ModTreeGrower extends AbstractTreeGrower {
 
     @Override
     protected Holder<ConfiguredFeature<?, ?>> getConfiguredFeature(Random random, boolean hasFlowers) {
-        return features.getHolderOrThrow(treeKey());
+        return features.getHolderOrThrow(treeKey(random));
     }
 }
