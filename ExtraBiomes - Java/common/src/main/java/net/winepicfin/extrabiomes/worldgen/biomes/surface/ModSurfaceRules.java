@@ -34,6 +34,9 @@ public class ModSurfaceRules {
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
     private static final int SEA_LEVEL = 63;
+    // Compared against one above the surface block, as yStartCheck counts that block as one deep.
+    private static final int LOWEST_ISLAND_TURF = 66;
+    private static final int LOWEST_UNBROKEN_ISLAND_TURF = 68;
     private static final double TUFF_EDGE = 0.22;
     private static final double CALCITE_EDGE = 0.4;
     private static final double AMETHYST_EDGE = 0.8;
@@ -43,6 +46,7 @@ public class ModSurfaceRules {
     private static final MaterialRule GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
     private static final MaterialRule GRAVEL = makeStateRule(Blocks.GRAVEL);
     private static final MaterialRule STONE = makeStateRule(Blocks.STONE);
+    private static final MaterialRule ANDESITE = makeStateRule(Blocks.ANDESITE);
     private static final MaterialRule SAND = makeStateRule(Blocks.SAND);
     private static final MaterialRule RED_SAND = makeStateRule(Blocks.RED_SAND);
     private static final MaterialRule SNOW_BLOCK = makeStateRule(Blocks.SNOW_BLOCK);
@@ -209,7 +213,7 @@ public class ModSurfaceRules {
                 // These sand rules previously had no depth guard (just isBiome(X) -> SAND), which replaced the entire column including load-bearing stone and collapsed the chunk on load.
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.DESERT_BRYCE), patchySandOverSandstone(PACKED_MUD, -0.35, -0.15, 0.3, 0.6)),
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.GRAND_OASIS), patchySandOverSandstone(RED_SAND, 0.15, 0.3, 0.45, 0.58)),
-                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.TROPICAL_ISLAND), sandOverFoundation(SAND, SANDSTONE)),
+                MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.TROPICAL_ISLAND), islandTurfAboveBeach()),
 
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.FUTURE_DESERT),
                         sandOverFoundation(powderAboveSeaLevel, WHITE_CONCRETE)),
@@ -329,6 +333,31 @@ public class ModSurfaceRules {
         return MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), MaterialRules.sequence(
                 MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(TOP_DEPTH, false, CaveSurface.FLOOR), top),
                 MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(FOUNDATION_DEPTH, false, CaveSurface.FLOOR), foundation)));
+    }
+
+    // Turf reaches down to the lower edge only in patches, so the beach meets the grass along a ragged line.
+    // Its soil is thin so that steep slopes show rock instead of bands of bare dirt.
+    private static MaterialRule islandTurfAboveBeach()
+    {
+        MaterialRule turf = MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), MaterialRules.sequence(
+                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.4), MOSS_BLOCK),
+                        GRASS_BLOCK)),
+                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(1, false, CaveSurface.FLOOR), DIRT),
+                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(FOUNDATION_DEPTH, false, CaveSurface.FLOOR),
+                        patchyMix(STONE, MOSSY_COBBLESTONE, ANDESITE)));
+        MaterialRule beach = MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.2),
+                        MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -0.12, 0.12),
+                                MaterialRules.ifTrue(randomBlocks("black_sand_streak", 0.7), BLACK_SAND))),
+                SAND);
+
+        return MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.abovePreliminarySurface(), MaterialRules.sequence(
+                        MaterialRules.ifTrue(MaterialRules.yStartCheck(VerticalAnchor.absolute(LOWEST_UNBROKEN_ISLAND_TURF), 0), turf),
+                        MaterialRules.ifTrue(MaterialRules.yStartCheck(VerticalAnchor.absolute(LOWEST_ISLAND_TURF), 0),
+                                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.0), turf)))),
+                sandOverFoundation(beach, SANDSTONE));
     }
 
     // The top patch only replaces the very top block (Bedrock's top_material scope); sandstone patches fill the whole top band (mid_material scope).
