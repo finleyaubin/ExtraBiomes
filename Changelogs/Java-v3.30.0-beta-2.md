@@ -1,5 +1,5 @@
 # ExtraBiomes for Java Edition v3.30.0 Beta 2
-The Tropical Island has been reworked, with new beaches, palms, plants and landmarks to explore, and pirate villages to raid.
+The Tropical Island has been reworked, with new beaches, palms, plants and landmarks to explore, pirate villages to raid and pirate coves to loot.
 
 # Changes
 
@@ -21,6 +21,12 @@ The Tropical Island has been reworked, with new beaches, palms, plants and landm
 - New structure: pirate villages, found on the shores of the Tropical Island. Huts, a tavern, a market, a lookout tower, a captain's house and a wrecked ship stand around a central plaza, joined by boardwalks. Each village is laid out differently.
 - Pillagers live in the village, led by a captain, and more will turn up over time.
 - Chests around the village hold food, arrows and a few valuables. The captain's chest has better loot, usually with a buried treasure map. Barrels hold small amounts of food and supplies, and some are empty. Any of them might hold TNT, or, if you're lucky, an enchanted iron tool, weapon or piece of armour.
+
+### Pirate Cove
+
+- New structure: pirate coves, giant sea caves in rocky headlands on the shores of the Tropical Island. The mouth opens onto the sea, so seawater fills the cave, and a shipwreck lies in the middle under a hole in the roof.
+- Waterfalls run down the mossy walls, and stalactites, vines and glow berries hang from the roof.
+- A hoard of gold, amethyst and candles lies on the beach inside, with a captain's chest, another chest and barrels. The shipwreck has its usual three chests.
 
 ## Fixes
 
