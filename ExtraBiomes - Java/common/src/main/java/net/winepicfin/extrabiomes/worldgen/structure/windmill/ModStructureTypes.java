@@ -5,6 +5,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 
 /**
  * Registers {@link WindmillStructure}'s {@link StructureType} itself (Registries.STRUCTURE_TYPE, a plain
@@ -17,6 +18,7 @@ public class ModStructureTypes {
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.STRUCTURE_TYPE);
 
     public static final RegistrySupplier<StructureType<WindmillStructure>> WINDMILL = STRUCTURE_TYPES.register("windmill", () -> () -> WindmillStructure.CODEC);
+    public static final RegistrySupplier<StructureType<PirateVillageStructure>> PIRATE_VILLAGE = STRUCTURE_TYPES.register("pirate_village", () -> () -> PirateVillageStructure.CODEC);
 
     public static void register() {
         STRUCTURE_TYPES.register();
