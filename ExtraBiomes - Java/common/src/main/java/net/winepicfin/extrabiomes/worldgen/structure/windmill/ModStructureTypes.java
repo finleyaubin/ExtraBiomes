@@ -4,8 +4,11 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveShipPiece;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
 
 /**
  * Registers {@link WindmillStructure}'s {@link StructureType} itself (Registries.STRUCTURE_TYPE, a plain
@@ -19,8 +22,15 @@ public class ModStructureTypes {
 
     public static final RegistrySupplier<StructureType<WindmillStructure>> WINDMILL = STRUCTURE_TYPES.register("windmill", () -> () -> WindmillStructure.CODEC);
     public static final RegistrySupplier<StructureType<PirateVillageStructure>> PIRATE_VILLAGE = STRUCTURE_TYPES.register("pirate_village", () -> () -> PirateVillageStructure.CODEC);
+    public static final RegistrySupplier<StructureType<PirateCoveStructure>> PIRATE_COVE = STRUCTURE_TYPES.register("pirate_cove", () -> () -> PirateCoveStructure.CODEC);
+
+    public static final DeferredRegister<StructurePieceType> PIECE_TYPES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.STRUCTURE_PIECE);
+
+    public static final RegistrySupplier<StructurePieceType> PIRATE_COVE_SHIP = PIECE_TYPES.register("pirate_cove_ship",
+            () -> (StructurePieceType.StructureTemplateType) PirateCoveShipPiece::new);
 
     public static void register() {
         STRUCTURE_TYPES.register();
+        PIECE_TYPES.register();
     }
 }
