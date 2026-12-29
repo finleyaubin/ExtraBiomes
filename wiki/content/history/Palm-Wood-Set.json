@@ -12,7 +12,8 @@
       {"date": "2026-09-02", "edition": "Java", "kind": "added", "text": "Palm Boat and Palm Chest Boat were added to Java Edition.", "changelog": "Java-v3.10.0-beta-6", "commit": "a73028d20"},
       {"date": "2026-10-05", "edition": "Java", "kind": "fixed", "text": "Palm Leaves can now be cut quickly with a hoe or shears, and Palm Log and Palm Wood can be stripped with an axe.", "changelog": "Java-v3.10.0-beta-11", "commit": "535c8e30f"},
       {"date": "2026-10-12", "edition": "Java", "kind": "changed", "text": "Palm trees were reshaped with a cross of logs at the top, so Palm Leaves decay properly when the logs are cut and none are left floating.", "changelog": "Java-v3.10.0-beta-12", "commit": "df15ed9b1"},
-      {"date": "2026-10-28", "edition": "Java", "kind": "added", "text": "Palm Shelf was added to Java Edition and works just like the vanilla shelves.", "changelog": "Java-v3.20.0-beta-1", "commit": "30a82b99b"}
+      {"date": "2026-10-28", "edition": "Java", "kind": "added", "text": "Palm Shelf was added to Java Edition and works just like the vanilla shelves.", "changelog": "Java-v3.20.0-beta-1", "commit": "30a82b99b"},
+      {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "Palm Sapling can now grow into a tall coconut palm as well as the older bushy palms.", "changelog": "Java-v3.30.0-beta-2", "commit": null}
     ]
   }
 }

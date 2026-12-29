@@ -1,4 +1,4 @@
-"""Structures index, Sky City (with sub-pages), Desert Temples and Windmill."""
+"""Structures index, Sky City (with sub-pages), Desert Temples, Windmill and Pirate Village."""
 import json
 import re
 
@@ -101,6 +101,22 @@ def windmill(ctx):
     return [Page("Windmill", "\n".join(body), "Structures", order=3)]
 
 
+def pirate_village(ctx):
+    biome = biome_link(ctx, "tropical_island")
+    body = [f"A shanty settlement of pillagers on the shore of the {biome}. Huts, a tavern, a market, a lookout tower, "
+            "the captain's house and a wrecked ship are joined to a central plaza by boardwalks, and no two villages have quite the same layout.", "",
+            "## Where it generates", "", "| | |", "|---|---|",
+            f"| Biome | {biome}, on low ground by the water |",
+            f"| Frequency | {placement('pirate_village').capitalize()} |", "",
+            "## Inhabitants", "",
+            "About ten pillagers live here and never despawn. One of them is a captain, who lives in the captain's house. "
+            "More pillagers spawn over time, as they do at a pillager outpost. There are no villagers, but there is a parrot or two in a cage.", "",
+            "## Loot", "",
+            "Most buildings have a chest with food, arrows and a few valuables. The captain's own chest is better, and usually holds a buried treasure map.", "",
+            *renders(ctx, "pirate_village")]
+    return [Page("Pirate Village", "\n".join(body), "Structures", order=4)]
+
+
 def pages(ctx):
     def row(title, what, where):
         return f"| [{title}]({ctx.link(title)}) | {what} | {where} |"
@@ -111,5 +127,6 @@ def pages(ctx):
             row("Desert Temples", "Four biome-specific temples",
                 "Desert Bryce, Future Desert, Grand Oasis, Volcanic Moss Tundra"),
             row("Windmill", "A windmill, with a moving version when Create is installed",
-                "The Netherlands, The Netherlands Mutated, Moorlands")]
-    return [Page("Structures", "\n".join(body)), *sky_city(ctx), *desert_temples(ctx), *windmill(ctx)]
+                "The Netherlands, The Netherlands Mutated, Moorlands"),
+            row("Pirate Village", "A shanty settlement of pillagers, with a wrecked ship", "Tropical Island")]
+    return [Page("Structures", "\n".join(body)), *sky_city(ctx), *desert_temples(ctx), *windmill(ctx), *pirate_village(ctx)]

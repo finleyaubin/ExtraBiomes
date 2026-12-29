@@ -88,7 +88,6 @@
       {
         "name": "Palm trees",
         "ids": [
-          "palm_placed",
           "grand_oasis_palm_placed"
         ],
         "text": "Palm trees, in several shapes.",
@@ -100,24 +99,24 @@
         ]
       },
       {
-        "name": "Tropical island trees",
-        "ids": [],
-        "found": "[Tropical Island]({Tropical Island})",
-        "text": "Jungle trees that grow on the grassy parts of a Tropical Island: trees with cocoa, mega jungle trees and fallen logs.",
+        "name": "Coconut palms",
+        "ids": [
+          "tropical/beach_palms"
+        ],
+        "text": "Tall, curved coconut palms in five shapes, on the beaches and inland.",
         "renders": [
           {
-            "glob": "examples/jungle_tree_with_cocoa",
-            "name": "Jungle tree with cocoa"
-          },
-          {
-            "glob": "examples/mega_jungle_tree",
-            "name": "Mega jungle tree"
-          },
-          {
-            "glob": "examples/fallen_jungle_tree",
-            "name": "Fallen jungle tree"
+            "glob": "tropical_island/coconut_palm_*",
+            "name": "Coconut palm"
           }
         ]
+      },
+      {
+        "name": "Tropical groves",
+        "ids": [
+          "tropical/grove"
+        ],
+        "text": "Inland groves of palms, jungle trees and jungle bushes, opened up by clearings here and there."
       },
       {
         "name": "Sky trees",
@@ -796,6 +795,26 @@
             "name": "Goo"
           }
         ]
+      },
+      {
+        "name": "Freshwater pools",
+        "ids": [
+          "tropical/freshwater_pool"
+        ],
+        "text": "Small pools of fresh water inland."
+      },
+      {
+        "name": "Tropical volcanoes",
+        "ids": [
+          "tropical/volcano"
+        ],
+        "text": "Rare volcanoes with lava in the crater and mossy lower slopes.",
+        "renders": [
+          {
+            "file": "tropical_island/volcano",
+            "name": "Tropical volcano"
+          }
+        ]
       }
     ]
   },
@@ -909,28 +928,62 @@
         ]
       },
       {
-        "name": "Moss and bushes",
+        "name": "Tropical undergrowth",
         "ids": [
-          "moss/*"
+          "tropical/undergrowth"
         ],
-        "text": "Moss carpet, tall grass and small jungle bushes on the Tropical Island.",
+        "text": "Grass, ferns, large ferns, moss carpet and small bushes covering the ground inland.",
         "renders": [
           {
-            "glob": "examples/moss_and_bushes",
-            "name": "Moss and bushes"
+            "file": "examples/tropical_plants",
+            "name": "Tropical plants"
           }
         ]
       },
       {
-        "name": "Island grass",
+        "name": "Tropical flowers",
         "ids": [
-          "tropical/island_grass_floor"
+          "tropical/flowers"
         ],
-        "text": "Grass cover on the Tropical Island.",
+        "text": "Patches of tulips, blue orchids and alliums."
+      },
+      {
+        "name": "Tropical shrubs",
+        "ids": [
+          "tropical/shrubs"
+        ],
+        "text": "Patches of azaleas and flowering azaleas."
+      },
+      {
+        "name": "Tropical bamboo",
+        "ids": [
+          "tropical/bamboo"
+        ],
+        "text": "Clumps of bamboo."
+      },
+      {
+        "name": "Beach grass",
+        "ids": [
+          "tropical/beach_grass"
+        ],
+        "text": "Dry grass on the beaches.",
         "renders": [
           {
-            "glob": "examples/island_grass",
-            "name": "Island grass"
+            "file": "examples/beach_grass",
+            "name": "Beach grass"
+          }
+        ]
+      },
+      {
+        "name": "Driftwood",
+        "ids": [
+          "tropical/driftwood"
+        ],
+        "text": "Driftwood lying on the beaches.",
+        "renders": [
+          {
+            "glob": "tropical_island/driftwood_*",
+            "name": "Driftwood"
           }
         ]
       },
@@ -939,7 +992,7 @@
         "ids": [
           "tropical/tropical_melon"
         ],
-        "text": "Melons growing wild.",
+        "text": "Melons growing wild in occasional patches.",
         "renders": [
           {
             "glob": "examples/melons",
@@ -1127,6 +1180,23 @@
           {
             "glob": "examples/fossil_spine_4",
             "name": "Fossil spine 4"
+          }
+        ]
+      },
+      {
+        "name": "Islets and sea stacks",
+        "ids": [
+          "tropical/shallows_landform"
+        ],
+        "text": "Small sand islets, each with a palm, and tall rocky sea stacks with green tops, standing in the shallow water around the shore.",
+        "renders": [
+          {
+            "glob": "tropical_island/islet_*",
+            "name": "Islet"
+          },
+          {
+            "glob": "tropical_island/sea_stack_*",
+            "name": "Sea stack"
           }
         ]
       }

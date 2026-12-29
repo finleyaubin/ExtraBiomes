@@ -24,7 +24,7 @@ CACHE = WIKI / "build/structure-cache"
 VOX = DIM = None
 TICK = 0
 TICKS_PER_SPIN_FRAME = 2.5  # the rotating image shows each frame for 1/8 s
-RENDER_VERSION = "4"  # bump to re-render everything after a change to how structures are drawn
+RENDER_VERSION = "5"  # bump to re-render everything after a change to how structures are drawn
 
 def parse(b):
     p = 0
@@ -59,16 +59,54 @@ def placed_state(block, pal):
 
 
 SIZE, FRAMES = 320, 36
+OPAQUE = .99
 def load(path):
     raw = Path(path).read_bytes()
     if raw[:2] == b'\x1f\x8b': raw = gzip.decompress(raw)
     d = parse(raw)
     pal = [(x.get('Name') or x.get('id'), x.get('Properties') or x.get('properties') or {}) for x in (d.get('palette') or d['palettes'][0])]
-    blocks = [(tuple(b['pos']), blockmodels.primitives(*placed_state(b, pal))) for b in d['blocks']]
-    vox = {pos: kind for pos, kind in blocks if kind}
+    contents = with_waterlogging({tuple(b['pos']): placed_state(b, pal) for b in d['blocks']})
+    vox = {pos: kind for pos in contents if (kind := visible_primitives(pos, contents))}
     lo = [min(k[i] for k in vox) for i in range(3)]
     vox = {tuple(k[i]-lo[i] for i in range(3)): v for k, v in vox.items()}
     return vox, [max(k[i] for k in vox)+1 for i in range(3)]
+
+
+WATER = ('minecraft:water', {})
+
+
+def is_waterlogged(name, props):
+    # Coral is waterlogged unless a template says otherwise.
+    default = 'true' if re.search(r'_coral(_fan|_wall_fan)?$', name) else 'false'
+    return props.get('waterlogged', default) == 'true'
+
+
+def with_waterlogging(states):
+    """Each cell's blocks. Templates without any water of their own rely on the sea around them, so theirs stay dry."""
+    has_water = any(name == WATER[0] for name, _ in states.values())
+    return {pos: [state, WATER] if has_water and is_waterlogged(*state) else [state] for pos, state in states.items()}
+
+
+def same_block(a, b):
+    if a[0] in blockmodels.FLUIDS: return blockmodels.FLUIDS[a[0]] == blockmodels.FLUIDS.get(b[0])
+    return a == b and not a[0].endswith('_leaves')
+
+
+def visible_primitives(pos, contents):
+    """The cell's boxes without the faces they share with an identical neighbour, which would show through water and glass."""
+    neighbours = [contents.get(tuple(c + (side if i == axis else 0) for i, c in enumerate(pos)), []) for axis in range(3) for side in (-1, 1)]
+    visible = []
+    for state in contents[pos]:
+        shared = [any(same_block(state, other) for other in n) for n in neighbours]
+        prims = blockmodels.primitives(*state, under_same_fluid=shared[blockmodels.FACES.index('up')])
+        for inverse, _, lo, hi, faces in prims:
+            fills_cell_sideways = lo[0] == lo[2] == 0 and hi[0] == hi[2] == 1
+            if inverse or not fills_cell_sideways: continue
+            for f in range(6):
+                reaches_neighbour = hi[f//2] == 1 if f % 2 else lo[f//2] == 0
+                if shared[f] and reaches_neighbour: faces[f] = None
+        visible += prims
+    return visible
 
 
 def hits(prims, cell, origin, ray):
@@ -88,8 +126,8 @@ def hits(prims, cell, origin, ray):
             if a > near: near, enter = a, fa
             if b < far: far, leave = b, fb
         if near > far + 1e-9: continue
-        for t, f in ((near, enter), (far, leave)):
-            if faces[f]: found.append((t - order*1e-6, t, f, faces[f], o, d))
+        for t, f, from_inside in ((near, enter, False), (far, leave, True)):
+            if faces[f]: found.append((t - order*1e-6, t, f, faces[f], o, d, from_inside))
     found.sort(key=lambda h: h[0])
     return found
 
@@ -107,7 +145,12 @@ def sample(t, f, face, o, d):
     u, v = uv[0] + s*(uv[2]-uv[0]), uv[1] + w*(uv[3]-uv[1])
     rows = len(tex); cols = len(tex[0])
     r, g, b, a = tex[min(rows-1, max(0, int(v*rows/16)))][min(cols-1, max(0, int(u*cols/16)))]
-    return (int(r*shade), int(g*shade), int(b*shade), 255) if a > 60 else None
+    return r*shade, g*shade, b*shade, a/255
+
+
+def behind(front, back):
+    """`back` seen through `front`; both are colours already multiplied by their alpha."""
+    return tuple(f + b*(1-front[3]) for f, b in zip(front, back))
 
 
 def frame(degrees, tick=0):
@@ -134,22 +177,25 @@ def frame(degrees, tick=0):
                 a, b = -o[i]/ray[i], (dim[i]-o[i])/ray[i]
                 if a > b: a, b = b, a
                 t0, t1 = max(t0, a), min(t1, b)
-            col = None
+            col = (0, 0, 0, 0)
             if t0 < t1:
                 pt = [o[i] + (t0+1e-6)*ray[i] for i in range(3)]
                 cell = [min(dim[i]-1, max(0, int(math.floor(pt[i])))) for i in range(3)]
                 step = [1 if r > 0 else -1 for r in ray]
                 nxt = [(cell[i] + (step[i] > 0) - o[i]) / ray[i] for i in range(3)]
                 dt = [abs(1/r) for r in ray]
-                while not col and 0 <= cell[0] < dim[0] and 0 <= cell[1] < dim[1] and 0 <= cell[2] < dim[2]:
+                while col[3] < OPAQUE and 0 <= cell[0] < dim[0] and 0 <= cell[1] < dim[1] and 0 <= cell[2] < dim[2]:
                     k = vox.get((cell[0], cell[1], cell[2]))
                     if k:
-                        for _, t, f, face, lo_, ld in hits(k, cell, o, ray):
-                            col = sample(t, f, face, lo_, ld)
-                            if col: break
+                        for _, t, f, face, lo_, ld, from_inside in hits(k, cell, o, ray):
+                            r, g, b, a = sample(t, f, face, lo_, ld)
+                            if a == 0 or from_inside and a < 1: continue
+                            col = behind(col, (r*a, g*a, b*a, a))
+                            if col[3] >= OPAQUE: break
                     i = 0 if nxt[0] < nxt[1] and nxt[0] < nxt[2] else 1 if nxt[1] < nxt[2] else 2
                     cell[i] += step[i]; nxt[i] += dt[i]
-            buf += bytes(col or (0, 0, 0, 0))
+            alpha = col[3]
+            buf += bytes((*(min(255, round(c/alpha)) for c in col[:3]), round(alpha*255)) if alpha else (0, 0, 0, 0))
     return bytes(buf)
 
 def chunk(kind, body): return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind+body))

@@ -40,6 +40,8 @@ LOOT_NAMES = {
     "chests/common_skycity": "Sky City chests (common)",
     "chests/rare_skycity": "Sky City chests (rare)",
     "chests/epic_skycity": "Sky City chests (epic)",
+    "chests/pirate_village": "Pirate village chests",
+    "chests/pirate_village_captain": "Pirate captain's chest",
     "chests/desert_temple_volcanic_moss_tundra": "Desert temple chests in Volcanic Moss Tundra",
     "archaeology/desert_temple_volcanic_moss_tundra": "Archaeology at desert temples in Volcanic Moss Tundra",
 }

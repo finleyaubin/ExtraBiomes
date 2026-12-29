@@ -40,6 +40,8 @@ def structure_page(stem, b):
         return "Windmill"
     if stem in ("desert_bryce", "future_desert", "grand_oasis", "volcanic_moss_tundra"):
         return "Desert Temples"
+    if stem == "tropical_island":
+        return "Pirate Village"
 
 
 def grid(bullets, columns=4):

@@ -10,3 +10,5 @@ From the same pack; some are converted from TGA, cropped to their first animatio
 stay greyscale: `structures.py` tints them.
 
 `chest_item.png` is the inventory icon from https://minecraft.wiki/w/Chest (the pack's chest.png is the entity texture).
+
+`iron_chain.png` and `spectral_arrow.png` come from the Minecraft client jar, as the pack has no usable copy.

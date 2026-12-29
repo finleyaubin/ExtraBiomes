@@ -108,7 +108,6 @@ public class FabricDataGenerators implements DataGeneratorEntrypoint {
                     OasisFossilFeatures.bootstrapPlaced(context);
                     BoulderFeatures.bootstrapPlaced(context);
                     MushroomFeatures.bootstrapPlaced(context);
-                    MossFeatures.bootstrapPlaced(context);
                     MoorlandFeatures.bootstrapPlaced(context);
                     MysticFeatures.bootstrapPlaced(context);
                     GlacierFeatures.bootstrapPlaced(context);

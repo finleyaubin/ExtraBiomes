@@ -1,3 +1,7 @@
 ![Tropical Island](https://github.com/user-attachments/assets/0adcf10e-aff7-4e7e-b168-02d5f6839b96)
 
-The tropical island biomes can be found in [warm oceans](https://minecraft.wiki/w/Warm_Ocean). They are sandy islands covered with grass and vegetation like moss carpets and melons, as well as palm trees which are a custom tree type that can be found here and they are surrounded by coral.
+The Tropical Island is a warm island in [warm oceans](https://minecraft.wiki/w/Warm_Ocean), with sandy beaches that give way to grass and moss further inland. Tall coconut palms line the shore, and groves of palms, jungle trees and bushes fill the island's interior, opening into clearings here and there.
+
+Driftwood lies on the sand, and sand islets, each with a palm, and tall rocky sea stacks stand in the shallows around the coast. Inland, small freshwater pools and the occasional volcano break up the greenery, while parrots and turtles are a common sight.
+
+Pillagers have settled in pirate villages along the shore.
