@@ -2,6 +2,10 @@
   "structures": [
     {
       "structure": "extrabiomes:pirate_village",
+      "weight": 2
+    },
+    {
+      "structure": "extrabiomes:pirate_cove",
       "weight": 1
     }
   ],
