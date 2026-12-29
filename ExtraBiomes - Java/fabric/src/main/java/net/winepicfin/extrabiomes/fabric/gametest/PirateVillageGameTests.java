@@ -38,7 +38,7 @@ public class PirateVillageGameTests {
     @GameTest(structure = ExtraBiomes.MOD_ID + ":empty", maxTicks = 200)
     public void pirateVillagePlacesWithPillagersAndLoot(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        StructureStart village = generateOnLand(level);
+        StructureStart village = generateInOverworld(level, "pirate_village", FIRST_CHUNK);
         helper.assertTrue(village != null, Component.literal("No pirate village fits any of " + CHUNKS_TO_TRY + " chunks"));
 
         Set<String> templates = new HashSet<>();
@@ -49,13 +49,7 @@ public class PirateVillageGameTests {
         }
 
         BoundingBox box = village.getBoundingBox();
-        ChunkPos.rangeClosed(new ChunkPos(box.minX() >> 4, box.minZ() >> 4), new ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).forEach(chunk -> {
-            level.setChunkForced(chunk.x(), chunk.z(), true);
-            level.getChunk(chunk.x(), chunk.z());
-            village.placeInChunk(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
-                    new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()),
-                    chunk);
-        });
+        build(level, village);
 
         helper.runAfterDelay(20, () -> {
             var pillagers = level.getEntitiesOfClass(Pillager.class, AABB.of(box).inflate(2));
@@ -67,18 +61,29 @@ public class PirateVillageGameTests {
         });
     }
 
-    /** The test level is superflat, so the village is laid out against real overworld terrain and then built here. */
-    private static StructureStart generateOnLand(ServerLevel level) {
+    static void build(ServerLevel level, StructureStart structure) {
+        BoundingBox box = structure.getBoundingBox();
+        ChunkPos.rangeClosed(new ChunkPos(box.minX() >> 4, box.minZ() >> 4), new ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).forEach(chunk -> {
+            level.setChunkForced(chunk.x(), chunk.z(), true);
+            level.getChunk(chunk.x(), chunk.z());
+            structure.placeInChunk(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
+                    new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()),
+                    chunk);
+        });
+    }
+
+    /** The test level is superflat, so structures are laid out against real overworld terrain and then built here. */
+    static StructureStart generateInOverworld(ServerLevel level, String name, int firstChunkZ) {
         RegistryAccess registries = level.registryAccess();
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) WorldPresets.getNormalOverworld(registries).generator();
         RandomState randomState = RandomState.createForTesting(registries.lookupOrThrow(Registries.NOISE), level.getSeed(), generator.generatorSettings().value());
         Holder<Structure> structure = registries.lookupOrThrow(Registries.STRUCTURE)
-                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "pirate_village")));
+                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name)));
         StructureStart start = null;
         for (int i = 0; i < CHUNKS_TO_TRY && start == null; i++) {
             start = structure.value().generate(structure, level.dimension(), registries, generator, generator.getBiomeSource(),
                     randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState, level.getStructureTemplateManager(),
-                    level.getSeed(), new ChunkPos(FIRST_CHUNK + i * 7, FIRST_CHUNK), level, biome -> true);
+                    level.getSeed(), new ChunkPos(FIRST_CHUNK + i * 7, firstChunkZ), level, biome -> true);
         }
         return start;
     }

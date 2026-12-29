@@ -53,5 +53,6 @@
   {"file": "pirate_village/lean_to", "name": "Lean-to", "page": "pirate_village", "front": "south"},
   {"file": "pirate_village/parrot_hut", "name": "Parrot Hut", "page": "pirate_village", "front": "south"},
   {"file": "pirate_village/jetty", "name": "Jetty", "page": "pirate_village", "front": "south"},
-  {"glob": "pirate_village/*_arm_*", "name": "Boardwalk", "page": "pirate_village", "front": "south"}
+  {"glob": "pirate_village/*_arm_*", "name": "Boardwalk", "page": "pirate_village", "front": "south"},
+  {"glob": "pirate_cove/cave_*", "name": "Cave", "page": "pirate_cove", "front": "south"}
 ]

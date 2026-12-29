@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "_page": [
+      {
+        "date": "2026-12-29",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Pirate coves were added to the shores of the Tropical Island: giant sea caves with a shipwreck and a hoard of gold inside.",
+        "changelog": "Java-v3.30.0-beta-2",
+        "commit": null
+      }
+    ]
+  }
+}

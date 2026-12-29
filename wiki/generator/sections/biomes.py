@@ -35,13 +35,14 @@ def cave_biomes():
     return found
 
 
-def structure_page(stem, b):
+def structure_pages(stem):
     if stem in ("the_netherlands", "the_netherlands_mutated", "moorlands"):
-        return "Windmill"
+        return ["Windmill"]
     if stem in ("desert_bryce", "future_desert", "grand_oasis", "volcanic_moss_tundra"):
-        return "Desert Temples"
+        return ["Desert Temples"]
     if stem == "tropical_island":
-        return "Pirate Village"
+        return ["Pirate Village", "Pirate Cove"]
+    return []
 
 
 def grid(bullets, columns=4):
@@ -89,11 +90,11 @@ def page(stem, b, names, release, ctx):
     if b["vanilla_structures"]:
         lines += ["## Vanilla structures", ""] + grid(vanilla.links(vanilla.STRUCTURES, b["vanilla_structures"], "structure")) + [""]
     found = structures.for_page(f"biome:{stem}")
-    main = structure_page(stem, b)
+    main = structure_pages(stem)
     if found or main:
         lines += ["## Structures", ""]
         if main:
-            lines += [f"See [{main}]({ctx.link(main)}).", ""]
+            lines += [f"See {' and '.join(f'[{name}]({ctx.link(name)})' for name in main)}.", ""]
         for entry in found:
             lines += structures.section(entry, OUT, "###")
     if b["tags"]:

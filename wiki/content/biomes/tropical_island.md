@@ -4,4 +4,4 @@ The Tropical Island is a warm island in [warm oceans](https://minecraft.wiki/w/W
 
 Driftwood lies on the sand, and sand islets, each with a palm, and tall rocky sea stacks stand in the shallows around the coast. Inland, small freshwater pools and the occasional volcano break up the greenery, while parrots and turtles are a common sight.
 
-Pillagers have settled in pirate villages along the shore.
+Pillagers have settled in pirate villages along the shore, and some headlands hide a pirate cove: a giant sea cave with a shipwreck and a hoard of gold inside.

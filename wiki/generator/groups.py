@@ -20,7 +20,7 @@ LANG_TO_ID = {"goo": "goo_block"}
 # Top-level folder under data/extrabiomes/structure/ -> what a player would call it. Folders not listed
 # here are placed by features, which found_in already covers.
 STRUCTURES = {"desert_temple": "Desert temples", "sky_city": "Sky City",
-              "the_netherlands": "Windmills", "pirate_village": "Pirate villages", "floating_jungle": "Floating Jungle structures"}
+              "the_netherlands": "Windmills", "pirate_village": "Pirate villages", "pirate_cove": "Pirate coves", "floating_jungle": "Floating Jungle structures"}
 
 
 def build(ctx, recipes):
