@@ -18,6 +18,15 @@
           "Name": "minecraft:ice"
         },
         "target": {
+          "block": "minecraft:deepslate",
+          "predicate_type": "minecraft:block_match"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:ice"
+        },
+        "target": {
           "block": "minecraft:granite",
           "predicate_type": "minecraft:block_match"
         }
@@ -82,15 +91,6 @@
         },
         "target": {
           "block": "minecraft:sandstone",
-          "predicate_type": "minecraft:block_match"
-        }
-      },
-      {
-        "state": {
-          "Name": "minecraft:ice"
-        },
-        "target": {
-          "block": "minecraft:deepslate",
           "predicate_type": "minecraft:block_match"
         }
       }
