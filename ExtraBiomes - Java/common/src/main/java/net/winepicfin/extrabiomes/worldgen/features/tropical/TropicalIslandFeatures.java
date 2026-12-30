@@ -10,8 +10,8 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.Block;
@@ -23,8 +23,10 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.ProbabilityFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
@@ -35,7 +37,6 @@ import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
@@ -73,6 +74,7 @@ public class TropicalIslandFeatures {
     private static final int BAMBOO_STALKS_PER_CLUMP = 24;
     private static final int CHUNKS_PER_MELON_PATCH = 8;
     private static final int MELONS_PER_PATCH = 10;
+    private static final int PATCH_HEIGHT_SPREAD = 3;
     private static final int CHUNKS_PER_DRIFTWOOD = 2;
     private static final int CHUNKS_PER_FRESHWATER_POOL = 12;
     private static final int CHUNKS_PER_VOLCANO = 60;
@@ -91,19 +93,19 @@ public class TropicalIslandFeatures {
     private static final BlockPos VOLCANO_ANCHOR = new BlockPos(15, 7, 15);
     private static final int VOLCANO_BASE_REACH = 13;
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> COCONUT_PALM_KEY = featureKey("coconut_palm");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GROVE_KEY = featureKey("grove");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BAMBOO_KEY = featureKey("bamboo");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERGROWTH_KEY = featureKey("undergrowth");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERS_KEY = featureKey("flowers");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUBS_KEY = featureKey("shrubs");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MELON_KEY = featureKey("tropical_melon");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BEACH_GRASS_KEY = featureKey("beach_grass");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DRIFTWOOD_KEY = featureKey("driftwood");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FRESHWATER_POOL_KEY = featureKey("freshwater_pool");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SHALLOWS_LANDFORM_KEY = featureKey("shallows_landform");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVA_ROCK_KEY = featureKey("lava_rock");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> VOLCANO_KEY = featureKey("volcano");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> COCONUT_PALM_KEY = configuredKey("coconut_palm");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GROVE_KEY = configuredKey("grove");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BAMBOO_KEY = configuredKey("bamboo");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERGROWTH_KEY = configuredKey("undergrowth");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERS_KEY = configuredKey("flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUBS_KEY = configuredKey("shrubs");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MELON_KEY = configuredKey("tropical_melon");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BEACH_GRASS_KEY = configuredKey("beach_grass");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DRIFTWOOD_KEY = configuredKey("driftwood");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRESHWATER_POOL_KEY = configuredKey("freshwater_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHALLOWS_LANDFORM_KEY = configuredKey("shallows_landform");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVA_ROCK_KEY = configuredKey("lava_rock");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> VOLCANO_KEY = configuredKey("volcano");
 
     public static final ResourceKey<PlacedFeature> BEACH_PALMS_PLACED_KEY = placedKey("beach_palms");
     public static final ResourceKey<PlacedFeature> GROVE_PLACED_KEY = placedKey("grove");
@@ -132,27 +134,33 @@ public class TropicalIslandFeatures {
                         new WeightedPlacedFeature(PlacementUtils.inlinePlaced(features.getOrThrow(TreeFeatures.JUNGLE_TREE)), 25F / 50F)),
                 PlacementUtils.inlinePlaced(features.getOrThrow(TreeFeatures.JUNGLE_BUSH)))));
 
-        context.register(BAMBOO_KEY, new ConfiguredFeature<>(Feature.BAMBOO, new ProbabilityFeatureConfiguration(0.0F)));
+        context.register(BAMBOO_KEY, patch(Feature.BAMBOO, new ProbabilityFeatureConfiguration(0.0F),
+                BAMBOO_STALKS_PER_CLUMP, 4, onSoil()));
         context.register(UNDERGROWTH_KEY, plants(WeightedList.<BlockState>builder()
-                .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)
-                .add(Blocks.FERN.defaultBlockState(), 6)
-                .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
-                .add(Blocks.LARGE_FERN.defaultBlockState(), 3)
-                .add(Blocks.MOSS_CARPET.defaultBlockState(), 2)
-                .add(Blocks.BUSH.defaultBlockState(), 2)));
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)
+                        .add(Blocks.FERN.defaultBlockState(), 6)
+                        .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
+                        .add(Blocks.LARGE_FERN.defaultBlockState(), 3)
+                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 2)
+                        .add(Blocks.BUSH.defaultBlockState(), 2),
+                UNDERGROWTH_PLANTS_PER_PATCH, 7, onSoil()));
         context.register(FLOWERS_KEY, plants(WeightedList.<BlockState>builder()
-                .add(Blocks.PINK_TULIP.defaultBlockState(), 4)
-                .add(Blocks.RED_TULIP.defaultBlockState(), 3)
-                .add(Blocks.ORANGE_TULIP.defaultBlockState(), 3)
-                .add(Blocks.BLUE_ORCHID.defaultBlockState(), 2)
-                .add(Blocks.ALLIUM.defaultBlockState(), 1)));
+                        .add(Blocks.PINK_TULIP.defaultBlockState(), 4)
+                        .add(Blocks.RED_TULIP.defaultBlockState(), 3)
+                        .add(Blocks.ORANGE_TULIP.defaultBlockState(), 3)
+                        .add(Blocks.BLUE_ORCHID.defaultBlockState(), 2)
+                        .add(Blocks.ALLIUM.defaultBlockState(), 1),
+                FLOWERS_PER_PATCH, 6, onSoil()));
         context.register(SHRUBS_KEY, plants(WeightedList.<BlockState>builder()
-                .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 3)
-                .add(Blocks.AZALEA.defaultBlockState(), 1)));
-        context.register(MELON_KEY, new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MELON))));
-        context.register(BEACH_GRASS_KEY, plants(WeightedList.<BlockState>builder()
-                .add(Blocks.SHORT_DRY_GRASS.defaultBlockState(), 3)
-                .add(Blocks.TALL_DRY_GRASS.defaultBlockState(), 1)));
+                        .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 3)
+                        .add(Blocks.AZALEA.defaultBlockState(), 1),
+                SHRUBS_PER_PATCH, 6, onSoil()));
+        context.register(MELON_KEY, patch(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MELON)), MELONS_PER_PATCH, 5, onSoil()));
+        context.register(BEACH_GRASS_KEY, patch(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
+                        .add(Blocks.SHORT_DRY_GRASS.defaultBlockState(), 3)
+                        .add(Blocks.TALL_DRY_GRASS.defaultBlockState(), 1))), BEACH_GRASS_TUFTS_PER_PATCH, 5, onBeach()));
 
         context.register(DRIFTWOOD_KEY, anyOf(List.of(driftwood("driftwood_1"), driftwood("driftwood_2"))));
         context.register(FRESHWATER_POOL_KEY, GlacierFeatures.pool(Blocks.WATER, Blocks.SANDSTONE));
@@ -163,7 +171,7 @@ public class TropicalIslandFeatures {
         context.register(LAVA_ROCK_KEY, anyOf(List.of(
                 template("lava_rock_1", SHALLOWS_ANCHOR), template("lava_rock_2", SHALLOWS_ANCHOR), template("lava_rock_3", SHALLOWS_ANCHOR),
                 template("lava_rock_4", SHALLOWS_ANCHOR), template("lava_rock_5", SHALLOWS_ANCHOR))));
-        context.register(VOLCANO_KEY, single(template("volcano", VOLCANO_ANCHOR)));
+        context.register(VOLCANO_KEY, template("volcano", VOLCANO_ANCHOR));
     }
 
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
@@ -216,17 +224,15 @@ public class TropicalIslandFeatures {
                         NoiseThresholdCountPlacement.of(CLEARING_NOISE_LEVEL, TREES_PER_CHUNK_IN_CLEARING, TREES_PER_CHUNK_IN_GROVE), Blocks.JUNGLE_SAPLING));
 
         PlacementUtils.register(context, BAMBOO_PLACED_KEY, features.getOrThrow(BAMBOO_KEY),
-                patches(RarityFilter.onAverageOnceEvery(CHUNKS_PER_BAMBOO_CLUMP), BAMBOO_STALKS_PER_CLUMP, 4, onSoil()));
-        PlacementUtils.register(context, SHRUBS_PLACED_KEY, features.getOrThrow(SHRUBS_KEY),
-                patches(CountPlacement.of(1), SHRUBS_PER_PATCH, 6, onSoil()));
+                patches(RarityFilter.onAverageOnceEvery(CHUNKS_PER_BAMBOO_CLUMP)));
+        PlacementUtils.register(context, SHRUBS_PLACED_KEY, features.getOrThrow(SHRUBS_KEY), patches(CountPlacement.of(1)));
         PlacementUtils.register(context, MELON_PLACED_KEY, features.getOrThrow(MELON_KEY),
-                patches(RarityFilter.onAverageOnceEvery(CHUNKS_PER_MELON_PATCH), MELONS_PER_PATCH, 5, onSoil()));
+                patches(RarityFilter.onAverageOnceEvery(CHUNKS_PER_MELON_PATCH)));
         PlacementUtils.register(context, FLOWERS_PLACED_KEY, features.getOrThrow(FLOWERS_KEY),
-                patches(CountPlacement.of(FLOWER_PATCHES_PER_CHUNK), FLOWERS_PER_PATCH, 6, onSoil()));
+                patches(CountPlacement.of(FLOWER_PATCHES_PER_CHUNK)));
         PlacementUtils.register(context, UNDERGROWTH_PLACED_KEY, features.getOrThrow(UNDERGROWTH_KEY),
-                patches(CountPlacement.of(UNDERGROWTH_PATCHES_PER_CHUNK), UNDERGROWTH_PLANTS_PER_PATCH, 7, onSoil()));
-        PlacementUtils.register(context, BEACH_GRASS_PLACED_KEY, features.getOrThrow(BEACH_GRASS_KEY),
-                patches(CountPlacement.of(1), BEACH_GRASS_TUFTS_PER_PATCH, 5, onBeach()));
+                patches(CountPlacement.of(UNDERGROWTH_PATCHES_PER_CHUNK)));
+        PlacementUtils.register(context, BEACH_GRASS_PLACED_KEY, features.getOrThrow(BEACH_GRASS_KEY), patches(CountPlacement.of(1)));
         PlacementUtils.register(context, DRIFTWOOD_PLACED_KEY, features.getOrThrow(DRIFTWOOD_KEY),
                 List.of(
                         RarityFilter.onAverageOnceEvery(CHUNKS_PER_DRIFTWOOD),
@@ -235,16 +241,20 @@ public class TropicalIslandFeatures {
                         BiomeFilter.biome()));
     }
 
-    private static SingleStructureConfiguration template(String name, BlockPos anchor) {
-        return new SingleStructureConfiguration(templateId(name), anchor);
+    private static ConfiguredFeature<?, ?> singleStructure(SingleStructureConfiguration configuration) {
+        return new ConfiguredFeature<>(ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), configuration);
     }
 
-    private static SingleStructureConfiguration coconutPalm(int shape) {
-        return SingleStructureConfiguration.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR);
+    private static ConfiguredFeature<?, ?> template(String name, BlockPos anchor) {
+        return singleStructure(new SingleStructureConfiguration(templateId(name), anchor));
     }
 
-    private static SingleStructureConfiguration driftwood(String name) {
-        return new SingleStructureConfiguration(templateId(name), Optional.empty(), 0, true, List.of(Blocks.SAND));
+    private static ConfiguredFeature<?, ?> coconutPalm(int shape) {
+        return singleStructure(SingleStructureConfiguration.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR));
+    }
+
+    private static ConfiguredFeature<?, ?> driftwood(String name) {
+        return singleStructure(new SingleStructureConfiguration(templateId(name), Optional.empty(), 0, true, List.of(Blocks.SAND)));
     }
 
     private static Identifier templateId(String name) {
@@ -252,36 +262,37 @@ public class TropicalIslandFeatures {
     }
 
     // The selector tries its entries in order, so each needs a rising chance for all of them to come out equally likely.
-    private static ConfiguredFeature<?, ?> anyOf(List<SingleStructureConfiguration> options) {
-        List<Holder<PlacedFeature>> placed = options.stream().map(option -> PlacementUtils.inlinePlaced(Holder.direct(single(option)))).toList();
+    private static ConfiguredFeature<?, ?> anyOf(List<ConfiguredFeature<?, ?>> options) {
+        List<Holder<PlacedFeature>> placed = options.stream().map(option -> PlacementUtils.inlinePlaced(Holder.direct(option))).toList();
         List<WeightedPlacedFeature> allButLast = new ArrayList<>();
         for (int i = 0; i < placed.size() - 1; i++) {
             allButLast.add(new WeightedPlacedFeature(placed.get(i), 1F / (placed.size() - i)));
         }
-        return new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(allButLast, placed.getLast()));
+        return new ConfiguredFeature<>(Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(allButLast, placed.get(placed.size() - 1)));
     }
 
-    private static ConfiguredFeature<?, ?> single(SingleStructureConfiguration config) {
-        return new ConfiguredFeature<>(ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), config);
+    private static ConfiguredFeature<?, ?> plants(WeightedList.Builder<BlockState> plants, int perPatch, int spread, BlockPredicate onGround) {
+        return patch(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(plants)), perPatch, spread, onGround);
     }
 
-    private static ConfiguredFeature<?, ?> plants(WeightedList.Builder<BlockState> plants) {
-        return new ConfiguredFeature<>(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(plants)));
+    private static <C extends FeatureConfiguration> ConfiguredFeature<?, ?> patch(
+            Feature<C> feature, C configuration, int perPatch, int spread, BlockPredicate onGround) {
+        return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(perPatch, spread, PATCH_HEIGHT_SPREAD,
+                PlacementUtils.inlinePlaced(feature, configuration,
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, onGround)))));
     }
 
-    private static List<PlacementModifier> patches(PlacementModifier frequency, int plantsPerPatch, int spread, BlockPredicate onGround) {
+    private static List<PlacementModifier> patches(PlacementModifier frequency) {
         return List.of(
                 frequency,
                 InSquarePlacement.spread(),
                 HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
-                BiomeFilter.biome(),
-                CountPlacement.of(plantsPerPatch),
-                RandomOffsetPlacement.ofTriangle(spread, 3),
-                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, onGround)));
+                BiomeFilter.biome());
     }
 
     private static BlockPredicate onSoil() {
-        return BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.SUBSTRATE_OVERWORLD);
+        return BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.DIRT);
     }
 
     private static BlockPredicate onBeach() {
@@ -318,7 +329,7 @@ public class TropicalIslandFeatures {
                 BlockPredicate.solid(new Vec3i(0, buriedLayer, -VOLCANO_BASE_REACH)));
     }
 
-    private static ResourceKey<ConfiguredFeature<?, ?>> featureKey(String name) {
+    private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "tropical/" + name));
     }
 
