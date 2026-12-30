@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -44,9 +44,9 @@ public class PirateCoveStructure extends Structure {
     private static final int SHALLOWEST_APPROACH = 4;
     private static final int[] SITES_AROUND_CHUNK = {0, -16, 16};
 
-    private static final Identifier[] SHIPS = {
-            Identifier.withDefaultNamespace("shipwreck/with_mast"),
-            Identifier.withDefaultNamespace("shipwreck/with_mast_degraded")
+    private static final ResourceLocation[] SHIPS = {
+            ResourceLocation.withDefaultNamespace("shipwreck/with_mast"),
+            ResourceLocation.withDefaultNamespace("shipwreck/with_mast_degraded")
     };
 
     private final Holder<StructureTemplatePool> cavePool;
@@ -124,7 +124,7 @@ public class PirateCoveStructure extends Structure {
                 cave.getBoundingBox(templates, corner, rotation), LiquidSettings.APPLY_WATERLOGGING);
     }
 
-    private static StructurePiece ship(StructureTemplateManager templates, Identifier ship, BlockPos centre, Rotation rotation) {
+    private static StructurePiece ship(StructureTemplateManager templates, ResourceLocation ship, BlockPos centre, Rotation rotation) {
         BlockPos corner = centre.relative(rotation.rotate(CAVE_MOUTH), SHIP_TOWARDS_MOUTH).subtract(PirateCoveShipPiece.PIVOT).below(KEEL_BELOW_SURFACE);
         return new PirateCoveShipPiece(templates, ship, corner, rotation);
     }
