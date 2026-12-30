@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.forge.fluid;
 
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
@@ -14,7 +14,7 @@ import net.winepicfin.extrabiomes.item.ModItems;
 // before a second loader is added. The registry *mechanism* below is already loader-agnostic.
 public class ModFluids {
 
-    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.FLUID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ExtraBiomes.MOD_ID, Registry.FLUID_REGISTRY);
     public static final RegistrySupplier<FlowingFluid>SOURCE_GOO = FLUIDS.register("source_goo",()->new ForgeFlowingFluid.Source(ModFluids.GOO_PROPERTIES));
     public static final RegistrySupplier<FlowingFluid>FLOWING_GOO = FLUIDS.register("flowing_goo",()->new ForgeFlowingFluid.Flowing(ModFluids.GOO_PROPERTIES));
 public static final ForgeFlowingFluid.Properties GOO_PROPERTIES = new ForgeFlowingFluid.Properties(

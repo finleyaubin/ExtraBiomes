@@ -93,4 +93,10 @@ public class ExtraBiomesExpectPlatformImpl {
             CreateWindmillCompat.apply(level, box);
         }
     }
+
+    public static net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
+            net.minecraft.world.level.LevelAccessor level, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos pos,
+            net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> feature) {
+        return feature;
+    }
 }

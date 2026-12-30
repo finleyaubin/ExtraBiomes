@@ -2,7 +2,12 @@ package net.winepicfin.extrabiomes.platform;
 
 import com.mojang.serialization.Codec;
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -133,6 +138,13 @@ public class ExtraBiomesExpectPlatform {
      */
     @ExpectPlatform
     public static void applyWindmillCreateCompat(WorldGenLevel level, BoundingBox box) {
+        throw new AssertionError();
+    }
+
+    /** Returns the huge feature to place, or null if a mod vetoed the growth (Forge's SaplingGrowTreeEvent). */
+    @ExpectPlatform
+    public static Holder<? extends ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
+            LevelAccessor level, RandomSource random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
         throw new AssertionError();
     }
 }

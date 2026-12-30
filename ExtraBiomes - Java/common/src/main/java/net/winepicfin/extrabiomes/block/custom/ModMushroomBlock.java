@@ -8,6 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.MushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.winepicfin.extrabiomes.platform.ExtraBiomesExpectPlatform;
 
 public class ModMushroomBlock extends MushroomBlock {
     private final ResourceKey<ConfiguredFeature<?, ?>> hugeFeature;
@@ -20,10 +21,13 @@ public class ModMushroomBlock extends MushroomBlock {
 
     @Override
     public boolean growMushroom(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
-        ConfiguredFeature<?, ?> feature = level.registryAccess()
-                .registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(hugeFeature);
+        var feature = ExtraBiomesExpectPlatform.fireGrowFeatureEvent(level, random, pos, level.registryAccess()
+                .registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getHolderOrThrow(hugeFeature));
+        if (feature == null) {
+            return false;
+        }
         level.removeBlock(pos, false);
-        if (feature.place(level, level.getChunkSource().getGenerator(), random, pos)) {
+        if (feature.value().place(level, level.getChunkSource().getGenerator(), random, pos)) {
             return true;
         }
         level.setBlock(pos, state, 3);

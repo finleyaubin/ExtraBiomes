@@ -50,7 +50,7 @@ public class SkyCityStructureEditGameTests {
         int xCursor = 1;
         int maxDepth = 0;
         for (String name : names) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "sky_city/" + subfolder + "/" + name);
+            ResourceLocation id = new ResourceLocation(ExtraBiomes.MOD_ID, "sky_city/" + subfolder + "/" + name);
             StructureTemplate template = templates.getOrCreate(id);
             Vec3i size = template.getSize();
 

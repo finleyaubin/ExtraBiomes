@@ -38,7 +38,6 @@ import net.winepicfin.extrabiomes.entity.client.TreefrogRenderer;
 import net.winepicfin.extrabiomes.entity.client.WormRenderer;
 import net.winepicfin.extrabiomes.forge.fluid.ModFluidTypes;
 import net.winepicfin.extrabiomes.forge.fluid.ModFluids;
-import net.winepicfin.extrabiomes.item.ModCreativeModeTabs;
 import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.forge.util.ModVanillaCompat;
 import net.winepicfin.extrabiomes.forge.worldgen.ModSpawnCaps;
@@ -60,6 +59,7 @@ import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import org.slf4j.Logger;
+import software.bernie.geckolib3.GeckoLib;
 import terrablender.api.SurfaceRuleManager;
 
 // The value here should match an entry in the META-INF/mods.toml file. This is the Forge
@@ -69,8 +69,8 @@ public class ExtraBiomesForge
 {
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public ExtraBiomesForge(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context) {
-        var modEventBus = context.getModEventBus();
+    public ExtraBiomesForge() {
+        var modEventBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         // Must happen before any DeferredRegister .register() call below - architectury's
         // RegistrarManager looks up the mod's event bus by mod id, which it only knows about
         // once this runs (Forge's own ModList entry for this mod isn't usable for that lookup
@@ -80,7 +80,6 @@ public class ExtraBiomesForge
         startDatagenExitWatchdogIfRunningDataGen();
         startGameTestExitWatchdogIfRunningGameTestServer();
 
-        ModCreativeModeTabs.register();
         ModItems.register();
         ModBlocks.register();
         ModFluids.register();
@@ -106,6 +105,8 @@ public class ExtraBiomesForge
         MysticFeatures.register();
         UndergroundJungleFeatures.register();
 
+        GeckoLib.initialize();
+
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener((ModConfigEvent event) -> ForgeConfig.load());
@@ -114,7 +115,7 @@ public class ExtraBiomesForge
         MinecraftForge.EVENT_BUS.register(this);
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
-        context.registerConfig(ModConfig.Type.COMMON, ForgeConfig.SPEC);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ForgeConfig.SPEC);
     }
 
     // The pre-Loom (ForgeGradle) version of this project's runData exited on its own -
@@ -251,16 +252,16 @@ public class ExtraBiomesForge
             EntityRenderers.register(ModEntities.DIAMOND_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
             EntityRenderers.register(ModEntities.NETHERITE_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
             EntityRenderers.register(ModEntities.BAIT_PROJECTILE.get(), BaitRenderer::new);
-            EntityRenderers.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_mystic.png"), false));
-            EntityRenderers.register(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_mystic.png"), true));
-            EntityRenderers.register(ModEntities.PALM_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_palm.png"), false));
-            EntityRenderers.register(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_palm.png"), true));
-            EntityRenderers.register(ModEntities.SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_sky.png"), false));
-            EntityRenderers.register(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_sky.png"), true));
-            EntityRenderers.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_gilded_sky.png"), false));
-            EntityRenderers.register(ModEntities.LARCH_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_larch.png"), false));
-            EntityRenderers.register(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_gilded_sky.png"), true));
-            EntityRenderers.register(ModEntities.LARCH_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_CHEST_BOAT, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_larch.png"), true));
+            EntityRenderers.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_mystic.png"), false));
+            EntityRenderers.register(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_mystic.png"), true));
+            EntityRenderers.register(ModEntities.PALM_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_palm.png"), false));
+            EntityRenderers.register(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_palm.png"), true));
+            EntityRenderers.register(ModEntities.SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_sky.png"), false));
+            EntityRenderers.register(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_sky.png"), true));
+            EntityRenderers.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_gilded_sky.png"), false));
+            EntityRenderers.register(ModEntities.LARCH_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_larch.png"), false));
+            EntityRenderers.register(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_gilded_sky.png"), true));
+            EntityRenderers.register(ModEntities.LARCH_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_larch.png"), true));
         }
     }
 }

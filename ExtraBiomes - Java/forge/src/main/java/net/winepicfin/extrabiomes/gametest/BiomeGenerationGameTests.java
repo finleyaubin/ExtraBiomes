@@ -12,6 +12,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.worldgen.biomes.BiomeClimateTuning;
 import org.slf4j.Logger;
 
@@ -91,7 +92,7 @@ public class BiomeGenerationGameTests {
                     } else {
                         LOGGER.error("[BiomeGenerationGameTests] allModBiomesAppearInOverworldGeneration: failed");
                     }
-                    helper.assertTrue(missing.isEmpty(),
+                    GameTestAssertions.assertTrue(helper, missing.isEmpty(),
                             missing.size() + "/" + BiomeClimateTuning.BY_BEDROCK_KEY.size() + " biomes not found within "
                                     + SEARCH_RADIUS_BLOCKS + " blocks of spawn: " + missing);
                 })

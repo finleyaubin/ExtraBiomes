@@ -3,7 +3,16 @@ package net.winepicfin.extrabiomes.platform.forge;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -20,13 +29,16 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.fml.ModList;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.level.SaplingGrowTreeEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.winepicfin.extrabiomes.forge.block.custom.ModLogs;
 import net.winepicfin.extrabiomes.forge.block.custom.StickPileBlock;
-import net.winepicfin.extrabiomes.forge.compat.create.CreateWindmillCompat;
 import net.winepicfin.extrabiomes.forge.fluid.ModFluids;
 import net.winepicfin.extrabiomes.forge.item.custom.FrogHelmetItem;
 
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class ExtraBiomesExpectPlatformImpl {
@@ -62,8 +74,8 @@ public class ExtraBiomesExpectPlatformImpl {
         return new BucketItem(ModFluids.SOURCE_GOO, properties);
     }
 
-    public static Item createFrogHelmetItem(ArmorMaterial material, ArmorItem.Type type, Item.Properties properties) {
-        return new FrogHelmetItem(material, type, properties);
+    public static Item createFrogHelmetItem(ArmorMaterial material, EquipmentSlot slot, Item.Properties properties) {
+        return new FrogHelmetItem(material, slot, properties);
     }
 
     // ForgeSpawnEggItem is Forge's own purpose-built replacement for exactly this Supplier-based
@@ -75,15 +87,31 @@ public class ExtraBiomesExpectPlatformImpl {
         return new ForgeSpawnEggItem(typeSupplier, backgroundColor, highlightColor, properties);
     }
 
-    public static boolean isCreateLoaded() {
-        return ModList.get().isLoaded("create");
+    public static CreativeModeTab createCreativeModeTab(ResourceLocation id, Supplier<ItemStack> icon, Consumer<List<ItemStack>> contents) {
+        return new CreativeModeTab(id.getNamespace() + "." + id.getPath()) {
+            @Override
+            public ItemStack makeIcon() {
+                return icon.get();
+            }
+
+            @Override
+            public void fillItemList(NonNullList<ItemStack> items) {
+                contents.accept(items);
+            }
+        };
     }
 
-    // CreateWindmillCompat imports real Create classes - only reached (and only then classloaded) once
-    // ModList confirms Create is actually present, so this is safe on a build without Create at all.
+    public static Holder<? extends ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
+            LevelAccessor level, RandomSource random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
+        SaplingGrowTreeEvent event = ForgeEventFactory.blockGrowFeature(level, random, pos, feature);
+        return event.getResult() == Event.Result.DENY ? null : event.getFeature();
+    }
+
+    // 2026-12-30: Create compat is not built for 1.19.2.
+    public static boolean isCreateLoaded() {
+        return false;
+    }
+
     public static void applyWindmillCreateCompat(WorldGenLevel level, BoundingBox box) {
-        if (ModList.get().isLoaded("create")) {
-            CreateWindmillCompat.apply(level, box);
-        }
     }
 }

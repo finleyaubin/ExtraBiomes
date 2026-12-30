@@ -1,8 +1,6 @@
 package net.winepicfin.extrabiomes.event;
 
 import net.minecraft.client.model.BoatModel;
-import net.minecraft.client.model.ChestBoatModel;
-import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.WolfRenderer;
@@ -36,18 +34,20 @@ import net.winepicfin.extrabiomes.entity.client.WormModel;
 import net.winepicfin.extrabiomes.entity.client.layers.PuckooBaseModelLayers;
 import net.winepicfin.extrabiomes.entity.client.PuckooModel;
 import net.winepicfin.extrabiomes.forge.entity.client.layers.WolfFrogHatLayer;
+import net.winepicfin.extrabiomes.forge.item.custom.FrogHelmetItem;
+import net.winepicfin.extrabiomes.entity.client.armour.FrogHelmetRenderer;
+import software.bernie.geckolib3.renderers.geo.GeoArmorRenderer;
 
 @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModEventBusClientEvents {
     @SubscribeEvent
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ModParticles.STEAM.get(), SteamParticle.Provider::new);
+        event.register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
     }
 
     @SubscribeEvent
     public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MOD_SIGN.get(), SignRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.MOD_HANGING_SIGN.get(), HangingSignRenderer::new);
     }
 
     @SubscribeEvent
@@ -61,20 +61,21 @@ public class ModEventBusClientEvents {
         event.registerLayerDefinition(ModModelLayers.PIRANHA, PiranhaModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.HARPY, HarpyModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.BAIT, BaitModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.MYSTIC_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.MYSTIC_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.PALM_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.PALM_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.SKY_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.SKY_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.LARCH_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(ModModelLayers.LARCH_CHEST_BOAT, ChestBoatModel::createBodyModel);
+        event.registerLayerDefinition(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel(false));
+        event.registerLayerDefinition(ModModelLayers.MYSTIC_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        event.registerLayerDefinition(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel(false));
+        event.registerLayerDefinition(ModModelLayers.PALM_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        event.registerLayerDefinition(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel(false));
+        event.registerLayerDefinition(ModModelLayers.SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel(false));
+        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        event.registerLayerDefinition(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel(false));
+        event.registerLayerDefinition(ModModelLayers.LARCH_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
     }
 
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        GeoArmorRenderer.registerArmorRenderer(FrogHelmetItem.class, FrogHelmetRenderer::new);
         EntityRenderer<?> wolfRenderer = event.getRenderer(EntityType.WOLF);
         if (wolfRenderer instanceof WolfRenderer renderer) {
             renderer.addLayer(new WolfFrogHatLayer(renderer));

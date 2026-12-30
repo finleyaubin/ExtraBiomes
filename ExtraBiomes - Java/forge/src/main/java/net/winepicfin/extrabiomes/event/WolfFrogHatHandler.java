@@ -45,25 +45,25 @@ public class WolfFrogHatHandler {
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
-        if (wolf.level().isClientSide) return;
+        if (wolf.level.isClientSide) return;
 
         if (equipping) {
             wolf.setItemSlot(EquipmentSlot.HEAD, heldItem.copy());
             if (!player.getAbilities().instabuild) {
                 heldItem.shrink(1);
             }
-            wolf.level().playSound(null, wolf, SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.NEUTRAL, 1.0F, 1.0F);
+            wolf.level.playSound(null, wolf, SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.NEUTRAL, 1.0F, 1.0F);
         } else {
             wolf.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
-            wolf.level().addFreshEntity(new ItemEntity(wolf.level(), wolf.getX(), wolf.getY() + 0.5D, wolf.getZ(), headItem));
+            wolf.level.addFreshEntity(new ItemEntity(wolf.level, wolf.getX(), wolf.getY() + 0.5D, wolf.getZ(), headItem));
             heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(event.getHand()));
-            wolf.level().playSound(null, wolf, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0F, 1.0F);
+            wolf.level.playSound(null, wolf, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0F, 1.0F);
         }
     }
 
     @SubscribeEvent
     public static void onWolfTick(LivingEvent.LivingTickEvent event) {
-        if (!(event.getEntity() instanceof Wolf wolf) || wolf.level().isClientSide) return;
+        if (!(event.getEntity() instanceof Wolf wolf) || wolf.level.isClientSide) return;
         if (wolf.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.FROG_HELMET.get()) return;
         if (wolf.isInWaterOrBubble()) return;
 
