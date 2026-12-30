@@ -7,21 +7,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "extrabiomes:pirate_village/jetty",
         "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "corner_constraint": [
-          {
-            "density_function": "extrabiomes:pirate_village/surface_height",
-            "acceptable_density": [
-              -64,
-              62
-            ],
-            "corners": "bottom",
-            "required_corners": [
-              1,
-              4
-            ]
-          }
-        ]
+        "projection": "terrain_matching"
       }
     }
   ]
