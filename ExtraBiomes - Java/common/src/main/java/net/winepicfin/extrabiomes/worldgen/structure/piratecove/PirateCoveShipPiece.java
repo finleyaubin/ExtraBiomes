@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
@@ -28,7 +28,7 @@ public class PirateCoveShipPiece extends TemplateStructurePiece {
     static final BlockPos PIVOT = new BlockPos(4, 0, 15);
     private static final String ROTATION_TAG = "Rot";
 
-    public PirateCoveShipPiece(StructureTemplateManager templates, Identifier ship, BlockPos corner, Rotation rotation) {
+    public PirateCoveShipPiece(StructureTemplateManager templates, ResourceLocation ship, BlockPos corner, Rotation rotation) {
         super(ModStructureTypes.PIRATE_COVE_SHIP.get(), 0, templates, ship, ship.toString(), settings(rotation), corner);
     }
 
