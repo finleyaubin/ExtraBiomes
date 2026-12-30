@@ -6,24 +6,31 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:buried_treasure_map",
-          "modifier": [
+          "name": "minecraft:map",
+          "functions": [
             {
-              "type": "minecraft:exploration_map",
+              "function": "minecraft:exploration_map",
               "decoration": "minecraft:red_x",
-              "destination": "#minecraft:on_treasure_maps",
+              "destination": "minecraft:on_treasure_maps",
               "skip_existing_chunks": false,
               "zoom": 1
             },
             {
-              "type": "minecraft:filtered",
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.buried_treasure"
+              },
+              "target": "item_name"
+            },
+            {
+              "function": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
                   "minecraft:map_id": {}
                 }
               },
               "on_fail": {
-                "type": "minecraft:discard"
+                "function": "minecraft:discard"
               }
             }
           ]
@@ -41,9 +48,9 @@
           "type": "minecraft:item",
           "name": "minecraft:emerald",
           "weight": 10,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -56,9 +63,9 @@
           "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
           "weight": 10,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -71,9 +78,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
           "weight": 8,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -90,9 +97,9 @@
           "type": "minecraft:item",
           "name": "minecraft:diamond",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -119,9 +126,9 @@
           "type": "minecraft:item",
           "name": "minecraft:spectral_arrow",
           "weight": 5,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 4,
@@ -134,9 +141,9 @@
           "type": "minecraft:item",
           "name": "minecraft:arrow",
           "weight": 6,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 6,
@@ -149,9 +156,9 @@
           "type": "minecraft:item",
           "name": "minecraft:crossbow",
           "weight": 4,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_with_levels",
+              "function": "minecraft:enchant_with_levels",
               "levels": {
                 "type": "minecraft:uniform",
                 "min": 10,
@@ -165,9 +172,9 @@
           "type": "minecraft:item",
           "name": "minecraft:tnt",
           "weight": 4,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
@@ -195,9 +202,9 @@
           "type": "minecraft:item",
           "name": "minecraft:cooked_salmon",
           "weight": 4,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
@@ -215,9 +222,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_sword",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -226,9 +233,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_pickaxe",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -237,9 +244,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_axe",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -248,9 +255,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_shovel",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -259,9 +266,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_helmet",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -270,9 +277,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_chestplate",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -281,9 +288,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_leggings",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
@@ -292,9 +299,9 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_boots",
           "weight": 3,
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:enchant_randomly",
+              "function": "minecraft:enchant_randomly",
               "options": "#minecraft:on_random_loot"
             }
           ]
