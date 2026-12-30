@@ -2,6 +2,13 @@ package net.winepicfin.extrabiomes.testutil;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.SharedConstants;
+import java.util.Map;
+import java.util.HashMap;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.tags.TagLoader;
+import net.minecraft.tags.TagKey;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistrationInfo;
@@ -59,6 +66,8 @@ import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
 import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
 import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.RiverNoiseFilter;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
+import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
@@ -216,6 +225,8 @@ public final class DatapackRegistries {
 
         setFrozen(BuiltInRegistries.STRUCTURE_TYPE, false);
         register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "windmill", (StructureType<WindmillStructure>) () -> WindmillStructure.CODEC);
+        register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_cove", (StructureType<PirateCoveStructure>) () -> PirateCoveStructure.CODEC);
+        register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_village", (StructureType<PirateVillageStructure>) () -> PirateVillageStructure.CODEC);
         BuiltInRegistries.STRUCTURE_TYPE.freeze();
 
         setFrozen(BuiltInRegistries.TREE_DECORATOR_TYPE, false);
@@ -370,6 +381,7 @@ public final class DatapackRegistries {
         try (MultiPackResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, packs)) {
             RegistryAccess base = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
             RegistryAccess.Frozen loaded = RegistryDataLoader.load(resources, base, registriesToLoad());
+            bindEnchantmentTags(resources, loaded);
             // RegistryDataLoader.load()'s result only carries the registries it just loaded
             // (registriesToLoad()) - callers (DatapackSchemaTest) need item/block/enchantment/...
             // lookups too (e.g. loot table/advancement/recipe predicates), so merge base back in.
@@ -377,6 +389,16 @@ public final class DatapackRegistries {
                     base.registries().map(entry -> entry.value().asLookup()),
                     loaded.registries().map(entry -> entry.value().asLookup())));
         }
+    }
+
+    // RegistryDataLoader leaves dynamic registry tags unbound here, and loot tables name enchantment tags.
+    private static void bindEnchantmentTags(ResourceManager resources, RegistryAccess.Frozen loaded) {
+        Registry<Enchantment> enchantments = loaded.registryOrThrow(Registries.ENCHANTMENT);
+        Map<TagKey<Enchantment>, List<Holder<Enchantment>>> tags = new HashMap<>();
+        new TagLoader<Holder<Enchantment>>(enchantments::getHolder, Registries.tagsDirPath(Registries.ENCHANTMENT))
+                .loadAndBuild(resources)
+                .forEach((id, holders) -> tags.put(TagKey.create(Registries.ENCHANTMENT, id), List.copyOf(holders)));
+        enchantments.bindTags(tags);
     }
 
     // The worldgen registries this mod actually authors data for. Deliberately narrower than
