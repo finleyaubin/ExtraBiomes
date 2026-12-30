@@ -175,7 +175,7 @@ public class TropicalIslandFeatures {
                         InSquarePlacement.spread(),
                         LakeSafeOrigin.INSTANCE,
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.GRASS_BLOCK, Blocks.MOSS_BLOCK)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), Blocks.GRASS_BLOCK, Blocks.MOSS_BLOCK)),
                         BiomeFilter.biome()));
         PlacementUtils.register(context, VOLCANO_PLACED_KEY, features.getOrThrow(VOLCANO_KEY),
                 List.of(
@@ -281,11 +281,11 @@ public class TropicalIslandFeatures {
     }
 
     private static BlockPredicate onSoil() {
-        return BlockPredicate.matchesTag(Direction.DOWN, BlockTags.SUBSTRATE_OVERWORLD);
+        return BlockPredicate.matchesTag(Direction.DOWN.getUnitVec3i(), BlockTags.SUBSTRATE_OVERWORLD);
     }
 
     private static BlockPredicate onBeach() {
-        return BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.SAND, ModBlocks.BLACK_SAND.get());
+        return BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), Blocks.SAND, ModBlocks.BLACK_SAND.get());
     }
 
     // Keeps islets, stacks and arches standing free of the shore.
