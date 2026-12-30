@@ -1,12 +1,16 @@
 {
-  "feature": "extrabiomes:tropical/island_grass_floor",
+  "feature": "extrabiomes:tropical/driftwood",
   "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
     {
       "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE_WG"
+      "heightmap": "WORLD_SURFACE"
     },
     {
       "type": "minecraft:biome"

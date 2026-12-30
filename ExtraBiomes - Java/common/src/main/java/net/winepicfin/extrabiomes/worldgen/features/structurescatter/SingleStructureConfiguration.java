@@ -160,6 +160,11 @@ public record SingleStructureConfiguration(ResourceLocation structure, Optional<
         return new SingleStructureConfiguration(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, true);
     }
 
+    // Sapling-grown trees: never overwrite whatever a player has built beside them.
+    public static SingleStructureConfiguration onlyReplacingAir(ResourceLocation structure, BlockPos anchor) {
+        return new SingleStructureConfiguration(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, true);
+    }
+
     public SingleStructureConfiguration(ResourceLocation structure, BlockPos anchor) {
         this(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, false);
     }

@@ -25,10 +25,14 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "extrabiomes:tropical/freshwater_pool"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "extrabiomes:tropical/volcano",
+      "extrabiomes:tropical/shallows_landform",
+      "extrabiomes:tropical/lava_rock"
     ],
     [
       "minecraft:monster_room",
@@ -73,16 +77,18 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:flower_default",
       "minecraft:warm_ocean_vegetation",
       "minecraft:seagrass_warm",
       "minecraft:sea_pickle",
-      "extrabiomes:palm_placed",
-      "extrabiomes:tropical/island_grass_floor",
-      "extrabiomes:moss/tall_grass_scatter",
-      "extrabiomes:moss/moss_carpet_scatter",
-      "extrabiomes:moss/jungle_bush",
-      "extrabiomes:tropical/tropical_melon"
+      "extrabiomes:tropical/beach_palms",
+      "extrabiomes:tropical/grove",
+      "extrabiomes:tropical/bamboo",
+      "extrabiomes:tropical/shrubs",
+      "extrabiomes:tropical/tropical_melon",
+      "extrabiomes:tropical/flowers",
+      "extrabiomes:tropical/undergrowth",
+      "extrabiomes:tropical/beach_grass",
+      "extrabiomes:tropical/driftwood"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -104,13 +110,13 @@
         "type": "minecraft:parrot",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 5
+        "weight": 40
       },
       {
         "type": "minecraft:turtle",
-        "maxCount": 3,
+        "maxCount": 5,
         "minCount": 2,
-        "weight": 5
+        "weight": 15
       },
       {
         "type": "minecraft:sheep",

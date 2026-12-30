@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "extrabiomes:single_structure",
+        "config": {
+          "anchor": [
+            10,
+            0,
+            10
+          ],
+          "only_replace_air": true,
+          "structure": "extrabiomes:tropical_island/coconut_palm_5"
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                10,
+                0,
+                10
+              ],
+              "only_replace_air": true,
+              "structure": "extrabiomes:tropical_island/coconut_palm_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.25,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                10,
+                0,
+                10
+              ],
+              "only_replace_air": true,
+              "structure": "extrabiomes:tropical_island/coconut_palm_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.33333334,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                10,
+                0,
+                10
+              ],
+              "only_replace_air": true,
+              "structure": "extrabiomes:tropical_island/coconut_palm_3"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                10,
+                0,
+                10
+              ],
+              "only_replace_air": true,
+              "structure": "extrabiomes:tropical_island/coconut_palm_4"
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}
