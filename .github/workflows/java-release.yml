@@ -134,7 +134,7 @@ jobs:
       - name: Download Loom assets
         if: needs.prepare.outputs.forge == 'true'
         run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :forge:downloadAssets'
-        timeout-minutes: 30
+        timeout-minutes: 50
 
 
       # ./gradlew build runs :common:test, and BiomeRegistrationParityTest reads generated
@@ -152,7 +152,7 @@ jobs:
       - name: Download NeoForge Loom assets
         if: needs.prepare.outputs.neoforge == 'true' && needs.prepare.outputs.forge == 'false'
         run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets'
-        timeout-minutes: 30
+        timeout-minutes: 50
 
 
       - name: Generate NeoForge data

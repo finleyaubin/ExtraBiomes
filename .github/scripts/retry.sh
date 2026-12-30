@@ -3,12 +3,13 @@
 attempts=3
 refresh=()
 for attempt in $(seq "$attempts"); do
-  timeout "${RETRY_TIMEOUT:-8m}" "$@" "${refresh[@]}" && exit 0
+  timeout "${RETRY_TIMEOUT:-15m}" "$@" "${refresh[@]}" && exit 0
   status=$?
   echo "::warning::Download attempt $attempt/$attempts failed (exit $status): $*"
   [ "$attempt" = "$attempts" ] && exit "$status"
-  # A stalled daemon keeps Loom's locks, and Gradle remembers a "not found" unless told to look again.
+  # A stalled daemon keeps Loom's locks.
   "$1" --stop
-  refresh=(--refresh-dependencies)
+  # Gradle remembers a "not found" unless told to look again; after a timeout, keep what already downloaded.
+  [ "$status" = 124 ] || refresh=(--refresh-dependencies)
   sleep "${RETRY_DELAY:-30}"
 done
