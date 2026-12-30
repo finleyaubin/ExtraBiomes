@@ -1,11 +1,11 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
+import net.minecraft.core.Registry;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +15,7 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.worldgen.biomes.BiomeClimateTuning;
 import org.slf4j.Logger;
@@ -28,7 +29,7 @@ import java.util.List;
 // "fabric-gametest" entrypoint in fabric.mod.json instead of Forge's @GameTestHolder; run with
 // `./gradlew :fabric:runGameTestServer` (requires -Dfabric-api.gametest=true, wired into that
 // run's vmArgs in fabric/build.gradle). Reuses the same shared empty structure template as forge
-// (common/src/main/resources/data/extrabiomes/structures/empty.nbt) - unlike Forge's
+// (data/extrabiomes/gametest/structures/empty.snbt, the only form Fabric API reads here) - unlike Forge's
 // @PrefixGameTestTemplate, Fabric does not auto-prefix the template name with the mod id, so the
 // namespace is spelled out explicitly below.
 //
@@ -56,10 +57,10 @@ public class BiomeGenerationGameTests {
 
         LevelStem overworld = WorldPresets.getNormalOverworld(registryAccess);
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) overworld.generator();
-        LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
+        LevelUtils.initializeBiomes(registryAccess, overworld.typeHolder(), LevelStem.OVERWORLD, generator, seed);
 
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.lookupOrThrow(Registries.NOISE), seed);
+        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.registryOrThrow(Registry.NOISE_REGISTRY), seed);
         // Fixed coordinate, not level.getSharedSpawnPos() - see the Forge test's javadoc for why:
         // Vanilla's spawn-suitability search can converge on a different valid candidate depending
         // on chunk-completion ordering on machines with different core counts, which drifted the
@@ -83,7 +84,7 @@ public class BiomeGenerationGameTests {
         } else {
             LOGGER.error("[BiomeGenerationGameTests] allModBiomesAppearInOverworldGeneration: failed");
         }
-        helper.assertTrue(missing.isEmpty(),
+        GameTestAssertions.assertTrue(helper, missing.isEmpty(),
                 missing.size() + "/" + BiomeClimateTuning.BY_BEDROCK_KEY.size() + " biomes not found within "
                         + SEARCH_RADIUS_BLOCKS + " blocks of spawn: " + missing);
         helper.succeed();

@@ -1,12 +1,12 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
+import net.minecraft.core.Registry;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.logging.LogUtils;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
@@ -21,6 +21,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import org.slf4j.Logger;
 import terrablender.util.LevelUtils;
@@ -45,10 +46,10 @@ public class CrystalValleyGameTests {
 
         LevelStem overworld = WorldPresets.getNormalOverworld(registryAccess);
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) overworld.generator();
-        LevelUtils.initializeBiomes(registryAccess, overworld.type(), LevelStem.OVERWORLD, generator, seed);
+        LevelUtils.initializeBiomes(registryAccess, overworld.typeHolder(), LevelStem.OVERWORLD, generator, seed);
 
         BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.lookupOrThrow(Registries.NOISE), seed);
+        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.registryOrThrow(Registry.NOISE_REGISTRY), seed);
         BlockPos origin = new BlockPos(0, 80, 0);
 
         Pair<BlockPos, Holder<Biome>> found = biomeSource.findClosestBiome3d(origin, SEARCH_RADIUS_BLOCKS, 32, 128,
@@ -60,34 +61,34 @@ public class CrystalValleyGameTests {
         } else {
             LOGGER.info("[CrystalValleyGameTests] crystal_valley: found");
         }
-        helper.assertTrue(found != null, "crystal_valley did not generate within " + SEARCH_RADIUS_BLOCKS + " blocks of the origin");
+        GameTestAssertions.assertTrue(helper, found != null, "crystal_valley did not generate within " + SEARCH_RADIUS_BLOCKS + " blocks of the origin");
         helper.succeed();
     }
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
     public static void giantCrystalsTowerOverTheValleyFloor(GameTestHelper helper) {
         int tallest = growTallest(helper.getLevel(), "crystal_spire", new BlockPos(300_000, PLOT_Y, 300_000));
-        helper.assertTrue(tallest >= 12, "tallest crystal_spire of " + PLOTS + " plots is only " + tallest + " blocks");
+        GameTestAssertions.assertTrue(helper, tallest >= 12, "tallest crystal_spire of " + PLOTS + " plots is only " + tallest + " blocks");
         helper.succeed();
     }
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
     public static void outcropsGrowOnTheGround(GameTestHelper helper) {
         int tallest = growTallest(helper.getLevel(), "crystal_outcrop", new BlockPos(320_000, PLOT_Y, 320_000));
-        helper.assertTrue(tallest >= 2 && tallest <= 9, "tallest crystal_outcrop of " + PLOTS + " plots is " + tallest + " blocks");
+        GameTestAssertions.assertTrue(helper, tallest >= 2 && tallest <= 9, "tallest crystal_outcrop of " + PLOTS + " plots is " + tallest + " blocks");
         helper.succeed();
     }
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
     public static void obelisksStandOnTheGround(GameTestHelper helper) {
         int tallest = growTallest(helper.getLevel(), "crystal_valley_obelisk", new BlockPos(340_000, PLOT_Y, 340_000));
-        helper.assertTrue(tallest == OBELISK_HEIGHT, "obelisk stands " + tallest + " blocks above the ground, not " + OBELISK_HEIGHT);
+        GameTestAssertions.assertTrue(helper, tallest == OBELISK_HEIGHT, "obelisk stands " + tallest + " blocks above the ground, not " + OBELISK_HEIGHT);
         helper.succeed();
     }
 
     private static int growTallest(ServerLevel level, String featureName, BlockPos origin) {
-        ConfiguredFeature<?, ?> feature = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE)
-                .getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, featureName))).value();
+        ConfiguredFeature<?, ?> feature = level.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY)
+                .getHolderOrThrow(ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, featureName))).value();
         int tallest = 0;
         for (int seed = 0; seed < PLOTS; seed++) {
             BlockPos plot = origin.offset(seed * PLOT_SPACING, 0, 0);

@@ -1,9 +1,9 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.winepicfin.extrabiomes.worldgen.features.floatingjungle.FloatingJungleFeatures;
@@ -42,9 +43,9 @@ public class FloatingJungleGameTests {
         for (String name : ISLAND_TEMPLATES) {
             ResourceLocation id = new ResourceLocation(ExtraBiomes.MOD_ID, "floating_jungle/" + name);
             StructureTemplate template = helper.getLevel().getStructureManager().get(id).orElse(null);
-            helper.assertTrue(template != null, "Missing island template " + id);
+            GameTestAssertions.assertTrue(helper, template != null, "Missing island template " + id);
             Vec3i size = template.getSize();
-            helper.assertTrue(size.getX() <= MAX_SPAN && size.getZ() <= MAX_SPAN,
+            GameTestAssertions.assertTrue(helper, size.getX() <= MAX_SPAN && size.getZ() <= MAX_SPAN,
                     id + " is " + size.getX() + "x" + size.getZ() + ", over the " + MAX_SPAN + "-block write window");
         }
         helper.succeed();
@@ -58,18 +59,18 @@ public class FloatingJungleGameTests {
 
         Set<Block> large = placeAndCollect(level, "islet_large_1", origin);
         for (Block expected : List.of(Blocks.GRASS_BLOCK, Blocks.JUNGLE_LEAVES, Blocks.VINE, Blocks.WATER, Blocks.STONE)) {
-            helper.assertTrue(large.contains(expected), "islet_large_1 is missing " + expected + ", found " + large);
+            GameTestAssertions.assertTrue(helper, large.contains(expected), "islet_large_1 is missing " + expected + ", found " + large);
         }
 
         Set<Block> ruin = placeAndCollect(level, "archipelago_ruin", origin.offset(0, 0, 64));
         for (Block expected : List.of(Blocks.CHEST, Blocks.MOSSY_STONE_BRICKS, Blocks.JUNGLE_LOG)) {
-            helper.assertTrue(ruin.contains(expected), "archipelago_ruin is missing " + expected);
+            GameTestAssertions.assertTrue(helper, ruin.contains(expected), "archipelago_ruin is missing " + expected);
         }
 
         Set<Block> temple = placeAndCollect(level, "islet_temple", origin.offset(0, 0, 128));
         for (Block expected : List.of(Blocks.GRASS_BLOCK, Blocks.MOSSY_COBBLESTONE, Blocks.CHEST, Blocks.DISPENSER,
                 Blocks.TRIPWIRE, Blocks.TRIPWIRE_HOOK, Blocks.STICKY_PISTON, Blocks.REDSTONE_WIRE, Blocks.LEVER)) {
-            helper.assertTrue(temple.contains(expected), "islet_temple is missing " + expected);
+            GameTestAssertions.assertTrue(helper, temple.contains(expected), "islet_temple is missing " + expected);
         }
         helper.succeed();
     }
@@ -91,13 +92,13 @@ public class FloatingJungleGameTests {
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
     public static void floatingJungleGetsItsIslands(GameTestHelper helper) {
-        Biome biome = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(ModBiomes.FLOATING_JUNGLE);
+        Biome biome = helper.getLevel().registryAccess().registryOrThrow(Registry.BIOME_REGISTRY).getOrThrow(ModBiomes.FLOATING_JUNGLE);
         boolean present = false;
         HolderSet<PlacedFeature> surfaceStructures = biome.getGenerationSettings().features().get(GenerationStep.Decoration.SURFACE_STRUCTURES.ordinal());
         for (Holder<PlacedFeature> holder : surfaceStructures) {
             present |= holder.unwrapKey().map(k -> k.equals(FloatingJungleFeatures.SELECT_ISLAND_PLACED_KEY)).orElse(false);
         }
-        helper.assertTrue(present, "Floating Jungle is missing its island feature in SURFACE_STRUCTURES");
+        GameTestAssertions.assertTrue(helper, present, "Floating Jungle is missing its island feature in SURFACE_STRUCTURES");
         helper.succeed();
     }
 
@@ -116,7 +117,7 @@ public class FloatingJungleGameTests {
             SingleStructureConfiguration config = new SingleStructureConfiguration(id, Optional.empty(), -5, true, 0.8F);
             boolean placed = new ConfiguredFeature<>(ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), config)
                     .place(level, level.getChunkSource().getGenerator(), level.getRandom(), at);
-            helper.assertTrue(placed, name + " refused to place at " + at);
+            GameTestAssertions.assertTrue(helper, placed, name + " refused to place at " + at);
 
             Set<Block> found = new HashSet<>();
             int tallestLog = ground;
@@ -128,9 +129,9 @@ public class FloatingJungleGameTests {
                 }
             }
             for (Block expected : List.of(Blocks.JUNGLE_WOOD, Blocks.JUNGLE_LOG, Blocks.JUNGLE_LEAVES, Blocks.VINE)) {
-                helper.assertTrue(found.contains(expected), name + " is missing " + expected);
+                GameTestAssertions.assertTrue(helper, found.contains(expected), name + " is missing " + expected);
             }
-            helper.assertTrue(tallestLog - ground >= 80, name + " is only " + (tallestLog - ground) + " blocks tall");
+            GameTestAssertions.assertTrue(helper, tallestLog - ground >= 80, name + " is only " + (tallestLog - ground) + " blocks tall");
         }
         helper.succeed();
     }

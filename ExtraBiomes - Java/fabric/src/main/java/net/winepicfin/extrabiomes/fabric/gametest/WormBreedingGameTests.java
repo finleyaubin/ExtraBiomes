@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.ModEntities;
 import net.winepicfin.extrabiomes.entity.custom.WormEntity;
@@ -27,7 +28,7 @@ public class WormBreedingGameTests {
         // A worm only ticks once its chunk is entity-ticking, and the test area's own ticket can lapse on a lagging server.
         helper.getLevel().setChunkForced(chunk.x, chunk.z, true);
         helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(helper.getLevel().isPositionEntityTicking(helper.absolutePos(composter)),
+                .thenWaitUntil(() -> GameTestAssertions.assertTrue(helper, helper.getLevel().isPositionEntityTicking(helper.absolutePos(composter)),
                         "Test chunk is not entity-ticking yet"))
                 .thenExecute(() -> {
                     helper.setBlock(composter.below(), Blocks.STONE);
@@ -41,9 +42,9 @@ public class WormBreedingGameTests {
                 .thenWaitUntil(() -> {
                     helper.assertBlockProperty(composter, ComposterBlock.LEVEL, 2);
                     int worms = helper.getLevel().getEntitiesOfClass(WormEntity.class, new AABB(helper.absolutePos(composter)).inflate(8.0)).size();
-                    helper.assertTrue(worms == 3, "Expected 3 worms after breeding but found " + worms);
+                    GameTestAssertions.assertTrue(helper, worms == 3, "Expected 3 worms after breeding but found " + worms);
                     int northWorms = helper.getLevel().getEntitiesOfClass(WormEntity.class, new AABB(helper.absolutePos(composter.north()))).size();
-                    helper.assertTrue(northWorms == 1, "Expected the baby on the north side (bottom is covered) but found " + northWorms);
+                    GameTestAssertions.assertTrue(helper, northWorms == 1, "Expected the baby on the north side (bottom is covered) but found " + northWorms);
                     helper.getLevel().setChunkForced(chunk.x, chunk.z, false);
                     LOGGER.info("[WormBreedingGameTests] wormsBreedInsideCompostingComposter: passed");
                 })

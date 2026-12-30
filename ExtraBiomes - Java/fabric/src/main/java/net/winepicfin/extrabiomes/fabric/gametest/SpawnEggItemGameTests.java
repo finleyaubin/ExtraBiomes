@@ -5,6 +5,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.item.custom.ExtraBiomesSpawnEggItem;
@@ -23,8 +24,8 @@ public class SpawnEggItemGameTests {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
-    public static void everySpawnEggResolvesRequiredFeaturesWithoutThrowing(GameTestHelper helper) {
-        LOGGER.info("[SpawnEggItemGameTests] everySpawnEggResolvesRequiredFeaturesWithoutThrowing: starting");
+    public static void everySpawnEggResolvesItsEntityType(GameTestHelper helper) {
+        LOGGER.info("[SpawnEggItemGameTests] everySpawnEggResolvesItsEntityType: starting");
         List<Item> spawnEggs = List.of(
                 ModItems.PUCKOO_SPAWN_EGG.get(),
                 ModItems.WORM_SPAWN_EGG.get(),
@@ -37,17 +38,16 @@ public class SpawnEggItemGameTests {
 
         for (Item item : spawnEggs) {
             LOGGER.info("[SpawnEggItemGameTests] checking {}", item);
-            helper.assertTrue(item instanceof ExtraBiomesSpawnEggItem, item + " is not an ExtraBiomesSpawnEggItem");
-            item.requiredFeatures();
+            GameTestAssertions.assertTrue(helper, item instanceof ExtraBiomesSpawnEggItem, item + " is not an ExtraBiomesSpawnEggItem");
             EntityType<?> type = ((ExtraBiomesSpawnEggItem) item).getType(null);
-            helper.assertTrue(type != null, item + "#getType(null) returned null");
+            GameTestAssertions.assertTrue(helper, type != null, item + "#getType(null) returned null");
             // Regression coverage for the pick-block fix: MobPickResultMixin resolves entity type ->
             // egg item through ExtraBiomesSpawnEggItem.byType(), so it must actually find this egg.
-            helper.assertTrue(ExtraBiomesSpawnEggItem.byType(type) == item,
+            GameTestAssertions.assertTrue(helper, ExtraBiomesSpawnEggItem.byType(type) == item,
                     "ExtraBiomesSpawnEggItem.byType(" + type + ") did not resolve back to " + item);
         }
 
-        LOGGER.info("[SpawnEggItemGameTests] everySpawnEggResolvesRequiredFeaturesWithoutThrowing: passed");
+        LOGGER.info("[SpawnEggItemGameTests] everySpawnEggResolvesItsEntityType: passed");
         helper.succeed();
     }
 }

@@ -1,8 +1,8 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
+import net.minecraft.core.Registry;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
@@ -13,6 +13,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.ModEntities;
 import net.winepicfin.extrabiomes.worldgen.MobSpawnCapTuning;
@@ -50,7 +51,7 @@ public class BiomeModifierApplicationGameTests {
         // The piranha spawn above is capped by its category, not its weight - assert the
         // MobCategoryAccessor mixin applied and FabricSpawnCaps' write landed.
         int waterAmbientCap = MobCategory.WATER_AMBIENT.getMaxInstancesPerChunk();
-        helper.assertTrue(waterAmbientCap == MobSpawnCapTuning.WATER_AMBIENT_MAX_INSTANCES_PER_CHUNK,
+        GameTestAssertions.assertTrue(helper, waterAmbientCap == MobSpawnCapTuning.WATER_AMBIENT_MAX_INSTANCES_PER_CHUNK,
                 "Expected WATER_AMBIENT spawn cap " + MobSpawnCapTuning.WATER_AMBIENT_MAX_INSTANCES_PER_CHUNK
                         + " but it was " + waterAmbientCap);
 
@@ -109,7 +110,7 @@ public class BiomeModifierApplicationGameTests {
 
     private static Biome biome(GameTestHelper helper, ResourceKey<Biome> key) {
         ServerLevel level = helper.getLevel();
-        return level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(key).value();
+        return level.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY).getHolderOrThrow(key).value();
     }
 
     private static void assertHasFeature(GameTestHelper helper, Biome biome, GenerationStep.Decoration step, ResourceKey<PlacedFeature> expected) {
@@ -123,20 +124,20 @@ public class BiomeModifierApplicationGameTests {
                 }
             }
         }
-        helper.assertTrue(present, "Expected " + expected.location() + " in " + step + " but it was missing");
+        GameTestAssertions.assertTrue(helper, present, "Expected " + expected.location() + " in " + step + " but it was missing");
     }
 
     private static void assertHasSpawn(GameTestHelper helper, Biome biome, MobCategory category, EntityType<?> expected) {
         boolean present = biome.getMobSettings().getMobs(category).unwrap().stream()
                 .anyMatch(spawnerData -> spawnerData.type == expected);
-        helper.assertTrue(present, "Expected " + category + " spawn of " + expected + " but it was missing");
+        GameTestAssertions.assertTrue(helper, present, "Expected " + category + " spawn of " + expected + " but it was missing");
     }
 
     private static void assertOnlyTortoiseIsHostile(GameTestHelper helper, Biome biome) {
         var monsters = biome.getMobSettings().getMobs(MobCategory.MONSTER).unwrap().stream().map(spawnerData -> spawnerData.type).toList();
-        helper.assertTrue(monsters.equals(java.util.List.of(ModEntities.GIANT_TORTOISE.get())), "Unexpected monsters " + monsters);
+        GameTestAssertions.assertTrue(helper, monsters.equals(java.util.List.of(ModEntities.GIANT_TORTOISE.get())), "Unexpected monsters " + monsters);
         boolean piranhas = biome.getMobSettings().getMobs(MobCategory.WATER_AMBIENT).unwrap().stream()
                 .anyMatch(spawnerData -> spawnerData.type == ModEntities.PIRANHA.get());
-        helper.assertTrue(!piranhas, "Unexpected piranha spawn");
+        GameTestAssertions.assertTrue(helper, !piranhas, "Unexpected piranha spawn");
     }
 }
