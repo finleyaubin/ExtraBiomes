@@ -116,6 +116,8 @@ shadowJar {
     exclude "architectury.common.json"
 
     configurations = [project.configurations.shadowCommon]
+    // Forge 1.19.2 skips a dev data pack without its own pack.mcmeta, so it must win over common's here.
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveClassifier = "dev-shadow"
 }
 
@@ -128,6 +130,7 @@ remapJar {
 
 sourcesJar {
     def commonSources = project(":common").sourcesJar
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     dependsOn commonSources
     from commonSources.archiveFile.map { zipTree(it) }
 }
