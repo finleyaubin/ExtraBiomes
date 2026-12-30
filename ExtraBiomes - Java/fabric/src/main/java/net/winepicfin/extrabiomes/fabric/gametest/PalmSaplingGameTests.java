@@ -34,7 +34,7 @@ public class PalmSaplingGameTests {
             clearPlot(level, sapling);
             BlockState planted = ModBlocks.PALM_SAPLING.get().defaultBlockState();
             level.setBlock(sapling, planted, Block.UPDATE_CLIENTS);
-            boolean grew = new PalmTreeGrower().growTree(level, level.getChunkSource().getGenerator(), sapling, planted, random);
+            boolean grew = PalmTreeGrower.GROWER.growTree(level, level.getChunkSource().getGenerator(), sapling, planted, random);
             if (!grew || !level.getBlockState(sapling).is(ModBlocks.PALM_LOG.get())) {
                 throw new IllegalStateException("The palm sapling did not grow in growth " + growth);
             }

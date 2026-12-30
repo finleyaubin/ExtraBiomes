@@ -137,7 +137,7 @@ public class TropicalIslandFeatures {
         context.register(BAMBOO_KEY, patch(Feature.BAMBOO, new ProbabilityFeatureConfiguration(0.0F),
                 BAMBOO_STALKS_PER_CLUMP, 4, onSoil()));
         context.register(UNDERGROWTH_KEY, plants(SimpleWeightedRandomList.<BlockState>builder()
-                        .add(Blocks.GRASS.defaultBlockState(), 8)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)
                         .add(Blocks.FERN.defaultBlockState(), 6)
                         .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
                         .add(Blocks.LARGE_FERN.defaultBlockState(), 3)
