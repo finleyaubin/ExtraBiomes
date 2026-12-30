@@ -1,0 +1,9 @@
+{
+  "type": "extrabiomes:pirate_cove",
+  "config": {
+    "cave_pool": "extrabiomes:pirate_cove/cave"
+  },
+  "biomes": "#extrabiomes:has_structure/pirate_cove",
+  "adapt_noise": false,
+  "spawn_overrides": {}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "minecraft:jungle_bush",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "extrabiomes:tropical/coconut_palm",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.2857143,
+        "feature": {
+          "feature": "extrabiomes:select_palm_tree",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": "minecraft:jungle_tree",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

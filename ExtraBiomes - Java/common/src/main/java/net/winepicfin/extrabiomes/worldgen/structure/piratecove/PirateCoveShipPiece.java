@@ -1,0 +1,58 @@
+package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import java.util.Random;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.winepicfin.extrabiomes.worldgen.structure.ModStructureFeatures;
+
+/**
+ * One of vanilla's shipwrecks, held at the height it is given. Vanilla's own shipwreck piece cannot be used:
+ * on this version it moves itself to whatever height the ground had before the cave was there.
+ */
+public class PirateCoveShipPiece extends TemplateStructurePiece {
+    // The point vanilla turns a shipwreck around.
+    static final BlockPos PIVOT = new BlockPos(4, 0, 15);
+    private static final String ROTATION_TAG = "Rot";
+
+    public PirateCoveShipPiece(StructureManager templates, ResourceLocation ship, BlockPos corner, Rotation rotation) {
+        super(ModStructureFeatures.PIRATE_COVE_SHIP.get(), 0, templates, ship, ship.toString(), settings(rotation), corner);
+    }
+
+    public PirateCoveShipPiece(StructureManager templates, CompoundTag tag) {
+        super(ModStructureFeatures.PIRATE_COVE_SHIP.get(), tag, templates, ship -> settings(Rotation.valueOf(tag.getString(ROTATION_TAG))));
+    }
+
+    private static StructurePlaceSettings settings(Rotation rotation) {
+        return new StructurePlaceSettings().setRotation(rotation).setMirror(Mirror.NONE)
+                .setRotationPivot(PIVOT).addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
+    }
+
+    @Override
+    protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
+        super.addAdditionalSaveData(context, tag);
+        tag.putString(ROTATION_TAG, placeSettings.getRotation().name());
+    }
+
+    @Override
+    protected void handleDataMarker(String marker, BlockPos pos, ServerLevelAccessor level, Random random, BoundingBox box) {
+        ResourceLocation lootTable = switch (marker) {
+            case "map_chest" -> BuiltInLootTables.SHIPWRECK_MAP;
+            case "treasure_chest" -> BuiltInLootTables.SHIPWRECK_TREASURE;
+            case "supply_chest" -> BuiltInLootTables.SHIPWRECK_SUPPLY;
+            default -> throw new IllegalStateException("Unknown shipwreck marker " + marker);
+        };
+        RandomizableContainerBlockEntity.setLootTable(level, random, pos.below(), lootTable);
+    }
+}

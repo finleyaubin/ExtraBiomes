@@ -33,6 +33,8 @@ import net.winepicfin.extrabiomes.advancements.ModCriteriaTriggers;
 import net.winepicfin.extrabiomes.block.custom.MossyPebbleBlock;
 import net.winepicfin.extrabiomes.block.custom.PebbleBlock;
 import net.winepicfin.extrabiomes.worldgen.structure.SurfaceJigsawFeature;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
+import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
@@ -171,6 +173,8 @@ public final class DatapackRegistries {
                 (PlacementModifierType<net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap>) () -> net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap.CODEC);
         register(Registry.STRUCTURE_FEATURE, "surface_jigsaw", new SurfaceJigsawFeature());
         register(Registry.STRUCTURE_FEATURE, "windmill", new WindmillStructure());
+        register(Registry.STRUCTURE_FEATURE, "pirate_village", new PirateVillageStructure());
+        register(Registry.STRUCTURE_FEATURE, "pirate_cove", new PirateCoveStructure());
         register(Registry.TREE_DECORATOR_TYPES, "cave_vine_tree_decorator",
                 construct(TreeDecoratorType.class, CaveVineTreeDecorator.CODEC));
         register(Registry.TRUNK_PLACER_TYPES, "mystic_trunk_placer",

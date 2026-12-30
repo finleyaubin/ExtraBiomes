@@ -1,0 +1,22 @@
+{
+  "type": "extrabiomes:pirate_village",
+  "config": {
+    "start_pool": "extrabiomes:pirate_village/start",
+    "size": 2
+  },
+  "biomes": "#extrabiomes:has_structure/pirate_village",
+  "adapt_noise": true,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "type": "minecraft:pillager",
+          "weight": 1,
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    }
+  }
+}

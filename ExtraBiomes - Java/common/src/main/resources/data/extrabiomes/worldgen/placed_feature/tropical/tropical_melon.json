@@ -2,26 +2,15 @@
   "feature": "extrabiomes:tropical/tropical_melon",
   "placement": [
     {
-      "type": "minecraft:block_predicate_filter",
-      "predicate": {
-        "type": "minecraft:matching_blocks",
-        "blocks": [
-          "minecraft:grass_block",
-          "minecraft:moss_block"
-        ],
-        "offset": [
-          0,
-          -1,
-          0
-        ]
-      }
+      "type": "minecraft:rarity_filter",
+      "chance": 8
     },
     {
       "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE_WG"
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
     },
     {
       "type": "minecraft:biome"

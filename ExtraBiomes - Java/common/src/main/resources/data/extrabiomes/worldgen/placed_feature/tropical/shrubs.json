@@ -1,12 +1,16 @@
 {
-  "feature": "extrabiomes:moss/tall_grass_patch",
+  "feature": "extrabiomes:tropical/shrubs",
   "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 1
+    },
     {
       "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE_WG"
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES"
     },
     {
       "type": "minecraft:biome"
