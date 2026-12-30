@@ -1,38 +1,45 @@
 # ExtraBiomes for Java Edition v3.30.0 Beta 2
-The Tropical Island has been reworked, with new beaches, palms, plants and landmarks to explore, pirate villages to raid and pirate coves to loot.
+This update adds a major rework too the tropical island, including a pirate village and cove structure. as well as adds support for 2 major modding versions :)
 
 # Changes
 
 ## Versions
 
-- ExtraBiomes now supports Minecraft 1.19.2 and 1.18.2.
+- ExtraBiomes now supports Minecraft versions 1.19.2 and 1.18.2!
 
 ## World Generation
-### Tropical Island
 
-- The island now has zones. Sandy beaches run along the water, with streaks of black sand, and further inland the ground turns to grass with patches of moss. The two meet along a ragged line.
-- Tall, curved coconut palms grow on the beaches and inland, in five shapes. The older bushy palms still grow inland.
-- Palm saplings now grow into either a coconut palm or one of the older bushy palms. A growing coconut palm never replaces blocks you have built next to it.
-- Inland there are groves of palms, jungle trees and jungle bushes, with open clearings between them.
-- New plants: ferns, large ferns, grass, bushes (1.21.5 and up), moss carpet, tulips, blue orchids, alliums, azaleas and flowering azaleas, and clumps of bamboo. Dry grass grows on the beaches (1.21.5 and up; dead bushes on older versions).
-- Driftwood lies on the beaches, and small freshwater pools appear inland.
-- Small sand islets, each with a palm on it, and tall rocky sea stacks with green tops stand in the shallow water around the shore.
-- Long stretches of the shore are lava coast: low, jagged basalt that runs from the beach into the sea, like the coasts of Hawaii. Basalt arches stand in the shallows.
-- Rare volcanoes rise on the island, with lava in the crater and mossy lower slopes.
+## Tropical Island
+<img width="100%" alt="The Tropical Island" src="https://github.com/user-attachments/assets/db895f81-d0ca-4a67-aea7-89ffdcd83955" />
+
+- The island how has a distinct zones. You can find sand near the water, but further inland the ground turns to grass with patches of moss.
+- there are a few new shapes of palm tree, these can be grown from saplings.
+- Inland there are palm trees and jungle trees, as well as jungle bushes and some more foliage.
+- Driftwood logs can be found on beaches, and some lakes can now be found inland.
 - Parrots and turtles are much more common.
+  
+## Formations 
+<img width="100%"  alt="The Formations on the Shore of the island" src="https://github.com/user-attachments/assets/3d31fa0a-52e6-46f4-bf45-593040588eeb" />
+
+- Tiny sandbars with a palm trees on them, and large tall rocks with green tops stand in the water around the shore.
+- Long stretches of the shore are lava coast: low, jagged basalt that runs from the beach into the sea, like the coasts of Hawaii. Basalt arches stand in the shallows.
+## Volcanoes 
+<img width="100%" alt="Tropical island volcano" src="https://github.com/user-attachments/assets/3551f9b4-1fc1-4d72-bc9e-cb2842977d1a" />
+
+- volcanoes can be found on tropical islands now .
 
 ### Pirate Village
+<img width="100%" alt="The Pirate Village" src="https://github.com/user-attachments/assets/2cbf4944-27b9-4af8-8d6c-17714f6439ed" />
 
-- New structure: pirate villages, found on the shores of the Tropical Island. Huts, a tavern, a market, a lookout tower, a captain's house and a wrecked ship stand around a central plaza, joined by boardwalks. Each village is laid out differently.
-- Pillagers live in the village, led by a captain, and more will turn up over time.
-- Chests around the village hold food, arrows and a few valuables. The captain's chest has better loot, usually with a buried treasure map. Barrels hold small amounts of food and supplies, and some are empty. Any of them might hold TNT, or, if you're lucky, an enchanted iron tool, weapon or piece of armour.
+- The new Pirate villages can be found on the shores of the Tropical Island. they contain a number of different structures connected together by boardwalks. 
+- Pillagers live in the village.
 
 ### Pirate Cove
+<img width="100%" alt="The Pirate Cove" src="https://github.com/user-attachments/assets/8bd009f3-895e-4fca-a2fa-4ed2285e0130" />
 
-- New structure: pirate coves, giant sea caves in rocky headlands on the shores of the Tropical Island. The mouth opens onto the sea, so seawater fills the cave, and a shipwreck lies in the middle under a hole in the roof.
-- Waterfalls run down the mossy walls, and stalactites, vines and glow berries hang from the roof.
-- A hoard of gold, amethyst and candles lies on the beach inside, with a captain's chest, another chest and barrels. The shipwreck has its usual three chests.
+- The new Pirate cove structure can be found on the shores of the tropical island, inside is a shipwreck, some gold and amethyst as well as a few waterfalls.
+- There are different variations using different vanilla shipwrecks  
 
 ## Fixes
 
-- Melons and moss carpets were meant to generate on the Tropical Island but almost never did. Melons now grow in occasional patches, and moss carpet is part of the inland plants.
+- Melons and moss carpets were meant to generate on the Tropical Island but were too rare. Melons now grow in occasional patches, and moss carpet is part of the inland plants.
