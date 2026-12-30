@@ -38,6 +38,7 @@ public class TropicalIsland {
         biomeBuilder.addFeature(GenerationStep.Decoration.LAKES, TropicalIslandFeatures.FRESHWATER_POOL_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, TropicalIslandFeatures.VOLCANO_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, TropicalIslandFeatures.SHALLOWS_LANDFORM_PLACED_KEY);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, TropicalIslandFeatures.LAVA_ROCK_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TropicalIslandFeatures.BEACH_PALMS_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TropicalIslandFeatures.GROVE_PLACED_KEY);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TropicalIslandFeatures.BAMBOO_PLACED_KEY);
