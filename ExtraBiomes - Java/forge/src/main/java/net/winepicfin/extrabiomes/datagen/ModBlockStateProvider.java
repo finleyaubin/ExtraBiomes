@@ -1,7 +1,7 @@
 package net.winepicfin.extrabiomes.datagen;
 
 import net.minecraft.core.Direction;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
@@ -19,8 +19,8 @@ import net.winepicfin.extrabiomes.block.custom.PebbleBlock;
 import java.util.Objects;
 
 public class ModBlockStateProvider extends BlockStateProvider {
-    public ModBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper){
-        super(output, ExtraBiomes.MOD_ID, existingFileHelper);
+    public ModBlockStateProvider(DataGenerator generator, ExistingFileHelper existingFileHelper){
+        super(generator, ExtraBiomes.MOD_ID, existingFileHelper);
     }
 
     @Override
@@ -76,7 +76,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(((DoorBlock) ModBlocks.MYSTIC_DOOR.get()), texLoc("mystic_door_bottom"),texLoc("mystic_door_top"),"cutout");
         trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.MYSTIC_TRAPDOOR.get()), texLoc("mystic_trapdoor"),true,"cutout");
         signBlock(((StandingSignBlock) ModBlocks.MYSTIC_SIGN.get()),((WallSignBlock) ModBlocks.MYSTIC_WALL_SIGN.get()),blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
-        hangingSignBlock((ModBlocks.MYSTIC_HANGING_SIGN.get()),( ModBlocks.MYSTIC_WALL_HANGING_SIGN.get()),blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
         // sky wood
         blockWithItem(ModBlocks.SKY_PLANKS);
         logBlock((RotatedPillarBlock) ModBlocks.SKY_LOG.get());
@@ -98,7 +97,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(((DoorBlock) ModBlocks.SKY_DOOR.get()), texLoc("sky_door_bottom"),texLoc("sky_door_top"),"cutout");
         trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.SKY_TRAPDOOR.get()), texLoc("sky_trapdoor"),true,"cutout");
         signBlock(((StandingSignBlock) ModBlocks.SKY_SIGN.get()),((WallSignBlock) ModBlocks.SKY_WALL_SIGN.get()),blockTexture(ModBlocks.SKY_PLANKS.get()));
-        hangingSignBlock((ModBlocks.SKY_HANGING_SIGN.get()),( ModBlocks.SKY_WALL_HANGING_SIGN.get()),blockTexture(ModBlocks.SKY_PLANKS.get()));
         blockWithItem(ModBlocks.LARCH_PLANKS);
         logBlock((RotatedPillarBlock) ModBlocks.LARCH_LOG.get());
         logBlock((RotatedPillarBlock) ModBlocks.STRIPPED_LARCH_LOG.get());
@@ -119,7 +117,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(((DoorBlock) ModBlocks.LARCH_DOOR.get()), texLoc("larch_door_bottom"),texLoc("larch_door_top"),"cutout");
         trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.LARCH_TRAPDOOR.get()), texLoc("larch_trapdoor"),false,"cutout");
         signBlock(((StandingSignBlock) ModBlocks.LARCH_SIGN.get()),((WallSignBlock) ModBlocks.LARCH_WALL_SIGN.get()),blockTexture(ModBlocks.LARCH_PLANKS.get()));
-        hangingSignBlock((ModBlocks.LARCH_HANGING_SIGN.get()),( ModBlocks.LARCH_WALL_HANGING_SIGN.get()),blockTexture(ModBlocks.LARCH_PLANKS.get()));
         // palm wood
         blockWithItem(ModBlocks.PALM_PLANKS);
         logBlock((RotatedPillarBlock) ModBlocks.PALM_LOG.get());
@@ -141,7 +138,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(((DoorBlock) ModBlocks.PALM_DOOR.get()), texLoc("palm_door_bottom"),texLoc("palm_door_top"),"cutout");
         trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.PALM_TRAPDOOR.get()), texLoc("palm_trapdoor"),true,"cutout");
         signBlock(((StandingSignBlock) ModBlocks.PALM_SIGN.get()),((WallSignBlock) ModBlocks.PALM_WALL_SIGN.get()),blockTexture(ModBlocks.PALM_PLANKS.get()));
-        hangingSignBlock((ModBlocks.PALM_HANGING_SIGN.get()),( ModBlocks.PALM_WALL_HANGING_SIGN.get()),blockTexture(ModBlocks.PALM_PLANKS.get()));
         // Gilded Sky wood
         blockWithItem(ModBlocks.GILDED_SKY_PLANKS);
         logBlock((RotatedPillarBlock) ModBlocks.GILDED_SKY_LOG.get());
@@ -161,7 +157,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         doorBlockWithRenderType(((DoorBlock) ModBlocks.GILDED_SKY_DOOR.get()), texLoc("gilded_sky_door_bottom"),texLoc("gilded_sky_door_top"),"cutout");
         trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.GILDED_SKY_TRAPDOOR.get()), texLoc("gilded_sky_trapdoor"),true,"cutout");
         signBlock(((StandingSignBlock) ModBlocks.GILDED_SKY_SIGN.get()),((WallSignBlock) ModBlocks.GILDED_SKY_WALL_SIGN.get()),blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
-        hangingSignBlock((ModBlocks.GILDED_SKY_HANGING_SIGN.get()),( ModBlocks.GILDED_SKY_WALL_HANGING_SIGN.get()),blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
         // Small Mushrooms
         saplingBlock(ModBlocks.BLACK_MUSHROOM);
         saplingBlock(ModBlocks.BLUE_MUSHROOM);
@@ -183,6 +178,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         hugeMushroomBlock(ModBlocks.YELLOW_MUSHROOM_BLOCK);
         hugeMushroomBlock(ModBlocks.GLOW_MUSHROOM_BLOCK);
     }
+    private void simpleBlockWithItem(Block block, ModelFile model){
+        simpleBlock(block, model);
+        simpleBlockItem(block, model);
+    }
+
     private void blockWithItem(RegistrySupplier<Block> blockRegistryObject){
         simpleBlockWithItem(blockRegistryObject.get(),cubeAll(blockRegistryObject.get()));
     }
@@ -229,16 +229,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(block).partialState().setModels(
                 ConfiguredModel.builder().modelFile(common).weight(1200).nextModel().modelFile(egg).weight(1).build());
         simpleBlockItem(block, common);
-    }
-
-    public void hangingSignBlock(Block signBlock, Block wallSignBlock, ResourceLocation texture){
-        ModelFile sign= models().sign(name(signBlock),texture);
-        hangingSignBlock(signBlock,wallSignBlock,sign);
-    }
-
-    public void hangingSignBlock(Block signBlock, Block wallSignBlock, ModelFile sign){
-        simpleBlock(signBlock,sign);
-        simpleBlock(wallSignBlock,sign);
     }
 
     private void pebbleBlock(Block pebbleBlock,String type){

@@ -1,37 +1,34 @@
 package net.winepicfin.extrabiomes.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.BlockTagsProvider;
+import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagGenerator extends BlockTagsProvider {
 
-    private static final TagKey<Block> STRIPPED_LOGS = TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "stripped_logs"));
-    private static final TagKey<Block> STRIPPED_WOODS = TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "stripped_woods"));
+    private static final TagKey<Block> STRIPPED_LOGS = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("forge", "stripped_logs"));
+    private static final TagKey<Block> STRIPPED_WOODS = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("forge", "stripped_woods"));
 
-    public ModBlockTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
-        super(output, lookupProvider, ExtraBiomes.MOD_ID, existingFileHelper);
+    public ModBlockTagGenerator(DataGenerator generator, @Nullable ExistingFileHelper existingFileHelper) {
+        super(generator, ExtraBiomes.MOD_ID, existingFileHelper);
     }
 
     @Override
-    protected void addTags(HolderLookup.@NotNull Provider provider) {
+    protected void addTags() {
 
         this.tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ModBlocks.NETHER_COPPER_ORE.get(),
@@ -86,9 +83,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.MYSTIC_DOOR.get(),
                 ModBlocks.MYSTIC_TRAPDOOR.get(),
                 ModBlocks.MYSTIC_SIGN.get(),
-                ModBlocks.MYSTIC_HANGING_SIGN.get(),
                 ModBlocks.MYSTIC_WALL_SIGN.get(),
-                ModBlocks.MYSTIC_WALL_HANGING_SIGN.get(),
                 // sky wood
                 ModBlocks.SKY_PLANKS.get(),
                 ModBlocks.SKY_STAIRS.get(),
@@ -100,9 +95,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.SKY_DOOR.get(),
                 ModBlocks.SKY_TRAPDOOR.get(),
                 ModBlocks.SKY_SIGN.get(),
-                ModBlocks.SKY_HANGING_SIGN.get(),
                 ModBlocks.SKY_WALL_SIGN.get(),
-                ModBlocks.SKY_WALL_HANGING_SIGN.get(),
                 ModBlocks.LARCH_PLANKS.get(),
                 ModBlocks.LARCH_STAIRS.get(),
                 ModBlocks.LARCH_SLAB.get(),
@@ -113,9 +106,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.LARCH_DOOR.get(),
                 ModBlocks.LARCH_TRAPDOOR.get(),
                 ModBlocks.LARCH_SIGN.get(),
-                ModBlocks.LARCH_HANGING_SIGN.get(),
                 ModBlocks.LARCH_WALL_SIGN.get(),
-                ModBlocks.LARCH_WALL_HANGING_SIGN.get(),
                 // palm wood
                 ModBlocks.PALM_PLANKS.get(),
                 ModBlocks.PALM_STAIRS.get(),
@@ -127,9 +118,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.PALM_DOOR.get(),
                 ModBlocks.PALM_TRAPDOOR.get(),
                 ModBlocks.PALM_SIGN.get(),
-                ModBlocks.PALM_HANGING_SIGN.get(),
                 ModBlocks.PALM_WALL_SIGN.get(),
-                ModBlocks.PALM_WALL_HANGING_SIGN.get(),
                 // Gilded_sky wood
                 ModBlocks.GILDED_SKY_PLANKS.get(),
                 ModBlocks.GILDED_SKY_STAIRS.get(),
@@ -141,9 +130,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 ModBlocks.GILDED_SKY_DOOR.get(),
                 ModBlocks.GILDED_SKY_TRAPDOOR.get(),
                 ModBlocks.GILDED_SKY_SIGN.get(),
-                ModBlocks.GILDED_SKY_HANGING_SIGN.get(),
-                ModBlocks.GILDED_SKY_WALL_SIGN.get(),
-                ModBlocks.GILDED_SKY_WALL_HANGING_SIGN.get()
+                ModBlocks.GILDED_SKY_WALL_SIGN.get()
         );
         this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 ModBlocks.BLACK_SAND.get()
@@ -240,8 +227,6 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.WOODEN_TRAPDOORS).add(blocks(ModTagContents.WOODEN_TRAPDOORS));
         this.tag(BlockTags.STANDING_SIGNS).add(blocks(ModTagContents.STANDING_SIGNS));
         this.tag(BlockTags.WALL_SIGNS).add(blocks(ModTagContents.WALL_SIGNS));
-        this.tag(BlockTags.CEILING_HANGING_SIGNS).add(blocks(ModTagContents.CEILING_HANGING_SIGNS));
-        this.tag(BlockTags.WALL_HANGING_SIGNS).add(blocks(ModTagContents.WALL_HANGING_SIGNS));
         this.tag(BlockTags.SAPLINGS).add(blocks(ModTagContents.SAPLINGS));
         this.tag(BlockTags.SAND).add(blocks(ModTagContents.SAND));
 
@@ -251,9 +236,9 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_AXE).add(blocks(ModTagContents.HUGE_MUSHROOM_BLOCKS));
         this.tag(BlockTags.ENDERMAN_HOLDABLE).add(blocks(ModTagContents.MUSHROOMS));
         ModTagContents.FORGE_BLOCK_TAGS.forEach((path, blocks) ->
-                this.tag(ModTagContents.conventionalTag(Registries.BLOCK, "forge", path)).add(blocks(blocks)));
+                this.tag(ModTagContents.conventionalTag(Registry.BLOCK_REGISTRY, "forge", path)).add(blocks(blocks)));
         ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
-                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(blocks(blocks)));
+                this.tag(ModTagContents.farmersDelightTag(Registry.BLOCK_REGISTRY, path)).add(blocks(blocks)));
 
         // Vanilla's #minecraft:terracotta (part of overworld_carver_replaceables) covers every
         // plain/colored terracotta block, which is why cave carvers cut through ModSurfaceRules'

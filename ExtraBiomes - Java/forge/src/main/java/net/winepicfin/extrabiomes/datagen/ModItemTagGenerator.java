@@ -1,9 +1,9 @@
 package net.winepicfin.extrabiomes.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -16,23 +16,21 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
 import net.winepicfin.extrabiomes.item.ModItems;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagGenerator extends ItemTagsProvider {
 
-    private static final TagKey<Item> STRIPPED_LOGS = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "stripped_logs"));
-    private static final TagKey<Item> STRIPPED_WOODS = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "stripped_woods"));
+    private static final TagKey<Item> STRIPPED_LOGS = TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge", "stripped_logs"));
+    private static final TagKey<Item> STRIPPED_WOODS = TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("forge", "stripped_woods"));
 
-    public ModItemTagGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
-        super(packOutput, lookupProvider, blockTags, ExtraBiomes.MOD_ID, existingFileHelper);
+    public ModItemTagGenerator(DataGenerator generator, BlockTagsProvider blockTags, @Nullable ExistingFileHelper existingFileHelper) {
+        super(generator, blockTags, ExtraBiomes.MOD_ID, existingFileHelper);
     }
 
     @Override
-    protected void addTags(HolderLookup.@NotNull Provider provider) {
+    protected void addTags() {
         //this.tag(ItemTags.TRIMMABLE_ARMOR).add(ModItems.FROG_HELMET.get()); does now work with the gecolib model
 
         this.tag(ItemTags.BOATS).add(ModItems.BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(Item[]::new));
@@ -44,14 +42,6 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 ModBlocks.LARCH_FENCE.get().asItem(),
                 ModBlocks.PALM_FENCE.get().asItem(),
                 ModBlocks.GILDED_SKY_FENCE.get().asItem()
-        );
-
-        this.tag(ItemTags.FENCE_GATES).add(
-                ModBlocks.MYSTIC_FENCE_GATE.get().asItem(),
-                ModBlocks.SKY_FENCE_GATE.get().asItem(),
-                ModBlocks.LARCH_FENCE_GATE.get().asItem(),
-                ModBlocks.PALM_FENCE_GATE.get().asItem(),
-                ModBlocks.GILDED_SKY_FENCE_GATE.get().asItem()
         );
 
         this.tag(ItemTags.LOGS).add(
@@ -122,7 +112,6 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(ItemTags.WOODEN_DOORS).add(items(ModTagContents.WOODEN_DOORS));
         this.tag(ItemTags.WOODEN_TRAPDOORS).add(items(ModTagContents.WOODEN_TRAPDOORS));
         this.tag(ItemTags.SIGNS).add(ModTagContents.SIGN_ITEMS.stream().map(RegistrySupplier::get).toArray(Item[]::new));
-        this.tag(ItemTags.HANGING_SIGNS).add(ModTagContents.HANGING_SIGN_ITEMS.stream().map(RegistrySupplier::get).toArray(Item[]::new));
         this.tag(ItemTags.SAPLINGS).add(items(ModTagContents.SAPLINGS));
         this.tag(ItemTags.SAND).add(items(ModTagContents.SAND));
 
@@ -131,10 +120,10 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         this.tag(Tags.Items.ORES).add(items(ModTagContents.ORES));
         this.tag(Tags.Items.MUSHROOMS).add(items(ModTagContents.MUSHROOMS));
         ModTagContents.FORGE_BLOCK_TAGS.forEach((path, blocks) ->
-                this.tag(ModTagContents.conventionalTag(Registries.ITEM, "forge", path)).add(items(blocks)));
-        ModTagContents.FORGE_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registries.ITEM, "forge", path))
+                this.tag(ModTagContents.conventionalTag(Registry.ITEM_REGISTRY, "forge", path)).add(items(blocks)));
+        ModTagContents.FORGE_FOOD_TAGS.forEach((path, items) -> this.tag(ModTagContents.conventionalTag(Registry.ITEM_REGISTRY, "forge", path))
                 .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
-        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", path)))
+        ModTagContents.VANILLA_ITEM_TAGS.forEach((path, items) -> this.tag(TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation("minecraft", path)))
                 .add(items.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new)));
     }
 

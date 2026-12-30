@@ -1,34 +1,30 @@
 package net.winepicfin.extrabiomes.datagen.loot;
 
-import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.data.loot.BlockLoot;
 import net.minecraft.world.level.block.Block;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.commondatagen.loot.ModBlockLootTableEntries;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Set;
-
-public class ModBlockLootTables extends BlockLootSubProvider {
-    public ModBlockLootTables() {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags());
-    }
+public class ModBlockLootTables extends BlockLoot {
+    // BlockLoot keeps its own copy private.
+    private static final float[] VANILLA_LEAVES_SAPLING_CHANCES = {0.05F, 0.0625F, 0.083333336F, 0.1F};
 
     @Override
-    protected void generate() {
+    protected void addTables() {
         ModBlockLootTableEntries.populate(
                 this::dropSelf,
                 this::add,
-                this::createSlabItemTable,
-                this::createDoorTable,
-                (leavesBlock, saplingBlock) -> createLeavesDrops(leavesBlock, saplingBlock, NORMAL_LEAVES_SAPLING_CHANCES),
-                this::createOreDrop,
-                this::createSingleItemTable,
-                this::createMushroomBlockDrop,
-                this::createCopperOreDrops,
-                this::createLapisOreDrops,
-                this::createRedstoneOreDrops);
+                ModBlockLootTables::createSlabItemTable,
+                ModBlockLootTables::createDoorTable,
+                (leavesBlock, saplingBlock) -> createLeavesDrops(leavesBlock, saplingBlock, VANILLA_LEAVES_SAPLING_CHANCES),
+                ModBlockLootTables::createOreDrop,
+                ModBlockLootTables::createSingleItemTable,
+                ModBlockLootTables::createMushroomBlockDrop,
+                ModBlockLootTables::createCopperOreDrops,
+                ModBlockLootTables::createLapisOreDrops,
+                ModBlockLootTables::createRedstoneOreDrops);
     }
 
     @Override
