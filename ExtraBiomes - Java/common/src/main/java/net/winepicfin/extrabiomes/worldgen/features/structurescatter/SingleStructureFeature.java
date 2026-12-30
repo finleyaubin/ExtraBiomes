@@ -201,6 +201,11 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
             return false;
         }
 
+        // Checked at the un-offset heightmap origin so a negative groundOffset doesn't probe underground.
+        if (config.requireGroundedFloor() && !hasSolidFloor(level, structureBox, placementOrigin.getY() - 1, config.requiredFloorBlocks())) {
+            return false;
+        }
+
         // Re-anchor to the shallowest real stone under the whole footprint instead of the origin
         // column's dirt/grass surface - see SingleStructureConfiguration#embedInStone.
         if (config.embedInStone()) {
@@ -232,11 +237,6 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
         // (e.g. jellycoral) that no longer bundle their own explicit water fill and so need a placement-time
         // guarantee that they're actually landing underwater.
         if (config.minSubmergedFraction() > 0.0F && !isSubmergedEnough(level, structureBox, config.minSubmergedFraction())) {
-            return false;
-        }
-
-        // Checked at the un-offset heightmap origin so a negative groundOffset doesn't probe underground.
-        if (config.requireGroundedFloor() && !hasSolidFloor(level, structureBox, placementOrigin.getY() - 1, config.requiredFloorBlocks())) {
             return false;
         }
 
@@ -278,20 +278,20 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
      * water without needing an adjacent explicit water block.
      */
     private static boolean isSubmergedEnough(WorldGenLevel level, BoundingBox box, float minSubmergedFraction) {
-        int total = 0;
-        int submerged = 0;
+        int total = box.getXSpan() * box.getYSpan() * box.getZSpan();
+        int dry = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    total++;
-                    if (level.getFluidState(pos.set(x, y, z)).is(net.minecraft.tags.FluidTags.WATER)) {
-                        submerged++;
+                    if (!level.getFluidState(pos.set(x, y, z)).is(net.minecraft.tags.FluidTags.WATER)
+                            && (float) (total - ++dry) / total < minSubmergedFraction) {
+                        return false;
                     }
                 }
             }
         }
-        return total == 0 || (float) submerged / total >= minSubmergedFraction;
+        return true;
     }
 
     /**
