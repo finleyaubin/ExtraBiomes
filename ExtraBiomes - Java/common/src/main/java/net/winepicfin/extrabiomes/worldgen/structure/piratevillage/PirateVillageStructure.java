@@ -56,7 +56,7 @@ public class PirateVillageStructure extends Structure {
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         BlockPos start = new BlockPos(context.chunkPos().getMinBlockX(), 0, context.chunkPos().getMinBlockZ());
         return JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start, false,
-                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), new JigsawStructure.MaxDistance(maxDistanceFromCenter),
+                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), maxDistanceFromCenter,
                         PoolAliasLookup.EMPTY, JigsawStructure.DEFAULT_DIMENSION_PADDING, JigsawStructure.DEFAULT_LIQUID_SETTINGS)
                 // Vanilla tests the biome only after onShore, which is the costlier check.
                 .filter(village -> isAllowedBiome(context, village.position()))
