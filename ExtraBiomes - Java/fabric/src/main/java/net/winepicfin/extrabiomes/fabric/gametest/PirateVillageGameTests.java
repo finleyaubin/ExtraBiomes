@@ -7,10 +7,10 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.monster.illager.Pillager;
+import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -77,7 +77,7 @@ public class PirateVillageGameTests {
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) WorldPresets.getNormalOverworld(registries).generator();
         RandomState randomState = RandomState.create(generator.generatorSettings().value(), registries.lookupOrThrow(Registries.NOISE), level.getSeed());
         Holder<Structure> structure = registries.lookupOrThrow(Registries.STRUCTURE)
-                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name)));
+                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name)));
         StructureStart start = null;
         for (int i = 0; i < CHUNKS_TO_TRY && start == null; i++) {
             StructureStart generated = structure.value().generate(structure, level.dimension(), registries, generator, generator.getBiomeSource(),
@@ -95,8 +95,8 @@ public class PirateVillageGameTests {
             if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container && container.getLootTable() != null) {
                 ResourceKey<LootTable> table = container.getLootTable();
                 helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(table) != LootTable.EMPTY,
-                        Component.literal("Missing loot table " + table.identifier()));
-                found.add(table.identifier().getPath());
+                        Component.literal("Missing loot table " + table.location()));
+                found.add(table.location().getPath());
             }
         });
         helper.assertTrue(found.equals(Set.of("chests/pirate_village", "chests/pirate_village_captain", "chests/pirate_village_barrel")),

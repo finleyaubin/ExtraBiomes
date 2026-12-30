@@ -53,7 +53,7 @@ public class PirateCoveGameTests {
         Set<String> found = new HashSet<>();
         BlockPos.betweenClosedStream(box).forEach(pos -> {
             if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container && container.getLootTable() != null) {
-                found.add(container.getLootTable().identifier().getPath());
+                found.add(container.getLootTable().location().getPath());
             }
         });
         helper.assertTrue(found.containsAll(Set.of("chests/shipwreck_map", "chests/shipwreck_treasure", "chests/shipwreck_supply",
