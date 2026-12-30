@@ -33,7 +33,7 @@ public class PirateCoveShipPiece extends TemplateStructurePiece {
     }
 
     public PirateCoveShipPiece(StructureTemplateManager templates, CompoundTag tag) {
-        super(ModStructureTypes.PIRATE_COVE_SHIP.get(), tag, templates, ship -> settings(tag.read(ROTATION_TAG, Rotation.LEGACY_CODEC).orElseThrow()));
+        super(ModStructureTypes.PIRATE_COVE_SHIP.get(), tag, templates, ship -> settings(Rotation.valueOf(tag.getString(ROTATION_TAG))));
     }
 
     private static StructurePlaceSettings settings(Rotation rotation) {
@@ -44,7 +44,7 @@ public class PirateCoveShipPiece extends TemplateStructurePiece {
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
         super.addAdditionalSaveData(context, tag);
-        tag.store(ROTATION_TAG, Rotation.LEGACY_CODEC, placeSettings.getRotation());
+        tag.putString(ROTATION_TAG, placeSettings.getRotation().name());
     }
 
     @Override

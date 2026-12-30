@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,8 +23,8 @@ public class PalmSaplingGameTests {
     // The older bushy palms top out at 13.
     private static final int COCONUT_PALM_HEIGHT = 14;
 
-    @GameTest(structure = ExtraBiomes.MOD_ID + ":empty")
-    public void saplingGrowsCoconutPalms(GameTestHelper helper) {
+    @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
+    public static void saplingGrowsCoconutPalms(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos sapling = helper.absolutePos(BlockPos.ZERO).above(HEIGHT_ABOVE_TEST);
         // One source throughout: neighbouring small seeds all start with nearly the same roll.
@@ -45,8 +45,8 @@ public class PalmSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(structure = ExtraBiomes.MOD_ID + ":empty")
-    public void coconutPalmLeavesBuildingsAlone(GameTestHelper helper) {
+    @GameTest(template = ExtraBiomes.MOD_ID + ":empty")
+    public static void coconutPalmLeavesBuildingsAlone(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos foot = helper.absolutePos(BlockPos.ZERO).above(HEIGHT_ABOVE_TEST);
         RandomSource random = RandomSource.create(0);

@@ -13,7 +13,7 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,7 +55,7 @@ import java.util.Optional;
 
 /**
  * Everything the Tropical Island scatters. The surface rules lay a sand beach with turf above it, and each plant
- * picks its zone by the ground it needs: palms and dry grass on the beach, a grove of palms and jungle trees inland.
+ * picks its zone by the ground it needs: palms and dead bushes on the beach, a grove of palms and jungle trees inland.
  * <p>
  * Kept to templates, trees and single blocks so that Bedrock, which has no custom feature code, can match it.
  */
@@ -136,31 +136,28 @@ public class TropicalIslandFeatures {
 
         context.register(BAMBOO_KEY, patch(Feature.BAMBOO, new ProbabilityFeatureConfiguration(0.0F),
                 BAMBOO_STALKS_PER_CLUMP, 4, onSoil()));
-        context.register(UNDERGROWTH_KEY, plants(WeightedList.<BlockState>builder()
+        context.register(UNDERGROWTH_KEY, plants(SimpleWeightedRandomList.<BlockState>builder()
                         .add(Blocks.SHORT_GRASS.defaultBlockState(), 8)
                         .add(Blocks.FERN.defaultBlockState(), 6)
                         .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
                         .add(Blocks.LARGE_FERN.defaultBlockState(), 3)
-                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 2)
-                        .add(Blocks.BUSH.defaultBlockState(), 2),
+                        .add(Blocks.MOSS_CARPET.defaultBlockState(), 2),
                 UNDERGROWTH_PLANTS_PER_PATCH, 7, onSoil()));
-        context.register(FLOWERS_KEY, plants(WeightedList.<BlockState>builder()
+        context.register(FLOWERS_KEY, plants(SimpleWeightedRandomList.<BlockState>builder()
                         .add(Blocks.PINK_TULIP.defaultBlockState(), 4)
                         .add(Blocks.RED_TULIP.defaultBlockState(), 3)
                         .add(Blocks.ORANGE_TULIP.defaultBlockState(), 3)
                         .add(Blocks.BLUE_ORCHID.defaultBlockState(), 2)
                         .add(Blocks.ALLIUM.defaultBlockState(), 1),
                 FLOWERS_PER_PATCH, 6, onSoil()));
-        context.register(SHRUBS_KEY, plants(WeightedList.<BlockState>builder()
+        context.register(SHRUBS_KEY, plants(SimpleWeightedRandomList.<BlockState>builder()
                         .add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 3)
                         .add(Blocks.AZALEA.defaultBlockState(), 1),
                 SHRUBS_PER_PATCH, 6, onSoil()));
         context.register(MELON_KEY, patch(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MELON)), MELONS_PER_PATCH, 5, onSoil()));
         context.register(BEACH_GRASS_KEY, patch(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.<BlockState>builder()
-                        .add(Blocks.SHORT_DRY_GRASS.defaultBlockState(), 3)
-                        .add(Blocks.TALL_DRY_GRASS.defaultBlockState(), 1))), BEACH_GRASS_TUFTS_PER_PATCH, 5, onBeach()));
+                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DEAD_BUSH)), BEACH_GRASS_TUFTS_PER_PATCH, 5, onBeach()));
 
         context.register(DRIFTWOOD_KEY, anyOf(List.of(driftwood("driftwood_1"), driftwood("driftwood_2"))));
         context.register(FRESHWATER_POOL_KEY, GlacierFeatures.pool(Blocks.WATER, Blocks.SANDSTONE));
@@ -272,7 +269,7 @@ public class TropicalIslandFeatures {
                 new RandomFeatureConfiguration(allButLast, placed.get(placed.size() - 1)));
     }
 
-    private static ConfiguredFeature<?, ?> plants(WeightedList.Builder<BlockState> plants, int perPatch, int spread, BlockPredicate onGround) {
+    private static ConfiguredFeature<?, ?> plants(SimpleWeightedRandomList.Builder<BlockState> plants, int perPatch, int spread, BlockPredicate onGround) {
         return patch(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(plants)), perPatch, spread, onGround);
     }
 
