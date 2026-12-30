@@ -31,7 +31,6 @@ import java.util.List;
 
 public class ModPlacedFeatures{
     public static final ResourceKey<PlacedFeature> MYSTIC_PLACED_KEY = createKey("mystic_placed");
-    public static final ResourceKey<PlacedFeature> PALM_PLACED_KEY = createKey("palm_placed");
     public static final ResourceKey<PlacedFeature> GRAND_OASIS_PALM_PLACED_KEY = createKey("grand_oasis_palm_placed");
     public static final ResourceKey<PlacedFeature> CHARRED_PLACED_KEY = createKey("charred_placed");
     public static final ResourceKey<PlacedFeature> LUSH_GRASS_PLACED_KEY = createKey("lush_grass_placed");
@@ -45,9 +44,7 @@ public class ModPlacedFeatures{
         // the swamp's goo pools - vanilla's treePlacement() hardcodes max_water_depth 0, which would
         // block that entirely, so this mirrors it with a shallow allowance instead.
         register(context, MYSTIC_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.MYSTIC_SELECT_KEY), treePlacementWithWaterDepth(PlacementUtils.countExtra(3, 0.1f,2), ModBlocks.MYSTIC_SAPLING.get(), 3));
-        // Palm trees anchor on their true base-log column, so vanilla treePlacement's own SurfaceWaterDepthFilter already keeps them off water/uneven ground - no extra filter needed here.
-        register(context, PALM_PLACED_KEY,configuredFeatures.getOrThrow(PalmTreeFeatures.SELECT_PALM_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.5f,2), ModBlocks.PALM_SAPLING.get()));
-        // Own placed feature so density can be tuned separately from PALM_PLACED_KEY; thinned again (2,0.5,1 -> 1,0.25,1) since the oasis still read as forest-dense rather than a scattered handful of palms.
+        // Own placed feature so density can be tuned separately from other palms; thinned again (2,0.5,1 -> 1,0.25,1) since the oasis still read as forest-dense rather than a scattered handful of palms.
         register(context, GRAND_OASIS_PALM_PLACED_KEY,configuredFeatures.getOrThrow(PalmTreeFeatures.SELECT_PALM_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(1, 0.25f,1), ModBlocks.PALM_SAPLING.get()));
         register(context, SKY_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.SKY_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.1f,2), ModBlocks.SKY_SAPLING.get()));
         register(context, CHARRED_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.CHARRED_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.1f,2), Blocks.OAK_SAPLING));
