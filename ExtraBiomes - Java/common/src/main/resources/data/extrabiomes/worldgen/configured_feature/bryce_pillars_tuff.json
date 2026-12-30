@@ -1,0 +1,16 @@
+{
+  "type": "extrabiomes:bryce_pillars",
+  "config": {
+    "background_material": {
+      "Name": "minecraft:stone"
+    },
+    "erosion_strength": 0.9,
+    "max_height": 34,
+    "min_height": 12,
+    "streak_palette": [
+      {
+        "Name": "minecraft:tuff"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "minecraft:forest_rock",
+        "config": {
+          "state": {
+            "Name": "minecraft:andesite"
+          }
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.4,
+        "feature": {
+          "feature": {
+            "type": "minecraft:forest_rock",
+            "config": {
+              "state": {
+                "Name": "minecraft:granite"
+              }
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "minecraft:forest_rock",
+            "config": {
+              "state": {
+                "Name": "minecraft:diorite"
+              }
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "extrabiomes:vanilla_small_mushroom",
+    "features": [
+      {
+        "chance": 0.15,
+        "feature": "extrabiomes:select_huge_mushroom"
+      }
+    ]
+  }
+}

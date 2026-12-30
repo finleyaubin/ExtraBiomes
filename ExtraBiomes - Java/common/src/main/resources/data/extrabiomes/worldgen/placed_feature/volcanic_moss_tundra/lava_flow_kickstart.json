@@ -1,0 +1,14 @@
+{
+  "feature": "extrabiomes:volcanic_moss_tundra/lava_flow_kickstart",
+  "placement": [
+    {
+      "type": "extrabiomes:in_biome_chunk_sample"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "extrabiomes:chunk_origin_snap"
+    }
+  ]
+}

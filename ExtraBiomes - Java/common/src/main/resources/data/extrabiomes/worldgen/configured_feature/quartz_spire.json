@@ -1,0 +1,35 @@
+{
+  "type": "extrabiomes:crystal_cluster",
+  "config": {
+    "bud": {
+      "Name": "minecraft:amethyst_cluster",
+      "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+      }
+    },
+    "buds": 4,
+    "core": {
+      "Name": "minecraft:quartz_block"
+    },
+    "faces": [
+      {
+        "Name": "minecraft:quartz_block"
+      },
+      {
+        "Name": "minecraft:white_stained_glass"
+      },
+      {
+        "Name": "minecraft:smooth_quartz"
+      }
+    ],
+    "light": {
+      "Name": "minecraft:sea_lantern"
+    },
+    "max_length": 22,
+    "max_side_shards": 5,
+    "min_length": 13,
+    "min_side_shards": 3,
+    "radius": 2.8
+  }
+}

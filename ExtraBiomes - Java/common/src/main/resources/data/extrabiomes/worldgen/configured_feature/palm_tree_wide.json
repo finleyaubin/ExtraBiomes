@@ -1,0 +1,11 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "anchor": [
+      4,
+      0,
+      5
+    ],
+    "structure": "extrabiomes:palm/palm_tree_3"
+  }
+}

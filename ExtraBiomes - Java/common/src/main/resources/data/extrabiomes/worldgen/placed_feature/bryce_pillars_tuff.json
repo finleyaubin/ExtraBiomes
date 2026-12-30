@@ -1,0 +1,8 @@
+{
+  "feature": "extrabiomes:bryce_pillars_tuff",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

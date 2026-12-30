@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "extrabiomes:huge_white_mushroom",
+    "features": [
+      {
+        "chance": 0.45,
+        "feature": "extrabiomes:huge_purple_mushroom"
+      },
+      {
+        "chance": 0.54545456,
+        "feature": "extrabiomes:huge_blue_mushroom"
+      },
+      {
+        "chance": 0.6,
+        "feature": "extrabiomes:huge_cyan_mushroom"
+      }
+    ]
+  }
+}

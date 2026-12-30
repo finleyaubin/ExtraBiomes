@@ -1,0 +1,23 @@
+{
+  "feature": "extrabiomes:volcanic_moss_tundra/lava_river_bank",
+  "placement": [
+    {
+      "type": "extrabiomes:in_biome_chunk_sample"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "extrabiomes:chunk_origin_snap"
+    },
+    {
+      "type": "extrabiomes:river_noise_filter",
+      "max": 0.006,
+      "min": 0.003
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    }
+  ]
+}

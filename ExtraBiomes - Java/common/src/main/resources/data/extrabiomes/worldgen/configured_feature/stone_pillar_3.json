@@ -1,0 +1,20 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "centered": true,
+    "embed_in_stone": true,
+    "ground_offset": -5,
+    "require_grounded_floor": true,
+    "required_floor_blocks": [
+      "minecraft:air",
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:water",
+      "minecraft:stone",
+      "minecraft:mossy_cobblestone",
+      "minecraft:moss_block"
+    ],
+    "structure": "extrabiomes:stone_pillars/stone_pillar_3",
+    "weathered_variation": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "min_submerged_fraction": 0.9,
+    "structure": "extrabiomes:jellycoral/jellycoral_3"
+  }
+}

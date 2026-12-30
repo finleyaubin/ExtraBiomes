@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "discard_chance_on_air_exposure": 0.0,
+    "size": 3,
+    "targets": [
+      {
+        "state": {
+          "Name": "minecraft:campfire",
+          "Properties": {
+            "facing": "north",
+            "lit": "true",
+            "signal_fire": "false",
+            "waterlogged": "false"
+          }
+        },
+        "target": {
+          "block": "minecraft:dirt",
+          "predicate_type": "minecraft:block_match"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:campfire",
+          "Properties": {
+            "facing": "north",
+            "lit": "true",
+            "signal_fire": "false",
+            "waterlogged": "false"
+          }
+        },
+        "target": {
+          "block": "minecraft:dirt_path",
+          "predicate_type": "minecraft:block_match"
+        }
+      },
+      {
+        "state": {
+          "Name": "minecraft:campfire",
+          "Properties": {
+            "facing": "north",
+            "lit": "true",
+            "signal_fire": "false",
+            "waterlogged": "false"
+          }
+        },
+        "target": {
+          "block": "minecraft:coarse_dirt",
+          "predicate_type": "minecraft:block_match"
+        }
+      }
+    ]
+  }
+}

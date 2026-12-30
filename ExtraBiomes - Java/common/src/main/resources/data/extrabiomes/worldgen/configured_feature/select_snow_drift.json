@@ -1,0 +1,226 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "extrabiomes:single_structure",
+        "config": {
+          "centered": true,
+          "follow_terrain": true,
+          "structure": "extrabiomes:glacier/snow_drift_16"
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.0913242,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "ground_offset": -2,
+              "structure": "extrabiomes:glacier/snow_drift_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.050251257,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "ground_offset": -2,
+              "structure": "extrabiomes:glacier/snow_drift_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.105820104,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_3"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.1183432,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_4"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.06711409,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_5"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.1438849,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_6"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.16806723,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_7"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.2020202,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_8"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.25316456,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_9"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.16949153,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_10"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.20408164,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_11"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.25641027,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_12"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.3448276,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_13"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5263158,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_14"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.6666667,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "follow_terrain": true,
+              "structure": "extrabiomes:glacier/snow_drift_15"
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

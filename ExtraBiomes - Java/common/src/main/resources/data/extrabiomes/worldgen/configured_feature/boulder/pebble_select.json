@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "extrabiomes:boulder/pebble_large_mossy",
+    "features": [
+      {
+        "chance": 0.125,
+        "feature": "extrabiomes:boulder/pebble_regular"
+      },
+      {
+        "chance": 0.2857143,
+        "feature": "extrabiomes:boulder/pebble_small"
+      },
+      {
+        "chance": 0.2,
+        "feature": "extrabiomes:boulder/pebble_large"
+      },
+      {
+        "chance": 0.25,
+        "feature": "extrabiomes:boulder/pebble_regular_mossy"
+      },
+      {
+        "chance": 0.6666667,
+        "feature": "extrabiomes:boulder/pebble_small_mossy"
+      }
+    ]
+  }
+}

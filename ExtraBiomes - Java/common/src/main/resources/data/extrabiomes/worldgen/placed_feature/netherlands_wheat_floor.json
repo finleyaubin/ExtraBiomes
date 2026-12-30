@@ -1,0 +1,18 @@
+{
+  "feature": "extrabiomes:netherlands_wheat_floor",
+  "placement": [
+    {
+      "type": "extrabiomes:in_biome_chunk_sample"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "extrabiomes:chunk_origin_snap"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    }
+  ]
+}

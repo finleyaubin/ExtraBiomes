@@ -1,0 +1,9 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "centered": true,
+    "min_clear_fraction": 0.9,
+    "rotation": "NONE",
+    "structure": "extrabiomes:mushroom/huge_brown_mushroom1"
+  }
+}

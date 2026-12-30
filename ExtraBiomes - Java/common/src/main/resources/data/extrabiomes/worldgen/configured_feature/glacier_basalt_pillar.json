@@ -1,0 +1,14 @@
+{
+  "type": "extrabiomes:glacier_cave_pillar",
+  "config": {
+    "hanging": true,
+    "max_height": 8,
+    "min_height": 3,
+    "state": {
+      "Name": "minecraft:basalt",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

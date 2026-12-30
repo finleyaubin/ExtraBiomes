@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "extrabiomes:boulder/ground_pebble_patch",
+    "features": [
+      {
+        "chance": 0.11764706,
+        "feature": "extrabiomes:boulder/ground_stone"
+      },
+      {
+        "chance": 0.06666667,
+        "feature": "extrabiomes:boulder/ground_andesite"
+      },
+      {
+        "chance": 0.071428575,
+        "feature": "extrabiomes:boulder/ground_diorite"
+      },
+      {
+        "chance": 0.07692308,
+        "feature": "extrabiomes:boulder/ground_granite"
+      },
+      {
+        "chance": 0.06666667,
+        "feature": "extrabiomes:boulder/ground_calcite"
+      },
+      {
+        "chance": 0.035714287,
+        "feature": "extrabiomes:boulder/ground_tuff"
+      },
+      {
+        "chance": 0.037037037,
+        "feature": "extrabiomes:boulder/ground_cobblestone"
+      },
+      {
+        "chance": 0.01923077,
+        "feature": "extrabiomes:boulder/ground_mossy_cobblestone"
+      },
+      {
+        "chance": 0.019607844,
+        "feature": "extrabiomes:boulder/ground_blackstone"
+      }
+    ]
+  }
+}

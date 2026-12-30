@@ -1,0 +1,39 @@
+{
+  "type": "extrabiomes:bryce_pillars",
+  "config": {
+    "background_material": {
+      "Name": "minecraft:smooth_sandstone"
+    },
+    "cap_material": {
+      "Name": "minecraft:sand"
+    },
+    "erosion_strength": 1.6,
+    "max_height": 34,
+    "max_radius": 6,
+    "min_height": 10,
+    "streak_palette": [
+      {
+        "Name": "minecraft:smooth_sandstone"
+      },
+      {
+        "Name": "minecraft:smooth_sandstone"
+      },
+      {
+        "Name": "minecraft:smooth_sandstone"
+      },
+      {
+        "Name": "minecraft:smooth_sandstone"
+      },
+      {
+        "Name": "minecraft:sandstone"
+      },
+      {
+        "Name": "minecraft:dripstone_block"
+      },
+      {
+        "Name": "minecraft:white_terracotta"
+      }
+    ],
+    "threshold": 0.96
+  }
+}

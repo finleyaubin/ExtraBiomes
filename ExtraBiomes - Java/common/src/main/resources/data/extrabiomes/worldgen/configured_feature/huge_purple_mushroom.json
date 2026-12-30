@@ -1,0 +1,8 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "centered": true,
+    "min_clear_fraction": 0.9,
+    "structure": "extrabiomes:mushroom/huge_purple_mushroom"
+  }
+}

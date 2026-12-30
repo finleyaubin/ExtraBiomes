@@ -1,0 +1,9 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "min_clear_fraction": 0.9,
+    "require_grounded_floor": true,
+    "rotation": "NONE",
+    "structure": "extrabiomes:boulder/big_stick_pile1"
+  }
+}

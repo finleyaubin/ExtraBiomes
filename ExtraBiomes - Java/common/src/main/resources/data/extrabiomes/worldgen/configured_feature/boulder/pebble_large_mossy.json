@@ -1,0 +1,7 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "only_replace_air": true,
+    "structure": "extrabiomes:boulder/large_mossy_pebble"
+  }
+}

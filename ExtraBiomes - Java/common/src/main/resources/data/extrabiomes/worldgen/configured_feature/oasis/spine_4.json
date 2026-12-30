@@ -1,0 +1,11 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "require_grounded_floor": true,
+    "required_floor_blocks": [
+      "minecraft:sand",
+      "minecraft:red_sand"
+    ],
+    "structure": "minecraft:fossil/spine_4"
+  }
+}

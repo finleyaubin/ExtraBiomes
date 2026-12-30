@@ -1,0 +1,46 @@
+{
+  "feature": "extrabiomes:moss/moss_carpet",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 60
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "extrabiomes:black_sand",
+          "minecraft:moss_block"
+        ],
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "type": "extrabiomes:min_y_filter",
+      "min_y": 75,
+      "ramp_blocks": 20
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

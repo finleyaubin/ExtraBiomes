@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": "extrabiomes:charred/fire_inner",
+    "tries": 25,
+    "xz_spread": 8,
+    "y_spread": 4
+  }
+}

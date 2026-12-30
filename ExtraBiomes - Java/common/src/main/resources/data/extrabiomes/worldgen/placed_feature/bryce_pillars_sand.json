@@ -1,0 +1,8 @@
+{
+  "feature": "extrabiomes:bryce_pillars_sand",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

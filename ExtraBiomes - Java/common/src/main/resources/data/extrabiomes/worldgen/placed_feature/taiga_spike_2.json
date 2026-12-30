@@ -1,0 +1,22 @@
+{
+  "feature": "extrabiomes:taiga_spike_2",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "blocks": [
+          "minecraft:air",
+          "minecraft:water",
+          "minecraft:snow",
+          "minecraft:grass_block",
+          "minecraft:snow_block",
+          "minecraft:dirt",
+          "minecraft:stone",
+          "minecraft:gravel",
+          "minecraft:coarse_dirt"
+        ]
+      }
+    }
+  ]
+}

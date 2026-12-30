@@ -1,0 +1,31 @@
+{
+  "type": "extrabiomes:bryce_pillars",
+  "config": {
+    "background_material": {
+      "Name": "minecraft:terracotta"
+    },
+    "max_height": 40,
+    "max_radius": 6,
+    "min_height": 10,
+    "streak_palette": [
+      {
+        "Name": "minecraft:orange_terracotta"
+      },
+      {
+        "Name": "minecraft:yellow_terracotta"
+      },
+      {
+        "Name": "minecraft:red_terracotta"
+      },
+      {
+        "Name": "minecraft:white_terracotta"
+      },
+      {
+        "Name": "minecraft:light_gray_terracotta"
+      },
+      {
+        "Name": "minecraft:brown_terracotta"
+      }
+    ]
+  }
+}

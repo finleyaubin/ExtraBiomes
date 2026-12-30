@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "extrabiomes:mystic",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.08,
+        "feature": {
+          "feature": "extrabiomes:mystic_large",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

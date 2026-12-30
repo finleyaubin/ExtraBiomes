@@ -1,0 +1,14 @@
+{
+  "feature": "extrabiomes:glacier_finish",
+  "placement": [
+    {
+      "type": "extrabiomes:in_biome_chunk_sample"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "extrabiomes:chunk_origin_snap"
+    }
+  ]
+}

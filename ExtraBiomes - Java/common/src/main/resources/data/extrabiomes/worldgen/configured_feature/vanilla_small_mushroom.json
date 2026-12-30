@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "extrabiomes:vanilla_small_brown_mushroom",
+    "features": [
+      {
+        "chance": 0.08108108,
+        "feature": "extrabiomes:small_black_mushroom"
+      },
+      {
+        "chance": 0.0882353,
+        "feature": "extrabiomes:small_blue_mushroom"
+      },
+      {
+        "chance": 0.09677419,
+        "feature": "extrabiomes:small_cyan_mushroom"
+      },
+      {
+        "chance": 0.10714286,
+        "feature": "extrabiomes:small_green_mushroom"
+      },
+      {
+        "chance": 0.12,
+        "feature": "extrabiomes:small_orange_mushroom"
+      },
+      {
+        "chance": 0.13636364,
+        "feature": "extrabiomes:small_purple_mushroom"
+      },
+      {
+        "chance": 0.15789473,
+        "feature": "extrabiomes:small_white_mushroom"
+      },
+      {
+        "chance": 0.1875,
+        "feature": "extrabiomes:small_yellow_mushroom"
+      },
+      {
+        "chance": 0.23076923,
+        "feature": "extrabiomes:small_glow_mushroom"
+      },
+      {
+        "chance": 0.5,
+        "feature": "extrabiomes:vanilla_small_red_mushroom"
+      }
+    ]
+  }
+}

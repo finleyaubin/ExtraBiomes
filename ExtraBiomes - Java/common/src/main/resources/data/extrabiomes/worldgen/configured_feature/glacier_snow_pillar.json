@@ -1,0 +1,11 @@
+{
+  "type": "extrabiomes:glacier_cave_pillar",
+  "config": {
+    "hanging": false,
+    "max_height": 9,
+    "min_height": 4,
+    "state": {
+      "Name": "minecraft:snow_block"
+    }
+  }
+}

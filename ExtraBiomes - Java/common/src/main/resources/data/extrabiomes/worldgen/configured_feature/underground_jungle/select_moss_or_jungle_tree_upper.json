@@ -1,0 +1,10 @@
+{
+  "type": "extrabiomes:underground_jungle_multi",
+  "config": {
+    "features": [
+      "extrabiomes:underground_jungle/fallen_jungle_tree",
+      "extrabiomes:underground_jungle/jungle_tree_with_cocoa",
+      "extrabiomes:underground_jungle/custom_moss_patch"
+    ]
+  }
+}

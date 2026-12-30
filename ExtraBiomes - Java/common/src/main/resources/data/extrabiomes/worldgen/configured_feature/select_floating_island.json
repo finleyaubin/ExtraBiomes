@@ -1,0 +1,130 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": {
+        "type": "extrabiomes:single_structure",
+        "config": {
+          "centered": true,
+          "min_clear_fraction": 0.95,
+          "structure": "extrabiomes:floating_jungle/islet_temple"
+        }
+      },
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.16346154,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/islet_small_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.1954023,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/islet_small_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.22857143,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/islet_small_3"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.22222222,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/islet_large_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.30952382,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/islet_large_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.3448276,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/archipelago_1"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5263158,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/archipelago_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5555556,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "centered": true,
+              "min_clear_fraction": 0.95,
+              "structure": "extrabiomes:floating_jungle/archipelago_ruin"
+            }
+          },
+          "placement": []
+        }
+      }
+    ]
+  }
+}

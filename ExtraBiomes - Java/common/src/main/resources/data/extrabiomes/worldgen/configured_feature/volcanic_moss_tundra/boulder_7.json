@@ -1,0 +1,7 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "ground_offset": -3,
+    "structure": "extrabiomes:volcanic_moss_tundra/boulder_7"
+  }
+}
