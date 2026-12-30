@@ -67,6 +67,9 @@ tasks.named("runGameTestServer") {
     dependsOn "clearGameTestWorld"
 }
 
+// 2026-12-30: Create compat is not built for 1.19.2.
+sourceSets.main.java.exclude "**/compat/create/**"
+
 configurations {
     common
     shadowCommon // Don't use shadow from the shadow plugin since it *excludes* files.
@@ -81,64 +84,7 @@ dependencies {
 
     // Resolved through Modrinth's Maven proxy - see common/build.gradle for why.
     modImplementation "maven.modrinth:terrablender:${terrablender_modrinth_id}"
-    // GeckoLib bundles a small math library (mclib) via Forge's Jar-in-Jar mechanism
-    // (META-INF/jarjar/mclib-20.jar), which a real Forge launch unpacks automatically but
-    // Loom's dev classpath does not - every dev run logs "[JarInJarDependencyLocator] No
-    // dependencies to load found", and mclib never shows up as its own "Found mod file" the
-    // way geckolib/terrablender/architectury do. Declaring mclib as its own
-    // (mod)Implementation/include() dependency, or even baking its .class files directly into
-    // this mod's own compiled output, resolves it onto the classpath Gradle sees, but
-    // GeckoLib's module still can't see it at runtime (NoClassDefFoundError on
-    // com.eliotlash.mclib.math.IValue) - FML's per-mod modules only read the modules their own
-    // mods.toml declares a dependency on, same as real JPMS `requires`, not "every other module
-    // in the layer". The only module GeckoLib's own classes are guaranteed to read is GeckoLib's
-    // own module, so mclib has to physically live inside GeckoLib's jar - exactly what Forge's
-    // (non-functional-here) Jar-in-Jar step would normally have done.
-    //
-    // libs/geckolib-forge-1.20.1-4.7.3-with-mclib.jar is geckolib-forge-1.20.1-4.7.3.jar with
-    // mclib-20.jar's classes merged in (mclib's META-INF excluded, GeckoLib's kept). It has to
-    // be a real file present before Gradle configures this project - Loom's ModConfigurationRemapper
-    // checksums every modImplementation artifact during project configuration, before any task
-    // (including one that could build this jar) has run - so it can't be produced by a Gradle
-    // task; regenerate it by re-running the equivalent of:
-    //   unzip geckolib-forge-1.20.1-4.7.3.jar -d tmp/ && unzip -o mclib-20.jar -d tmp/ -x "META-INF/*"
-    //   (cd tmp && zip -r ../libs/geckolib-forge-1.20.1-4.7.3-with-mclib.jar .)
-    // if bumping geckolib_version or mclib's "20".
-    modImplementation files("libs/geckolib-forge-1.20.1-4.7.3-with-mclib.jar")
-
-    // Optional/soft dependency, compile-only - see forge/compat/create/CreateWindmillCompat.java and
-    // platform/forge/ExtraBiomesExpectPlatformImpl#applyWindmillCreateCompat. Never bundled or required
-    // at runtime: gated behind a ModList.get().isLoaded("create") check, so the mod works fine without
-    // Create installed. Version/classifier taken from Create's own "depend on Create" docs for 1.20.1 at
-    // the time this was added - bump alongside terrablender_version-style pins if Create publishes a
-    // newer 1.20.1 build and this stops resolving.
-    modCompileOnly("com.simibubi.create:create-1.20.1:6.0.8-289:slim") { transitive = false }
-    // Registrate - see root build.gradle's tterrag maven repo comment for why this is needed alongside
-    // Create itself. compileOnly (not modCompileOnly): a plain library jar, not a mod, so it needs no
-    // Loom remapping.
-    compileOnly("com.tterrag.registrate:Registrate:MC1.20-1.3.3") { transitive = false }
-
-    // TEMPORARY, local-only: lets the dev client actually load Create so its windmill-bearing compat can
-    // be watched running for real. Never commit this block active - Create must stay compileOnly-only for
-    // the shipped mod (see the modCompileOnly entry above). Each of these is one of Create's own jar-in-jar
-    // bundled dependencies (META-INF/jarjar/*.jar inside create-1.20.1-6.0.8.jar) - Loom's dev classpath
-    // doesn't auto-extract jar-in-jars (same issue as this module's GeckoLib/mclib jar above), and dropping
-    // the raw unmapped jar straight into run/mods skips Loom's SRG->official remapping entirely, crashing
-    // with NoSuchFieldError on Registrate's own vanilla field references. modRuntimeOnly (not plain
-    // runtimeOnly) is what actually triggers that remapping. Pulled straight from maven.createmod.net
-    // instead of hand-copied local jars, so this needs no local file at all to re-enable.
-    // modRuntimeOnly("com.simibubi.create:create-1.20.1:6.0.8-289:slim") { transitive = false }
-    // modRuntimeOnly("com.tterrag.registrate:Registrate:MC1.20-1.3.3") { transitive = false }
-    // modRuntimeOnly("net.createmod.ponder:Ponder-Forge-1.20.1:1.0.91") { transitive = false }
-    // modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.5") { transitive = false }
-    // mixinextras-forge alone crashes with NoClassDefFoundError on MixinExtrasBootstrap - that class lives
-    // in the separate mixinextras-common artifact, and FML's per-mod module system doesn't let
-    // mixinextras-forge's module read a separately-declared mixinextras-common dependency's module (same
-    // module-visibility problem as this module's GeckoLib/mclib jar above). Both halves are on Maven
-    // Central (io.github.llamalad7:mixinextras-forge/-common:0.4.1), but the module-visibility problem is
-    // real regardless of where the jars come from - re-enabling this one still needs the two hand-merged
-    // into one physical jar first (see the old forge/libs/create-local-test/ merge script in git history).
-    // modRuntimeOnly files("mixinextras-forge-0.4.1-with-common.jar")
+    modImplementation "software.bernie.geckolib:geckolib-forge-1.19:${geckolib_version}"
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive = false }
