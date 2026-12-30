@@ -65,7 +65,7 @@ public class PirateVillageGameTests {
             level.setChunkForced(chunk.x, chunk.z, true);
             level.getChunk(chunk.x, chunk.z);
             structure.placeInChunk(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
-                    new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()),
+                    new BoundingBox(chunk.getMinBlockX(), level.getMinBuildHeight(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxBuildHeight(), chunk.getMaxBlockZ()),
                     chunk);
         });
     }

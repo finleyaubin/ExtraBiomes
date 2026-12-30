@@ -2,6 +2,13 @@ package net.winepicfin.extrabiomes.testutil;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.SharedConstants;
+import java.util.Map;
+import java.util.HashMap;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.tags.TagLoader;
+import net.minecraft.tags.TagKey;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.RegistrationInfo;
@@ -374,6 +381,7 @@ public final class DatapackRegistries {
         try (MultiPackResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, packs)) {
             RegistryAccess base = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
             RegistryAccess.Frozen loaded = RegistryDataLoader.load(resources, base, registriesToLoad());
+            bindEnchantmentTags(resources, loaded);
             // RegistryDataLoader.load()'s result only carries the registries it just loaded
             // (registriesToLoad()) - callers (DatapackSchemaTest) need item/block/enchantment/...
             // lookups too (e.g. loot table/advancement/recipe predicates), so merge base back in.
@@ -381,6 +389,16 @@ public final class DatapackRegistries {
                     base.registries().map(entry -> entry.value().asLookup()),
                     loaded.registries().map(entry -> entry.value().asLookup())));
         }
+    }
+
+    // RegistryDataLoader leaves dynamic registry tags unbound here, and loot tables name enchantment tags.
+    private static void bindEnchantmentTags(ResourceManager resources, RegistryAccess.Frozen loaded) {
+        Registry<Enchantment> enchantments = loaded.registryOrThrow(Registries.ENCHANTMENT);
+        Map<TagKey<Enchantment>, List<Holder<Enchantment>>> tags = new HashMap<>();
+        new TagLoader<Holder<Enchantment>>(enchantments::getHolder, Registries.tagsDirPath(Registries.ENCHANTMENT))
+                .loadAndBuild(resources)
+                .forEach((id, holders) -> tags.put(TagKey.create(Registries.ENCHANTMENT, id), List.copyOf(holders)));
+        enchantments.bindTags(tags);
     }
 
     // The worldgen registries this mod actually authors data for. Deliberately narrower than

@@ -50,7 +50,7 @@ public class PalmSaplingGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos foot = helper.absolutePos(BlockPos.ZERO).above(HEIGHT_ABOVE_TEST);
         RandomSource random = RandomSource.create(0);
-        var palm = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getValueOrThrow(TropicalIslandFeatures.COCONUT_PALM_KEY);
+        var palm = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(TropicalIslandFeatures.COCONUT_PALM_KEY);
         for (int growth = 0; growth < GROWTHS; growth++) {
             clearPlot(level, foot);
             for (BlockPos pos : wall(foot)) level.setBlock(pos, Blocks.BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
