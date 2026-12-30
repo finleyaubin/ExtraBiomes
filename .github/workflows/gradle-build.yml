@@ -77,7 +77,7 @@ jobs:
     defaults:
       run:
         working-directory: "ExtraBiomes - Java"
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - &checkout
         uses: actions/checkout@v7
@@ -125,8 +125,8 @@ jobs:
       # forever instead of failing, eating the whole job's time budget (see the 2026-08-19 CI run
       # that hit the 6-hour ceiling on this exact step for the failure mode this step prevents).
       - name: Download Loom assets
-        run: ./gradlew :forge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :forge:downloadAssets'
+        timeout-minutes: 50
 
 
       # :forge:runData now uses its own "run-data" directory (see forge/build.gradle's data
@@ -161,8 +161,8 @@ jobs:
 
 
       - name: Download NeoForge Loom assets
-        run: ./gradlew :neoforge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets'
+        timeout-minutes: 50
 
 
       # Same private-dir + merge as Fabric's step above, preserving Fabric's data/c tags and Forge's biome modifiers (#135).
@@ -198,7 +198,7 @@ jobs:
       run:
         working-directory: "ExtraBiomes - Java"
     # Forge's one-boot-per-test GameTests alone can take ~40 minutes on branches that ship Forge.
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - *checkout
       - *jdk
@@ -265,8 +265,8 @@ jobs:
       # that hit the 6-hour ceiling on this exact step for the failure mode this step prevents).
       - name: Download Loom assets
         if: matrix.suite == 'forge'
-        run: ./gradlew :forge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :forge:downloadAssets'
+        timeout-minutes: 50
 
 
       # As of the Minecraft 1.20.2 / Forge 48.1.0 bump, `/test runall` (batching every registered
@@ -371,8 +371,8 @@ jobs:
 
       - name: Download NeoForge Loom assets
         if: matrix.suite == 'neoforge'
-        run: ./gradlew :neoforge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets'
+        timeout-minutes: 50
 
 
       # Unlike Forge (see the Forge "Run GameTests" step's own comment for the two framework bugs
@@ -398,8 +398,8 @@ jobs:
       # Its own job now, so it can't lean on NeoForge's downloadAssets having filled Loom's asset cache.
       - name: Download Fabric Loom assets
         if: matrix.suite == 'fabric'
-        run: ./gradlew :fabric:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :fabric:downloadAssets'
+        timeout-minutes: 50
 
 
       # Same level-seed and max-tick-time reasoning as the Forge EULA/seed step above - Fabric's
@@ -435,6 +435,11 @@ jobs:
           if-no-files-found: ignore
 
 
+      - name: Download dependencies
+        if: matrix.suite == 'unit'
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew help'
+        timeout-minutes: 50
+
       - name: Run unit tests
         if: matrix.suite == 'unit'
         run: ./gradlew :common:test
@@ -456,7 +461,7 @@ jobs:
     defaults:
       run:
         working-directory: "ExtraBiomes - Java"
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - *checkout
       - *jdk
@@ -474,6 +479,10 @@ jobs:
           name: extrabiomes-generated-resources
           path: "ExtraBiomes - Java/common/src/generated/resources"
 
+
+      - name: Download dependencies
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew help'
+        timeout-minutes: 50
 
       # Runs (and uploads) even when an earlier GameTest step failed - a manually-downloadable jar
       # to test against is useful precisely when the automated biome-placement check disagrees
