@@ -48,8 +48,5 @@
     "fabric-api": "*",
     "minecraft": "1.19.2",
     "terrablender": "*"
-  },
-  "suggests": {
-    "create": "*"
   }
 }

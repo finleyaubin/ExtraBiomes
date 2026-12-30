@@ -7,28 +7,18 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.winepicfin.extrabiomes.fabric.entity.client.armour.FrogHelmetRenderer;
 import net.winepicfin.extrabiomes.item.FrogHelmetEffects;
-import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.animatable.client.RenderProvider;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.renderer.GeoArmorRenderer;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import software.bernie.geckolib3.core.IAnimatable;
+import software.bernie.geckolib3.core.manager.AnimationData;
+import software.bernie.geckolib3.core.manager.AnimationFactory;
+import software.bernie.geckolib3.util.GeckoLibUtil;
 
-import java.util.function.Consumer;
-import java.util.function.Supplier;
+// The renderer is registered client-side in ExtraBiomesFabricClient.
+public final class FrogHelmetItem extends ArmorItem implements IAnimatable {
+    private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
 
-// Fabric equivalent of forge/.../item/custom/FrogHelmetItem.java - identical inventoryTick/effect
-// logic, but the armor-renderer hook uses GeckoLib's own loader-agnostic
-// createRenderer(Consumer<Object>)/getRenderProvider() (see GeoItem.makeRenderer) instead of
-// Forge's IClientItemExtensions.initializeClient, since plain vanilla Item (Fabric's compile
-// target) has no such method to override.
-public final class FrogHelmetItem extends ArmorItem implements GeoItem {
-    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
-    public FrogHelmetItem(ArmorMaterial material, Type type, Properties properties) {
-        super(material, type, properties);
+    public FrogHelmetItem(ArmorMaterial material, EquipmentSlot slot, Properties properties) {
+        super(material, slot, properties);
     }
 
     // The inventory slot index passed in is relative to the armor list, so identify the worn helmet by stack.
@@ -40,33 +30,11 @@ public final class FrogHelmetItem extends ArmorItem implements GeoItem {
     }
 
     @Override
-    public void createRenderer(Consumer<Object> consumer) {
-        consumer.accept(new RenderProvider() {
-            private GeoArmorRenderer<?> renderer;
-
-            @Override
-            public net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity livingEntity, ItemStack itemStack, net.minecraft.world.entity.EquipmentSlot equipmentSlot, net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity> original) {
-                if (this.renderer == null)
-                    this.renderer = new FrogHelmetRenderer();
-
-                this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
-
-                return (net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity>) this.renderer;
-            }
-        });
+    public void registerControllers(AnimationData data) {
     }
 
     @Override
-    public Supplier<Object> getRenderProvider() {
-        return this.renderProvider;
-    }
-
-    @Override
-    public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-    }
-
-    @Override
-    public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return this.cache;
+    public AnimationFactory getFactory() {
+        return factory;
     }
 }

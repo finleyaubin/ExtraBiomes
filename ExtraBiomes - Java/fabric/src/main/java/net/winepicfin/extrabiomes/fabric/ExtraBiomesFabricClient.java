@@ -16,9 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRe
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.minecraft.client.model.BoatModel;
-import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.WolfRenderer;
@@ -27,6 +25,9 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.fabric.entity.client.armour.FrogHelmetRenderer;
+import software.bernie.geckolib3.GeckoLib;
+import software.bernie.geckolib3.renderers.geo.GeoArmorRenderer;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.entity.ModBlockEntities;
 import net.winepicfin.extrabiomes.entity.ModEntities;
@@ -72,10 +73,12 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         DenseCloudSteam.init();
+        GeckoLib.initialize();
+        GeoArmorRenderer.registerArmorRenderer(new FrogHelmetRenderer(), ModItems.FROG_HELMET.get());
         ParticleFactoryRegistry.getInstance().register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
         // No Fabric equivalent of Forge's Sheets.addWoodType is needed here: Fabric API's
         // WoodTypeRegistry-backed registration (see platform/fabric/ExtraBiomesExpectPlatformImpl)
-        // runs during mod init, before Sheets' own static sign/hanging-sign material maps are
+        // runs during mod init, before Sheets' own static sign material maps are
         // built (they're populated lazily off WoodType.values() the first time Sheets is touched,
         // which happens no earlier than resource/model reload), so our wood types are already
         // present by then.
@@ -103,7 +106,6 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         ColorProviderRegistry.ITEM.register(new LarchLeavesTint(), ModBlocks.LARCH_LEAVES.get());
 
         registerBlockEntityRenderer(ModBlockEntities.MOD_SIGN.get(), SignRenderer::new);
-        registerBlockEntityRenderer(ModBlockEntities.MOD_HANGING_SIGN.get(), HangingSignRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(PuckooBaseModelLayers.PUCKOO_BASE_LAYER, PuckooModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.WORM, WormModel::createBodyLayer);
@@ -114,16 +116,16 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PIRANHA, PiranhaModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HARPY, HarpyModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BAIT, BaitModel::createBodyLayer);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_BOAT, BoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_BOAT, BoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_BOAT, BoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_BOAT, BoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_CHEST_BOAT, ChestBoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_BOAT, BoatModel::createBodyModel);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_CHEST_BOAT, ChestBoatModel::createBodyModel);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel(false));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel(false));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel(false));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel(false));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel(false));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
 
         EntityRendererRegistry.register(ModEntities.PUCKOO.get(), PuckooRenderer::new);
         EntityRendererRegistry.register(ModEntities.WORM.get(), WormRenderer::new);
@@ -179,10 +181,10 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
 
     // Fabric API's BlockEntityRendererRegistry.register requires the renderer's own type parameter
     // to be a supertype of the block entity type parameter (BlockEntityRendererProvider<? super E>)
-    // - javac can't resolve that wildcard directly against a SignRenderer/HangingSignRenderer
-    // (typed to the vanilla SignBlockEntity/HangingSignBlockEntity superclass) method reference in
-    // one inference step, so this narrows it manually. Safe at runtime: ModSignBlockEntity/
-    // ModHangingSignBlockEntity are plain subclasses adding no new rendered state, so a renderer
+    // - javac can't resolve that wildcard directly against a SignRenderer
+    // (typed to the vanilla SignBlockEntity superclass) method reference in
+    // one inference step, so this narrows it manually. Safe at runtime: ModSignBlockEntity is a
+    // plain subclass adding no new rendered state, so a renderer
     // built for the vanilla supertype works unchanged on ours.
     @SuppressWarnings("unchecked")
     private static <E extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.world.level.block.entity.BlockEntity> void registerBlockEntityRenderer(

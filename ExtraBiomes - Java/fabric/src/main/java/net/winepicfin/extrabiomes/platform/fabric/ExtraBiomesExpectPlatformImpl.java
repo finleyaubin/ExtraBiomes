@@ -4,7 +4,11 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ArmorItem;
+import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -24,11 +28,15 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.winepicfin.extrabiomes.fabric.compat.create.CreateWindmillCompat;
 import net.winepicfin.extrabiomes.fabric.fluid.ModFluids;
+import net.winepicfin.extrabiomes.fabric.mixin.TreeDecoratorTypeAccessor;
+import net.winepicfin.extrabiomes.fabric.mixin.TrunkPlacerTypeAccessor;
+import net.winepicfin.extrabiomes.fabric.mixin.FoliagePlacerTypeAccessor;
 import net.winepicfin.extrabiomes.fabric.mixin.WoodTypeAccessor;
 import net.winepicfin.extrabiomes.item.custom.ExtraBiomesSpawnEggItem;
 
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 // Fabric's counterpart to forge/.../platform/forge/ExtraBiomesExpectPlatformImpl.java. Unlike
@@ -52,15 +60,15 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static <P extends TreeDecorator> TreeDecoratorType<P> createTreeDecoratorType(Codec<P> codec) {
-        return new TreeDecoratorType<>(codec);
+        return TreeDecoratorTypeAccessor.invokeNew(codec);
     }
 
     public static <P extends TrunkPlacer> TrunkPlacerType<P> createTrunkPlacerType(Codec<P> codec) {
-        return new TrunkPlacerType<>(codec);
+        return TrunkPlacerTypeAccessor.invokeNew(codec);
     }
 
     public static <P extends FoliagePlacer> FoliagePlacerType<P> createFoliagePlacerType(Codec<P> codec) {
-        return new FoliagePlacerType<>(codec);
+        return FoliagePlacerTypeAccessor.invokeNew(codec);
     }
 
     public static LiquidBlock createGooLiquidBlock(BlockBehaviour.Properties properties) {
@@ -71,8 +79,8 @@ public class ExtraBiomesExpectPlatformImpl {
         return new BucketItem(ModFluids.SOURCE_GOO.get(), properties);
     }
 
-    public static Item createFrogHelmetItem(ArmorMaterial material, ArmorItem.Type type, Item.Properties properties) {
-        return new net.winepicfin.extrabiomes.fabric.item.custom.FrogHelmetItem(material, type, properties);
+    public static Item createFrogHelmetItem(ArmorMaterial material, EquipmentSlot slot, Item.Properties properties) {
+        return new net.winepicfin.extrabiomes.fabric.item.custom.FrogHelmetItem(material, slot, properties);
     }
 
     // Fabric has no Forge-style automatic pick-block fallback, so unlike the Forge counterpart this
@@ -82,16 +90,16 @@ public class ExtraBiomesExpectPlatformImpl {
         return new ExtraBiomesSpawnEggItem(typeSupplier, backgroundColor, highlightColor, properties);
     }
 
-    public static boolean isCreateLoaded() {
-        return FabricLoader.getInstance().isModLoaded("create");
+    public static CreativeModeTab createCreativeModeTab(ResourceLocation id, Supplier<ItemStack> icon, Consumer<List<ItemStack>> contents) {
+        return FabricItemGroupBuilder.create(id).icon(icon).appendItems(contents::accept).build();
     }
 
-    // See the forge counterpart of this method for the full rationale - identical gating, just against
-    // FabricLoader instead of ModList.
+    // 2026-12-30: Create compat is not built for 1.19.2.
+    public static boolean isCreateLoaded() {
+        return false;
+    }
+
     public static void applyWindmillCreateCompat(WorldGenLevel level, BoundingBox box) {
-        if (FabricLoader.getInstance().isModLoaded("create")) {
-            CreateWindmillCompat.apply(level, box);
-        }
     }
 
     public static net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> fireGrowFeatureEvent(

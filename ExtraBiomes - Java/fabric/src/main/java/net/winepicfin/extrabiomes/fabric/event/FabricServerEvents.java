@@ -52,7 +52,7 @@ public class FabricServerEvents {
     }
 
     private static void applyDenseCloudSlowFalling(Player player) {
-        Level level = player.level();
+        Level level = player.level;
         double fallSpeed = -player.getDeltaMovement().y;
         if (fallSpeed <= MIN_FALL_SPEED) return;
 

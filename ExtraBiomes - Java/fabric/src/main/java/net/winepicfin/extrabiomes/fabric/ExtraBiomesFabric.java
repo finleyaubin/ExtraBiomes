@@ -14,7 +14,6 @@ import net.winepicfin.extrabiomes.fabric.util.FabricVanillaCompat;
 import net.winepicfin.extrabiomes.fabric.worldgen.FabricBiomeModifiers;
 import net.winepicfin.extrabiomes.fabric.worldgen.FabricSpawnCaps;
 import net.winepicfin.extrabiomes.fabric.worldgen.FabricTerraBlenderFixedBiomeCompat;
-import net.winepicfin.extrabiomes.item.ModCreativeModeTabs;
 import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.particle.ModParticles;
 import net.winepicfin.extrabiomes.sound.ModSounds;
@@ -50,7 +49,6 @@ public class ExtraBiomesFabric implements ModInitializer {
     public void onInitialize() {
         startDatagenExitWatchdogIfRunningDataGen();
 
-        ModCreativeModeTabs.register();
         ModFluids.register();
         ModBlocks.register();
         ModItems.register();

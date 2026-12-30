@@ -6,7 +6,10 @@
   "mixins": [
     "MobAccessor",
     "MobCategoryAccessor",
+    "FoliagePlacerTypeAccessor",
     "MobPickResultMixin",
+    "TreeDecoratorTypeAccessor",
+    "TrunkPlacerTypeAccessor",
     "WoodTypeAccessor"
   ],
   "client": [
