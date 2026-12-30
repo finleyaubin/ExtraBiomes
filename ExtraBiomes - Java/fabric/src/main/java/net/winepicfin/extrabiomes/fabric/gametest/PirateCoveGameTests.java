@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraft.world.level.levelgen.structure.structures.ShipwreckPieces;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveShipPiece;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 
 import java.util.HashSet;
@@ -31,7 +31,7 @@ public class PirateCoveGameTests {
         PirateVillageGameTests.build(level, cove);
 
         helper.runAfterDelay(20, () -> {
-            StructurePiece ship = cove.getPieces().stream().filter(ShipwreckPieces.ShipwreckPiece.class::isInstance).findFirst()
+            StructurePiece ship = cove.getPieces().stream().filter(PirateCoveShipPiece.class::isInstance).findFirst()
                     .orElseThrow(() -> helper.assertionException(Component.literal("No shipwreck in the cove")));
             assertAfloat(helper, ship.getBoundingBox());
             assertLootTables(helper, cove.getBoundingBox());
