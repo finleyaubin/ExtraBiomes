@@ -2,7 +2,6 @@ package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.Util;
 import net.minecraft.resources.ResourceLocation;
@@ -22,9 +21,9 @@ import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.feature.StructureFeature;
 import net.minecraft.world.level.levelgen.structure.pieces.PieceGenerator;
 import net.minecraft.world.level.levelgen.structure.pieces.PieceGeneratorSupplier;
-import java.util.Random;
 
 import java.util.Optional;
+import java.util.Random;
 
 /** A sea cave on the shore, its mouth turned to open water, with one of vanilla's own shipwrecks afloat inside. */
 public class PirateCoveStructure extends StructureFeature<PirateCoveConfiguration> {
