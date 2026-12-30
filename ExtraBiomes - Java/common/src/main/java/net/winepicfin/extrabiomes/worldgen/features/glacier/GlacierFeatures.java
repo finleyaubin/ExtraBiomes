@@ -146,6 +146,7 @@ public class GlacierFeatures {
     private static List<BlockReplacement> iceTargets(BlockState result) {
         RuleTest[] sources = new RuleTest[] {
                 new BlockMatchTest(Blocks.STONE),
+                new BlockMatchTest(Blocks.DEEPSLATE),
                 new BlockMatchTest(Blocks.GRANITE),
                 new BlockMatchTest(Blocks.ANDESITE),
                 new BlockMatchTest(Blocks.DIORITE),
@@ -154,7 +155,6 @@ public class GlacierFeatures {
                 new BlockMatchTest(Blocks.SAND),
                 new BlockMatchTest(Blocks.GRAVEL),
                 new BlockMatchTest(Blocks.SANDSTONE),
-                new BlockMatchTest(Blocks.DEEPSLATE),
         };
         return Arrays.stream(sources).map(test -> BlockReplacement.replace(test, result)).toList();
     }
