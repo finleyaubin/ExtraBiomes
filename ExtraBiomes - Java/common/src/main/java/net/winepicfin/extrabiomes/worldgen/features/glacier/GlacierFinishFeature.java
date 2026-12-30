@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.chunk.ImposterProtoChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -58,9 +57,8 @@ public class GlacierFinishFeature implements Feature {
     }
 
     private static boolean[] findFluidSections(ChunkAccess chunk, boolean includeWater) {
-        // A read-only wrapper around an already finished neighbour hands out empty sections of its own.
-        ChunkAccess blocks = chunk instanceof ImposterProtoChunk imposter ? imposter.getWrapped() : chunk;
-        LevelChunkSection[] sections = blocks.getSections();
+        // Not getSection(i): the wrapper around an already finished neighbour answers that with its own empty sections.
+        LevelChunkSection[] sections = chunk.getSections();
         boolean[] found = new boolean[sections.length];
         for (int i = 0; i < sections.length; i++) {
             found[i] = sections[i].maybeHas(state -> state.is(Blocks.LAVA) || includeWater && state.is(Blocks.WATER));
