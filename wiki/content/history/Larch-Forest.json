@@ -56,7 +56,19 @@
     "text": "Wolves in the Larch Forest now have their own snowy coat instead of the default pale wolf.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": null
-   }
+   },
+   {
+    "date": "2026-12-22",
+    "edition": "Bedrock",
+    "kind": "ported",
+    "text": "The Larch Forest came to the Bedrock add-on in version 3.2.0.",
+    "changelog": "Bedrock-3.2.0-beta-1",
+    "commit": "e02bb33e8"
+   },
+   {"date": "2026-12-23", "edition": "Java", "kind": "added", "text": "The Larch Forest was included in the Java 3.20.0 release.", "changelog": "Java-v3.20.0", "commit": null},
+   {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "Larch Forests moved from mountain slopes to cool country far inland. Large ones are more common and carry on across rivers.", "changelog": "Java-v3.30.0-beta-1", "commit": null},
+   {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null},
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "added", "text": "On Bedrock, wolves here are snowy, and cows, pigs, chickens and frogs use their cold variants.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ]
  }
 }

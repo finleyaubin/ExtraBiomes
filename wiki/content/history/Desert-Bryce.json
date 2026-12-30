@@ -88,7 +88,8 @@
     "text": "Rabbits now spawn in Desert Bryce.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": null
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "The pillars are now banded smooth sandstone on packed mud and sandstone ground with dripstone stalagmites, under a dusty fog.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ]
  }
 }

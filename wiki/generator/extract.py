@@ -79,6 +79,12 @@ def tag_id(expr):
     fail(f"don't know which biome tag {expr!r} is")
 
 
+def target_id(expr):
+    if expr.startswith("ModBiomes."):
+        return f"extrabiomes:{expr.removeprefix('ModBiomes.').lower()}"
+    return tag_id(expr)
+
+
 def modifier_additions():
     """Spawns and features that are added by tag in Java rather than baked into biome JSON."""
     src = MODIFIERS.read_text()
@@ -103,7 +109,7 @@ def modifier_additions():
     for tag, body in feature_re.findall(src):
         for key in re.findall(r"\.(\w+?)(?:_PLACED)?(?:_KEY)?\)", body):
             if key != "getOrThrow":
-                features.append((tag_id(tag), key.lower()))
+                features.append((target_id(tag), key.lower()))
     if len(feature_re.findall(src)) != src.count("new BiomeModifiers.AddFeaturesBiomeModifier("):
         fail(f"couldn't parse every feature modifier in {MODIFIERS.name}")
     return spawns, features
@@ -218,7 +224,7 @@ def main():
 
         features = {f.split(":", 1)[1] for step in data["features"] for f in step
                     if f.startswith("extrabiomes:")}
-        features |= {f for tag, f in added_features if bid in resolve(tag)}
+        features |= {f for tag, f in added_features if bid == tag or bid in resolve(tag)}
         key = f"biome.extrabiomes.{path.stem}"
         if key not in lang:
             fail(f"{bid} has no name in en_us.json")

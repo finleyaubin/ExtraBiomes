@@ -11,7 +11,8 @@
       {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "The Mystic Forest became less common in the world.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
       {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Mystic Forest was released in the Java version of ExtraBiomes 3.10.0 as a fantasy swamp with purple trees, glowing leaves, purple fog and glowing goo.", "changelog": "Java-v3.10.0", "commit": null},
       {"date": "2026-11-29", "edition": "Java", "kind": "added", "text": "Swamp huts can now be found in the Mystic Forest.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
-      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "The Mystic Forest was barely generating and is now much more common.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+      {"date": "2026-11-29", "edition": "Java", "kind": "fixed", "text": "The Mystic Forest was barely generating and is now much more common.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
     ]
   }
 }

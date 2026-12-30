@@ -12,7 +12,8 @@
       {"date": "2026-10-01", "edition": "Bedrock", "kind": "fixed", "text": "Fixed a bug where Floating Jungle structures were cut off on Bedrock.", "changelog": null, "commit": "1e0f83954"},
       {"date": "2026-10-02", "edition": "Java", "kind": "ported", "text": "Floating Jungle was brought to Java versions from Minecraft 1.20.2 up to 26.2.", "changelog": null, "commit": "f36a6c92f"},
       {"date": "2026-10-03", "edition": "Java", "kind": "fixed", "text": "Leaves on the Floating Jungle's giant trees now decay when their logs are removed, instead of staying forever.", "changelog": "Java-v3.10.0-beta-10", "commit": null},
-      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Floating Jungle now generates over a much wider area, so it is no longer almost impossible to find.", "changelog": "Java-v3.10.0-beta-11", "commit": null}
+      {"date": "2026-10-05", "edition": "Java", "kind": "changed", "text": "Floating Jungle now generates over a much wider area, so it is no longer almost impossible to find.", "changelog": "Java-v3.10.0-beta-11", "commit": null},
+      {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
     ]
   }
 }

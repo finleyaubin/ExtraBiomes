@@ -88,7 +88,9 @@
     "text": "Sky Sapling's growth check now covers a smaller area, so it is easier to farm.",
     "changelog": "Java-v3.20.0-beta-2",
     "commit": "603330699"
-   }
+   },
+   {"date": "2026-12-27", "edition": "Java", "kind": "fixed", "text": "Fixed the textures on sideways logs and wood not turning with the block.", "changelog": "Java-v3.20.2", "commit": null},
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "added", "text": "Added a wooden shelf to the Bedrock edition, and gave the wood textures more contrast to match Java.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ]
  }
 }

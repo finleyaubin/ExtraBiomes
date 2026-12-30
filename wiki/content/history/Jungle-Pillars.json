@@ -9,7 +9,8 @@
       {"date": "2026-08-28", "edition": "Java", "kind": "changed", "text": "The stone pillars are sunk into the ground instead of sitting on top of it.", "changelog": "Java-v3.10.0-beta-4", "commit": null},
       {"date": "2026-09-08", "edition": "Java", "kind": "added", "text": "The pillars gained weathering: mixed stone colours, moss, vines, grass patches and the occasional sapling, bamboo, azalea or fern growing on their exposed faces.", "changelog": "Java-v3.10.0-beta-7", "commit": "3722afd8a"},
       {"date": "2026-09-11", "edition": "Bedrock", "kind": "added", "text": "The pillars gained the same weathered look as the Java version.", "changelog": "Bedrock-3.1.0-beta-3", "commit": "80d69c494"},
-      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Jungle Pillars is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null}
+      {"date": "2026-11-29", "edition": "Java", "kind": "changed", "text": "Jungle Pillars is bigger and easier to find.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
+      {"date": "2026-12-27", "edition": "Java", "kind": "changed", "text": "Pool beds and the underwater sides of riverbanks are lined with materials that suit the biome instead of plain dirt.", "changelog": "Java-v3.30.0-beta-1", "commit": null}
     ]
   }
 }

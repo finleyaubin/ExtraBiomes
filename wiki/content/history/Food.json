@@ -32,7 +32,8 @@
     "text": "Frog's Legs now count as food for wolves and as animal food, and are tagged as raw meat so cooking and food mods treat them as meat.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": null
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "Now counts as meat or fish on Bedrock and can be fed to wolves.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ],
   "Cooked Frogs Legs": [
    {
@@ -58,7 +59,8 @@
     "text": "Cooked Frog's Legs now give the same food values as the Bedrock version.",
     "changelog": "Java-v3.20.0-beta-1",
     "commit": "8ff192550"
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "Now counts as meat or fish on Bedrock and can be fed to wolves.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ],
   "Piranha": [
    {
@@ -92,7 +94,8 @@
     "text": "Raw Piranha now count as fish and as food for wolves and animal food, and are tagged as raw meat and raw fish.",
     "changelog": "Java-v3.20.0-beta-3",
     "commit": null
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "Now counts as meat or fish on Bedrock and can be fed to wolves.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ],
   "Cooked Piranha": [
    {
@@ -126,7 +129,8 @@
     "text": "Cooked Piranha now restore more hunger, matching the Bedrock version.",
     "changelog": "Java-v3.20.0-beta-1",
     "commit": "8ff192550"
-   }
+   },
+   {"date": "2026-12-20", "edition": "Bedrock", "kind": "changed", "text": "Now counts as meat or fish on Bedrock and can be fed to wolves.", "changelog": "Bedrock-3.2.0-beta-1", "commit": null}
   ],
   "Bottle Of Jellyfish Jam": [
    {
