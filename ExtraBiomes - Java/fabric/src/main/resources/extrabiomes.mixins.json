@@ -17,6 +17,8 @@
   ],
   "client": [
     "MinecraftMusicMixin",
+    "ModelLayersMixin",
+    "SheetsMixin",
     "WolfModelAccessor"
   ],
   "injectors": {
