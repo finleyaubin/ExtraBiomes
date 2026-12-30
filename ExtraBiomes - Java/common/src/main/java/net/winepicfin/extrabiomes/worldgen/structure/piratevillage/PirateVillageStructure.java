@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
 
 import java.util.Optional;
@@ -53,7 +54,7 @@ public class PirateVillageStructure extends Structure {
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         BlockPos start = new BlockPos(context.chunkPos().getMinBlockX(), 0, context.chunkPos().getMinBlockZ());
         return JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start, false,
-                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), maxDistanceFromCenter)
+                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), maxDistanceFromCenter, PoolAliasLookup.EMPTY)
                 // Laying the village out is costly, so the biome vanilla would reject it for is tested first.
                 .filter(village -> isAllowedBiome(context, village.position()))
                 .flatMap(village -> onShore(context, village));

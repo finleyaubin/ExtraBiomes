@@ -7,7 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
@@ -53,6 +53,6 @@ public class PirateCoveShipPiece extends TemplateStructurePiece {
             case "supply_chest" -> BuiltInLootTables.SHIPWRECK_SUPPLY;
             default -> throw new IllegalStateException("Unknown shipwreck marker " + marker);
         };
-        RandomizableContainerBlockEntity.setLootTable(level, random, pos.below(), lootTable);
+        RandomizableContainer.setBlockEntityLootTable(level, random, pos.below(), lootTable);
     }
 }
