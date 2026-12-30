@@ -7,10 +7,16 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ImposterProtoChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class GlacierFinishFeature implements Feature {
     public static final MapCodec<GlacierFinishFeature> CODEC = MapCodec.unit(GlacierFinishFeature::new);
@@ -28,13 +34,20 @@ public class GlacierFinishFeature implements Feature {
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
         boolean changed = false;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        Map<ChunkAccess, boolean[]> fluidSections = new HashMap<>();
         for (int dx = -LAVA_MARGIN; dx < 16 + LAVA_MARGIN; dx++) {
             for (int dz = -LAVA_MARGIN; dz < 16 + LAVA_MARGIN; dz++) {
                 int x = origin.getX() + dx;
                 int z = origin.getZ() + dz;
                 boolean inChunk = dx >= 0 && dx < 16 && dz >= 0 && dz < 16;
+                // This pass never creates lava or water, so one palette check per section holds for all of it.
+                boolean[] hasFluid = fluidSections.computeIfAbsent(level.getChunk(x >> 4, z >> 4), chunk -> findFluidSections(chunk, inChunk));
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
-                for (int y = top; y >= level.getMinY(); y--) {
+                for (int y = Math.min(top, level.getMaxY()); y >= level.getMinY(); y--) {
+                    if (!hasFluid[level.getSectionIndex(y)]) {
+                        y &= ~15;
+                        continue;
+                    }
                     // Surface water is left alone: vanilla surface freezing handles ponds, and meltwater streams must keep flowing.
                     boolean underground = y + 1 < top;
                     changed |= finishBlock(level, pos.set(x, y, z), inChunk && underground);
@@ -44,13 +57,24 @@ public class GlacierFinishFeature implements Feature {
         return changed;
     }
 
+    private static boolean[] findFluidSections(ChunkAccess chunk, boolean includeWater) {
+        // A read-only wrapper around an already finished neighbour hands out empty sections of its own.
+        ChunkAccess blocks = chunk instanceof ImposterProtoChunk imposter ? imposter.getWrapped() : chunk;
+        LevelChunkSection[] sections = blocks.getSections();
+        boolean[] found = new boolean[sections.length];
+        for (int i = 0; i < sections.length; i++) {
+            found[i] = sections[i].maybeHas(state -> state.is(Blocks.LAVA) || includeWater && state.is(Blocks.WATER));
+        }
+        return found;
+    }
+
     private static boolean finishBlock(WorldGenLevel level, BlockPos.MutableBlockPos pos, boolean freezeAllowed) {
         BlockState state = level.getBlockState(pos);
         if (state.is(Blocks.LAVA) && level.getBiome(pos).is(ModBiomes.GLACIER)) {
             return rimWithBasalt(level, pos);
         }
-        boolean exposedWater = state.is(Blocks.WATER) && state.getFluidState().isSource() && level.getBlockState(pos.above()).isAir();
-        if (freezeAllowed && exposedWater && level.getBiome(pos).is(ModBiomes.GLACIER)) {
+        boolean exposedWater = freezeAllowed && state.is(Blocks.WATER) && state.getFluidState().isSource() && level.getBlockState(pos.above()).isAir();
+        if (exposedWater && level.getBiome(pos).is(ModBiomes.GLACIER)) {
             level.setBlock(pos, Blocks.ICE.defaultBlockState(), 2);
             return true;
         }
