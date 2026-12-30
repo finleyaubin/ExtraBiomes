@@ -58,6 +58,8 @@ import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
 import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
 import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.RiverNoiseFilter;
+import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
+import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
@@ -217,6 +219,8 @@ public final class DatapackRegistries {
 
         setFrozen(BuiltInRegistries.STRUCTURE_TYPE, false);
         register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "windmill", (StructureType<WindmillStructure>) () -> WindmillStructure.CODEC);
+        register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_cove", (StructureType<PirateCoveStructure>) () -> PirateCoveStructure.CODEC);
+        register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_village", (StructureType<PirateVillageStructure>) () -> PirateVillageStructure.CODEC);
         BuiltInRegistries.STRUCTURE_TYPE.freeze();
 
         setFrozen(BuiltInRegistries.TREE_DECORATOR_TYPE, false);
