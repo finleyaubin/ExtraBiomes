@@ -31,7 +31,8 @@
     [
       "minecraft:amethyst_geode",
       "extrabiomes:tropical/volcano",
-      "extrabiomes:tropical/shallows_landform"
+      "extrabiomes:tropical/shallows_landform",
+      "extrabiomes:tropical/lava_rock"
     ],
     [
       "minecraft:monster_room",

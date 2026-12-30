@@ -10,14 +10,14 @@
             9,
             14
           ],
-          "structure": "extrabiomes:tropical_island/sea_stack_3"
+          "structure": "extrabiomes:tropical_island/lava_arch"
         }
       },
       "placement": []
     },
     "features": [
       {
-        "chance": 0.2,
+        "chance": 0.16666667,
         "feature": {
           "feature": {
             "type": "extrabiomes:single_structure",
@@ -34,7 +34,7 @@
         }
       },
       {
-        "chance": 0.25,
+        "chance": 0.2,
         "feature": {
           "feature": {
             "type": "extrabiomes:single_structure",
@@ -51,7 +51,7 @@
         }
       },
       {
-        "chance": 0.33333334,
+        "chance": 0.25,
         "feature": {
           "feature": {
             "type": "extrabiomes:single_structure",
@@ -68,7 +68,7 @@
         }
       },
       {
-        "chance": 0.5,
+        "chance": 0.33333334,
         "feature": {
           "feature": {
             "type": "extrabiomes:single_structure",
@@ -79,6 +79,23 @@
                 14
               ],
               "structure": "extrabiomes:tropical_island/sea_stack_2"
+            }
+          },
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.5,
+        "feature": {
+          "feature": {
+            "type": "extrabiomes:single_structure",
+            "config": {
+              "anchor": [
+                14,
+                9,
+                14
+              ],
+              "structure": "extrabiomes:tropical_island/sea_stack_3"
             }
           },
           "placement": []
