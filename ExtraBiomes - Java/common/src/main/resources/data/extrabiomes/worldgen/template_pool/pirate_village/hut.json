@@ -1,4 +1,5 @@
 {
+  "name": "extrabiomes:pirate_village/hut",
   "fallback": "minecraft:empty",
   "elements": [
     {

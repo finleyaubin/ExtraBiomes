@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveShipPiece;
 
 import java.util.HashSet;
@@ -28,7 +29,7 @@ public class PirateCoveGameTests {
     public static void pirateCovePlacesWithShipwreckAndSeawater(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         StructureStart cove = PirateVillageGameTests.generateInOverworld(level, "pirate_cove", FIRST_CHUNK_Z);
-        helper.assertTrue(cove != null, "No shore fits a pirate cove");
+        GameTestAssertions.assertTrue(helper, cove != null, "No shore fits a pirate cove");
         PirateVillageGameTests.build(level, cove);
 
         helper.runAfterDelay(20, () -> {
@@ -44,8 +45,8 @@ public class PirateCoveGameTests {
         Direction side = ship.getXSpan() < ship.getZSpan() ? Direction.EAST : Direction.SOUTH;
         BlockPos middle = ship.getCenter().atY(OVERWORLD_SEA_LEVEL - 1);
         for (BlockPos beside : new BlockPos[]{middle.relative(side, BESIDE_SHIP), middle.relative(side, -BESIDE_SHIP)}) {
-            helper.assertTrue(helper.getLevel().getBlockState(beside).is(Blocks.WATER), "No seawater beside the ship at " + beside);
-            helper.assertTrue(helper.getLevel().getBlockState(beside.above()).isAir(), "The cave is flooded at " + beside.above());
+            GameTestAssertions.assertTrue(helper, helper.getLevel().getBlockState(beside).is(Blocks.WATER), "No seawater beside the ship at " + beside);
+            GameTestAssertions.assertTrue(helper, helper.getLevel().getBlockState(beside.above()).isAir(), "The cave is flooded at " + beside.above());
         }
     }
 
@@ -58,7 +59,7 @@ public class PirateCoveGameTests {
                 if (!table.isEmpty()) found.add(new ResourceLocation(table).getPath());
             }
         });
-        helper.assertTrue(found.containsAll(Set.of("chests/shipwreck_map", "chests/shipwreck_treasure", "chests/shipwreck_supply",
+        GameTestAssertions.assertTrue(helper, found.containsAll(Set.of("chests/shipwreck_map", "chests/shipwreck_treasure", "chests/shipwreck_supply",
                 "chests/pirate_village", "chests/pirate_village_captain")), "Missing loot, only found " + found);
     }
 }

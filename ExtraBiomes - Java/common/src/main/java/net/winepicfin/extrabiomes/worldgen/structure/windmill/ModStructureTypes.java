@@ -24,7 +24,7 @@ public class ModStructureTypes {
     public static final RegistrySupplier<StructureType<PirateVillageStructure>> PIRATE_VILLAGE = STRUCTURE_TYPES.register("pirate_village", () -> () -> PirateVillageStructure.CODEC);
     public static final RegistrySupplier<StructureType<PirateCoveStructure>> PIRATE_COVE = STRUCTURE_TYPES.register("pirate_cove", () -> () -> PirateCoveStructure.CODEC);
 
-    public static final DeferredRegister<StructurePieceType> PIECE_TYPES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.STRUCTURE_PIECE);
+    public static final DeferredRegister<StructurePieceType> PIECE_TYPES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registry.STRUCTURE_PIECE_REGISTRY);
 
     public static final RegistrySupplier<StructurePieceType> PIRATE_COVE_SHIP = PIECE_TYPES.register("pirate_cove_ship",
             () -> (StructurePieceType.StructureTemplateType) PirateCoveShipPiece::new);

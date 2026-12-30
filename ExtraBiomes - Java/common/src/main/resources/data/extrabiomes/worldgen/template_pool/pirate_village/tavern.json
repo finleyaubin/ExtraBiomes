@@ -1,4 +1,5 @@
 {
+  "name": "extrabiomes:pirate_village/tavern",
   "fallback": "minecraft:empty",
   "elements": [
     {
