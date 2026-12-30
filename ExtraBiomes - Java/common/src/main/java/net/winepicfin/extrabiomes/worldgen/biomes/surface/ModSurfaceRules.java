@@ -337,14 +337,14 @@ public class ModSurfaceRules {
     {
         SurfaceRules.RuleSource turf = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), SurfaceRules.sequence(
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.4), MOSS_BLOCK),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.4), MOSS_BLOCK),
                         GRASS_BLOCK)),
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(1, false, CaveSurface.FLOOR), DIRT),
                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(FOUNDATION_DEPTH, false, CaveSurface.FLOOR),
                         patchyMix(STONE, MOSSY_COBBLESTONE, ANDESITE)));
         SurfaceRules.RuleSource beach = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.SMALL_PATCH, 0.2),
-                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, -0.12, 0.12),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.SMALL_PATCH, 0.2),
+                        SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, -0.12, 0.12),
                                 SurfaceRules.ifTrue(randomBlocks("black_sand_streak", 0.7), BLACK_SAND))),
                 SAND);
 
@@ -352,7 +352,7 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.abovePreliminarySurface(), SurfaceRules.sequence(
                         SurfaceRules.ifTrue(SurfaceRules.yStartCheck(VerticalAnchor.absolute(LOWEST_UNBROKEN_ISLAND_TURF), 0), turf),
                         SurfaceRules.ifTrue(SurfaceRules.yStartCheck(VerticalAnchor.absolute(LOWEST_ISLAND_TURF), 0),
-                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition2d(ModNoiseParameters.MEDIUM_PATCH, 0.0), turf)))),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(ModNoiseParameters.MEDIUM_PATCH, 0.0), turf)))),
                 sandOverFoundation(beach, SANDSTONE));
     }
 
