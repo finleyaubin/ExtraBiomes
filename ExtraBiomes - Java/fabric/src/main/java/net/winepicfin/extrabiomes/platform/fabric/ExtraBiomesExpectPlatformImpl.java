@@ -39,13 +39,8 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-// Fabric's counterpart to forge/.../platform/forge/ExtraBiomesExpectPlatformImpl.java. Unlike
-// Forge, plain vanilla Minecraft (Fabric's compile target) never patches WoodType.register,
-// TreeDecoratorType/TrunkPlacerType, or LiquidBlock/BucketItem to widen/add anything - they're
-// already public/directly constructible, so most of these are simpler here than on Forge. Only
-// the log/stick-pile block and the fluid need genuinely different (not just simpler) Fabric-side
-// types - see fabric/.../fluid/GooFluid.java and this module's ModVanillaCompat-equivalent (task:
-// axe stripping/flammability) for why.
+// Fabric's counterpart to forge/.../platform/forge/ExtraBiomesExpectPlatformImpl.java. Vanilla members
+// Forge patches public are reached through the invoker mixins in fabric/mixin.
 public class ExtraBiomesExpectPlatformImpl {
     public static Block createLogBlock(BlockBehaviour.Properties properties) {
         return new RotatedPillarBlock(properties);
