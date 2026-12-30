@@ -69,9 +69,7 @@
     ],
     [
       "extrabiomes:select_mushroom_underground",
-      "extrabiomes:huge_glow_mushroom_underground",
-      "minecraft:sculk_vein",
-      "minecraft:sculk_patch_deep_dark"
+      "extrabiomes:huge_glow_mushroom_underground"
     ],
     [
       "minecraft:spring_water",
@@ -197,5 +195,6 @@
     "water_creature": []
   },
   "temperature": 0.3,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "taiga"
 }

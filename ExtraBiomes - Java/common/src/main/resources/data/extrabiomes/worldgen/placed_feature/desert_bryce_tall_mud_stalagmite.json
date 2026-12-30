@@ -16,7 +16,7 @@
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:matching_blocks",
-        "blocks": "minecraft:packed_mud",
+        "blocks": "minecraft:brown_terracotta",
         "offset": [
           0,
           -1,

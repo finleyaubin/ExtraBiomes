@@ -176,5 +176,6 @@
     "water_creature": []
   },
   "temperature": 2.0,
-  "precipitation": "none"
+  "precipitation": "none",
+  "category": "desert"
 }

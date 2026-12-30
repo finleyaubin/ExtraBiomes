@@ -24,10 +24,7 @@
       }
     ],
     "light": {
-      "Name": "minecraft:pearlescent_froglight",
-      "Properties": {
-        "axis": "y"
-      }
+      "Name": "minecraft:sea_lantern"
     },
     "max_length": 22,
     "max_side_shards": 5,

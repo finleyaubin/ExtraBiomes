@@ -1,9 +1,0 @@
-{
-  "type": "extrabiomes:windmill",
-  "biomes": "extrabiomes:moorlands",
-  "create_start_pool": "extrabiomes:windmill_create",
-  "project_start_to_heightmap": "OCEAN_FLOOR_WG",
-  "spawn_overrides": {},
-  "start_pool": "extrabiomes:windmill",
-  "step": "surface_structures"
-}

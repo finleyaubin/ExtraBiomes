@@ -21,7 +21,7 @@
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
-      "sound": "minecraft:music.overworld.deep_dark"
+      "sound": "minecraft:music.overworld.dripstone_caves"
     },
     "sky_color": 7907327,
     "water_color": 4159204,
@@ -74,9 +74,7 @@
     ],
     [
       "extrabiomes:select_mushroom_underground",
-      "extrabiomes:huge_glow_mushroom_underground",
-      "minecraft:sculk_vein",
-      "minecraft:sculk_patch_deep_dark"
+      "extrabiomes:huge_glow_mushroom_underground"
     ],
     [
       "minecraft:spring_water",
@@ -100,12 +98,6 @@
     "ambient": [],
     "axolotls": [],
     "creature": [
-      {
-        "type": "minecraft:frog",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 5
-      },
       {
         "type": "minecraft:sheep",
         "maxCount": 4,
@@ -138,5 +130,6 @@
     "water_creature": []
   },
   "temperature": 0.8,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "jungle"
 }

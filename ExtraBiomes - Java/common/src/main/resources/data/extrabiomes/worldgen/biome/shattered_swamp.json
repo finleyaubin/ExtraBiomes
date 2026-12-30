@@ -103,12 +103,6 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:frog",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 4
-      },
-      {
         "type": "minecraft:sheep",
         "maxCount": 4,
         "minCount": 4,
@@ -196,5 +190,6 @@
     "water_creature": []
   },
   "temperature": 0.8,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "swamp"
 }

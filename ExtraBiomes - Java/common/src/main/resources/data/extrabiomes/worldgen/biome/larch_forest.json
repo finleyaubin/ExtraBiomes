@@ -213,5 +213,6 @@
     "water_creature": []
   },
   "temperature": 0.25,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "forest"
 }

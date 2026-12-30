@@ -141,5 +141,6 @@
     "water_creature": []
   },
   "temperature": 0.95,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "jungle"
 }

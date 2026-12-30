@@ -1,0 +1,16 @@
+{
+  "type": "extrabiomes:surface_jigsaw",
+  "config": {
+    "start_pool": "extrabiomes:desert_temple_desert_bryce",
+    "size": 1,
+    "start_height": {
+      "absolute": -16
+    },
+    "project_start_to_heightmap": "OCEAN_FLOOR_WG"
+  },
+  "biomes": [
+    "extrabiomes:desert_bryce"
+  ],
+  "adapt_noise": true,
+  "spawn_overrides": {}
+}

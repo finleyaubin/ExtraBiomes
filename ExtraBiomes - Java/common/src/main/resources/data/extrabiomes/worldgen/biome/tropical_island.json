@@ -232,5 +232,6 @@
     ]
   },
   "temperature": 1.0,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "beach"
 }

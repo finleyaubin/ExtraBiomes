@@ -197,5 +197,6 @@
     "water_creature": []
   },
   "temperature": 0.0,
-  "precipitation": "snow"
+  "precipitation": "snow",
+  "category": "mesa"
 }

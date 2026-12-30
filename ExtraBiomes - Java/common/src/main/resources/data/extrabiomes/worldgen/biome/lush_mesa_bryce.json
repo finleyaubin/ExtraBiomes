@@ -190,5 +190,6 @@
     "water_creature": []
   },
   "temperature": 2.0,
-  "precipitation": "rain"
+  "precipitation": "rain",
+  "category": "mesa"
 }
