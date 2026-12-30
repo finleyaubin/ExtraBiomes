@@ -230,7 +230,7 @@ The Charred Forest is a biome found in warm climates where it was so hot that al
 <h3>Tropical Island</h3>
 <a href="https://github.com/finleyaubin/ExtraBiomes/wiki/Tropical-Island"><img width="1920" alt="Tropical Island" src="docs/images/tropical_island.jpg" /></a>
 <br/>
-The tropical island biomes can be found in warm oceans. They are sandy islands covered with grass and vegetation like moss carpets and melons, as well as palm trees which are a custom tree type that can be found here and they are surrounded by coral.
+The Tropical Island can be found in warm oceans. Sandy beaches, with streaks of black sand, give way to grass and moss further inland, with groves of palms, jungle trees and bushes between open clearings. Tall coconut palms, driftwood, small islets and sea stacks, jagged lava coasts, basalt arches, freshwater pools and the odd volcano all add to the island. Watch out for the pirate villages on the shore, where pillagers live, and look for pirate coves, giant sea caves with a shipwreck and a hoard of gold inside.
 </td>
 </tr>
 <tr>
