@@ -5,6 +5,12 @@
       "extrabiomes:mob/hoppleshroom/jump"
     ]
   },
+  "mob.treefrog.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "extrabiomes:mob/treefrog/idle"
+    ]
+  },
   "mob.puckoo.ambient": {
     "category": "neutral",
     "sounds": [

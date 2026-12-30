@@ -16,6 +16,7 @@ public class ModSounds {
     // Ported from Bedrock's mob.puckoo.ambient/mob.puckoo.cry sound definitions.
     public static final RegistrySupplier<SoundEvent> PUCKOO_AMBIENT = registerSound("mob.puckoo.ambient");
     public static final RegistrySupplier<SoundEvent> PUCKOO_CRY = registerSound("mob.puckoo.cry");
+    public static final RegistrySupplier<SoundEvent> TREEFROG_AMBIENT = registerSound("mob.treefrog.ambient");
     public static final RegistrySupplier<SoundEvent> MUSIC_BIOME_CRYSTAL_VALLEY = registerSound("music.overworld.crystal_valley");
 
     private static RegistrySupplier<SoundEvent> registerSound(String name) {
