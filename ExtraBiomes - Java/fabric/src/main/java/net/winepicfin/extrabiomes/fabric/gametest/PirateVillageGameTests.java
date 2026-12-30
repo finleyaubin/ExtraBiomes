@@ -76,14 +76,15 @@ public class PirateVillageGameTests {
     static StructureStart generateInOverworld(ServerLevel level, String name, int firstChunkZ) {
         RegistryAccess registries = level.registryAccess();
         NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) WorldPresets.getNormalOverworld(registries).generator();
-        RandomState randomState = RandomState.createForTesting(registries.lookupOrThrow(Registries.NOISE), level.getSeed(), generator.generatorSettings().value());
+        RandomState randomState = RandomState.create(registries.lookupOrThrow(Registries.NOISE), level.getSeed(), generator.generatorSettings().value());
         Holder<Structure> structure = registries.lookupOrThrow(Registries.STRUCTURE)
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name)));
         StructureStart start = null;
         for (int i = 0; i < CHUNKS_TO_TRY && start == null; i++) {
-            start = structure.value().generate(structure, level.dimension(), registries, generator, generator.getBiomeSource(),
+            StructureStart generated = structure.value().generate(structure, level.dimension(), registries, generator, generator.getBiomeSource(),
                     randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED), randomState, level.getStructureTemplateManager(),
-                    level.getSeed(), new ChunkPos(FIRST_CHUNK + i * 7, firstChunkZ), level, biome -> true);
+                    level.getSeed(), new ChunkPos(FIRST_CHUNK + i * 7, firstChunkZ), 0, level, biome -> true);
+            start = generated.isValid() ? generated : null;
         }
         return start;
     }
