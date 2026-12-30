@@ -3,6 +3,10 @@ The Tropical Island has been reworked, with new beaches, palms, plants and landm
 
 # Changes
 
+## Versions
+
+- ExtraBiomes now supports Minecraft 1.19.2 and 1.18.2.
+
 ## World Generation
 ### Tropical Island
 
@@ -10,7 +14,7 @@ The Tropical Island has been reworked, with new beaches, palms, plants and landm
 - Tall, curved coconut palms grow on the beaches and inland, in five shapes. The older bushy palms still grow inland.
 - Palm saplings now grow into either a coconut palm or one of the older bushy palms. A growing coconut palm never replaces blocks you have built next to it.
 - Inland there are groves of palms, jungle trees and jungle bushes, with open clearings between them.
-- New plants: ferns, large ferns, grass, bushes, moss carpet, tulips, blue orchids, alliums, azaleas and flowering azaleas, and clumps of bamboo. Dry grass grows on the beaches.
+- New plants: ferns, large ferns, grass, bushes (1.21.5 and up), moss carpet, tulips, blue orchids, alliums, azaleas and flowering azaleas, and clumps of bamboo. Dry grass grows on the beaches (1.21.5 and up; dead bushes on older versions).
 - Driftwood lies on the beaches, and small freshwater pools appear inland.
 - Small sand islets, each with a palm on it, and tall rocky sea stacks with green tops stand in the shallow water around the shore.
 - Long stretches of the shore are lava coast: low, jagged basalt that runs from the beach into the sea, like the coasts of Hawaii. Basalt arches stand in the shallows.
