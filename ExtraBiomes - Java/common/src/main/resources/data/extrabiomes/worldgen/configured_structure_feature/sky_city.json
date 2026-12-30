@@ -3,9 +3,7 @@
   "config": {
     "start_pool": "extrabiomes:sky_city_island",
     "size": 7,
-    "start_height": {
-      "absolute": 209
-    }
+    "start_height": 209
   },
   "biomes": "#extrabiomes:has_structure/sky_city",
   "adapt_noise": false,

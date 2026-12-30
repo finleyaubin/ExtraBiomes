@@ -3,9 +3,7 @@
   "config": {
     "start_pool": "extrabiomes:desert_temple_volcanic_moss_tundra",
     "size": 1,
-    "start_height": {
-      "absolute": -16
-    },
+    "start_height": -16,
     "project_start_to_heightmap": "OCEAN_FLOOR_WG"
   },
   "biomes": [

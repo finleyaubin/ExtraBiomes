@@ -27,12 +27,12 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerTy
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.material.Material;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.advancements.ModCriteriaTriggers;
 import net.winepicfin.extrabiomes.block.custom.MossyPebbleBlock;
 import net.winepicfin.extrabiomes.block.custom.PebbleBlock;
+import net.winepicfin.extrabiomes.worldgen.structure.SurfaceJigsawFeature;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
@@ -57,7 +57,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-// Loads this mod's datapack registries the way a 1.19.2 server does. The mod's own registry entries
+// Loads this mod's datapack registries the way a 1.18.2 server does. The mod's own registry entries
 // normally come from Architectury's DeferredRegister, which needs a real loader, so they are
 // registered into the live vanilla registries here; blocks, items and entities are placeholders.
 public final class DatapackRegistries {
@@ -111,7 +111,7 @@ public final class DatapackRegistries {
         reopenIntrusive(Registry.ENTITY_TYPE);
         modIds.forEach(id -> register(Registry.ENTITY_TYPE, id,
                 EntityType.Builder.createNothing(MobCategory.MISC).build(id)));
-        Stream.of(Registry.FEATURE, Registry.PLACEMENT_MODIFIERS, Registry.STRUCTURE_TYPES,
+        Stream.of(Registry.FEATURE, Registry.PLACEMENT_MODIFIERS, Registry.STRUCTURE_FEATURE,
                 Registry.TREE_DECORATOR_TYPES, Registry.TRUNK_PLACER_TYPES, Registry.FOLIAGE_PLACER_TYPES)
                 .forEach(DatapackRegistries::reopen);
 
@@ -169,8 +169,8 @@ public final class DatapackRegistries {
                 (PlacementModifierType<net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin>) () -> net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin.CODEC);
         register(Registry.PLACEMENT_MODIFIERS, "chunk_origin_snap",
                 (PlacementModifierType<net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap>) () -> net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap.CODEC);
-        register(Registry.STRUCTURE_TYPES, "windmill",
-                (StructureType<WindmillStructure>) () -> WindmillStructure.CODEC);
+        register(Registry.STRUCTURE_FEATURE, "surface_jigsaw", new SurfaceJigsawFeature());
+        register(Registry.STRUCTURE_FEATURE, "windmill", new WindmillStructure());
         register(Registry.TREE_DECORATOR_TYPES, "cave_vine_tree_decorator",
                 construct(TreeDecoratorType.class, CaveVineTreeDecorator.CODEC));
         register(Registry.TRUNK_PLACER_TYPES, "mystic_trunk_placer",

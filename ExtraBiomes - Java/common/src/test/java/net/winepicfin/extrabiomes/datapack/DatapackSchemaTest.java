@@ -10,12 +10,12 @@ import net.minecraft.advancements.critereon.DeserializationContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagFile;
+import net.minecraft.tags.Tag;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.feature.ConfiguredStructureFeature;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -33,7 +33,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import net.minecraft.world.level.biome.FeatureSorter;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import java.util.LinkedHashSet;
@@ -43,7 +44,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Parses every datapack JSON file with the same parser a 1.19.2 server uses for its folder.
+// Parses every datapack JSON file with the same parser a 1.18.2 server uses for its folder.
 class DatapackSchemaTest {
     private static final List<Path> DATA_ROOTS = List.of(
             Paths.get("src/main/resources/data"),
@@ -96,8 +97,27 @@ class DatapackSchemaTest {
                 .filter(biome -> biome.key().location().getNamespace().equals(ExtraBiomes.MOD_ID))
                 .forEach(overworld::add);
 
-        FeatureSorter.buildFeaturesPerStep(List.copyOf(overworld),
-                biome -> biome.value().getGenerationSettings().features(), true);
+        featureSorterOf(List.copyOf(overworld)).featuresPerStep();
+    }
+
+    // 1.18.2 only sorts features from inside a biome source, so this wraps the biomes in a bare one.
+    private static BiomeSource featureSorterOf(List<Holder<Biome>> biomes) {
+        return new BiomeSource(biomes) {
+            @Override
+            protected Codec<? extends BiomeSource> codec() {
+                throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public BiomeSource withSeed(long seed) {
+                return this;
+            }
+
+            @Override
+            public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
+                return biomes.get(0);
+            }
+        };
     }
 
     // Unknown spawner types decode as pig, unknown sounds are silent and one unknown tag value drops
@@ -151,7 +171,7 @@ class DatapackSchemaTest {
             case "loot_tables" -> Deserializers.createLootTableSerializer().create().fromJson(json, LootTable.class);
             case "recipes" -> RecipeManager.fromJson(id, json);
             case "advancements" -> Advancement.Builder.fromJson(json, new DeserializationContext(id, new PredicateManager()));
-            case "tags" -> decode(TagFile.CODEC, json);
+            case "tags" -> Tag.Builder.tag().addFromJson(json, id.toString());
             case "worldgen" -> decode(worldgenCodec(parts[2].split("/")[0]), json);
             default -> throw new IllegalStateException("No parser for data folder " + parts[1]);
         }
@@ -163,7 +183,7 @@ class DatapackSchemaTest {
             case "configured_feature" -> ConfiguredFeature.DIRECT_CODEC;
             case "placed_feature" -> PlacedFeature.DIRECT_CODEC;
             case "noise" -> NormalNoise.NoiseParameters.DIRECT_CODEC;
-            case "structure" -> Structure.DIRECT_CODEC;
+            case "configured_structure_feature" -> ConfiguredStructureFeature.DIRECT_CODEC;
             case "structure_set" -> StructureSet.DIRECT_CODEC;
             case "template_pool" -> StructureTemplatePool.DIRECT_CODEC;
             default -> throw new IllegalStateException("No codec for worldgen folder " + folder);
