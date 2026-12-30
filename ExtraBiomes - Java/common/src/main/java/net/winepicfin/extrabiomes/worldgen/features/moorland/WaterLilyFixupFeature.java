@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Java port of Bedrock's "minecraft:fixup_waterlily_position_feature", placed by
  * "moorlands_surface_waterlily_feature". Bedrock samples a broad y range and then "fixes up" the
  * position to the nearest valid spot; here we start at the placement origin (from a heightmap
- * placement modifier, see {@link MoorlandFeatures#bootstrapPlaced}) and scan downward for the
+ * placement modifier in the placed feature JSON) and scan downward for the
  * first water block topped by air, placing a lily pad there. Fails (no-op) if no such spot is
  * found within the search depth, mirroring Bedrock's "optional" fixup behavior.
  */

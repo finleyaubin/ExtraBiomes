@@ -126,7 +126,7 @@ public class PuckooEntity extends AbstractHorse {
         this.level.broadcastEntityEvent(this, (byte) (success ? 7 : 6));
     }
 
-    // AbstractHorse#mobInteract never routes to feeding, so without this a mossy pebble just mounted it.
+    // Without this a mossy pebble would just mount it.
     @Override
     public @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -151,7 +151,27 @@ public class PuckooEntity extends AbstractHorse {
             }
             return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
-        return super.mobInteract(player, hand);
+        return mountOrOpenInventory(player, hand);
+    }
+
+    // Before 1.20 every horse subclass had to implement this itself; AbstractHorse does not.
+    private InteractionResult mountOrOpenInventory(Player player, InteractionHand hand) {
+        if (this.isVehicle() || this.isBaby()) {
+            return super.mobInteract(player, hand);
+        }
+        if (this.isTamed() && player.isSecondaryUseActive()) {
+            this.openCustomInventoryScreen(player);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
+        }
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.isEmpty()) {
+            InteractionResult itemResult = stack.interactLivingEntity(player, this, hand);
+            if (itemResult.consumesAction()) {
+                return itemResult;
+            }
+        }
+        this.doPlayerRide(player);
+        return InteractionResult.sidedSuccess(this.level.isClientSide);
     }
 
     @Override

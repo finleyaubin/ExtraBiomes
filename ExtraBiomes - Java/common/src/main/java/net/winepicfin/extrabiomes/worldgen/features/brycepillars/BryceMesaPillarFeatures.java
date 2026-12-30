@@ -7,31 +7,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 
-/**
- * ConfiguredFeature/PlacedFeature bootstrap for {@link BrycePillarsFeature}, one entry per
- * distinct clay/hard-clay material combination found across the Bedrock biomes with
- * "bryce_pillars": true on their "minecraft:mesa" surface builder:
- * <pre>
- * cold_mesa_bryce.biome.json / lush_mesa_bryce.biome.json:
- *   hard_clay_material: hardened_clay, clay_material: stained_hardened_clay -> TERRACOTTA_KEY
- * desert_bryce.biome.json:
- *   hard_clay_material: sand,          clay_material: sand                 -> SAND_KEY (sandstone-bodied on Java)
- * shattered_swamp.biome.json / shattered_taiga_spikes.biome.json:
- *   hard_clay_material: stone,         clay_material: tuff                 -> TUFF_KEY
- * jungle_pillars.biome.json:
- *   hard_clay_material: stone,         clay_material: stone                -> STONE_KEY
- * </pre>
- * Bedrock's "stained_hardened_clay" has no single Java block equivalent (it's Bedrock's whole
- * colour-banded terracotta family) - TERRACOTTA_KEY approximates it with the same terracotta
- * colours vanilla's own {@code SurfaceRules.bandlands()} cycles through. Each entry below is a
- * background + streak-palette RECIPE - {@link BrycePillarsFeature} builds the actual 192-layer,
- * world-seed-derived array from that recipe (per the wiki's own description of vanilla's
- * badlands banding), rather than these being a fixed colour list or a per-block random pick.
- * That's what keeps a pillar's colouring consistent with the real terracotta banding at whatever
- * height it's standing at, instead of jumping between unrelated colours as height changes. The
- * same mechanism now also backs TUFF_KEY and STONE_KEY (previously flat single materials) for the
- * same reason.
- */
+// One key per clay/hard-clay combination in the Bedrock "bryce_pillars" mesa surface builders.
 public class BryceMesaPillarFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TERRACOTTA_KEY = registerKey("bryce_pillars_terracotta");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAND_KEY = registerKey("bryce_pillars_sand");

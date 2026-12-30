@@ -33,6 +33,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import net.minecraft.world.level.biome.FeatureSorter;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.winepicfin.extrabiomes.ExtraBiomes;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -79,6 +84,20 @@ class DatapackSchemaTest {
                 .toList();
 
         assertEquals(List.of(), missing);
+    }
+
+    // World creation crashes if two biomes list the same placed features in conflicting orders.
+    @Test
+    void biomeFeatureOrderHasNoCycle() {
+        Registry<Biome> biomes = DatapackRegistries.get().registries().registryOrThrow(Registry.BIOME_REGISTRY);
+        Set<Holder<Biome>> overworld = new LinkedHashSet<>(
+                MultiNoiseBiomeSource.Preset.OVERWORLD.biomeSource(biomes).possibleBiomes());
+        biomes.holders()
+                .filter(biome -> biome.key().location().getNamespace().equals(ExtraBiomes.MOD_ID))
+                .forEach(overworld::add);
+
+        FeatureSorter.buildFeaturesPerStep(List.copyOf(overworld),
+                biome -> biome.value().getGenerationSettings().features(), true);
     }
 
     // Unknown spawner types decode as pig, unknown sounds are silent and one unknown tag value drops
