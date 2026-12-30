@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.advancements;
 
 import com.google.gson.JsonObject;
 import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
-import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.DeserializationContext;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +21,7 @@ public class BaitLureTrigger extends SimpleCriterionTrigger<BaitLureTrigger.Trig
     }
 
     @Override
-    protected TriggerInstance createInstance(JsonObject json, ContextAwarePredicate playerPredicate, DeserializationContext context) {
+    protected TriggerInstance createInstance(JsonObject json, EntityPredicate.Composite playerPredicate, DeserializationContext context) {
         return new TriggerInstance(playerPredicate);
     }
 
@@ -30,12 +30,12 @@ public class BaitLureTrigger extends SimpleCriterionTrigger<BaitLureTrigger.Trig
     }
 
     public static class TriggerInstance extends AbstractCriterionTriggerInstance {
-        public TriggerInstance(ContextAwarePredicate playerPredicate) {
+        public TriggerInstance(EntityPredicate.Composite playerPredicate) {
             super(ID, playerPredicate);
         }
 
         public static TriggerInstance luredPiranhaWithBait() {
-            return new TriggerInstance(ContextAwarePredicate.ANY);
+            return new TriggerInstance(EntityPredicate.Composite.ANY);
         }
     }
 }

@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.util;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -11,12 +11,12 @@ import net.winepicfin.extrabiomes.ExtraBiomes;
 public class ModTags {
     public static class Blocks{
         public static TagKey<Block> tag(String name){
-            return TagKey.create(Registries.BLOCK, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+            return TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
         }
     }
     public static class Items{
         public static TagKey<Item> tag(String name){
-            return TagKey.create(Registries.ITEM, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+            return TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
         }
     }
     public static class Biomes{
@@ -59,7 +59,7 @@ public class ModTags {
         public static final TagKey<Biome> SPAWNS_HOPPLESHROOM = tag("spawns_hoppleshroom");
         public static final TagKey<Biome> SPAWNS_JELLYFISH = tag("spawns_jellyfish");
         public static TagKey<Biome> tag(String name){
-           return TagKey.create(Registries.BIOME, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+           return TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
         }
     }
 

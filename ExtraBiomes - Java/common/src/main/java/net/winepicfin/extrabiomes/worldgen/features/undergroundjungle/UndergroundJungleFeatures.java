@@ -1,47 +1,22 @@
 package net.winepicfin.extrabiomes.worldgen.features.undergroundjungle;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
-import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CaveSurface;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.worldgen.features.moss.MossFeatures;
-
-import java.util.List;
 
 /**
  * Java port of the Bedrock "underground_jungle" feature subsystem:
@@ -129,8 +104,8 @@ import java.util.List;
  */
 public class UndergroundJungleFeatures {
 
-    // Custom Feature<?> implementations must be registered in Registries.FEATURE (mirrors MoorlandFeatures) so their codec has a stable registry name for datagen.
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.FEATURE);
+    // Custom Feature<?> implementations must be registered in Registry.FEATURE_REGISTRY (mirrors MoorlandFeatures) so their codec has a stable registry name for datagen.
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registry.FEATURE_REGISTRY);
 
     public static final RegistrySupplier<CaveVineFeature> CAVE_VINE_FEATURE =
             FEATURES.register("underground_jungle_cave_vine", () -> new CaveVineFeature(NoneFeatureConfiguration.CODEC));
@@ -195,156 +170,15 @@ public class UndergroundJungleFeatures {
     /** Bedrock's {@code jungle_surface_grass_floor_upper_feature.json} distribution - register in VEGETAL_DECORATION. */
     public static final ResourceKey<PlacedFeature> GRASS_FLOOR_UPPER_PLACED_KEY = pfKey("grass_floor_upper");
 
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-
-        context.register(FALLEN_JUNGLE_TREE_KEY, new ConfiguredFeature<>(FALLEN_JUNGLE_TREE_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(CAVE_VINE_KEY, new ConfiguredFeature<>(CAVE_VINE_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-
-        // cocoa-free jungle tree: vanilla JUNGLE_TREE minus the crash-prone CocoaDecorator
-        context.register(JUNGLE_TREE_NO_COCOA_KEY, new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.JUNGLE_LOG),
-                new StraightTrunkPlacer(4, 8, 0),
-                BlockStateProvider.simple(Blocks.JUNGLE_LEAVES),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 1))
-                .decorators(List.of(TrunkVineDecorator.INSTANCE, new LeaveVineDecorator(0.25F)))
-                .ignoreVines()
-                .build()));
-
-        // tall grass scatter + moss carpet + jungle bush, all run unconditionally at the chosen column
-        context.register(MOSS_SELECT_KEY, new ConfiguredFeature<>(MULTI_FEATURE.get(), new MultiFeatureConfiguration(List.of(
-                placedFeatures.getOrThrow(MOSS_SELECT_TALL_GRASS_PLACED_KEY),
-                placedFeatures.getOrThrow(MOSS_SELECT_CARPET_PLACED_KEY),
-                placedFeatures.getOrThrow(MOSS_SELECT_JUNGLE_BUSH_PLACED_KEY)
-        ))));
-
-        context.register(CUSTOM_MOSS_PATCH_KEY, new ConfiguredFeature<>(Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
-                MOSS_PATCH_REPLACEABLE,
-                BlockStateProvider.simple(Blocks.MOSS_BLOCK),
-                placedFeatures.getOrThrow(MOSS_SELECT_PLACED_KEY),
-                CaveSurface.FLOOR,
-                UniformInt.of(1, 2),
-                0.0F,
-                1,
-                0.1F,
-                UniformInt.of(1, 3),
-                0.3F
-        )));
-
-        // select_moss_or_jungle_tree_feature.json weights (total 26): sequential-trial conversion, bamboo becomes the default (see class docs).
-        context.register(SELECT_MOSS_OR_JUNGLE_TREE_KEY, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                List.of(
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(MEGA_JUNGLE_TREE_PLACED_KEY), 1.0F / 26.0F),
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(FALLEN_JUNGLE_TREE_PLACED_KEY), 5.0F / 25.0F),
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(JUNGLE_TREE_WITH_COCOA_PLACED_KEY), 10.0F / 20.0F),
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(CUSTOM_MOSS_PATCH_PLACED_KEY), 9.0F / 10.0F)
-                ),
-                placedFeatures.getOrThrow(BAMBOO_PLACED_KEY)
-        )));
-
-        // aggregate of fallen tree + cocoa tree + moss patch, all unconditional (no mega tree, no bamboo)
-        context.register(SELECT_MOSS_OR_JUNGLE_TREE_UPPER_KEY, new ConfiguredFeature<>(MULTI_FEATURE.get(), new MultiFeatureConfiguration(List.of(
-                placedFeatures.getOrThrow(FALLEN_JUNGLE_TREE_PLACED_KEY),
-                placedFeatures.getOrThrow(JUNGLE_TREE_WITH_COCOA_PLACED_KEY),
-                placedFeatures.getOrThrow(CUSTOM_MOSS_PATCH_PLACED_KEY)
-        ))));
-
-        // horizontal_radius 4, not Bedrock's 8: a radius-8 patch, compounded with its nested moss patch and trees, pushes writes into far chunks and gets rejected.
-        context.register(GRASS_FLOOR_KEY, new ConfiguredFeature<>(Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
-                GRASS_FLOOR_REPLACEABLE,
-                BlockStateProvider.simple(Blocks.GRASS_BLOCK),
-                placedFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_PLACED_KEY),
-                CaveSurface.FLOOR,
-                ConstantInt.of(1),
-                0.0F,
-                5,
-                0.4F,
-                ConstantInt.of(4),
-                0.3F
-        )));
-
-        // vegetation_chance 0: never actually grows anything - see class docs
-        context.register(GRASS_FLOOR_UPPER_KEY, new ConfiguredFeature<>(Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
-                GRASS_FLOOR_UPPER_REPLACEABLE,
-                BlockStateProvider.simple(Blocks.GRASS_BLOCK),
-                placedFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_UPPER_PLACED_KEY),
-                CaveSurface.FLOOR,
-                ConstantInt.of(1),
-                0.0F,
-                5,
-                0.0F,
-                ConstantInt.of(4),
-                0.0F
-        )));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        // no modifiers: only ever invoked at an already-chosen position by a wrapping RANDOM_SELECTOR/MultiFeature/VegetationPatchConfiguration
-        registerNoModifiers(context, FALLEN_JUNGLE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(FALLEN_JUNGLE_TREE_KEY));
-        registerNoModifiers(context, MEGA_JUNGLE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(TreeFeatures.MEGA_JUNGLE_TREE));
-        // cocoa-free jungle tree: vanilla JUNGLE_TREE's CocoaDecorator crashes when nested in a VegetationPatch that lands underground with no logs.
-        registerNoModifiers(context, JUNGLE_TREE_WITH_COCOA_PLACED_KEY, configuredFeatures.getOrThrow(JUNGLE_TREE_NO_COCOA_KEY));
-        registerNoModifiers(context, BAMBOO_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.BAMBOO_NO_PODZOL));
-
-        registerNoModifiers(context, MOSS_SELECT_TALL_GRASS_PLACED_KEY, configuredFeatures.getOrThrow(MossFeatures.UNDERGROUND_TALL_GRASS_PATCH_KEY));
-        context.register(MOSS_SELECT_CARPET_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(MossFeatures.MOSS_CARPET_KEY),
-                List.<PlacementModifier>of(BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.AIR)))
-        ));
-        registerNoModifiers(context, MOSS_SELECT_JUNGLE_BUSH_PLACED_KEY, configuredFeatures.getOrThrow(TreeFeatures.JUNGLE_BUSH));
-        registerNoModifiers(context, MOSS_SELECT_PLACED_KEY, configuredFeatures.getOrThrow(MOSS_SELECT_KEY));
-
-        registerNoModifiers(context, CUSTOM_MOSS_PATCH_PLACED_KEY, configuredFeatures.getOrThrow(CUSTOM_MOSS_PATCH_KEY));
-        registerNoModifiers(context, SELECT_MOSS_OR_JUNGLE_TREE_PLACED_KEY, configuredFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_KEY));
-        registerNoModifiers(context, SELECT_MOSS_OR_JUNGLE_TREE_UPPER_PLACED_KEY, configuredFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_UPPER_KEY));
-
-        context.register(CAVE_VINE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(CAVE_VINE_KEY),
-                List.of(
-                        CountPlacement.of(90),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(60)),
-                        BiomeFilter.biome()
-                )
-        ));
-
-        context.register(GRASS_FLOOR_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GRASS_FLOOR_KEY),
-                List.of(
-                        CountPlacement.of(100),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(62)),
-                        BiomeFilter.biome()
-                )
-        ));
-
-        context.register(GRASS_FLOOR_UPPER_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GRASS_FLOOR_UPPER_KEY),
-                List.of(
-                        CountPlacement.of(200),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(63), VerticalAnchor.absolute(128)),
-                        BiomeFilter.biome()
-                )
-        ));
-    }
-
-    private static void registerNoModifiers(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration) {
-        context.register(key, new PlacedFeature(configuration, List.of()));
-    }
-
     private static ResourceKey<ConfiguredFeature<?, ?>> cfKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "underground_jungle/" + name));
+        return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "underground_jungle/" + name));
     }
 
     private static ResourceKey<PlacedFeature> pfKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "underground_jungle/" + name));
+        return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "underground_jungle/" + name));
     }
 
     private static TagKey<Block> tagKey(String name) {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 }

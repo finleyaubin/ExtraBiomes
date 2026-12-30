@@ -80,7 +80,7 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
         land();
-        if (!this.level().isClientSide) {
+        if (!this.level.isClientSide) {
             this.setPos(this.getX(), result.getLocation().y, this.getZ());
         }
     }
@@ -104,11 +104,11 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
             return;
         }
         BlockPos pos = this.blockPosition();
-        FluidState fluidState = this.level().getFluidState(pos);
+        FluidState fluidState = this.level.getFluidState(pos);
         if (!fluidState.is(FluidTags.WATER)) {
             return;
         }
-        float surfaceHeight = fluidState.getHeight(this.level(), pos);
+        float surfaceHeight = fluidState.getHeight(this.level, pos);
         double offset = this.getY() - pos.getY() - surfaceHeight;
         Vec3 delta = this.getDeltaMovement();
         // Undo this tick's gravity impulse (super.tick() already applied it) before damping - left in,
@@ -165,7 +165,7 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
         if (!isLanded() || !player.isShiftKeyDown() || !player.getItemInHand(hand).isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (!this.level().isClientSide) {
+        if (!this.level.isClientSide) {
             ItemStack pickedUp = this.getItem().isEmpty() ? new ItemStack(ModItems.BAIT.get()) : this.getItem().copy();
             pickedUp.setCount(1);
             pickedUp.setDamageValue(this.getMaxHealth() - this.getHealth());
@@ -174,13 +174,13 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
             }
             this.discard();
         }
-        return InteractionResult.sidedSuccess(this.level().isClientSide);
+        return InteractionResult.sidedSuccess(this.level.isClientSide);
     }
 
     // Lets players and other mobs damage the landed decoy through the normal combat path, on top of PiranhaBaitGoal's direct bite() calls (piranhas aren't LivingEntity attackers, so they can't route through hurt()).
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!isLanded() || this.level().isClientSide || this.isInvulnerableTo(source)) {
+        if (!isLanded() || this.level.isClientSide || this.isInvulnerableTo(source)) {
             return false;
         }
         bite(Math.max(1, Math.round(amount)), source.getSourcePosition());
@@ -192,7 +192,7 @@ public class BaitProjectileEntity extends ThrowableItemProjectile {
         this.entityData.set(DATA_HEALTH, newHealth);
         this.entityData.set(DATA_HURT_TIME, HURT_DURATION);
         applyKnockback(fromPosition);
-        if (newHealth <= 0 && !this.level().isClientSide) {
+        if (newHealth <= 0 && !this.level.isClientSide) {
             this.discard();
         }
     }

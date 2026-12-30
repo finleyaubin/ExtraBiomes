@@ -34,7 +34,7 @@ public class HoppleshroomHopGoal extends Goal {
 
     @Override
     public void tick() {
-        if (!this.hoppleshroom.onGround() || this.hopDelay-- > 0) {
+        if (!this.hoppleshroom.isOnGround() || this.hopDelay-- > 0) {
             return;
         }
         this.hopDelay = 10 + this.hoppleshroom.getRandom().nextInt(30);

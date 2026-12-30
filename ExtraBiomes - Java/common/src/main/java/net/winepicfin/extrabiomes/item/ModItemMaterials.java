@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.item;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -32,14 +32,19 @@ public enum ModItemMaterials implements ArmorMaterial {
         this.repairIngredient = repairIngredient;
     }
 
-    @Override
-    public int getDurabilityForType(ArmorItem.Type pType) {
-        return BASE_DURABILITY[pType.ordinal() * this.durabilityMultiplier];
+    // The arrays run head to feet; EquipmentSlot indexes run feet to head.
+    private static int headFirstIndex(EquipmentSlot slot) {
+        return 3 - slot.getIndex();
     }
 
     @Override
-    public int getDefenseForType(ArmorItem.Type pType) {
-        return this.protectionAmount[pType.ordinal()];
+    public int getDurabilityForSlot(EquipmentSlot pSlot) {
+        return BASE_DURABILITY[headFirstIndex(pSlot) * this.durabilityMultiplier];
+    }
+
+    @Override
+    public int getDefenseForSlot(EquipmentSlot pSlot) {
+        return this.protectionAmount[headFirstIndex(pSlot)];
     }
 
     @Override

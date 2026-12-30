@@ -78,14 +78,14 @@ public class HarpyEntity extends Monster implements RangedAttackMob {
 
     @Override
     public void performRangedAttack(LivingEntity target, float velocity) {
-        RazorFeatherProjectileEntity feather = new RazorFeatherProjectileEntity(this.level(), this);
+        RazorFeatherProjectileEntity feather = new RazorFeatherProjectileEntity(this.level, this);
         double dx = target.getX() - this.getX();
         double dy = target.getEyeY() - feather.getY();
         double dz = target.getZ() - this.getZ();
         double horizontal = Math.sqrt(dx * dx + dz * dz);
         feather.shoot(dx, dy + horizontal * 0.15D, dz, 1.6F, 6.0F);
         this.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
-        this.level().addFreshEntity(feather);
+        this.level.addFreshEntity(feather);
     }
 
     @Override

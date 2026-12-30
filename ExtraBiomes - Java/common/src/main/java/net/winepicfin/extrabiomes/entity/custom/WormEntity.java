@@ -75,7 +75,7 @@ public class WormEntity extends Animal {
     }
 
     private void runCommandAs(Mob entity, String command) {
-        ServerLevel serverLevel = (ServerLevel) this.level();
+        ServerLevel serverLevel = (ServerLevel) this.level;
         CommandSourceStack source = entity.createCommandSourceStack()
                 .withPermission(COMMAND_PERMISSION_LEVEL)
                 .withSuppressedOutput();
@@ -96,7 +96,7 @@ public class WormEntity extends Animal {
     }
 
     private void spawnPeter(BlockPos pos) {
-        ServerLevel serverLevel = (ServerLevel) this.level();
+        ServerLevel serverLevel = (ServerLevel) this.level;
         Mob peter = EntityType.HORSE.create(serverLevel);
         if (peter == null) {
             return;
@@ -138,7 +138,7 @@ public class WormEntity extends Animal {
 
     private void breedInComposter() {
         BlockPos composterPos = this.blockPosition();
-        BlockState composter = this.level().getBlockState(composterPos);
+        BlockState composter = this.level.getBlockState(composterPos);
         if (!composter.is(Blocks.COMPOSTER) || this.getAge() != 0) {
             return;
         }
@@ -151,8 +151,8 @@ public class WormEntity extends Animal {
         if (mate.isEmpty() || exit.isEmpty()) {
             return;
         }
-        this.level().setBlock(composterPos, composter.setValue(ComposterBlock.LEVEL, compost - 1), 3);
-        this.level().levelEvent(1500, composterPos, 1);
+        this.level.setBlock(composterPos, composter.setValue(ComposterBlock.LEVEL, compost - 1), 3);
+        this.level.levelEvent(1500, composterPos, 1);
         this.setAge(BREEDING_COOLDOWN_TICKS);
         mate.get().setAge(BREEDING_COOLDOWN_TICKS);
         if (isArchieCiaranPair(mate.get())) {
@@ -160,16 +160,16 @@ public class WormEntity extends Animal {
             nextLightningStep = 0;
             return;
         }
-        WormEntity baby = ModEntities.WORM.get().create(this.level());
+        WormEntity baby = ModEntities.WORM.get().create(this.level);
         if (baby == null) {
             return;
         }
         baby.moveTo(exit.get().getX() + 0.5, exit.get().getY(), exit.get().getZ() + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
-        this.level().addFreshEntity(baby);
+        this.level.addFreshEntity(baby);
     }
 
     private Optional<WormEntity> findMateIn(BlockPos pos) {
-        List<WormEntity> worms = this.level().getEntitiesOfClass(WormEntity.class, new AABB(pos),
+        List<WormEntity> worms = this.level.getEntitiesOfClass(WormEntity.class, new AABB(pos),
                 worm -> worm != this && worm.getAge() == 0 && worm.blockPosition().equals(pos));
         return worms.stream().findFirst();
     }
@@ -182,8 +182,8 @@ public class WormEntity extends Animal {
     }
 
     private boolean isOpen(BlockPos pos) {
-        return this.level().getBlockState(pos).getCollisionShape(this.level(), pos).isEmpty()
-                && this.level().getFluidState(pos).isEmpty();
+        return this.level.getBlockState(pos).getCollisionShape(this.level, pos).isEmpty()
+                && this.level.getFluidState(pos).isEmpty();
     }
 
     private boolean isArchie() {
@@ -202,7 +202,7 @@ public class WormEntity extends Animal {
     @Override
     public @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND) {
-            if (!this.level().isClientSide) {
+            if (!this.level.isClientSide) {
                 ItemStack wormItem = new ItemStack(ModItems.WORM.get());
                 if (this.hasCustomName()) {
                     wormItem.setHoverName(this.getCustomName());
@@ -213,7 +213,7 @@ public class WormEntity extends Animal {
                 this.playSound(SoundEvents.ITEM_PICKUP, 0.2F, ((this.random.nextFloat() - this.random.nextFloat()) * 1.4F + 2.0F) * 2.0F);
                 this.discard();
             }
-            return this.level().isClientSide ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+            return this.level.isClientSide ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
     }

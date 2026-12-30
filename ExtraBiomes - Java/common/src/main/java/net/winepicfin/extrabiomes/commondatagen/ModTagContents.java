@@ -58,17 +58,8 @@ public final class ModTagContents {
     public static final List<RegistrySupplier<Block>> WALL_SIGNS = List.of(
             ModBlocks.MYSTIC_WALL_SIGN, ModBlocks.SKY_WALL_SIGN, ModBlocks.PALM_WALL_SIGN, ModBlocks.LARCH_WALL_SIGN, ModBlocks.GILDED_SKY_WALL_SIGN);
 
-    public static final List<RegistrySupplier<Block>> CEILING_HANGING_SIGNS = List.of(
-            ModBlocks.MYSTIC_HANGING_SIGN, ModBlocks.SKY_HANGING_SIGN, ModBlocks.PALM_HANGING_SIGN, ModBlocks.LARCH_HANGING_SIGN, ModBlocks.GILDED_SKY_HANGING_SIGN);
-
-    public static final List<RegistrySupplier<Block>> WALL_HANGING_SIGNS = List.of(
-            ModBlocks.MYSTIC_WALL_HANGING_SIGN, ModBlocks.SKY_WALL_HANGING_SIGN, ModBlocks.PALM_WALL_HANGING_SIGN, ModBlocks.LARCH_WALL_HANGING_SIGN, ModBlocks.GILDED_SKY_WALL_HANGING_SIGN);
-
     public static final List<RegistrySupplier<Item>> SIGN_ITEMS = List.of(
             ModItems.MYSTIC_SIGN, ModItems.SKY_SIGN, ModItems.PALM_SIGN, ModItems.LARCH_SIGN, ModItems.GILDED_SKY_SIGN);
-
-    public static final List<RegistrySupplier<Item>> HANGING_SIGN_ITEMS = List.of(
-            ModItems.MYSTIC_HANGING_SIGN, ModItems.SKY_HANGING_SIGN, ModItems.PALM_HANGING_SIGN, ModItems.LARCH_HANGING_SIGN, ModItems.GILDED_SKY_HANGING_SIGN);
 
     public static final List<RegistrySupplier<Block>> LEAVES = List.of(
             ModBlocks.MYSTIC_LEAVES, ModBlocks.SKY_LEAVES, ModBlocks.LARCH_LEAVES, ModBlocks.PALM_LEAVES);

@@ -32,8 +32,8 @@ public final class JellyfishBreathingScenarios {
             washedUp.baseTick();
         }
 
-        helper.assertTrue(swimming.getHealth() == swimming.getMaxHealth(), "Jellyfish drowned while swimming, health " + swimming.getHealth());
-        helper.assertTrue(washedUp.getHealth() == washedUp.getMaxHealth(), "Jellyfish drowned on land, health " + washedUp.getHealth());
+        GameTestAssertions.assertTrue(helper, swimming.getHealth() == swimming.getMaxHealth(), "Jellyfish drowned while swimming, health " + swimming.getHealth());
+        GameTestAssertions.assertTrue(helper, washedUp.getHealth() == washedUp.getMaxHealth(), "Jellyfish drowned on land, health " + washedUp.getHealth());
     }
 
     private static void buildBox(ServerLevel level, BlockPos corner, Block interior) {

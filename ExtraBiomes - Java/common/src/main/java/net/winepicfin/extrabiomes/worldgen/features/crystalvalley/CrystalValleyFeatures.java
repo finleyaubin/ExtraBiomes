@@ -1,55 +1,17 @@
 package net.winepicfin.extrabiomes.worldgen.features.crystalvalley;
 
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.Vec3i;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
-import net.minecraft.data.worldgen.placement.PlacementUtils;
-import net.minecraft.data.worldgen.placement.TreePlacements;
-import net.minecraft.data.worldgen.placement.VegetationPlacements;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.PinkPetalsBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.blockpredicates.SolidPredicate;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
-import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.block.ModBlocks;
-import net.winepicfin.extrabiomes.worldgen.ModConfigureFeatures;
-import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructureScatterFeatures;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 
-import java.util.List;
-import java.util.Optional;
-
 public class CrystalValleyFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registries.FEATURE);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ExtraBiomes.MOD_ID, Registry.FEATURE_REGISTRY);
 
     public static final RegistrySupplier<CrystalClusterFeature> CRYSTAL_CLUSTER_FEATURE =
             FEATURES.register("crystal_cluster", () -> new CrystalClusterFeature(CrystalClusterFeature.Configuration.CODEC));
@@ -80,179 +42,11 @@ public class CrystalValleyFeatures {
     public static final ResourceKey<PlacedFeature> WATER_BED_PLACED_KEY = placedKey("crystal_valley_water_bed");
     public static final ResourceKey<PlacedFeature> UNDERGROWTH_PLACED_KEY = placedKey("crystal_valley_undergrowth");
 
-    private static final int PATCH_XZ_SPREAD = 7;
-    private static final int CHUNKS_PER_SPIRE = 6;
-    private static final int CHUNKS_PER_QUARTZ_SPIRE = 12;
-    private static final int CHUNKS_PER_OBELISK = 160;
-    private static final int OBELISK_FOUNDATION_DEPTH = 4;
-    private static final int OBELISK_BASE_REACH = 3;
-    private static final int MAX_OUTCROPS_PER_CHUNK = 1;
-    private static final int CHUNKS_PER_HUGE_MUSHROOM = 3;
-    private static final int CHUNKS_PER_BLOSSOM_TREE = 3;
-    private static final int FLOWER_PATCHES_PER_CHUNK = 4;
-    private static final int FLOWERS_PER_PATCH = 64;
-    private static final int SMALL_MUSHROOM_PATCHES_PER_CHUNK = 3;
-    private static final int SMALL_MUSHROOMS_PER_PATCH = 12;
-    private static final int WATER_BED_PATCHES_PER_CHUNK = 3;
-    private static final int WATER_BED_PLANTS_PER_PATCH = 24;
-    private static final int UNDERGROWTH_PATCHES_PER_CHUNK = 8;
-    private static final int PLANTS_PER_UNDERGROWTH_PATCH = 32;
-
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        BlockState amethyst = Blocks.AMETHYST_BLOCK.defaultBlockState();
-        BlockState purpleGlass = Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
-        BlockState magentaGlass = Blocks.MAGENTA_STAINED_GLASS.defaultBlockState();
-        BlockState quartz = Blocks.QUARTZ_BLOCK.defaultBlockState();
-        BlockState whiteGlass = Blocks.WHITE_STAINED_GLASS.defaultBlockState();
-        BlockState bud = Blocks.AMETHYST_CLUSTER.defaultBlockState();
-
-        context.register(CRYSTAL_SPIRE_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
-                amethyst, Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState(), List.of(amethyst, purpleGlass, magentaGlass), bud,
-                13, 22, 2.8F, 3, 5, 8)));
-        context.register(QUARTZ_SPIRE_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
-                quartz, Blocks.SEA_LANTERN.defaultBlockState(), List.of(quartz, whiteGlass, Blocks.SMOOTH_QUARTZ.defaultBlockState()), bud,
-                13, 22, 2.8F, 3, 5, 4)));
-        context.register(CRYSTAL_OUTCROP_KEY, new ConfiguredFeature<>(CRYSTAL_CLUSTER_FEATURE.get(), new CrystalClusterFeature.Configuration(
-                amethyst, amethyst, List.of(amethyst, amethyst, purpleGlass), bud,
-                3, 6, 1.0F, 1, 3, 4)));
-        context.register(OBELISK_KEY, new ConfiguredFeature<>(ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), new SingleStructureConfiguration(
-                new ResourceLocation(ExtraBiomes.MOD_ID, "crystal_valley/obelisk"),
-                Optional.empty(), -OBELISK_FOUNDATION_DEPTH, true)));
-
-        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-        // Each chance only applies to what the entries above it passed over: 45% purple, 30% blue, 15% cyan, 10% white.
-        context.register(MUSHROOM_TREE_KEY, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                List.of(
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(MushroomFeatures.HUGE_PURPLE_MUSHROOM_PLACED_KEY), 45f / 100f),
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(MushroomFeatures.HUGE_BLUE_MUSHROOM_PLACED_KEY), 30f / 55f),
-                        new WeightedPlacedFeature(placedFeatures.getOrThrow(MushroomFeatures.HUGE_CYAN_MUSHROOM_PLACED_KEY), 15f / 25f)
-                ),
-                placedFeatures.getOrThrow(MushroomFeatures.HUGE_WHITE_MUSHROOM_PLACED_KEY))));
-
-        context.register(BLOSSOM_TREE_KEY, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(
-                List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.CHERRY_BEES_005), 0.5F)),
-                PlacementUtils.inlinePlaced(context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(ModConfigureFeatures.MYSTIC_SELECT_KEY)))));
-
-        context.register(FLOWERS_KEY, patch(FLOWERS_PER_PATCH, 3, flowers(), plantGrowsHere()));
-        context.register(SMALL_MUSHROOMS_KEY, patch(SMALL_MUSHROOMS_PER_PATCH, 3, SimpleWeightedRandomList.<BlockState>builder()
-                .add(ModBlocks.PURPLE_MUSHROOM.get().defaultBlockState(), 3)
-                .add(ModBlocks.BLUE_MUSHROOM.get().defaultBlockState(), 3)
-                .add(ModBlocks.CYAN_MUSHROOM.get().defaultBlockState(), 2)
-                .add(ModBlocks.WHITE_MUSHROOM.get().defaultBlockState(), 1), plantGrowsHere()));
-        context.register(WATER_BED_KEY, patch(WATER_BED_PLANTS_PER_PATCH, 2, SimpleWeightedRandomList.<BlockState>builder()
-                .add(Blocks.SEAGRASS.defaultBlockState(), 6)
-                .add(Blocks.MEDIUM_AMETHYST_BUD.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1)
-                .add(Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true), 1),
-                BlockPredicate.matchesBlocks(Blocks.WATER)));
-        context.register(UNDERGROWTH_KEY, patch(PLANTS_PER_UNDERGROWTH_PATCH, 3, SimpleWeightedRandomList.<BlockState>builder()
-                .add(Blocks.GRASS.defaultBlockState(), 6)
-                .add(Blocks.FERN.defaultBlockState(), 3)
-                .add(Blocks.TALL_GRASS.defaultBlockState(), 2)
-                .add(Blocks.LARGE_FERN.defaultBlockState(), 1), plantGrowsHere()));
-    }
-
-    private static SimpleWeightedRandomList.Builder<BlockState> flowers() {
-        SimpleWeightedRandomList.Builder<BlockState> flowers = SimpleWeightedRandomList.<BlockState>builder()
-                .add(Blocks.ALLIUM.defaultBlockState(), 7)
-                .add(Blocks.AZURE_BLUET.defaultBlockState(), 4)
-                .add(Blocks.CORNFLOWER.defaultBlockState(), 4)
-                .add(Blocks.LILAC.defaultBlockState(), 3);
-        for (int petals : PinkPetalsBlock.AMOUNT.getPossibleValues()) {
-            for (Direction facing : Direction.Plane.HORIZONTAL) {
-                flowers.add(Blocks.PINK_PETALS.defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, petals).setValue(PinkPetalsBlock.FACING, facing), 1);
-            }
-        }
-        return flowers;
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        PlacementUtils.register(context, CRYSTAL_SPIRES_PLACED_KEY, configuredFeatures.getOrThrow(CRYSTAL_SPIRE_KEY), oneSpireEvery(CHUNKS_PER_SPIRE));
-        PlacementUtils.register(context, QUARTZ_SPIRES_PLACED_KEY, configuredFeatures.getOrThrow(QUARTZ_SPIRE_KEY), oneSpireEvery(CHUNKS_PER_QUARTZ_SPIRE));
-
-        PlacementUtils.register(context, CRYSTAL_OUTCROPS_PLACED_KEY, configuredFeatures.getOrThrow(CRYSTAL_OUTCROP_KEY),
-                List.of(
-                        CountPlacement.of(UniformInt.of(0, MAX_OUTCROPS_PER_CHUNK)),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome()));
-
-        PlacementUtils.register(context, OBELISKS_PLACED_KEY, configuredFeatures.getOrThrow(OBELISK_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_OBELISK),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BlockPredicateFilter.forPredicate(obeliskCornersReachGround()),
-                        BiomeFilter.biome()));
-
-        // Not routed through ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES: its javadoc explains the feature-order cycle.
-        PlacementUtils.register(context, MUSHROOM_TREES_PLACED_KEY, configuredFeatures.getOrThrow(MUSHROOM_TREE_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_HUGE_MUSHROOM),
-                        InSquarePlacement.spread(),
-                        SurfaceWaterDepthFilter.forMaxDepth(0),
-                        // The live heightmap, unlike the _WG ones, sees the crystals, so the soil check keeps mushrooms off them.
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT)),
-                        BiomeFilter.biome()));
-
-        PlacementUtils.register(context, BLOSSOM_TREES_PLACED_KEY, configuredFeatures.getOrThrow(BLOSSOM_TREE_KEY),
-                VegetationPlacements.treePlacement(RarityFilter.onAverageOnceEvery(CHUNKS_PER_BLOSSOM_TREE), ModBlocks.MYSTIC_SAPLING.get()));
-
-        PlacementUtils.register(context, FLOWERS_PLACED_KEY, configuredFeatures.getOrThrow(FLOWERS_KEY),
-                plantPatches(FLOWER_PATCHES_PER_CHUNK, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES));
-        PlacementUtils.register(context, SMALL_MUSHROOMS_PLACED_KEY, configuredFeatures.getOrThrow(SMALL_MUSHROOMS_KEY),
-                plantPatches(SMALL_MUSHROOM_PATCHES_PER_CHUNK, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES));
-        PlacementUtils.register(context, WATER_BED_PLACED_KEY, configuredFeatures.getOrThrow(WATER_BED_KEY),
-                plantPatches(WATER_BED_PATCHES_PER_CHUNK, Heightmap.Types.OCEAN_FLOOR));
-        PlacementUtils.register(context, UNDERGROWTH_PLACED_KEY, configuredFeatures.getOrThrow(UNDERGROWTH_KEY),
-                plantPatches(UNDERGROWTH_PATCHES_PER_CHUNK, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES));
-    }
-
-    private static List<PlacementModifier> oneSpireEvery(int chunks) {
-        return List.of(
-                RarityFilter.onAverageOnceEvery(chunks),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                BiomeFilter.biome());
-    }
-
-    private static ConfiguredFeature<?, ?> patch(int tries, int ySpread, SimpleWeightedRandomList.Builder<BlockState> plants, BlockPredicate canPlace) {
-        return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(tries, PATCH_XZ_SPREAD, ySpread,
-                PlacementUtils.inlinePlaced(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(plants)),
-                        BlockPredicateFilter.forPredicate(canPlace))));
-    }
-
-    private static BlockPredicate plantGrowsHere() {
-        return BlockPredicate.allOf(
-                BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                BlockPredicate.matchesTag(Direction.DOWN.getNormal(), BlockTags.DIRT));
-    }
-
-    private static List<PlacementModifier> plantPatches(int patchesPerChunk, Heightmap.Types surface) {
-        return List.of(
-                CountPlacement.of(patchesPerChunk),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(surface),
-                BiomeFilter.biome());
-    }
-
-    private static BlockPredicate obeliskCornersReachGround() {
-        int reach = OBELISK_BASE_REACH;
-        return BlockPredicate.allOf(
-                new SolidPredicate(new Vec3i(reach, -OBELISK_FOUNDATION_DEPTH, reach)),
-                new SolidPredicate(new Vec3i(reach, -OBELISK_FOUNDATION_DEPTH, -reach)),
-                new SolidPredicate(new Vec3i(-reach, -OBELISK_FOUNDATION_DEPTH, reach)),
-                new SolidPredicate(new Vec3i(-reach, -OBELISK_FOUNDATION_DEPTH, -reach)),
-                new SolidPredicate(new Vec3i(0, -1, 0)));
-    }
-
     private static ResourceKey<ConfiguredFeature<?, ?>> featureKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 }

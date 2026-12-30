@@ -1,32 +1,17 @@
 package net.winepicfin.extrabiomes.worldgen.features.taigaspike;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructureScatterFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
-
-import java.util.List;
 
 /**
  * Port of Bedrock's "taiga_spike" subsystem, converted from:
@@ -79,79 +64,10 @@ import java.util.List;
  * matching Bedrock's intent of "don't stamp a spike through a cave/structure/water body unexpectedly".
  */
 public class TaigaSpikeFeatures {
-    private static final ResourceKey<ConfiguredFeature<?, ?>> SPIKE_1_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_1"));
-    private static final ResourceKey<ConfiguredFeature<?, ?>> SPIKE_2_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_2"));
-    private static final ResourceKey<ConfiguredFeature<?, ?>> SPIKE_3_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_3"));
-
-    private static final ResourceKey<PlacedFeature> SPIKE_1_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_1"));
-    private static final ResourceKey<PlacedFeature> SPIKE_2_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_2"));
-    private static final ResourceKey<PlacedFeature> SPIKE_3_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "taiga_spike_3"));
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SELECT_TAIGA_SPIKE_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "select_taiga_spike"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "select_taiga_spike"));
     public static final ResourceKey<PlacedFeature> TAIGA_SPIKE_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "select_taiga_spike"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "select_taiga_spike"));
 
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        context.register(SPIKE_1_KEY, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "taigaspike/spike_1"))
-        ));
-        context.register(SPIKE_2_KEY, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "taigaspike/spike_2"))
-        ));
-        context.register(SPIKE_3_KEY, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "taigaspike/spike_3"))
-        ));
-
-        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-        context.register(SELECT_TAIGA_SPIKE_KEY, new ConfiguredFeature<>(
-                Feature.RANDOM_SELECTOR,
-                new RandomFeatureConfiguration(
-                        List.of(
-                                new WeightedPlacedFeature(placedFeatures.getOrThrow(SPIKE_1_PLACED_KEY), 1.0f / 9.0f),
-                                new WeightedPlacedFeature(placedFeatures.getOrThrow(SPIKE_2_PLACED_KEY), 1.0f / 8.0f)
-                        ),
-                        placedFeatures.getOrThrow(SPIKE_3_PLACED_KEY)
-                )
-        ));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        // Shared origin-block constraint for all three variants, mirroring Bedrock's block_intersection.block_allowlist.
-        List<PlacementModifier> perSpikeModifiers = List.of(
-                BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(
-                        BlockPos.ZERO,
-                        Blocks.AIR, Blocks.WATER, Blocks.SNOW, Blocks.GRASS_BLOCK, Blocks.SNOW_BLOCK, Blocks.DIRT, Blocks.STONE, Blocks.GRAVEL, Blocks.COARSE_DIRT
-                ))
-        );
-
-        context.register(SPIKE_1_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(SPIKE_1_KEY), perSpikeModifiers));
-        context.register(SPIKE_2_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(SPIKE_2_KEY), perSpikeModifiers));
-        context.register(SPIKE_3_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(SPIKE_3_KEY), perSpikeModifiers));
-
-        context.register(TAIGA_SPIKE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(SELECT_TAIGA_SPIKE_KEY),
-                List.of(
-                        CountPlacement.of(1),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        RandomOffsetPlacement.vertical(UniformInt.of(-13, -4)),
-                        BiomeFilter.biome()
-                )
-        ));
-    }
 }

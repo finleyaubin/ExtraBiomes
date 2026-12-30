@@ -1,24 +1,16 @@
 package net.winepicfin.extrabiomes.worldgen.features.future;
 
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructureScatterFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
-
-import java.util.List;
 
 /**
  * Ports Bedrock's two "future" tagged tree structure features - only ever placed by the
@@ -67,51 +59,14 @@ import java.util.List;
  */
 public class FutureTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FUTURE_TREE_2_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_2"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_2"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FUTURE_TREE_3_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_3"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_3"));
 
     /** These are the keys the biome-wiring pass should addFeature(...) with. */
     public static final ResourceKey<PlacedFeature> FUTURE_TREE_2_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_2"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_2"));
     public static final ResourceKey<PlacedFeature> FUTURE_TREE_3_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_3"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "future_tree_3"));
 
-    private static final int CHUNKS_PER_TREE = 7;
-
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        context.register(FUTURE_TREE_2_KEY, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "future/2_tall_white_tree"))
-        ));
-        context.register(FUTURE_TREE_3_KEY, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "future/3_tall_white_tree"))
-        ));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        context.register(FUTURE_TREE_2_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(FUTURE_TREE_2_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_TREE),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                        BiomeFilter.biome()
-                )
-        ));
-        context.register(FUTURE_TREE_3_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(FUTURE_TREE_3_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(CHUNKS_PER_TREE),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                        BiomeFilter.biome()
-                )
-        ));
-    }
 }

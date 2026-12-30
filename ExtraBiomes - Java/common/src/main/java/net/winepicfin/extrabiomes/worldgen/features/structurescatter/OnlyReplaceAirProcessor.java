@@ -23,18 +23,18 @@ public final class OnlyReplaceAirProcessor extends StructureProcessor {
     @Nullable
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureTemplate.StructureBlockInfo blockInfo, StructureTemplate.StructureBlockInfo relativeBlockInfo, StructurePlaceSettings settings) {
-        BlockState existing = level.getBlockState(relativeBlockInfo.pos());
+        BlockState existing = level.getBlockState(relativeBlockInfo.pos);
         if (existing.isAir()) {
             return relativeBlockInfo;
         }
         if (!(existing.getBlock() instanceof LiquidBlock)) {
             return null;
         }
-        BlockState state = relativeBlockInfo.state();
+        BlockState state = relativeBlockInfo.state;
         if (existing.getFluidState().getType() == Fluids.WATER && state.hasProperty(BlockStateProperties.WATERLOGGED)) {
             state = state.setValue(BlockStateProperties.WATERLOGGED, true);
         }
-        return new StructureTemplate.StructureBlockInfo(relativeBlockInfo.pos(), state, relativeBlockInfo.nbt());
+        return new StructureTemplate.StructureBlockInfo(relativeBlockInfo.pos, state, relativeBlockInfo.nbt);
     }
 
     @Override

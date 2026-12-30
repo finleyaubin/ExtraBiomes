@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  * active settings unconditionally, serialization or not - any structure placed alongside this
  * processor while Ars Nouveau is installed crashed world generation outright. Registering a real
  * {@link StructureProcessorType} to fix that (as this class used to) doesn't work either:
- * {@code BuiltInRegistries.STRUCTURE_PROCESSOR} freezes during vanilla's own bootstrap, before any
+ * {@code Registry.STRUCTURE_PROCESSOR} freezes during vanilla's own bootstrap, before any
  * mod constructor has even run, so a mod can never register into it at all, at any point in its
  * lifecycle - "Registry is already frozen" fires immediately regardless of how early the
  * registration call is moved. Returning an existing vanilla type instead sidesteps that
@@ -52,8 +52,8 @@ public final class PreserveBedrockProcessor extends StructureProcessor {
     @Nullable
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureTemplate.StructureBlockInfo blockInfo, StructureTemplate.StructureBlockInfo relativeBlockInfo, StructurePlaceSettings settings) {
-        // relativeBlockInfo.pos() is the real world position about to be written (blockInfo.pos() is still template-local space).
-        return level.getBlockState(relativeBlockInfo.pos()).is(Blocks.BEDROCK) ? null : relativeBlockInfo;
+        // relativeBlockInfo.pos is the real world position about to be written (blockInfo.pos is still template-local space).
+        return level.getBlockState(relativeBlockInfo.pos).is(Blocks.BEDROCK) ? null : relativeBlockInfo;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.commondatagen;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
@@ -103,6 +103,6 @@ public final class ConventionalBiomeTagContents {
     public static final List<ResourceKey<Biome>> DESERT_BIOMES = List.of(DESERT_BRYCE, FUTURE_DESERT, GRAND_OASIS);
 
     public static TagKey<Biome> tagKey(String namespace, String path) {
-        return TagKey.create(Registries.BIOME, new ResourceLocation(namespace, path));
+        return TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(namespace, path));
     }
 }

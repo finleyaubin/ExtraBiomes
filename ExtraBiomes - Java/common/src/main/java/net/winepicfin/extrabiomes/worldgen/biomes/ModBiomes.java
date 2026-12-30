@@ -1,23 +1,11 @@
 package net.winepicfin.extrabiomes.worldgen.biomes;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BiomeDefaultFeatures;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeGenerationSettings;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 
-/**
- * Java (Forge) registrations for every biome that exists in the Bedrock add-on
- * (ExtraBiomes - Bedrock/packs/BP/biomes and packs/RP/biomes).
- *
- * Each ResourceKey below maps 1:1 to an {@code extrabiomes:<name>} identifier used by the
- * Bedrock biome json files, so the two versions stay in sync.
- */
 public class ModBiomes
 {
     public static final ResourceKey<Biome> CHARRED_FOREST = register("charred_forest");
@@ -49,64 +37,8 @@ public class ModBiomes
     public static final ResourceKey<Biome> TROPICAL_ISLAND = register("tropical_island");
     public static final ResourceKey<Biome> VOLCANIC_MOSS_TUNDRA = register("volcanic_moss_tundra");
 
-
     private static ResourceKey<Biome> register(String name)
     {
-        return ResourceKey.create(Registries.BIOME, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
-
-    public static void boostrap(BootstapContext<Biome> context) {
-        context.register(CHARRED_FOREST, new CharredForest().Register(context));
-        context.register(COLD_MESA, new ColdMesa().Register(context));
-        context.register(COLD_MESA_BRYCE, new ColdMesaBryce().Register(context));
-        context.register(COLD_MESA_PLATEAU, new ColdMesaPlateau().Register(context));
-        context.register(CRYSTAL_VALLEY, new CrystalValley().Register(context));
-        context.register(DEEP_DARK_FOREST, new DeepDarkForest().Register(context));
-        context.register(DEEP_DARK_GREEN, new DeepDarkGreen().Register(context));
-        context.register(DESERT_BRYCE, new DesertBryce().Register(context));
-        context.register(FLOATING_JUNGLE, new FloatingJungle().Register(context));
-        context.register(FUNGLE_JUNGLE, new FungleJungle().Register(context));
-        context.register(FUTURE_DESERT, new FutureDesert().Register(context));
-        context.register(GLACIER, new Glacier().Register(context));
-        context.register(GRAND_OASIS, new GrandOasis().Register(context));
-        context.register(JELLYFISH_FIELDS, new JellyfishFields().Register(context));
-        context.register(JUNGLE_MARSH, new JungleMarsh().Register(context));
-        context.register(JUNGLE_PILLARS, new JunglePillars().Register(context));
-        context.register(LARCH_FOREST, new LarchForest().Register(context));
-        context.register(LUSH_MESA, new LushMesa().Register(context));
-        context.register(LUSH_MESA_BRYCE, new LushMesaBryce().Register(context));
-        context.register(MOORLANDS, new Moorlands().Register(context));
-        context.register(MYSTIC_FOREST, new MysticForest().Register(context));
-        context.register(SHATTERED_SWAMP, new ShatteredSwamp().Register(context));
-        context.register(SHATTERED_TAIGA_SPIKES, new ShatteredTiagaSpikes().Register(context));
-        context.register(THE_NETHERLANDS, new TheNetherlands().Register(context));
-        context.register(THE_NETHERLANDS_MUTATED, new TheNetherlandsMutated().Register(context));
-        context.register(TAIGA_SPIKES, new TiagaSpikes().Register(context));
-        context.register(TROPICAL_ISLAND, new TropicalIsland().Register(context));
-        context.register(VOLCANIC_MOSS_TUNDRA, new VolcanicMossTundra().Register(context));
-    }
-
-    public static void globalOverworldGeneration(BiomeGenerationSettings.Builder builder) {
-        globalOverworldGeneration(builder, true);
-    }
-
-    // includeSprings=false skips BiomeDefaultFeatures.addDefaultSprings - used by TheNetherlands/
-    // TheNetherlandsMutated, whose whole floor is farmland one block above a netherrack layer: vanilla's
-    // springs feature buries a water pocket directly under the surface at a high enough count that it
-    // was showing up as water under a huge fraction of the field's farmland, indistinguishable from (and
-    // far more frequent than) the biome's own intentional hydration pockets in NetherlandsWheatFieldFeature.
-    public static void globalOverworldGeneration(BiomeGenerationSettings.Builder builder, boolean includeSprings) {
-        BiomeDefaultFeatures.addDefaultCarversAndLakes(builder);
-        BiomeDefaultFeatures.addDefaultCrystalFormations(builder);
-        BiomeDefaultFeatures.addDefaultMonsterRoom(builder);
-        BiomeDefaultFeatures.addDefaultUndergroundVariety(builder);
-        if (includeSprings) {
-            BiomeDefaultFeatures.addDefaultSprings(builder);
-        }
-        BiomeDefaultFeatures.addSurfaceFreezing(builder);
-        // Bedrock's underground_mushroom rules apply to every overworld biome, so they're wired here rather than per-biome.
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MushroomFeatures.SELECT_MUSHROOM_UNDERGROUND_PLACED_KEY);
-        builder.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, MushroomFeatures.HUGE_GLOW_MUSHROOM_UNDERGROUND_PLACED_KEY);
-    }
-
 }

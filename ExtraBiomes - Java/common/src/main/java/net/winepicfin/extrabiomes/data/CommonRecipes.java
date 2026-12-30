@@ -1,12 +1,13 @@
 package net.winepicfin.extrabiomes.data;
 
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -16,27 +17,23 @@ import net.winepicfin.extrabiomes.item.ModItems;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Shared, loader-agnostic recipe content for the Forge and Fabric {@code ModRecipeProvider}s.
- * <p>
- * This extends vanilla {@link RecipeProvider} (rather than being a plain standalone class) purely so
- * its static methods can call the {@code protected static} {@code has(...)} and {@code getHasName(...)}
- * helpers declared on {@link RecipeProvider}. Reusing those vanilla helpers - instead of reimplementing
- * them - guarantees the generated advancement criteria stay byte-identical to the previous per-loader
- * copies. The class is never instantiated for real; its constructor exists only to satisfy
- * {@code RecipeProvider}'s constructor requirement.
- *
- * <p>Lives in {@code ...extrabiomes.data} rather than the more obvious {@code ...extrabiomes.datagen}
- * because forge/ already owns that package name. Two modules exporting the same package is a JPMS
- * split package, which Forge's ModLauncher rejects at boot with
- * "Modules ... and extrabiomes export package net.winepicfin.extrabiomes.datagen" - it compiles
- * fine and only fails when a run task actually starts, so keep this package distinct from every
- * package under forge/ and fabric/.
- */
-public abstract class CommonRecipes extends RecipeProvider {
+// Lives in ...data because forge/ owns ...datagen, and Forge's ModLauncher rejects split packages at boot.
+public final class CommonRecipes {
 
-    private CommonRecipes(PackOutput packOutput) {
-        super(packOutput);
+    private CommonRecipes() {
+    }
+
+    // Vanilla's equivalents are private in 1.19.2.
+    private static String getHasName(ItemLike item) {
+        return "has_" + getItemName(item);
+    }
+
+    private static String getItemName(ItemLike item) {
+        return Registry.ITEM.getKey(item.asItem()).getPath();
+    }
+
+    private static InventoryChangeTrigger.TriggerInstance has(ItemLike item) {
+        return InventoryChangeTrigger.TriggerInstance.hasItems(item);
     }
 
     public static final List<ItemLike> DIAMOND_SMELTABLES = List.of(ModBlocks.NETHER_DIAMOND_ORE.get());
@@ -44,14 +41,14 @@ public abstract class CommonRecipes extends RecipeProvider {
     public static final List<ItemLike> PIRANHA_SMELTABLES = List.of(ModItems.PIRANHA.get());
 
     public static void build(Consumer<FinishedRecipe> pWriter) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BAIT.get())
+        ShapedRecipeBuilder.shaped(ModItems.BAIT.get())
                 .pattern("###")
                 .pattern("###")
                 .pattern("###")
                 .define('#', ModItems.WORM.get())
                 .unlockedBy(getHasName(ModItems.WORM.get()), has(ModItems.WORM.get()))
                 .save(pWriter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FROG_HELMET.get())
+        ShapedRecipeBuilder.shaped(ModItems.FROG_HELMET.get())
                 .pattern("#+#")
                 .pattern("# #")
                 .pattern("/ /")
@@ -60,7 +57,7 @@ public abstract class CommonRecipes extends RecipeProvider {
                 .define('/', ModItems.FROGS_LEGS.get())
                 .unlockedBy(getHasName(ModItems.FROGS_LEGS.get()), has(ModItems.FROGS_LEGS.get()))
                 .save(pWriter);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.JELLYFISHING_NET_EMPTY.get())
+        ShapedRecipeBuilder.shaped(ModItems.JELLYFISHING_NET_EMPTY.get())
                 .pattern("  A")
                 .pattern(" # ")
                 .pattern("#  ")
@@ -68,26 +65,22 @@ public abstract class CommonRecipes extends RecipeProvider {
                 .define('A', Items.STRING)
                 .unlockedBy(getHasName(Items.STRING), has(Items.STRING))
                 .save(pWriter);
-        oreBlasting(pWriter, DIAMOND_SMELTABLES, RecipeCategory.MISC, Items.DIAMOND, 0.25f, 100, "diamond", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_COAL_ORE.get()), RecipeCategory.MISC, Items.COAL, 0.1f, 100, "coal", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_COPPER_ORE.get()), RecipeCategory.MISC, Items.COPPER_INGOT, 0.7f, 100, "copper_ingot", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_EMERALD_ORE.get()), RecipeCategory.MISC, Items.EMERALD, 1.0f, 100, "emerald", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_IRON_ORE.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.7f, 100, "iron_ingot", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_LAPIS_ORE.get()), RecipeCategory.MISC, Items.LAPIS_LAZULI, 0.2f, 100, "lapis_lazuli", Boolean.TRUE);
-        oreBlasting(pWriter, List.of(ModBlocks.NETHER_REDSTONE_ORE.get()), RecipeCategory.MISC, Items.REDSTONE, 0.7f, 100, "redstone", Boolean.TRUE);
-        foodCooking(pWriter, FROG_SMELTABLES, RecipeCategory.MISC, ModItems.COOKED_FROGS_LEGS.get(), 0.25f, 100, "cooked_frogs_legs", Boolean.TRUE);
-        foodCooking(pWriter, PIRANHA_SMELTABLES, RecipeCategory.FOOD, ModItems.COOKED_PIRANHA.get(), 0.25f, 100, "cooked_piranha", Boolean.TRUE);
+        oreBlasting(pWriter, DIAMOND_SMELTABLES, Items.DIAMOND, 0.25f, 100, "diamond", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_COAL_ORE.get()), Items.COAL, 0.1f, 100, "coal", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_COPPER_ORE.get()), Items.COPPER_INGOT, 0.7f, 100, "copper_ingot", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_EMERALD_ORE.get()), Items.EMERALD, 1.0f, 100, "emerald", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_IRON_ORE.get()), Items.IRON_INGOT, 0.7f, 100, "iron_ingot", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_LAPIS_ORE.get()), Items.LAPIS_LAZULI, 0.2f, 100, "lapis_lazuli", Boolean.TRUE);
+        oreBlasting(pWriter, List.of(ModBlocks.NETHER_REDSTONE_ORE.get()), Items.REDSTONE, 0.7f, 100, "redstone", Boolean.TRUE);
+        foodCooking(pWriter, FROG_SMELTABLES, ModItems.COOKED_FROGS_LEGS.get(), 0.25f, 100, "cooked_frogs_legs", Boolean.TRUE);
+        foodCooking(pWriter, PIRANHA_SMELTABLES, ModItems.COOKED_PIRANHA.get(), 0.25f, 100, "cooked_piranha", Boolean.TRUE);
         pebbleRecipes(pWriter);
         razorFeatherRecipes(pWriter);
         stickPileRecipes(pWriter);
         woodRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModBlocks.MYSTIC_LOG.get(), ModBlocks.MYSTIC_WOOD.get(), ModBlocks.STRIPPED_MYSTIC_LOG.get(), ModBlocks.STRIPPED_MYSTIC_WOOD.get(), ModBlocks.MYSTIC_STAIRS.get(), ModBlocks.MYSTIC_SLAB.get(), ModBlocks.MYSTIC_BUTTON.get(), ModBlocks.MYSTIC_PRESSURE_PLATE.get(), ModBlocks.MYSTIC_FENCE_GATE.get(), ModBlocks.MYSTIC_FENCE.get(), ModBlocks.MYSTIC_DOOR.get(), ModBlocks.MYSTIC_TRAPDOOR.get(),ModBlocks.MYSTIC_SIGN.get());
-        hangingSign(pWriter, ModBlocks.STRIPPED_MYSTIC_LOG.get(), ModBlocks.MYSTIC_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModBlocks.PALM_LOG.get(), ModBlocks.PALM_WOOD.get(), ModBlocks.STRIPPED_PALM_LOG.get(), ModBlocks.STRIPPED_PALM_WOOD.get(), ModBlocks.PALM_STAIRS.get(), ModBlocks.PALM_SLAB.get(), ModBlocks.PALM_BUTTON.get(), ModBlocks.PALM_PRESSURE_PLATE.get(), ModBlocks.PALM_FENCE_GATE.get(), ModBlocks.PALM_FENCE.get(), ModBlocks.PALM_DOOR.get(), ModBlocks.PALM_TRAPDOOR.get(), ModBlocks.PALM_SIGN.get());
-        hangingSign(pWriter, ModBlocks.STRIPPED_PALM_LOG.get(), ModBlocks.PALM_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModBlocks.SKY_LOG.get(), ModBlocks.SKY_WOOD.get(), ModBlocks.STRIPPED_SKY_LOG.get(), ModBlocks.STRIPPED_SKY_WOOD.get(), ModBlocks.SKY_STAIRS.get(), ModBlocks.SKY_SLAB.get(), ModBlocks.SKY_BUTTON.get(), ModBlocks.SKY_PRESSURE_PLATE.get(), ModBlocks.SKY_FENCE_GATE.get(), ModBlocks.SKY_FENCE.get(), ModBlocks.SKY_DOOR.get(), ModBlocks.SKY_TRAPDOOR.get(),ModBlocks.SKY_SIGN.get());
-        hangingSign(pWriter, ModBlocks.STRIPPED_SKY_LOG.get(), ModBlocks.SKY_HANGING_SIGN.get());
         woodRecipes(pWriter, ModBlocks.LARCH_PLANKS.get(), ModBlocks.LARCH_LOG.get(), ModBlocks.LARCH_WOOD.get(), ModBlocks.STRIPPED_LARCH_LOG.get(), ModBlocks.STRIPPED_LARCH_WOOD.get(), ModBlocks.LARCH_STAIRS.get(), ModBlocks.LARCH_SLAB.get(), ModBlocks.LARCH_BUTTON.get(), ModBlocks.LARCH_PRESSURE_PLATE.get(), ModBlocks.LARCH_FENCE_GATE.get(), ModBlocks.LARCH_FENCE.get(), ModBlocks.LARCH_DOOR.get(), ModBlocks.LARCH_TRAPDOOR.get(),ModBlocks.LARCH_SIGN.get());
-        hangingSign(pWriter, ModBlocks.STRIPPED_LARCH_LOG.get(), ModBlocks.LARCH_HANGING_SIGN.get());
         planks(pWriter, List.of(ModBlocks.GILDED_SKY_LOG.get(), ModBlocks.GILDED_SKY_WOOD.get(), ModBlocks.STRIPPED_GILDED_SKY_LOG.get(), ModBlocks.STRIPPED_GILDED_SKY_WOOD.get()), ModBlocks.GILDED_SKY_PLANKS.get());
         boatRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModItems.MYSTIC_BOAT.get(), ModItems.MYSTIC_CHEST_BOAT.get());
         boatRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModItems.PALM_BOAT.get(), ModItems.PALM_CHEST_BOAT.get());
@@ -114,8 +107,7 @@ public abstract class CommonRecipes extends RecipeProvider {
                         ModBlocks.SKY_FENCE.get(),
                         ModBlocks.SKY_DOOR.get(),
                         ModBlocks.SKY_TRAPDOOR.get(),
-                        ModBlocks.SKY_SIGN.get(),
-                        ModBlocks.SKY_HANGING_SIGN.get()
+                        ModBlocks.SKY_SIGN.get()
                 ), List.of(
                         ModBlocks.GILDED_SKY_PLANKS.get(),
                         ModBlocks.GILDED_SKY_LOG.get(),
@@ -128,30 +120,28 @@ public abstract class CommonRecipes extends RecipeProvider {
                         ModBlocks.GILDED_SKY_FENCE.get(),
                         ModBlocks.GILDED_SKY_DOOR.get(),
                         ModBlocks.GILDED_SKY_TRAPDOOR.get(),
-                        ModBlocks.GILDED_SKY_SIGN.get(),
-                        ModBlocks.GILDED_SKY_HANGING_SIGN.get()
+                        ModBlocks.GILDED_SKY_SIGN.get()
                 ));
     }
 
-    protected static void oreBlasting(Consumer<FinishedRecipe> recipeOutput, List<ItemLike> ingredients, RecipeCategory category, ItemLike result, float experience, int cookingTime, String group, Boolean createSmelting) {
-        modOreCooking(recipeOutput, RecipeSerializer.BLASTING_RECIPE, ingredients, category, result, experience, cookingTime, group, "_from_blasting");
+    protected static void oreBlasting(Consumer<FinishedRecipe> recipeOutput, List<ItemLike> ingredients, ItemLike result, float experience, int cookingTime, String group, Boolean createSmelting) {
+        modOreCooking(recipeOutput, RecipeSerializer.BLASTING_RECIPE, ingredients, result, experience, cookingTime, group, "_from_blasting");
         if (createSmelting) {
-            modOreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, ingredients, category, result, experience, cookingTime * 2, group, "_from_smelting");
+            modOreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, ingredients, result, experience, cookingTime * 2, group, "_from_smelting");
         }
     }
 
-    protected static void foodCooking(Consumer<FinishedRecipe> recipeOutput, List<ItemLike> ingredients, RecipeCategory category, ItemLike result, float experience, int cookingTime, String group, Boolean campfireAndSmoker) {
-        modOreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, ingredients, category, result, experience, cookingTime, group, "_from_cooking");
+    protected static void foodCooking(Consumer<FinishedRecipe> recipeOutput, List<ItemLike> ingredients, ItemLike result, float experience, int cookingTime, String group, Boolean campfireAndSmoker) {
+        modOreCooking(recipeOutput, RecipeSerializer.SMELTING_RECIPE, ingredients, result, experience, cookingTime, group, "_from_cooking");
         if (campfireAndSmoker) {
             campfireCooking(recipeOutput, "campfire_cooking", 600, ingredients, result, experience);
             smokingCooking(recipeOutput, "smoking", 100, ingredients, result, experience);
         }
     }
 
-    // Named modOreCooking (not oreCooking) because vanilla RecipeProvider already declares a static oreCooking with this exact signature - redeclaring it would be a "cannot hide" compile error.
-    protected static void modOreCooking(Consumer<FinishedRecipe> recipeOutput, RecipeSerializer<? extends AbstractCookingRecipe> recipeSerializer, List<ItemLike> ingredients, RecipeCategory category, ItemLike result, float experience, int cookingTime, String group, String recipeSuffix) {
+    protected static void modOreCooking(Consumer<FinishedRecipe> recipeOutput, SimpleCookingSerializer<?> recipeSerializer, List<ItemLike> ingredients, ItemLike result, float experience, int cookingTime, String group, String recipeSuffix) {
         for (ItemLike itemlike : ingredients) {
-            SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), category, result, experience, cookingTime, recipeSerializer).group(group).unlockedBy(getHasName(itemlike), has(itemlike))
+            SimpleCookingRecipeBuilder.cooking(Ingredient.of(itemlike), result, experience, cookingTime, recipeSerializer).group(group).unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(result) + recipeSuffix + "_" + getItemName(itemlike));
         }
     }
@@ -159,13 +149,13 @@ public abstract class CommonRecipes extends RecipeProvider {
     // The save id must carry the "extrabiomes:" namespace explicitly - an unqualified id is parsed as "minecraft:<id>" by RecipeBuilder.save(Consumer, String), silently writing recipes under data/minecraft/recipes/ instead.
     private static void campfireCooking(Consumer<FinishedRecipe> recipeOutput, String cookingType, int cookingTime, List<ItemLike> ingredient, ItemLike output, float experience) {
         for (ItemLike itemlike : ingredient) {
-            SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(itemlike), RecipeCategory.FOOD, output, experience, cookingTime).unlockedBy(getHasName(itemlike), has(itemlike)).save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + cookingType);
+            SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(itemlike), output, experience, cookingTime).unlockedBy(getHasName(itemlike), has(itemlike)).save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + cookingType);
         }
     }
 
     private static void smokingCooking(Consumer<FinishedRecipe> recipeOutput, String cookingType, int cookingTime, List<ItemLike> ingredient, ItemLike output, float experience) {
         for (ItemLike itemlike : ingredient) {
-            SimpleCookingRecipeBuilder.smoking(Ingredient.of(itemlike), RecipeCategory.FOOD, output, experience, cookingTime).unlockedBy(getHasName(itemlike), has(itemlike)).save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + cookingType);
+            SimpleCookingRecipeBuilder.smoking(Ingredient.of(itemlike), output, experience, cookingTime).unlockedBy(getHasName(itemlike), has(itemlike)).save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + cookingType);
         }
     }
 
@@ -193,28 +183,16 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     }
 
-    private static void hangingSign(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, output, 6)
-                .pattern("$ $")
-                .pattern("&&&")
-                .pattern("&&&")
-                .define('&', ingredient)
-                .define('$', Items.CHAIN)
-                .group("hanging_sign")
-                .unlockedBy(getHasName(ingredient), has(ingredient))
-                .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient));
-    }
-
     // Matches vanilla's own oak_boat/oak_chest_boat recipes: 5 planks shaped into a boat, then a chest onto a boat shapeless.
     private static void boatRecipes(Consumer<FinishedRecipe> recipeOutput, Block plank, Item boat, Item chestBoat) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, boat)
+        ShapedRecipeBuilder.shaped(boat)
                 .pattern("& &")
                 .pattern("&&&")
                 .define('&', plank)
                 .group("boat")
                 .unlockedBy(getHasName(plank), has(plank))
                 .save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, chestBoat)
+        ShapelessRecipeBuilder.shapeless(chestBoat)
                 .requires(Items.CHEST)
                 .requires(boat)
                 .group("chest_boat")
@@ -224,7 +202,7 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     private static void planks(Consumer<FinishedRecipe> recipeOutput, List<ItemLike> ingredients, Block output) {
         for (ItemLike itemlike : ingredients) {
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, output, 4)
+            ShapelessRecipeBuilder.shapeless(output, 4)
                     .requires(itemlike)
                     .unlockedBy(getHasName(itemlike), has(itemlike))
                     .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(itemlike));
@@ -232,7 +210,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void wood(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 3)
+        ShapedRecipeBuilder.shaped(output, 3)
                 .pattern("&&")
                 .pattern("&&")
                 .define('&', ingredient)
@@ -241,7 +219,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void stair(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 4)
+        ShapedRecipeBuilder.shaped(output, 4)
                 .pattern("&  ")
                 .pattern("&& ")
                 .pattern("&&&")
@@ -251,7 +229,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void slab(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 6)
+        ShapedRecipeBuilder.shaped(output, 6)
                 .pattern("&&&")
                 .define('&', ingredient)
                 .unlockedBy(getHasName(ingredient), has(ingredient))
@@ -259,7 +237,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void fence(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 3)
+        ShapedRecipeBuilder.shaped(output, 3)
                 .pattern("&$&")
                 .pattern("&$&")
                 .define('&', ingredient)
@@ -269,7 +247,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void fenceGate(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 3)
+        ShapedRecipeBuilder.shaped(output, 3)
                 .pattern("$&$")
                 .pattern("$&$")
                 .define('&', ingredient)
@@ -279,7 +257,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void door(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 3)
+        ShapedRecipeBuilder.shaped(output, 3)
                 .pattern("&&")
                 .pattern("&&")
                 .pattern("&&")
@@ -289,7 +267,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void trapDoor(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 2)
+        ShapedRecipeBuilder.shaped(output, 2)
                 .pattern("&&&")
                 .pattern("&&&")
                 .define('&', ingredient)
@@ -298,14 +276,14 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void pressurePlate(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 2)
+        ShapedRecipeBuilder.shaped(output, 2)
                 .pattern("&&")
                 .define('&', ingredient)
                 .unlockedBy(getHasName(ingredient), has(ingredient))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient));
     }
     private static void sign(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output, 3)
+        ShapedRecipeBuilder.shaped(output, 3)
                 .pattern("&&&")
                 .pattern("&&&")
                 .pattern(" $ ")
@@ -316,14 +294,14 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void oneToOne(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, output, 1)
+        ShapelessRecipeBuilder.shapeless(output, 1)
                 .requires(ingredient)
                 .unlockedBy(getHasName(ingredient), has(ingredient))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient));
     }
 
     private static void brick(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output)
+        ShapedRecipeBuilder.shaped(output)
                 .pattern("&&")
                 .pattern("&&")
                 .define('&', ingredient)
@@ -333,7 +311,7 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     private static void grassStoneRecipe(Consumer<FinishedRecipe> recipeOutput) {
         // Not from Bedrock (no equivalent recipe there) - added per playtest request.
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRASS_STONE.get())
+        ShapedRecipeBuilder.shaped(ModBlocks.GRASS_STONE.get())
                 .pattern("#")
                 .pattern("S")
                 .define('#', Items.GRASS)
@@ -344,7 +322,7 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     private static void blackSandRecipes(Consumer<FinishedRecipe> recipeOutput) {
         // Not from Bedrock (no equivalent recipe there) - added per playtest request, using vanilla's own "8 around a dye" bulk-dyeing shape.
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACK_SAND.get(), 8)
+        ShapedRecipeBuilder.shaped(ModBlocks.BLACK_SAND.get(), 8)
                 .pattern("###")
                 .pattern("#$#")
                 .pattern("###")
@@ -353,32 +331,32 @@ public abstract class CommonRecipes extends RecipeProvider {
                 .unlockedBy(getHasName(Items.SAND), has(Items.SAND))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":black_sand_from_dye");
 
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.BLACK_SAND.get()), RecipeCategory.MISC, Items.GLASS, 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.BLACK_SAND.get()), Items.GLASS, 0.1F, 200)
                 .unlockedBy(getHasName(ModBlocks.BLACK_SAND.get()), has(ModBlocks.BLACK_SAND.get()))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":glass_from_black_sand");
-        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.BLACK_SANDSTONE.get()), RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_BLACK_SANDSTONE.get(), 0.1F, 200)
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.BLACK_SANDSTONE.get()), ModBlocks.SMOOTH_BLACK_SANDSTONE.get(), 0.1F, 200)
                 .unlockedBy(getHasName(ModBlocks.BLACK_SANDSTONE.get()), has(ModBlocks.BLACK_SANDSTONE.get()))
                 .save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLACK_SANDSTONE.get())
+        ShapedRecipeBuilder.shaped(ModBlocks.BLACK_SANDSTONE.get())
                 .pattern("##")
                 .pattern("##")
                 .define('#', ModBlocks.BLACK_SAND.get())
                 .unlockedBy(getHasName(ModBlocks.BLACK_SAND.get()), has(ModBlocks.BLACK_SAND.get()))
                 .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CUT_BLACK_SANDSTONE.get(), 4)
+        ShapedRecipeBuilder.shaped(ModBlocks.CUT_BLACK_SANDSTONE.get(), 4)
                 .pattern("##")
                 .pattern("##")
                 .define('#', ModBlocks.BLACK_SANDSTONE.get())
                 .unlockedBy(getHasName(ModBlocks.BLACK_SANDSTONE.get()), has(ModBlocks.BLACK_SANDSTONE.get()))
                 .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.CHISELED_BLACK_SANDSTONE.get())
+        ShapedRecipeBuilder.shaped(ModBlocks.CHISELED_BLACK_SANDSTONE.get())
                 .pattern("#")
                 .pattern("#")
                 .define('#', ModBlocks.BLACK_SANDSTONE_SLAB.get())
                 .unlockedBy(getHasName(ModBlocks.BLACK_SANDSTONE_SLAB.get()), has(ModBlocks.BLACK_SANDSTONE_SLAB.get()))
                 .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.TNT)
+        ShapedRecipeBuilder.shaped(Items.TNT)
                 .pattern("#~#")
                 .pattern("~#~")
                 .pattern("#~#")
@@ -405,7 +383,7 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void wall(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, output, 6)
+        ShapedRecipeBuilder.shaped(output, 6)
                 .pattern("&&&")
                 .pattern("&&&")
                 .define('&', ingredient)
@@ -414,28 +392,28 @@ public abstract class CommonRecipes extends RecipeProvider {
     }
 
     private static void stonecutting(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output, int count) {
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ingredient), RecipeCategory.BUILDING_BLOCKS, output, count)
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ingredient), output, count)
                 .unlockedBy(getHasName(ingredient), has(ingredient))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":" + getItemName(output) + "_from_" + getItemName(ingredient) + "_stonecutting");
     }
 
     // Ported from ExtraBiomes - Bedrock/packs/BP/recipes/pebbles/*.json.
     private static void pebbleRecipes(Consumer<FinishedRecipe> recipeOutput) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.PEBBLE.get(), 4)
+        ShapelessRecipeBuilder.shapeless(ModItems.PEBBLE.get(), 4)
                 .requires(Items.COBBLESTONE)
                 .unlockedBy(getHasName(Items.COBBLESTONE), has(Items.COBBLESTONE))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":pebble_from_cobble");
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.COBBLESTONE)
+        ShapedRecipeBuilder.shaped(Items.COBBLESTONE)
                 .pattern("##")
                 .pattern("##")
                 .define('#', ModItems.PEBBLE.get())
                 .unlockedBy(getHasName(ModItems.PEBBLE.get()), has(ModItems.PEBBLE.get()))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":cobble_from_pebble");
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MOSSY_PEBBLE.get(), 4)
+        ShapelessRecipeBuilder.shapeless(ModItems.MOSSY_PEBBLE.get(), 4)
                 .requires(Items.MOSSY_COBBLESTONE)
                 .unlockedBy(getHasName(Items.MOSSY_COBBLESTONE), has(Items.MOSSY_COBBLESTONE))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":mossy_pebble_from_cobble");
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.MOSSY_COBBLESTONE)
+        ShapedRecipeBuilder.shaped(Items.MOSSY_COBBLESTONE)
                 .pattern("##")
                 .pattern("##")
                 .define('#', ModItems.MOSSY_PEBBLE.get())
@@ -445,14 +423,14 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     // Ported from ExtraBiomes - Bedrock/packs/BP/recipes/diamond_razor_feather.json and diamond_razor_feather_to_netherite.json.
     private static void razorFeatherRecipes(Consumer<FinishedRecipe> recipeOutput) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.DIAMOND_RAZOR_FEATHER.get(), 3)
+        ShapedRecipeBuilder.shaped(ModItems.DIAMOND_RAZOR_FEATHER.get(), 3)
                 .pattern("#+")
                 .pattern("##")
                 .define('#', ModItems.RAZOR_FEATHER.get())
                 .define('+', Items.DIAMOND)
                 .unlockedBy(getHasName(ModItems.RAZOR_FEATHER.get()), has(ModItems.RAZOR_FEATHER.get()))
                 .save(recipeOutput);
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.NETHERITE_RAZOR_FEATHER.get(), 8)
+        ShapedRecipeBuilder.shaped(ModItems.NETHERITE_RAZOR_FEATHER.get(), 8)
                 .pattern("##+")
                 .pattern("###")
                 .pattern("###")
@@ -464,21 +442,21 @@ public abstract class CommonRecipes extends RecipeProvider {
 
     // Ported from ExtraBiomes - Bedrock/packs/BP/recipes/stick_pile_from_stick.json and stick_from_stick_pile.json.
     private static void stickPileRecipes(Consumer<FinishedRecipe> recipeOutput) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.STICK_PILE.get())
+        ShapedRecipeBuilder.shaped(ModBlocks.STICK_PILE.get())
                 .pattern("~~~")
                 .pattern("~~~")
                 .pattern("~~~")
                 .define('~', Items.STICK)
                 .unlockedBy(getHasName(Items.STICK), has(Items.STICK))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":stick_pile_from_stick");
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 9)
+        ShapelessRecipeBuilder.shapeless(Items.STICK, 9)
                 .requires(ModBlocks.STICK_PILE.get())
                 .unlockedBy(getHasName(ModBlocks.STICK_PILE.get()), has(ModBlocks.STICK_PILE.get()))
                 .save(recipeOutput, ExtraBiomes.MOD_ID + ":stick_from_stick_pile");
     }
 
     private static void gild(Consumer<FinishedRecipe> recipeOutput, Block ingredient, Block output) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, output)
+        ShapedRecipeBuilder.shaped(output)
                 .pattern(" * ")
                 .pattern("*^*")
                 .pattern(" * ")

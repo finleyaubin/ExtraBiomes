@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.advancements;
 
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.advancements.RequirementsStrategy;
@@ -9,8 +10,6 @@ import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.advancements.critereon.TameAnimalTrigger;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -36,13 +35,8 @@ import java.util.function.Consumer;
  * datagen package already occupies) because Forge's modlauncher runs under the Java module system,
  * which forbids two modules exporting the exact same package name (a "split package") - putting
  * this in common under that name failed at runtime with a ResolutionException, not a compile error.
- * <p>
- * Shared between Forge and Fabric ({@code net.minecraft.data.advancements.AdvancementProvider} is a
- * concrete vanilla class taking a {@code List<AdvancementSubProvider>} directly - no per-loader
- * subclass needed, unlike the other datagen providers in this project that depend on
- * Forge/Fabric-specific wrapper types.
  */
-public class ModAdvancements implements AdvancementSubProvider {
+public class ModAdvancements implements Consumer<Consumer<Advancement>> {
     // Kept as an explicit list (rather than reflecting over ModBiomes's fields) so a new biome only shows up in the "visit them all" advancement once someone deliberately adds it here.
     private static final List<ResourceKey<Biome>> ALL_BIOMES = List.of(
             ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
@@ -55,14 +49,14 @@ public class ModAdvancements implements AdvancementSubProvider {
             ModBiomes.TAIGA_SPIKES, ModBiomes.TROPICAL_ISLAND, ModBiomes.VOLCANIC_MOSS_TUNDRA);
 
     @Override
-    public void generate(HolderLookup.Provider registries, Consumer<Advancement> saver) {
+    public void accept(Consumer<Advancement> saver) {
         Advancement root = Advancement.Builder.advancement()
                 .display(ModItems.WORM.get(),
                         Component.translatable("advancements.extrabiomes.root.title"),
                         Component.translatable("advancements.extrabiomes.root.description"),
                         new ResourceLocation(ExtraBiomes.MOD_ID, "textures/block/wood/palm/palm_log.png"),
                         FrameType.TASK, false, false, false)
-                .addCriterion("tick", PlayerTrigger.TriggerInstance.tick())
+                .addCriterion("tick", new PlayerTrigger.TriggerInstance(CriteriaTriggers.TICK.getId(), EntityPredicate.Composite.ANY))
                 .save(saver, advancementId("root"));
 
         Advancement.Builder.advancement()

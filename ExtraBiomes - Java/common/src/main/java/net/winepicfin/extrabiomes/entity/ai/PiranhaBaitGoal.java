@@ -30,7 +30,7 @@ public class PiranhaBaitGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        List<BaitProjectileEntity> candidates = this.piranha.level().getEntitiesOfClass(BaitProjectileEntity.class,
+        List<BaitProjectileEntity> candidates = this.piranha.level.getEntitiesOfClass(BaitProjectileEntity.class,
                 this.piranha.getBoundingBox().inflate(SEARCH_RADIUS));
         this.bait = candidates.stream()
                 .min(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(this.piranha)))

@@ -1,22 +1,17 @@
 package net.winepicfin.extrabiomes.worldgen.features.shatteredswamp;
 
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.ProbabilityFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-
-import java.util.List;
 
 /**
  * Port of the Bedrock "shattered_swamp" bamboo feature subsystem:
@@ -62,30 +57,11 @@ public class ShatteredSwampFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BAMBOO_KEY = configuredKey("shattered_swamp_bamboo");
     public static final ResourceKey<PlacedFeature> BAMBOO_PLACED_KEY = placedKey("shattered_swamp_bamboo");
 
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        // No probability given in the Bedrock JSON, so this uses vanilla's own default bamboo density (same value as vanilla's "bamboo_some_podzol" configured feature).
-        context.register(BAMBOO_KEY, new ConfiguredFeature<>(Feature.BAMBOO, new ProbabilityFeatureConfiguration(0.2F)));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        context.register(BAMBOO_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(BAMBOO_KEY),
-                List.of(
-                        CountPlacement.of(15),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome()
-                )
-        ));
-    }
-
     private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "shatteredswamp/" + name));
+        return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "shatteredswamp/" + name));
     }
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "shatteredswamp/" + name));
+        return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "shatteredswamp/" + name));
     }
 }

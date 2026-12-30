@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.function.BiConsumer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
@@ -40,7 +42,7 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader level, FoliageSetter foliageSetter, RandomSource random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
+    protected void createFoliage(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
         BlockPos crownTop = attachment.pos();
         boolean doubleTrunk = attachment.doubleTrunk();
 
@@ -70,7 +72,7 @@ public class LarchFoliagePlacer extends FoliagePlacer {
         return 1 + Math.round((maxRadius - 1) * progressToBase);
     }
 
-    private static void hangDroopingTips(LevelSimulatedReader level, FoliageSetter foliageSetter, RandomSource random, TreeConfiguration config, BlockPos centerBelowWhorl, int whorlRadius) {
+    private static void hangDroopingTips(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, BlockPos centerBelowWhorl, int whorlRadius) {
         if (whorlRadius < MIN_DROOPING_RADIUS) return;
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {

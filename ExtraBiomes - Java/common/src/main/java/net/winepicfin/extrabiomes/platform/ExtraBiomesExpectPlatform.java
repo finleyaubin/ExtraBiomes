@@ -2,11 +2,14 @@ package net.winepicfin.extrabiomes.platform;
 
 import com.mojang.serialization.Codec;
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -20,6 +23,8 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
+import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
@@ -75,7 +80,7 @@ public class ExtraBiomesExpectPlatform {
 
     // FrogHelmetItem itself lives in forge/ - see its class comment for why.
     @ExpectPlatform
-    public static Item createFrogHelmetItem(ArmorMaterial material, ArmorItem.Type type, Item.Properties properties) {
+    public static Item createFrogHelmetItem(ArmorMaterial material, EquipmentSlot slot, Item.Properties properties) {
         throw new AssertionError();
     }
 
@@ -89,6 +94,12 @@ public class ExtraBiomesExpectPlatform {
      */
     @ExpectPlatform
     public static Item createSpawnEggItem(Supplier<? extends EntityType<? extends Mob>> typeSupplier, int backgroundColor, int highlightColor, Item.Properties properties) {
+        throw new AssertionError();
+    }
+
+    // 1.19.2 creative tabs are subclasses, so ordering their contents needs each loader's own API.
+    @ExpectPlatform
+    public static CreativeModeTab createCreativeModeTab(ResourceLocation id, Supplier<ItemStack> icon, Consumer<List<ItemStack>> contents) {
         throw new AssertionError();
     }
 

@@ -1,13 +1,8 @@
 package net.winepicfin.extrabiomes.worldgen.features.jellycoral;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
@@ -17,10 +12,7 @@ import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructureScatterFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
-
-import java.util.List;
 
 /**
  * Ports Bedrock's "extrabiomes:jellycoral/jellycoral_{1,2,3,4}" ({@code minecraft:structure_template_feature})
@@ -74,63 +66,21 @@ import java.util.List;
  */
 public class JellyCoralFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> JELLYCORAL_1_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_1"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_1"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> JELLYCORAL_2_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_2"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_2"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> JELLYCORAL_3_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_3"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_3"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> JELLYCORAL_4_KEY =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_4"));
+            ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_4"));
 
     public static final ResourceKey<PlacedFeature> JELLYCORAL_1_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_1"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_1"));
     public static final ResourceKey<PlacedFeature> JELLYCORAL_2_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_2"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_2"));
     public static final ResourceKey<PlacedFeature> JELLYCORAL_3_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_3"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_3"));
     public static final ResourceKey<PlacedFeature> JELLYCORAL_4_PLACED_KEY =
-            ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_4"));
+            ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral_4"));
 
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        registerConfigured(context, JELLYCORAL_1_KEY, "jellycoral_1");
-        registerConfigured(context, JELLYCORAL_2_KEY, "jellycoral_2");
-        registerConfigured(context, JELLYCORAL_3_KEY, "jellycoral_3");
-        registerConfigured(context, JELLYCORAL_4_KEY, "jellycoral_4");
-    }
-
-    // Structures no longer bundle their own water fill (see class javadoc) - require the placement site to
-    // already be almost entirely underwater so the coral/kelp/pickle pieces don't land high and dry.
-    private static final float MIN_SUBMERGED_FRACTION = 0.9F;
-
-    private static void registerConfigured(BootstapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, String structureName) {
-        context.register(key, new ConfiguredFeature<>(
-                ModStructureScatterFeatures.SINGLE_STRUCTURE.get(),
-                new SingleStructureConfiguration(new ResourceLocation(ExtraBiomes.MOD_ID, "jellycoral/" + structureName), 0, MIN_SUBMERGED_FRACTION)
-        ));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-        registerPlaced(context, configuredFeatures, JELLYCORAL_1_PLACED_KEY, JELLYCORAL_1_KEY);
-        registerPlaced(context, configuredFeatures, JELLYCORAL_2_PLACED_KEY, JELLYCORAL_2_KEY);
-        registerPlaced(context, configuredFeatures, JELLYCORAL_3_PLACED_KEY, JELLYCORAL_3_KEY);
-        registerPlaced(context, configuredFeatures, JELLYCORAL_4_PLACED_KEY, JELLYCORAL_4_KEY);
-    }
-
-    private static void registerPlaced(BootstapContext<PlacedFeature> context, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures,
-                                        ResourceKey<PlacedFeature> placedKey, ResourceKey<ConfiguredFeature<?, ?>> configuredKey) {
-        context.register(placedKey, new PlacedFeature(
-                configuredFeatures.getOrThrow(configuredKey),
-                List.of(
-                        // Reduced from Bedrock's ported iterations:20 (see class javadoc) - at 20 attempts/chunk
-                        // per variant (4 variants, so up to 80 rolls/chunk total) these structures were far too
-                        // common on the jellyfish fields sea floor; 4 keeps them showing up without carpeting it.
-                        CountPlacement.of(4),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(new BlockPos(0, 0, 0), Blocks.WATER, Blocks.SEAGRASS, Blocks.KELP)),
-                        BiomeFilter.biome()
-                )
-        ));
-    }
 }

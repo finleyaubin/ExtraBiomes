@@ -150,7 +150,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
     @Override
     public void aiStep() {
         // Flop behavior copied from AbstractFish rather than inherited, since extending it would drag in bucket-catching and passive panic/avoid-player goals.
-        if (!this.isInWater() && this.onGround() && this.verticalCollision) {
+        if (!this.isInWater() && this.isOnGround() && this.verticalCollision) {
             this.setDeltaMovement(this.getDeltaMovement().add(
                     (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.4F,
                     (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
@@ -160,7 +160,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
         }
 
         super.aiStep();
-        if (!this.level().isClientSide) {
+        if (!this.level.isClientSide) {
             this.entityData.set(DATA_BITING, this.getTarget() != null || this.chasedBait != null);
         }
     }

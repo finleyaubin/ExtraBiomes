@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.entity.ai.HoppleshroomHopGoal;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 
 // Ported from Bedrock extrabiomes:hoppleshroom — small hopping fungal critter with 12 colour variants.
 public class HoppleshroomEntity extends Animal {
@@ -104,11 +104,11 @@ public class HoppleshroomEntity extends Animal {
     public void tick() {
         super.tick();
         this.oSquish = this.squish;
-        boolean onGroundNow = this.onGround();
+        boolean onGroundNow = this.isOnGround();
         if (onGroundNow && !this.wasOnGroundLastTick) {
             this.squish = 1.0F;
             this.playSound(ModSounds.HOPPLESHROOM_JUMP.get(), 0.3F, 1.0F + (this.random.nextFloat() - this.random.nextFloat()) * 0.2F);
-            if (this.level().isClientSide()) {
+            if (this.level.isClientSide()) {
                 spawnLandingParticles();
             } else {
                 maybeGrowMushroom();
@@ -126,7 +126,7 @@ public class HoppleshroomEntity extends Animal {
             float angle = (float) (i * (Math.PI * 2.0 / 8.0));
             double dx = Mth.cos(angle);
             double dz = Mth.sin(angle);
-            this.level().addParticle(options,
+            this.level.addParticle(options,
                     this.getX() + dx * 0.3, this.getY() + 0.1, this.getZ() + dz * 0.3,
                     dx * 0.05, 0.02, dz * 0.05);
         }
@@ -137,8 +137,8 @@ public class HoppleshroomEntity extends Animal {
             return;
         }
         BlockPos pos = this.blockPosition();
-        Level level = this.level();
-        if (!level.getBlockState(pos).canBeReplaced() || !level.getBlockState(pos.below()).isSolid()) {
+        Level level = this.level;
+        if (!level.getBlockState(pos).getMaterial().isReplaceable() || !level.getBlockState(pos.below()).getMaterial().isSolid()) {
             return;
         }
         level.setBlockAndUpdate(pos, getMushroomBlock(this.getVariant()).defaultBlockState());

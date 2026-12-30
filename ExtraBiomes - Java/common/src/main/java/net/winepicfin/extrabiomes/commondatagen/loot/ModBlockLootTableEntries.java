@@ -69,8 +69,6 @@ public class ModBlockLootTableEntries {
         add.accept(ModBlocks.MYSTIC_LEAVES.get(), block -> createLeavesDrops.apply(block, ModBlocks.MYSTIC_SAPLING.get()));
         add.accept(ModBlocks.MYSTIC_SIGN.get(), block -> createSingleItemTable.apply(ModItems.MYSTIC_SIGN.get()));
         add.accept(ModBlocks.MYSTIC_WALL_SIGN.get(), block -> createSingleItemTable.apply(ModItems.MYSTIC_SIGN.get()));
-        add.accept(ModBlocks.MYSTIC_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.MYSTIC_HANGING_SIGN.get()));
-        add.accept(ModBlocks.MYSTIC_WALL_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.MYSTIC_HANGING_SIGN.get()));
         dropSelf.accept(ModBlocks.SKY_PLANKS.get());
         dropSelf.accept(ModBlocks.SKY_LOG.get());
         dropSelf.accept(ModBlocks.SKY_WOOD.get());
@@ -88,8 +86,6 @@ public class ModBlockLootTableEntries {
         add.accept(ModBlocks.SKY_LEAVES.get(), block -> createLeavesDrops.apply(block, ModBlocks.SKY_SAPLING.get()));
         add.accept(ModBlocks.SKY_SIGN.get(), block -> createSingleItemTable.apply(ModItems.SKY_SIGN.get()));
         add.accept(ModBlocks.SKY_WALL_SIGN.get(), block -> createSingleItemTable.apply(ModItems.SKY_SIGN.get()));
-        add.accept(ModBlocks.SKY_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.SKY_HANGING_SIGN.get()));
-        add.accept(ModBlocks.SKY_WALL_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.SKY_HANGING_SIGN.get()));
         dropSelf.accept(ModBlocks.PALM_PLANKS.get());
         dropSelf.accept(ModBlocks.PALM_LOG.get());
         dropSelf.accept(ModBlocks.PALM_WOOD.get());
@@ -107,8 +103,6 @@ public class ModBlockLootTableEntries {
         add.accept(ModBlocks.PALM_LEAVES.get(), block -> createLeavesDrops.apply(block, ModBlocks.PALM_SAPLING.get()));
         add.accept(ModBlocks.PALM_SIGN.get(), block -> createSingleItemTable.apply(ModItems.PALM_SIGN.get()));
         add.accept(ModBlocks.PALM_WALL_SIGN.get(), block -> createSingleItemTable.apply(ModItems.PALM_SIGN.get()));
-        add.accept(ModBlocks.PALM_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.PALM_HANGING_SIGN.get()));
-        add.accept(ModBlocks.PALM_WALL_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.PALM_HANGING_SIGN.get()));
         dropSelf.accept(ModBlocks.GILDED_SKY_PLANKS.get());
         dropSelf.accept(ModBlocks.GILDED_SKY_LOG.get());
         dropSelf.accept(ModBlocks.GILDED_SKY_WOOD.get());
@@ -124,8 +118,6 @@ public class ModBlockLootTableEntries {
         add.accept(ModBlocks.GILDED_SKY_DOOR.get(), block -> createDoorTable.apply(ModBlocks.GILDED_SKY_DOOR.get()));
         add.accept(ModBlocks.GILDED_SKY_SIGN.get(), block -> createSingleItemTable.apply(ModItems.GILDED_SKY_SIGN.get()));
         add.accept(ModBlocks.GILDED_SKY_WALL_SIGN.get(), block -> createSingleItemTable.apply(ModItems.GILDED_SKY_SIGN.get()));
-        add.accept(ModBlocks.GILDED_SKY_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.GILDED_SKY_HANGING_SIGN.get()));
-        add.accept(ModBlocks.GILDED_SKY_WALL_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.GILDED_SKY_HANGING_SIGN.get()));
         dropSelf.accept(ModBlocks.LARCH_PLANKS.get());
         dropSelf.accept(ModBlocks.LARCH_LOG.get());
         dropSelf.accept(ModBlocks.LARCH_WOOD.get());
@@ -143,8 +135,6 @@ public class ModBlockLootTableEntries {
         add.accept(ModBlocks.LARCH_LEAVES.get(), block -> createLeavesDrops.apply(block, ModBlocks.LARCH_SAPLING.get()));
         add.accept(ModBlocks.LARCH_SIGN.get(), block -> createSingleItemTable.apply(ModItems.LARCH_SIGN.get()));
         add.accept(ModBlocks.LARCH_WALL_SIGN.get(), block -> createSingleItemTable.apply(ModItems.LARCH_SIGN.get()));
-        add.accept(ModBlocks.LARCH_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.LARCH_HANGING_SIGN.get()));
-        add.accept(ModBlocks.LARCH_WALL_HANGING_SIGN.get(), block -> createSingleItemTable.apply(ModItems.LARCH_HANGING_SIGN.get()));
         dropSelf.accept(ModBlocks.BLACK_MUSHROOM.get());
         dropSelf.accept(ModBlocks.BLUE_MUSHROOM.get());
         dropSelf.accept(ModBlocks.CYAN_MUSHROOM.get());

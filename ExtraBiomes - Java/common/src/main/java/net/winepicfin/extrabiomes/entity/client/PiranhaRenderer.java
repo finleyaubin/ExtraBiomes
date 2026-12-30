@@ -1,7 +1,7 @@
 package net.winepicfin.extrabiomes.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.mojang.math.Vector3f;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -39,10 +39,10 @@ public class PiranhaRenderer extends MobRenderer<PiranhaEntity, PiranhaModel<Pir
     protected void setupRotations(PiranhaEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw,
                                   float partialTicks) {
         super.setupRotations(entity, poseStack, ageInTicks, rotationYaw, partialTicks);
-        poseStack.mulPose(Axis.YP.rotationDegrees(4.3F * Mth.sin(0.6F * ageInTicks)));
+        poseStack.mulPose(Vector3f.YP.rotationDegrees(4.3F * Mth.sin(0.6F * ageInTicks)));
         if (!entity.isInWater()) {
             poseStack.translate(0.1F, 0.1F, -0.1F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            poseStack.mulPose(Vector3f.ZP.rotationDegrees(90.0F));
         }
     }
 }

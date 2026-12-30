@@ -1,11 +1,9 @@
 package net.winepicfin.extrabiomes.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import com.mojang.math.Quaternion;
+import com.mojang.math.Vector3f;
 import net.minecraft.client.model.BoatModel;
-import net.minecraft.client.model.ChestBoatModel;
-import net.minecraft.client.model.ListModel;
-import net.minecraft.client.model.WaterPatchModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,15 +21,14 @@ import net.minecraft.world.entity.vehicle.Boat;
 // vanilla's render() body.
 public class ModBoatRenderer extends EntityRenderer<Boat> {
     private final ResourceLocation texture;
-    private final ListModel<Boat> model;
+    private final BoatModel model;
 
-    @SuppressWarnings("unchecked")
     public ModBoatRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, ResourceLocation texture, boolean chestBoat) {
         super(context);
         this.shadowRadius = 0.8F;
         this.texture = texture;
         ModelPart part = context.bakeLayer(layer);
-        this.model = (ListModel<Boat>) (chestBoat ? new ChestBoatModel(part) : new BoatModel(part));
+        this.model = new BoatModel(part, chestBoat);
     }
 
     @Override
@@ -43,26 +40,26 @@ public class ModBoatRenderer extends EntityRenderer<Boat> {
     public void render(Boat boat, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffer, int light) {
         pose.pushPose();
         pose.translate(0.0F, 0.375F, 0.0F);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
+        pose.mulPose(Vector3f.YP.rotationDegrees(180.0F - yaw));
         float hurtTime = boat.getHurtTime() - partialTick;
         float damage = Math.max(boat.getDamage() - partialTick, 0.0F);
         if (hurtTime > 0.0F) {
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurtTime) * hurtTime * damage / 10.0F * boat.getHurtDir()));
+            pose.mulPose(Vector3f.XP.rotationDegrees(Mth.sin(hurtTime) * hurtTime * damage / 10.0F * boat.getHurtDir()));
         }
 
         float bubbleAngle = boat.getBubbleAngle(partialTick);
         if (!Mth.equal(bubbleAngle, 0.0F)) {
-            pose.mulPose(new org.joml.Quaternionf().setAngleAxis(bubbleAngle * (float) (Math.PI / 180.0), 1.0F, 0.0F, 1.0F));
+            pose.mulPose(new Quaternion(new Vector3f(1.0F, 0.0F, 1.0F), bubbleAngle, true));
         }
 
         pose.scale(-1.0F, -1.0F, 1.0F);
-        pose.mulPose(Axis.YP.rotationDegrees(90.0F));
+        pose.mulPose(Vector3f.YP.rotationDegrees(90.0F));
         model.setupAnim(boat, partialTick, 0.0F, -0.1F, 0.0F, 0.0F);
         var vertexConsumer = buffer.getBuffer(model.renderType(texture));
         model.renderToBuffer(pose, vertexConsumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
-        if (!boat.isUnderWater() && model instanceof WaterPatchModel waterPatchModel) {
+        if (!boat.isUnderWater()) {
             var waterConsumer = buffer.getBuffer(RenderType.waterMask());
-            waterPatchModel.waterPatch().render(pose, waterConsumer, light, OverlayTexture.NO_OVERLAY);
+            model.waterPatch().render(pose, waterConsumer, light, OverlayTexture.NO_OVERLAY);
         }
 
         pose.popPose();

@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.worldgen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -41,7 +40,7 @@ import java.util.Map;
  */
 public class TerraBlenderFixedBiomeCompat {
     public static void applyToFixedBiomeSourceLevels(RegistryAccess registryAccess) {
-        Registry<LevelStem> levelStemRegistry = registryAccess.registryOrThrow(Registries.LEVEL_STEM);
+        Registry<LevelStem> levelStemRegistry = registryAccess.registryOrThrow(Registry.LEVEL_STEM_REGISTRY);
 
         for (Map.Entry<ResourceKey<LevelStem>, LevelStem> entry : levelStemRegistry.entrySet()) {
             LevelStem stem = entry.getValue();
@@ -49,7 +48,7 @@ public class TerraBlenderFixedBiomeCompat {
             if (!(generator instanceof NoiseBasedChunkGenerator noiseGenerator)) continue;
             if (generator.getBiomeSource() instanceof MultiNoiseBiomeSource) continue;
 
-            Holder<DimensionType> dimensionType = stem.type();
+            Holder<DimensionType> dimensionType = stem.typeHolder();
             RegionType regionType;
             if (dimensionType.is(DimensionTypeTags.NETHER_REGIONS)) {
                 regionType = RegionType.NETHER;

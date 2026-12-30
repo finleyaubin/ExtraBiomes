@@ -1,56 +1,19 @@
 package net.winepicfin.extrabiomes.worldgen.features.glacier;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.levelgen.feature.LakeFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement;
-import net.minecraft.world.level.levelgen.placement.SurfaceRelativeThresholdFilter;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
-import net.minecraft.world.level.levelgen.placement.CountPlacement;
-import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
-import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
-import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
-import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
-import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
-import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructureScatterFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureConfiguration;
-import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.ModVolcanicPlacementModifiers;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * Port of the Bedrock "extrabiomes:glacier/*" feature set:
@@ -141,268 +104,16 @@ public class GlacierFeatures {
     public static final ResourceKey<PlacedFeature> GLACIER_ERRATIC_PLACED_KEY = placedKey("glacier_erratic");
     public static final ResourceKey<PlacedFeature> GLACIER_MORAINE_PLACED_KEY = placedKey("glacier_moraine");
 
-    private static final int SNOW_DRIFT_GROUND_OFFSET = -2;
-    // Draped drifts follow the ground column by column, so they don't need sinking to hide dips and sit directly on the surface.
-    private static final int DRAPED_SNOW_DRIFT_GROUND_OFFSET = 0;
-
-    private static List<OreConfiguration.TargetBlockState> iceTargets(BlockState result) {
-        RuleTest[] sources = new RuleTest[] {
-                new BlockMatchTest(Blocks.STONE),
-                new BlockMatchTest(Blocks.GRANITE),
-                new BlockMatchTest(Blocks.ANDESITE),
-                new BlockMatchTest(Blocks.DIORITE),
-                new BlockMatchTest(Blocks.DIRT),
-                new BlockMatchTest(Blocks.GRASS_BLOCK),
-                new BlockMatchTest(Blocks.SAND),
-                new BlockMatchTest(Blocks.GRAVEL),
-                new BlockMatchTest(Blocks.SANDSTONE),
-                new BlockMatchTest(Blocks.DEEPSLATE),
-        };
-        return Arrays.stream(sources).map(test -> OreConfiguration.target(test, result)).toList();
-    }
-
-    private static List<OreConfiguration.TargetBlockState> blueIceTargets() {
-        List<OreConfiguration.TargetBlockState> targets = new ArrayList<>(iceTargets(Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.PACKED_ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        return targets;
-    }
-
-    private static List<OreConfiguration.TargetBlockState> magmaFissureTargets() {
-        return Stream.of(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.STONE, Blocks.DEEPSLATE)
-                .map(block -> OreConfiguration.target(new BlockMatchTest(block), Blocks.MAGMA_BLOCK.defaultBlockState()))
-                .toList();
-    }
-
-    private static List<OreConfiguration.TargetBlockState> moraineTargets() {
-        return Stream.of(Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK)
-                .map(block -> OreConfiguration.target(new BlockMatchTest(block), Blocks.GRAVEL.defaultBlockState()))
-                .toList();
-    }
-
     public static ConfiguredFeature<?, ?> pool(Block fluid, Block barrier) {
         return new ConfiguredFeature<>(Feature.LAKE,
                 new LakeFeature.Configuration(BlockStateProvider.simple(fluid), BlockStateProvider.simple(barrier)));
     }
 
-    // Mirrors vanilla's lake_lava_underground: pools sit at least 5 blocks below the surface, on the first solid block below the pick.
-    private static List<PlacementModifier> poolPlacement(int rarity, int minY, int maxY) {
-        return List.of(
-                RarityFilter.onAverageOnceEvery(rarity),
-                InSquarePlacement.spread(),
-                LakeSafeOrigin.INSTANCE,
-                HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY)),
-                EnvironmentScanPlacement.scanningFor(Direction.DOWN,
-                        BlockPredicate.allOf(BlockPredicate.not(BlockPredicate.matchesBlocks(Blocks.AIR, Blocks.CAVE_AIR)), BlockPredicate.insideWorld(new BlockPos(0, -5, 0))), 32),
-                SurfaceRelativeThresholdFilter.of(Heightmap.Types.OCEAN_FLOOR_WG, Integer.MIN_VALUE, -5),
-                BiomeFilter.biome());
-    }
-
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        // OreConfiguration's vein-size codec caps at 64, so the packed/top ice veins (90/110 in Bedrock) are clamped.
-        context.register(GLACIER_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F)));
-        context.register(GLACIER_PACKED_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.PACKED_ICE.defaultBlockState()), 64, 0.0F)));
-        context.register(GLACIER_TOP_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.ICE.defaultBlockState()), 64, 0.0F)));
-
-        context.register(GLACIER_BLUE_ICE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(blueIceTargets(), 64, 0.0F)));
-        context.register(GLACIER_MAGMA_FISSURE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(magmaFissureTargets(), 6, 0.3F)));
-        context.register(GLACIER_LAVA_POOL_KEY, pool(Blocks.LAVA, Blocks.BASALT));
-        context.register(GLACIER_MELTWATER_POOL_KEY, pool(Blocks.WATER, Blocks.SMOOTH_BASALT));
-        context.register(GLACIER_CEILING_LAVAFALL_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_CEILING_LAVAFALL.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_ICE_ENCASED_LOOT_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_ICE_ENCASED_LOOT.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_CREVASSE_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_CREVASSE.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_FINISH_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_FINISH.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_SNOW_PILLAR_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_CAVE_PILLAR.get(), new CavePillarFeature.Configuration(Blocks.SNOW_BLOCK.defaultBlockState(), false, 4, 9)));
-        context.register(GLACIER_BASALT_PILLAR_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_CAVE_PILLAR.get(), new CavePillarFeature.Configuration(Blocks.BASALT.defaultBlockState(), true, 3, 8)));
-        context.register(GLACIER_MELTWATER_STREAM_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_MELTWATER_STREAM.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_SURFACE_POND_KEY, pool(Blocks.WATER, Blocks.BLUE_ICE));
-        context.register(GLACIER_ERRATIC_KEY, new ConfiguredFeature<>(ModVolcanicPlacementModifiers.GLACIER_ERRATIC.get(), NoneFeatureConfiguration.INSTANCE));
-        context.register(GLACIER_MORAINE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(moraineTargets(), 12, 0.0F)));
-
-        // SNOW_DRIFT_GROUND_OFFSET sinks the wide, unevenly-shaped drift templates into the ground so uneven terrain under them doesn't read as floating (same technique as OasisPuddleFeature's -4).
-        // Keep in sync with SELECT_WEIGHTS in tools/build_snow_drifts.py.
-        int[] snowDriftWeights = {20, 10, 20, 20, 10, 20, 20, 20, 20, 10, 10, 10, 10, 10, 6, 3};
-
-        List<Holder<PlacedFeature>> snowDriftPlaced = new ArrayList<>();
-        for (int i = 0; i < snowDriftWeights.length; i++) {
-            ResourceLocation structure = new ResourceLocation(ExtraBiomes.MOD_ID, "glacier/snow_drift_" + (i + 1));
-            // Drifts 3+ have a flat full-footprint base that floats over any dip, so drape them over the terrain; centering keeps the ~30-wide swirl and giant spire inside the feature write window.
-            boolean drapesOverTerrain = i >= 2;
-            SingleStructureConfiguration config = drapesOverTerrain
-                    ? new SingleStructureConfiguration(structure, DRAPED_SNOW_DRIFT_GROUND_OFFSET, true, true)
-                    : new SingleStructureConfiguration(structure, SNOW_DRIFT_GROUND_OFFSET);
-            Holder<ConfiguredFeature<?, ?>> snowDrift = Holder.direct(new ConfiguredFeature<>(ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), config));
-            // inlinePlaced avoids a registration-order problem: PLACED_FEATURE bootstrap runs after CONFIGURED_FEATURE, so these sub-features can't go through the registry here.
-            snowDriftPlaced.add(PlacementUtils.inlinePlaced(snowDrift));
-        }
-
-        // RandomFeatureConfiguration tries entries in order with raw chances, so each weight becomes its share of the mass not yet claimed; the last drift is the default.
-        List<WeightedPlacedFeature> snowDriftEntries = new ArrayList<>();
-        int remainingWeight = Arrays.stream(snowDriftWeights).sum();
-        for (int i = 0; i < snowDriftWeights.length - 1; i++) {
-            snowDriftEntries.add(new WeightedPlacedFeature(snowDriftPlaced.get(i), (float) snowDriftWeights[i] / remainingWeight));
-            remainingWeight -= snowDriftWeights[i];
-        }
-        context.register(SELECT_SNOW_DRIFT_KEY, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR,
-                new RandomFeatureConfiguration(snowDriftEntries, snowDriftPlaced.get(snowDriftPlaced.size() - 1))));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; glacier_top_ice only spans 64..100 so it's wired at LOCAL_MODIFICATIONS instead.
-        context.register(GLACIER_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_ICE_KEY),
-                List.of(
-                        CountPlacement.of(15),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(100)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_PACKED_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_PACKED_ICE_KEY),
-                List.of(
-                        CountPlacement.of(70),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(100)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_TOP_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_TOP_ICE_KEY),
-                List.of(
-                        CountPlacement.of(60),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(100)),
-                        BiomeFilter.biome()
-                )));
-
-        context.register(GLACIER_BLUE_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_BLUE_ICE_KEY),
-                List.of(
-                        CountPlacement.of(25),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(8)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_MAGMA_FISSURE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_MAGMA_FISSURE_KEY),
-                List.of(
-                        CountPlacement.of(14),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(40)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_LAVA_POOL_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_LAVA_POOL_KEY), poolPlacement(10, -48, 48)));
-        context.register(GLACIER_MELTWATER_POOL_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_MELTWATER_POOL_KEY), poolPlacement(14, -32, 40)));
-        context.register(GLACIER_CEILING_LAVAFALL_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_CEILING_LAVAFALL_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(4),
-                        CountPlacement.of(16),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
-                        EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_ICE_ENCASED_LOOT_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_ICE_ENCASED_LOOT_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(6),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(40)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_CREVASSE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_CREVASSE_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(6),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_FINISH_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_FINISH_KEY), List.of(InBiomeChunkSample.INSTANCE, BiomeFilter.biome(), ChunkOriginSnap.INSTANCE)));
-        context.register(GLACIER_BASALT_PILLAR_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_BASALT_PILLAR_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(2),
-                        CountPlacement.of(30),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
-                        EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                        BiomeFilter.biome()
-                )));
-        // Runs after vanilla surface freezing (added later in the same step) so the streams stay liquid.
-        context.register(GLACIER_MELTWATER_STREAM_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_MELTWATER_STREAM_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(2),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BiomeFilter.biome()
-                )));
-        // Surface pools freeze over under the vanilla freeze pass, leaving clear water under a thin ice skin.
-        context.register(GLACIER_SURFACE_POND_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_SURFACE_POND_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(12),
-                        InSquarePlacement.spread(),
-                        LakeSafeOrigin.INSTANCE,
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_ERRATIC_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_ERRATIC_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(3),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_MORAINE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_MORAINE_KEY),
-                List.of(
-                        CountPlacement.of(8),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(-1)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_SNOW_PILLAR_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_SNOW_PILLAR_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(2),
-                        CountPlacement.of(40),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(48)),
-                        EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
-                        RandomOffsetPlacement.vertical(ConstantInt.of(1)),
-                        BiomeFilter.biome()
-                )));
-
-        // OCEAN_FLOOR_WG (not WORLD_SURFACE_WG) ignores fluids so a drift lands on a frozen lake's bed, not floats on its water column; rarity reduced from the literal ~33% to ~12.5% since drifts read as too dense at the literal rate.
-        context.register(SELECT_SNOW_DRIFT_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(SELECT_SNOW_DRIFT_KEY),
-                List.of(
-                        RarityFilter.onAverageOnceEvery(8),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
-                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(new BlockPos(0, 0, 0), Blocks.AIR, Blocks.SNOW)),
-                        BiomeFilter.biome()
-                )));
-    }
-
     private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 }

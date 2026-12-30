@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.structurescatter;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
@@ -172,7 +172,7 @@ public record SingleStructureConfiguration(ResourceLocation structure, Optional<
             BlockPos.CODEC.optionalFieldOf("anchor").forGetter(SingleStructureConfiguration::anchor),
             Codec.floatRange(0.0F, 1.0F).optionalFieldOf("min_clear_fraction", 0.0F).forGetter(SingleStructureConfiguration::minClearFraction),
             Codec.BOOL.optionalFieldOf("require_grounded_floor", false).forGetter(SingleStructureConfiguration::requireGroundedFloor),
-            Codec.list(BuiltInRegistries.BLOCK.byNameCodec()).optionalFieldOf("required_floor_blocks", List.of()).forGetter(SingleStructureConfiguration::requiredFloorBlocks),
+            Codec.list(Registry.BLOCK.byNameCodec()).optionalFieldOf("required_floor_blocks", List.of()).forGetter(SingleStructureConfiguration::requiredFloorBlocks),
             Codec.floatRange(0.0F, 1.0F).optionalFieldOf("min_submerged_fraction", 0.0F).forGetter(SingleStructureConfiguration::minSubmergedFraction),
             Codec.BOOL.optionalFieldOf("embed_in_stone", false).forGetter(SingleStructureConfiguration::embedInStone),
             Codec.BOOL.optionalFieldOf("weathered_variation", false).forGetter(SingleStructureConfiguration::weatheredVariation),

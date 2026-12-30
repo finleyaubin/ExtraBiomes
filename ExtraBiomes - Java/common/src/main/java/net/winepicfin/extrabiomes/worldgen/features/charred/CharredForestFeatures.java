@@ -1,35 +1,22 @@
 package net.winepicfin.extrabiomes.worldgen.features.charred;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
-import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
-import net.minecraft.world.level.levelgen.placement.BiomeFilter;
-import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.winepicfin.extrabiomes.ExtraBiomes;
-
-import java.util.List;
 
 /**
  * Port of the remaining Bedrock "charred_forest" features NOT already covered by the existing
@@ -126,77 +113,11 @@ public class CharredForestFeatures {
     /** Register via {@code biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SCATTER_FIRE_PLACED_KEY)}. */
     public static final ResourceKey<PlacedFeature> SCATTER_FIRE_PLACED_KEY = placedKey("scatter_fire");
 
-    // Toned down from Bedrock's literal values (15 outer / 90 patch tries) - a faithful port covers the ground in far more fire than reads right for Java.
-    private static final int FIRE_OUTER_COUNT = 4;
-    private static final int FIRE_PATCH_TRIES = 25;
-
-    public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
-        HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-
-        List<OreConfiguration.TargetBlockState> dirtFamily = List.of(
-                OreConfiguration.target(new BlockMatchTest(Blocks.DIRT), Blocks.BASALT.defaultBlockState()),
-                OreConfiguration.target(new BlockMatchTest(Blocks.DIRT_PATH), Blocks.BASALT.defaultBlockState()),
-                OreConfiguration.target(new BlockMatchTest(Blocks.COARSE_DIRT), Blocks.BASALT.defaultBlockState())
-        );
-        context.register(BURNT_BASALT_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(dirtFamily, 3, 0f)));
-
-        context.register(BURNT_MAGMA_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(new BlockMatchTest(Blocks.BASALT), Blocks.MAGMA_BLOCK.defaultBlockState(), 22, 0f)));
-
-        List<OreConfiguration.TargetBlockState> dirtFamilyToCampfire = List.of(
-                OreConfiguration.target(new BlockMatchTest(Blocks.DIRT), Blocks.CAMPFIRE.defaultBlockState()),
-                OreConfiguration.target(new BlockMatchTest(Blocks.DIRT_PATH), Blocks.CAMPFIRE.defaultBlockState()),
-                OreConfiguration.target(new BlockMatchTest(Blocks.COARSE_DIRT), Blocks.CAMPFIRE.defaultBlockState())
-        );
-        context.register(SMOKING_GROUND_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(dirtFamilyToCampfire, 3, 0f)));
-
-        context.register(FIRE_KEY, new ConfiguredFeature<>(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.FIRE.defaultBlockState()))));
-
-        Holder<PlacedFeature> fireInner = placedFeatures.getOrThrow(FIRE_INNER_PLACED_KEY);
-        context.register(SCATTER_FIRE_KEY, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
-                new RandomPatchConfiguration(FIRE_PATCH_TRIES, 8, 4, fireInner)));
-    }
-
-    public static void bootstrapPlaced(BootstapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
-        List<PlacementModifier> burntLandPlacement = List.of(
-                CountPlacement.of(4),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                RandomOffsetPlacement.vertical(UniformInt.of(-4, 4)),
-                BiomeFilter.biome()
-        );
-        context.register(BURNT_BASALT_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(BURNT_BASALT_KEY), burntLandPlacement));
-        context.register(BURNT_MAGMA_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(BURNT_MAGMA_KEY), burntLandPlacement));
-
-        context.register(SMOKING_GROUND_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(SMOKING_GROUND_KEY), List.of(
-                CountPlacement.of(50),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                RandomOffsetPlacement.vertical(ConstantInt.of(-3)),
-                BiomeFilter.biome()
-        )));
-
-        context.register(FIRE_INNER_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(FIRE_KEY), List.<PlacementModifier>of(
-                BlockPredicateFilter.forPredicate(BlockPredicate.matchesBlocks(Blocks.AIR)),
-                BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.FIRE.defaultBlockState(), BlockPos.ZERO))
-        )));
-
-        context.register(SCATTER_FIRE_PLACED_KEY, new PlacedFeature(configuredFeatures.getOrThrow(SCATTER_FIRE_KEY), List.of(
-                CountPlacement.of(FIRE_OUTER_COUNT),
-                InSquarePlacement.spread(),
-                HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
-                BiomeFilter.biome()
-        )));
-    }
-
     private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
-        return ResourceKey.create(Registries.CONFIGURED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "charred/" + name));
+        return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "charred/" + name));
     }
 
     private static ResourceKey<PlacedFeature> placedKey(String name) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(ExtraBiomes.MOD_ID, "charred/" + name));
+        return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, "charred/" + name));
     }
 }

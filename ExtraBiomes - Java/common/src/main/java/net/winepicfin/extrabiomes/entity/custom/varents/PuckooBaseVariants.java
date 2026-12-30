@@ -2,7 +2,6 @@ package net.winepicfin.extrabiomes.entity.custom.varents;
 
 import com.mojang.serialization.Codec;
 import java.util.function.IntFunction;
-import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
@@ -13,7 +12,7 @@ public enum PuckooBaseVariants implements StringRepresentable {
     YELLOW(3, "yellow");
 
     public static final Codec<PuckooBaseVariants> CODEC = StringRepresentable.fromEnum(PuckooBaseVariants::values);
-    private static final IntFunction<PuckooBaseVariants> BY_ID = ByIdMap.continuous(PuckooBaseVariants::getId, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
+    private static final IntFunction<PuckooBaseVariants> BY_ID = id -> values()[Math.floorMod(id, values().length)];
     private final int id;
     private final String name;
 

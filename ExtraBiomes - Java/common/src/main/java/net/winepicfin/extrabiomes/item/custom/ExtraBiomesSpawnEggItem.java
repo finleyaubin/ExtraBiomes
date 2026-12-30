@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.item.custom;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import org.jetbrains.annotations.Nullable;
@@ -48,10 +47,5 @@ public class ExtraBiomesSpawnEggItem extends SpawnEggItem {
             }
         }
         return typeSupplier.get();
-    }
-
-    @Override
-    public FeatureFlagSet requiredFeatures() {
-        return typeSupplier.get().requiredFeatures();
     }
 }

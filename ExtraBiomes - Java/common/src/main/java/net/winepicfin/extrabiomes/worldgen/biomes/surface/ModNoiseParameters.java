@@ -1,7 +1,6 @@
 package net.winepicfin.extrabiomes.worldgen.biomes.surface;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -29,16 +28,7 @@ public class ModNoiseParameters {
     public static final ResourceKey<NormalNoise.NoiseParameters> PODZOL_PATCH = key("podzol_patch");
     public static final ResourceKey<NormalNoise.NoiseParameters> PODZOL_REGION = key("podzol_region");
 
-    public static void bootstrap(BootstapContext<NormalNoise.NoiseParameters> context) {
-        context.register(SMALL_PATCH, new NormalNoise.NoiseParameters(-5, 1.0));
-        context.register(MEDIUM_PATCH, new NormalNoise.NoiseParameters(-4, 1.0));
-        context.register(LARGE_PATCH, new NormalNoise.NoiseParameters(-3, 1.0));
-        context.register(REGIONAL_BAND, new NormalNoise.NoiseParameters(-2, 1.0));
-        context.register(PODZOL_PATCH, new NormalNoise.NoiseParameters(-5, 1.0));
-        context.register(PODZOL_REGION, new NormalNoise.NoiseParameters(-6, 1.0));
-    }
-
     private static ResourceKey<NormalNoise.NoiseParameters> key(String name) {
-        return ResourceKey.create(Registries.NOISE, new ResourceLocation(ExtraBiomes.MOD_ID, name));
+        return ResourceKey.create(Registry.NOISE_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
     }
 }

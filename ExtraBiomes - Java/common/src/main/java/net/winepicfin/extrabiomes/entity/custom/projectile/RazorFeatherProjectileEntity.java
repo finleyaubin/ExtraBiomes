@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.entity.custom.projectile;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EntityType;
@@ -46,7 +47,7 @@ public class RazorFeatherProjectileEntity extends ThrowableItemProjectile {
     public void handleEntityEvent(byte id) {
         if (id == 3) {
             for (int i = 0; i < 8; ++i) {
-                this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, this.getItem()),
+                this.level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, this.getItem()),
                         this.getX(), this.getY(), this.getZ(),
                         ((double) this.random.nextFloat() - 0.5D) * 0.08D,
                         ((double) this.random.nextFloat() - 0.5D) * 0.08D,
@@ -58,19 +59,19 @@ public class RazorFeatherProjectileEntity extends ThrowableItemProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), this.getDamage());
+        result.getEntity().hurt(DamageSource.thrown(this, this.getOwner()), this.getDamage());
     }
 
     // Fires for both landing and striking a target; player-thrown feathers drop as a pickupable item on either outcome (matching Bedrock's player_razor_feather group), mob-thrown ones just vanish.
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (!this.level().isClientSide) {
-            this.level().broadcastEntityEvent(this, (byte) 3);
+        if (!this.level.isClientSide) {
+            this.level.broadcastEntityEvent(this, (byte) 3);
             if (this.getOwner() instanceof Player) {
-                ItemEntity drop = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), this.getItem().copy());
+                ItemEntity drop = new ItemEntity(this.level, this.getX(), this.getY(), this.getZ(), this.getItem().copy());
                 drop.setDefaultPickUpDelay();
-                this.level().addFreshEntity(drop);
+                this.level.addFreshEntity(drop);
             }
             this.discard();
         }

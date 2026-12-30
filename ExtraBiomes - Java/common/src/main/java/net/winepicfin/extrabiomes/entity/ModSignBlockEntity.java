@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class ModSignBlockEntity extends SignBlockEntity {
     public ModSignBlockEntity(BlockPos pPos, BlockState pState) {
-        super(ModBlockEntities.MOD_SIGN.get(),pPos,pState);
+        super(pPos, pState);
     }
 
     @Override

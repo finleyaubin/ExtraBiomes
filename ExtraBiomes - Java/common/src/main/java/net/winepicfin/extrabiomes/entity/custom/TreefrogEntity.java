@@ -67,7 +67,7 @@ public class TreefrogEntity extends Animal {
     @Override
     public void tick() {
         super.tick();
-        if (this.level().isClientSide()) {
+        if (this.level.isClientSide()) {
             trackAnimationState();
         }
     }
@@ -77,7 +77,7 @@ public class TreefrogEntity extends Animal {
         this.lastVerticalSpeed = this.verticalSpeed;
         this.verticalSpeed = (float) (this.getY() - this.yo) * SharedConstants.TICKS_PER_SECOND;
 
-        boolean swimming = this.isInWater() && !this.onGround();
+        boolean swimming = this.isInWater() && !this.isOnGround();
         this.lastSwimAmount = this.swimAmount;
         this.swimAmount = Mth.clamp(this.swimAmount + (swimming ? SWIM_POSE_BLEND_PER_TICK : -SWIM_POSE_BLEND_PER_TICK), 0.0F, 1.0F);
     }
@@ -92,7 +92,7 @@ public class TreefrogEntity extends Animal {
 
     // Runs on world time, which both sides share, so the server's thrust and the client's legs stay in step.
     public float getStrokePhase(float partialTick) {
-        return TreefrogStroke.phaseAt(this.level().getGameTime() + this.getId() * STROKE_STAGGER_TICKS + partialTick);
+        return TreefrogStroke.phaseAt(this.level.getGameTime() + this.getId() * STROKE_STAGGER_TICKS + partialTick);
     }
 
     public void hop(double vx, double vz) {

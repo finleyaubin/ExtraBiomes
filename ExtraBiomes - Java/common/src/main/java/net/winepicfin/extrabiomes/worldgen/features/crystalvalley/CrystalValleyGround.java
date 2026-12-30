@@ -21,7 +21,7 @@ final class CrystalValleyGround {
     // Structures of the same step are already standing, so only natural ground and open space give way.
     static boolean canGrowInto(WorldGenLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.isAir() || state.canBeReplaced() || isGround(level, pos);
+        return state.isAir() || state.getMaterial().isReplaceable() || isGround(level, pos);
     }
 
     // Kept out of isGround so crystals can't replace the obelisks' amethyst lettering.

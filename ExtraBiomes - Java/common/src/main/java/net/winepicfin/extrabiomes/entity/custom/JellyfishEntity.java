@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.entity.custom;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -167,14 +168,14 @@ public class JellyfishEntity extends WaterAnimal {
         this.grayAmount = Mth.clamp(this.grayAmount + Mth.clamp((inWater ? 0.0F : 1.0F) - this.grayAmount, -JellyfishTuning.GRAY_STEP_PER_TICK, JellyfishTuning.GRAY_STEP_PER_TICK), 0.0F, 1.0F);
         this.scaleY = Mth.clamp(this.scaleY + Mth.clamp((inWater ? 1.0F : 0.1F) - this.scaleY, -JellyfishTuning.SCALE_Y_STEP_PER_TICK, JellyfishTuning.SCALE_Y_STEP_PER_TICK), 0.1F, 1.0F);
 
-        if (!this.level().isClientSide && this.tickCount % 10 == 0) {
-            List<LivingEntity> targets = this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2D));
+        if (!this.level.isClientSide && this.tickCount % 10 == 0) {
+            List<LivingEntity> targets = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.2D));
             for (LivingEntity target : targets) {
                 if (target == this) {
                     continue;
                 }
                 if (target instanceof Player || target instanceof Enemy) {
-                    target.hurt(this.damageSources().mobAttack(this), 2.0F);
+                    target.hurt(DamageSource.mobAttack(this), 2.0F);
                     target.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 0), this);
                 }
             }
@@ -193,17 +194,17 @@ public class JellyfishEntity extends WaterAnimal {
             player.playSound(SoundEvents.COW_MILK, 1.0F, 1.0F);
             ItemStack jam = ItemUtils.createFilledResult(held, player, new ItemStack(ModItems.JELLYFISH_JAM_BOTTLE.get()));
             player.setItemInHand(hand, jam);
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
         if (held.is(ModItems.JELLYFISHING_NET_EMPTY.get())) {
-            if (!this.level().isClientSide) {
+            if (!this.level.isClientSide) {
                 player.playSound(SoundEvents.BUCKET_FILL_FISH, 1.0F, 1.0F);
                 ItemStack fullNet = ItemUtils.createFilledResult(held, player, new ItemStack(ModItems.JELLYFISHING_NET_FULL.get()));
                 player.setItemInHand(hand, fullNet);
                 this.playSound(SoundEvents.GENERIC_SPLASH, 1.0F, 1.0F);
                 this.discard();
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
         return super.mobInteract(player, hand);
     }

@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.entity.custom;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -36,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.function.DoubleSupplier;
 
-public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooBaseVariants> {
+public class PuckooEntity extends AbstractHorse {
     private static final EntityDataAccessor<Integer> DATA_ID_TYPE_VARIANT = SynchedEntityData.defineId(PuckooEntity.class, EntityDataSerializers.INT);
 
     // Out of 9: 4/9 inherit this parent's variant, 4/9 inherit the other parent's, 1/9 random.
@@ -80,20 +81,24 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
     }
 
     @Override
-    protected void updateWalkAnimation(float pPartialTick) {
-        float walkAmount;
-        if (this.getPose() == Pose.STANDING) {
-            walkAmount = Math.min(pPartialTick * 6f, 1f);
-        } else {
-            walkAmount = 0f;
-        }
-        this.walkAnimation.update(walkAmount, 0.2f);
+    public void calculateEntityAnimation(LivingEntity entity, boolean flying) {
+        this.animationSpeedOld = this.animationSpeed;
+        float distance = (float) Math.hypot(this.getX() - this.xo, this.getZ() - this.zo);
+        float walkAmount = this.getPose() == Pose.STANDING ? Math.min(distance * 6f, 1f) : 0f;
+        this.animationSpeed += (walkAmount - this.animationSpeed) * 0.2f;
+        this.animationPosition += this.animationSpeed;
     }
 
     @Override
-    protected void tickRidden(Player player, Vec3 travelVector) {
-        super.tickRidden(player, travelVector);
-        if (this.isTamed() || this.level().isClientSide) {
+    public void travel(Vec3 travelVector) {
+        super.travel(travelVector);
+        if (this.isAlive() && this.getControllingPassenger() instanceof Player player) {
+            tryBuckRider(player);
+        }
+    }
+
+    private void tryBuckRider(Player player) {
+        if (this.isTamed() || this.level.isClientSide) {
             return;
         }
         if (this.buckCooldown > 0) {
@@ -118,7 +123,7 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
     // Vanilla horses instead broadcast an entity event that AbstractHorse#handleEntityEvent turns
     // back into spawnTamingParticles() on each client, so route through that instead.
     private void broadcastTamingFeedback(boolean success) {
-        this.level().broadcastEntityEvent(this, (byte) (success ? 7 : 6));
+        this.level.broadcastEntityEvent(this, (byte) (success ? 7 : 6));
     }
 
     // AbstractHorse#mobInteract never routes to feeding, so without this a mossy pebble just mounted it.
@@ -126,7 +131,7 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
     public @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!this.isTamed() && !this.isBaby() && !this.isVehicle() && stack.is(ModItems.MOSSY_PEBBLE.get())) {
-            if (!this.level().isClientSide) {
+            if (!this.level.isClientSide) {
                 stack.shrink(1);
                 this.modifyTemper(FEED_TEMPER_GAIN);
                 if (this.getTemper() >= this.getMaxTemper()) {
@@ -137,14 +142,14 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
                     this.broadcastTamingFeedback(false);
                 }
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
         if (this.isTamed() && this.getAge() == 0 && this.canFallInLove() && this.isFood(stack)) {
-            if (!this.level().isClientSide()) {
+            if (!this.level.isClientSide()) {
                 this.usePlayerItem(player, hand, stack);
                 this.setInLove(player);
             }
-            return this.level().isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
+            return this.level.isClientSide() ? InteractionResult.CONSUME : InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
     }
@@ -163,7 +168,7 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
 
     protected void randomizeAttributes(RandomSource random) {
         // MAX_HEALTH deliberately not randomized here: Bedrock's puckoo health is a flat 6, not a range.
-        Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(generateSpeed(random::nextDouble));
+        Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(generateRandomSpeed(random));
         Objects.requireNonNull(this.getAttribute(Attributes.JUMP_STRENGTH)).setBaseValue(generateBedrockJumpStrength(random::nextDouble));
     }
 
@@ -266,7 +271,6 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
         return this.entityData.get(DATA_ID_TYPE_VARIANT);
     }
 
-    @Override
     public void setVariant(PuckooBaseVariants variant) {
         this.setTypeVariant(variant.getId() & 255 | this.getTypeVariant() & -256);
     }
@@ -280,7 +284,6 @@ public class PuckooEntity extends AbstractHorse implements VariantHolder<PuckooB
         return PuckooKoiMarkings.byId((this.getTypeVariant() & '\uff00') >> 8);
     }
 
-    @Override
     public @NotNull PuckooBaseVariants getVariant() {
         return PuckooBaseVariants.byId(this.getTypeVariant() & 255);
     }

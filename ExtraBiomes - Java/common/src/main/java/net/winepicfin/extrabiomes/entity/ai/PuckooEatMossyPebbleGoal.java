@@ -64,7 +64,7 @@ public class PuckooEatMossyPebbleGoal extends MoveToBlockGoal {
     }
 
     private void eatOneTier() {
-        Level level = this.puckoo.level();
+        Level level = this.puckoo.level;
         BlockState state = level.getBlockState(this.blockPos);
         if (!state.is(ModBlocks.MOSSY_PEBBLE.get())) {
             return;

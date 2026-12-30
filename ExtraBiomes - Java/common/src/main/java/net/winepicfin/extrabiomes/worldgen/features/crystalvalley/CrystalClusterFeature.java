@@ -63,7 +63,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
         }
 
         private void grow(WorldGenLevel level, RandomSource random, CrystalShard shard) {
-            BlockPos.MutableBlockPos highest = BlockPos.containing(shard.base()).mutable();
+            BlockPos.MutableBlockPos highest = new BlockPos(shard.base()).mutable();
             shard.forEachCell((pos, face, depthBelowFace, heightFraction) -> {
                 if (CrystalValleyGround.canGrowInto(level, pos)) {
                     level.setBlock(pos, crystalAt(random, face, depthBelowFace, heightFraction), 2);

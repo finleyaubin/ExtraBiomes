@@ -77,10 +77,7 @@ class ModTagContentsTest {
             assertMentioned(contents, "WOODEN_TRAPDOORS", "ModBlocks." + p + "_TRAPDOOR");
             assertMentioned(contents, "STANDING_SIGNS", "ModBlocks." + p + "_SIGN");
             assertMentioned(contents, "WALL_SIGNS", "ModBlocks." + p + "_WALL_SIGN");
-            assertMentioned(contents, "CEILING_HANGING_SIGNS", "ModBlocks." + p + "_HANGING_SIGN");
-            assertMentioned(contents, "WALL_HANGING_SIGNS", "ModBlocks." + p + "_WALL_HANGING_SIGN");
             assertMentioned(contents, "SIGN_ITEMS", "ModItems." + p + "_SIGN");
-            assertMentioned(contents, "HANGING_SIGN_ITEMS", "ModItems." + p + "_HANGING_SIGN");
             assertMentioned(contents, "STRIPPED_LOGS", "ModBlocks.STRIPPED_" + p + "_LOG");
             assertMentioned(contents, "STRIPPED_WOODS", "ModBlocks.STRIPPED_" + p + "_WOOD");
         }

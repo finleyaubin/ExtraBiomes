@@ -63,7 +63,10 @@ public class ModBoatItem extends Item {
         Vec3 location = hitResult.getLocation();
         boat.setPos(location.x, location.y, location.z);
         if (level instanceof ServerLevel serverLevel) {
-            EntityType.<Boat>createDefaultStackConfig(serverLevel, itemStack, player).accept(boat);
+            if (itemStack.hasCustomHoverName()) {
+                boat.setCustomName(itemStack.getHoverName());
+            }
+            EntityType.updateCustomEntityTag(serverLevel, player, boat, itemStack.getTag());
         }
         boat.setYRot(player.getYRot());
         if (!level.noCollision(boat, boat.getBoundingBox())) {

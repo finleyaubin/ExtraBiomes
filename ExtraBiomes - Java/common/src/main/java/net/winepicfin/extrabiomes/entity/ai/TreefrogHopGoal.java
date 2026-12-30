@@ -47,7 +47,7 @@ public class TreefrogHopGoal extends Goal {
 
     @Override
     public void tick() {
-        boolean grounded = this.treefrog.onGround();
+        boolean grounded = this.treefrog.isOnGround();
         boolean swimming = !grounded && this.treefrog.isInWater();
         if (!grounded && !swimming) {
             return;

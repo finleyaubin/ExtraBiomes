@@ -101,7 +101,7 @@ public final class TreeGrowthScenarios {
             decayLeaves(level, tree, sapling);
 
             int leavesLeft = findBlocks(level, sapling, state -> state.is(tree.leaves())).size();
-            helper.assertTrue(leavesLeft == 0, leavesLeft + " " + tree.name() + " leaves did not decay after the trunk was broken");
+            GameTestAssertions.assertTrue(helper, leavesLeft == 0, leavesLeft + " " + tree.name() + " leaves did not decay after the trunk was broken");
             LOGGER.info("[TreeGrowthGameTests] {} leaves all decayed", tree.name());
         }
     }
@@ -136,9 +136,9 @@ public final class TreeGrowthScenarios {
     }
 
     private static void assertGrewIntoTree(GameTestHelper helper, ServerLevel level, Tree tree, BlockPos sapling) {
-        helper.assertTrue(!level.getBlockState(sapling).is(tree.sapling()), tree.name() + " sapling never grew");
-        helper.assertTrue(!findBlocks(level, sapling, state -> state.is(tree.log())).isEmpty(), tree.name() + " tree grew no logs");
-        helper.assertTrue(!findBlocks(level, sapling, state -> state.is(tree.leaves())).isEmpty(), tree.name() + " tree grew no leaves");
+        GameTestAssertions.assertTrue(helper, !level.getBlockState(sapling).is(tree.sapling()), tree.name() + " sapling never grew");
+        GameTestAssertions.assertTrue(helper, !findBlocks(level, sapling, state -> state.is(tree.log())).isEmpty(), tree.name() + " tree grew no logs");
+        GameTestAssertions.assertTrue(helper, !findBlocks(level, sapling, state -> state.is(tree.leaves())).isEmpty(), tree.name() + " tree grew no leaves");
     }
 
     private static void decayLeaves(ServerLevel level, Tree tree, BlockPos sapling) {

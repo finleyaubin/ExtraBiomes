@@ -26,7 +26,7 @@ class CrystalShardTest {
                     Math.toRadians(random.nextDouble() * 42), Mth.nextDouble(random, 1, 22), Mth.nextDouble(random, 0.45, 2.8));
             Set<BlockPos> cells = new HashSet<>();
             shard.forEachCell((pos, face, depth, height) -> cells.add(pos.immutable()));
-            cells.removeAll(attachedTo(BlockPos.containing(shard.base()), cells));
+            cells.removeAll(attachedTo(new BlockPos(shard.base()), cells));
             assertEquals(Set.of(), cells.stream().filter(pos -> pos.getY() >= GROUND_Y).collect(Collectors.toSet()), shard.toString());
         }
     }

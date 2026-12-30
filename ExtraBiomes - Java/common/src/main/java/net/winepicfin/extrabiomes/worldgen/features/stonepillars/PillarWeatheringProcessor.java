@@ -82,21 +82,21 @@ public final class PillarWeatheringProcessor extends StructureProcessor {
                                                                StructureTemplate.StructureBlockInfo blockInfo,
                                                                StructureTemplate.StructureBlockInfo relativeBlockInfo,
                                                                StructurePlaceSettings settings) {
-        if (!relativeBlockInfo.state().is(Blocks.STONE)) {
+        if (!relativeBlockInfo.state.is(Blocks.STONE)) {
             return relativeBlockInfo;
         }
-        BlockPos worldPos = relativeBlockInfo.pos();
+        BlockPos worldPos = relativeBlockInfo.pos;
         // A blend of an XZ sample and a Y-leaning sample - a single 2D field alone would only ever produce perfectly vertical bands, since PerlinSimplexNoise has no native 3D overload.
         double xz = WEATHER_NOISE.getValue(worldPos.getX() * WEATHER_SCALE_XZ, worldPos.getZ() * WEATHER_SCALE_XZ, false);
         double y = WEATHER_NOISE.getValue(worldPos.getY() * WEATHER_SCALE_Y, (worldPos.getX() - worldPos.getZ()) * WEATHER_SCALE_Y * 0.5D, false);
         double n = xz * 0.65D + y * 0.35D;
 
-        // blockInfo.pos() is still template-local (pre-rotation), so its Y is unaffected by which random Rotation this placement picked - exactly the "fraction up the structure" this gradient needs.
-        double heightFraction = Math.max(0.0D, Math.min(1.0D, blockInfo.pos().getY() / ASSUMED_MAX_TEMPLATE_HEIGHT));
+        // blockInfo.pos is still template-local (pre-rotation), so its Y is unaffected by which random Rotation this placement picked - exactly the "fraction up the structure" this gradient needs.
+        double heightFraction = Math.max(0.0D, Math.min(1.0D, blockInfo.pos.getY() / ASSUMED_MAX_TEMPLATE_HEIGHT));
         double gradientShift = (heightFraction - 0.5D) * 2.0D * GRADIENT_WEIGHT;
 
         BlockState variant = pickVariant(n + gradientShift);
-        return variant == null ? relativeBlockInfo : new StructureTemplate.StructureBlockInfo(worldPos, variant, relativeBlockInfo.nbt());
+        return variant == null ? relativeBlockInfo : new StructureTemplate.StructureBlockInfo(worldPos, variant, relativeBlockInfo.nbt);
     }
 
     /** Ordered darkest (deepslate/tuff, base) -&gt; lightest (diorite, crest); the middle dead zone resolves to {@code null} (unchanged stone) so the gradient still leaves bare-stone patches rather than fully recoloring the pillar. */
