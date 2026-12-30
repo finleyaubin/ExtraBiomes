@@ -260,16 +260,13 @@ final class FeatureExampleScenes {
             fill(1, -3, 1, 14, -1, 14, WATER);
             placed("moorland_waterlily_placed", 0, 0, 0, 6);
         });
-        scene("moss_and_bushes", 16, 2, GRASS_BLOCK, none, () -> {
-            placed("moss/jungle_bush", 4, 0, 4, 1);
-            placed("moss/jungle_bush", 12, 0, 11, 1);
-            placed("moss/tall_grass_scatter", 8, 0, 8, 2);
-            for (int i = 0; i < 25; i++) placed("moss/moss_carpet_scatter", random.nextInt(16), 0, random.nextInt(16), 1);
+        scene("tropical_plants", 16, 2, GRASS_BLOCK, none, () -> {
+            placed("tropical/undergrowth", 0, 0, 0, 2);
+            placed("tropical/flowers", 0, 0, 0, 2);
+            placed("tropical/shrubs", 0, 0, 0, 2);
         });
-        scene("island_grass", 32, 4, SAND, none, () -> placed("tropical/island_grass_floor", 8, 0, 8, 3));
-        scene("melons", 12, 2, GRASS_BLOCK, none, () -> {
-            for (int i = 0; i < 6; i++) placed("tropical/tropical_melon", random.nextInt(12), 0, random.nextInt(12), 1);
-        });
+        scene("beach_grass", 16, 2, SAND, none, () -> placed("tropical/beach_grass", 0, 0, 0, 3));
+        scene("melons", 16, 2, GRASS_BLOCK, none, () -> placed("tropical/tropical_melon", 0, 0, 0, 3));
         scene("bamboo", 16, 2, GRASS_BLOCK, none, () -> placed("shatteredswamp/shattered_swamp_bamboo", 0, 0, 0, 2));
         scene("mycelium_floor", 20, 4, STONE, none, () -> placed("mushroom_surface_mycelium_floor", 3, -1, 3, 1));
         scene("mystic_plants", 16, 2, GRASS_BLOCK, none, () -> {

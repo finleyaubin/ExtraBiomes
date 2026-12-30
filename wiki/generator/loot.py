@@ -19,6 +19,9 @@ VANILLA_ICONS = json.loads((WIKI / "content/vanilla/item-icons.json").read_text(
 VANILLA_ICON_ROOT = "https://raw.githubusercontent.com/YozakuraStudios/MCBVanillaResourcePack/d3107c994d7acb0a26d32f09d163356ae7fe3a45/"
 ICON_SIZE = 16
 TITLES = {
+    "extrabiomes:chests/pirate_village": "Village chest",
+    "extrabiomes:chests/pirate_village_captain": "Captain's chest",
+    "extrabiomes:chests/pirate_village_barrel": "Barrel",
     "minecraft:chests/desert_pyramid": "vanilla desert pyramid chest",
     "minecraft:chests/igloo_chest": "vanilla igloo chest",
     "minecraft:chests/jungle_temple": "Chest",
@@ -71,7 +74,7 @@ def icon(item):
     label = html.escape(item_name(item))
     if item in VANILLA_ICONS:
         src = VANILLA_ICON_ROOT + VANILLA_ICONS[item]
-    elif item.startswith("extrabiomes:") or item == "minecraft:cactus":  # the pack only has cactus as .tga
+    elif item.startswith("extrabiomes:") or item in ("minecraft:cactus", "minecraft:spectral_arrow"):  # the pack only has these as .tga or not at all
         site_model.icon(item, label)
         src = f"images/icons/{item.replace(':', '-')}.png"
     else:
@@ -112,7 +115,7 @@ def describe(entry):
             notes.append(item_name(m["id"]))
         elif kind == "exploration_map":
             notes.append("treasure map")
-        elif kind in ("set_name", "set_instrument", "set_ominous_bottle_amplifier"):
+        elif kind in ("set_name", "set_instrument", "set_ominous_bottle_amplifier", "filtered"):
             pass
         else:
             sys.exit(f"loot entry {entry['name']}: unsupported modifier {kind!r}")

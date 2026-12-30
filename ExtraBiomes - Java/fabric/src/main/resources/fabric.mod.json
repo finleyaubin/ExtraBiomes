@@ -28,6 +28,9 @@
       "net.winepicfin.extrabiomes.fabric.gametest.BiomeModifierApplicationGameTests",
       "net.winepicfin.extrabiomes.fabric.gametest.CrystalValleyGameTests",
       "net.winepicfin.extrabiomes.fabric.gametest.FloatingJungleGameTests",
+      "net.winepicfin.extrabiomes.fabric.gametest.PalmSaplingGameTests",
+      "net.winepicfin.extrabiomes.fabric.gametest.PirateCoveGameTests",
+      "net.winepicfin.extrabiomes.fabric.gametest.PirateVillageGameTests",
       "net.winepicfin.extrabiomes.fabric.gametest.SpawnEggItemGameTests",
       "net.winepicfin.extrabiomes.fabric.gametest.TreeExampleGameTests",
       "net.winepicfin.extrabiomes.fabric.gametest.WormBreedingGameTests"

@@ -6,7 +6,15 @@
       {"date": "2026-10-20", "edition": "Java", "kind": "ported", "text": "The Tropical Island arrived in the Java Edition 3.10.0 release, with palm trees, moss carpets, melons and coral.", "changelog": "Java-v3.10.0", "commit": null},
       {"date": "2026-11-30", "edition": "Java", "kind": "changed", "text": "The Tropical Island is now about a quarter smaller.", "changelog": "Java-v3.20.0-beta-2", "commit": "81b912f8a"},
       {"date": "2026-12-13", "edition": "Java", "kind": "added", "text": "Warm ocean ruins now also generate in the Tropical Island.", "changelog": "Java-v3.20.0-beta-2", "commit": null},
-      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens now spawn with their warm coat here.", "changelog": "Java-v3.20.0-beta-3", "commit": null}
+      {"date": "2026-12-13", "edition": "Java", "kind": "changed", "text": "Cows, pigs and chickens now spawn with their warm coat here.", "changelog": "Java-v3.20.0-beta-3", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "The Tropical Island has been overhauled, with sandy beaches and black sand near the water giving way to grass and moss further inland.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "Tall, curved coconut palms in five shapes, on the beaches and inland, plus groves of palms, jungle trees and jungle bushes inland.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "New plants: ferns, large ferns, grass, bushes, moss carpet, tulips, blue orchids, alliums, azaleas, bamboo and dry grass on the beaches.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "Driftwood on the beaches, small freshwater pools inland, sand islets with a palm on them, and tall sea stacks in the shallows.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "Rare volcanoes with lava in the crater.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "Parrots and turtles are much more common on the Tropical Island.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-28", "edition": "Java", "kind": "fixed", "text": "Melons and moss carpets were meant to generate on the Tropical Island but almost never did. Melons now grow in occasional patches.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-29", "edition": "Java", "kind": "added", "text": "Lava coasts of jagged basalt along the shore, and basalt arches in the shallows.", "changelog": "Java-v3.30.0-beta-2", "commit": null}
     ]
   }
 }

@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "_page": [
+      {
+        "date": "2026-12-28",
+        "edition": "Java",
+        "kind": "added",
+        "text": "Pirate villages were added to the shores of the Tropical Island, with pillagers living in them.",
+        "changelog": "Java-v3.30.0-beta-2",
+        "commit": null
+      }
+    ]
+  }
+}

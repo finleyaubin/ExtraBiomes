@@ -1,4 +1,4 @@
-"""Structures index, Sky City (with sub-pages), Desert Temples and Windmill."""
+"""Structures index, Sky City (with sub-pages), Desert Temples, Windmill, Pirate Village and Pirate Cove."""
 import json
 import re
 
@@ -101,6 +101,39 @@ def windmill(ctx):
     return [Page("Windmill", "\n".join(body), "Structures", order=3)]
 
 
+def pirate_village(ctx):
+    biome = biome_link(ctx, "tropical_island")
+    body = [f"A shanty settlement of pillagers on the shore of the {biome}. Huts, a tavern, a market, a lookout tower, "
+            "the captain's house and a wrecked ship are joined to a central plaza by boardwalks, and no two villages have quite the same layout.", "",
+            "## Where it generates", "", "| | |", "|---|---|",
+            f"| Biome | {biome}, on low ground by the water |",
+            f"| Frequency | {placement('pirate_village').capitalize()} |", "",
+            "## Inhabitants", "",
+            "About ten pillagers live here and never despawn. One of them is a captain, who lives in the captain's house. "
+            "More pillagers spawn over time, as they do at a pillager outpost. There are no villagers, but there is a parrot or two in a cage.", "",
+            "## Loot", "",
+            "Most buildings have a chest with food, arrows and a few valuables. The captain's own chest is better, and usually holds a buried treasure map.", "",
+            *renders(ctx, "pirate_village")]
+    return [Page("Pirate Village", "\n".join(body), "Structures", order=4)]
+
+
+def pirate_cove(ctx):
+    biome = biome_link(ctx, "tropical_island")
+    body = [f"A giant sea cave in a rocky headland on the shore of the {biome}. Its mouth opens onto the sea, so seawater fills it, "
+            "and a [shipwreck](https://minecraft.wiki/w/Shipwreck) lies in the middle under a hole in the roof.", "",
+            "## Where it generates", "", "| | |", "|---|---|",
+            f"| Biome | {biome}, where the land meets open water |",
+            f"| Frequency | Shares its sites with the [Pirate Village]({ctx.link('Pirate Village')}): {placement('pirate_village')}, each with at most one of the two |", "",
+            "## Inside", "",
+            "Waterfalls run down the walls into the pool, and stalactites, vines and glow berries hang from the roof. "
+            "A hoard of gold, amethyst and candles lies on the beach along one wall. The shipwreck always has at least part of its mast.", "",
+            "## Loot", "",
+            "The hoard has the same chests and barrels as a pirate village, including a captain's chest. "
+            "The shipwreck has the three chests of any vanilla shipwreck: supplies, treasure and a map.", "",
+            *renders(ctx, "pirate_cove")]
+    return [Page("Pirate Cove", "\n".join(body), "Structures", order=5)]
+
+
 def pages(ctx):
     def row(title, what, where):
         return f"| [{title}]({ctx.link(title)}) | {what} | {where} |"
@@ -111,5 +144,7 @@ def pages(ctx):
             row("Desert Temples", "Four biome-specific temples",
                 "Desert Bryce, Future Desert, Grand Oasis, Volcanic Moss Tundra"),
             row("Windmill", "A windmill, with a moving version when Create is installed",
-                "The Netherlands, The Netherlands Mutated, Moorlands")]
-    return [Page("Structures", "\n".join(body)), *sky_city(ctx), *desert_temples(ctx), *windmill(ctx)]
+                "The Netherlands, The Netherlands Mutated, Moorlands"),
+            row("Pirate Village", "A shanty settlement of pillagers, with a wrecked ship", "Tropical Island"),
+            row("Pirate Cove", "A giant sea cave with a shipwreck and a hoard of gold", "Tropical Island")]
+    return [Page("Structures", "\n".join(body)), *sky_city(ctx), *desert_temples(ctx), *windmill(ctx), *pirate_village(ctx), *pirate_cove(ctx)]

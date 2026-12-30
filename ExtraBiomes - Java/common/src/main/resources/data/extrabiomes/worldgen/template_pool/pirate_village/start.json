@@ -1,0 +1,35 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "extrabiomes:pirate_village/plaza",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "corner_constraint": [
+          {
+            "density_function": "minecraft:y",
+            "acceptable_density": [
+              63,
+              72
+            ],
+            "corners": "bottom",
+            "required_corners": 4
+          },
+          {
+            "density_function": "extrabiomes:pirate_village/surface_height",
+            "acceptable_density": [
+              60,
+              74
+            ],
+            "padding": 4,
+            "corners": "bottom",
+            "required_corners": 4
+          }
+        ]
+      }
+    }
+  ]
+}
