@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.Mirror;
@@ -64,7 +65,7 @@ public class PirateCoveStructure extends Structure {
         for (int offsetX : SITES_AROUND_CHUNK) {
             for (int offsetZ : SITES_AROUND_CHUNK) {
                 BlockPos centre = new BlockPos(context.chunkPos().getMiddleBlockX() + offsetX, seaLevel, context.chunkPos().getMiddleBlockZ() + offsetZ);
-                if (!context.isValidBiome(new GenerationStub(centre, pieces -> {}))) {
+                if (!isAllowedBiome(context, centre)) {
                     continue;
                 }
                 for (Rotation rotation : Rotation.getShuffled(context.random())) {
@@ -75,6 +76,11 @@ public class PirateCoveStructure extends Structure {
             }
         }
         return Optional.empty();
+    }
+
+    private static boolean isAllowedBiome(GenerationContext context, BlockPos pos) {
+        return context.validBiome().test(context.biomeSource().getNoiseBiome(
+                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()), context.randomState().sampler()));
     }
 
     private static boolean opensOntoSeaFromShore(GenerationContext context, BlockPos centre, Direction mouth) {
