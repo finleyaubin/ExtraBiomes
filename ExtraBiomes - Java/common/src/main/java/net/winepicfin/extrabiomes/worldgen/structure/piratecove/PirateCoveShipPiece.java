@@ -2,6 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnorePr
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
 
 /**
@@ -47,7 +49,7 @@ public class PirateCoveShipPiece extends TemplateStructurePiece {
 
     @Override
     protected void handleDataMarker(String marker, BlockPos pos, ServerLevelAccessor level, RandomSource random, BoundingBox box) {
-        ResourceLocation lootTable = switch (marker) {
+        ResourceKey<LootTable> lootTable = switch (marker) {
             case "map_chest" -> BuiltInLootTables.SHIPWRECK_MAP;
             case "treasure_chest" -> BuiltInLootTables.SHIPWRECK_TREASURE;
             case "supply_chest" -> BuiltInLootTables.SHIPWRECK_SUPPLY;

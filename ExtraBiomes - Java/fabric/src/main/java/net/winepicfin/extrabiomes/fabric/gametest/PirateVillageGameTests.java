@@ -95,10 +95,10 @@ public class PirateVillageGameTests {
         Set<String> found = new HashSet<>();
         BlockPos.betweenClosedStream(box).forEach(pos -> {
             if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container) {
-                String id = container.saveWithoutMetadata().getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
+                String id = container.saveWithoutMetadata(level.registryAccess()).getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
                 if (id.isEmpty()) return;
                 ResourceLocation table = new ResourceLocation(id);
-                helper.assertTrue(level.getServer().getLootData().getLootTable(table) != LootTable.EMPTY, "Missing loot table " + table);
+                helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, table)) != LootTable.EMPTY, "Missing loot table " + table);
                 found.add(table.getPath());
             }
         });

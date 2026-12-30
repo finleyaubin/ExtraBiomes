@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,7 +26,7 @@ import java.util.Optional;
 
 /** A sea cave on the shore, its mouth turned to open water, with one of vanilla's own shipwrecks afloat inside. */
 public class PirateCoveStructure extends Structure {
-    public static final Codec<PirateCoveStructure> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final MapCodec<PirateCoveStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             settingsCodec(instance),
             StructureTemplatePool.CODEC.fieldOf("cave_pool").forGetter(structure -> structure.cavePool)
     ).apply(instance, PirateCoveStructure::new));

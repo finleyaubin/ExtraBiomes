@@ -54,7 +54,7 @@ public class PirateCoveGameTests {
         Set<String> found = new HashSet<>();
         BlockPos.betweenClosedStream(box).forEach(pos -> {
             if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container) {
-                String table = container.saveWithoutMetadata().getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
+                String table = container.saveWithoutMetadata(level.registryAccess()).getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
                 if (!table.isEmpty()) found.add(new ResourceLocation(table).getPath());
             }
         });
