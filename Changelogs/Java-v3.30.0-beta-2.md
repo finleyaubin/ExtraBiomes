@@ -13,6 +13,7 @@ The Tropical Island has been reworked, with new beaches, palms, plants and landm
 - New plants: ferns, large ferns, grass, bushes, moss carpet, tulips, blue orchids, alliums, azaleas and flowering azaleas, and clumps of bamboo. Dry grass grows on the beaches.
 - Driftwood lies on the beaches, and small freshwater pools appear inland.
 - Small sand islets, each with a palm on it, and tall rocky sea stacks with green tops stand in the shallow water around the shore.
+- Long stretches of the shore are lava coast: low, jagged basalt that runs from the beach into the sea, like the coasts of Hawaii. Basalt arches stand in the shallows.
 - Rare volcanoes rise on the island, with lava in the crater and mossy lower slopes.
 - Parrots and turtles are much more common.
 

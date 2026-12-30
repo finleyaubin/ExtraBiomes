@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement;
@@ -79,6 +81,11 @@ public class TropicalIslandFeatures {
     private static final int CHUNKS_PER_SHALLOWS_LANDFORM = 2;
     private static final int DEEPEST_SHALLOWS = 8;
     private static final int LANDFORM_CLEARANCE = 7;
+    // Above this value of the same noise, the shore turns to lava rock for a long stretch.
+    private static final double LAVA_COAST_NOISE_LEVEL = 0.15;
+    private static final int LAVA_ROCK_TRIES_PER_CHUNK = 5;
+    private static final int LAVA_ROCK_REACH_FROM_WATERLINE = 5;
+    private static final int FIRST_LAYER_ABOVE_SEA = 63;
 
     // Every template of a kind is padded around the same origin block.
     private static final BlockPos PALM_ANCHOR = new BlockPos(10, 0, 10);
@@ -97,6 +104,7 @@ public class TropicalIslandFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DRIFTWOOD_KEY = configuredKey("driftwood");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRESHWATER_POOL_KEY = configuredKey("freshwater_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHALLOWS_LANDFORM_KEY = configuredKey("shallows_landform");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVA_ROCK_KEY = configuredKey("lava_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOLCANO_KEY = configuredKey("volcano");
 
     public static final ResourceKey<PlacedFeature> BEACH_PALMS_PLACED_KEY = placedKey("beach_palms");
@@ -110,6 +118,7 @@ public class TropicalIslandFeatures {
     public static final ResourceKey<PlacedFeature> DRIFTWOOD_PLACED_KEY = placedKey("driftwood");
     public static final ResourceKey<PlacedFeature> FRESHWATER_POOL_PLACED_KEY = placedKey("freshwater_pool");
     public static final ResourceKey<PlacedFeature> SHALLOWS_LANDFORM_PLACED_KEY = placedKey("shallows_landform");
+    public static final ResourceKey<PlacedFeature> LAVA_ROCK_PLACED_KEY = placedKey("lava_rock");
     public static final ResourceKey<PlacedFeature> VOLCANO_PLACED_KEY = placedKey("volcano");
 
     public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
@@ -154,7 +163,11 @@ public class TropicalIslandFeatures {
         context.register(FRESHWATER_POOL_KEY, GlacierFeatures.pool(Blocks.WATER, Blocks.SANDSTONE));
         context.register(SHALLOWS_LANDFORM_KEY, anyOf(List.of(
                 template("islet_1", SHALLOWS_ANCHOR), template("islet_2", SHALLOWS_ANCHOR),
-                template("sea_stack_1", SHALLOWS_ANCHOR), template("sea_stack_2", SHALLOWS_ANCHOR), template("sea_stack_3", SHALLOWS_ANCHOR))));
+                template("sea_stack_1", SHALLOWS_ANCHOR), template("sea_stack_2", SHALLOWS_ANCHOR), template("sea_stack_3", SHALLOWS_ANCHOR),
+                template("lava_arch", SHALLOWS_ANCHOR))));
+        context.register(LAVA_ROCK_KEY, anyOf(List.of(
+                template("lava_rock_1", SHALLOWS_ANCHOR), template("lava_rock_2", SHALLOWS_ANCHOR), template("lava_rock_3", SHALLOWS_ANCHOR),
+                template("lava_rock_4", SHALLOWS_ANCHOR), template("lava_rock_5", SHALLOWS_ANCHOR))));
         context.register(VOLCANO_KEY, template("volcano", VOLCANO_ANCHOR));
     }
 
@@ -184,6 +197,15 @@ public class TropicalIslandFeatures {
                         SurfaceWaterDepthFilter.forMaxDepth(DEEPEST_SHALLOWS),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
                         BlockPredicateFilter.forPredicate(surroundedByWater()),
+                        BiomeFilter.biome()));
+
+        PlacementUtils.register(context, LAVA_ROCK_PLACED_KEY, features.getOrThrow(LAVA_ROCK_KEY),
+                List.of(
+                        NoiseThresholdCountPlacement.of(LAVA_COAST_NOISE_LEVEL, 0, LAVA_ROCK_TRIES_PER_CHUNK),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(FIRST_LAYER_ABOVE_SEA), VerticalAnchor.absolute(FIRST_LAYER_ABOVE_SEA)),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                                waterOnAnySide(LAVA_ROCK_REACH_FROM_WATERLINE, -1), BlockPredicate.not(waterOnEverySide(LAVA_ROCK_REACH_FROM_WATERLINE, -1)))),
                         BiomeFilter.biome()));
 
         PlacementUtils.register(context, BEACH_PALMS_PLACED_KEY, features.getOrThrow(COCONUT_PALM_KEY),
@@ -274,15 +296,25 @@ public class TropicalIslandFeatures {
         return BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.SAND, ModBlocks.BLACK_SAND.get());
     }
 
-    // Keeps islets and stacks standing free of the shore.
+    // Keeps islets, stacks and arches standing free of the shore.
     private static BlockPredicate surroundedByWater() {
-        List<Block> water = List.of(Blocks.WATER);
         return BlockPredicate.allOf(
-                BlockPredicate.matchesBlocks(new Vec3i(0, -3, 0), water),
-                BlockPredicate.matchesBlocks(new Vec3i(LANDFORM_CLEARANCE, -1, 0), water),
-                BlockPredicate.matchesBlocks(new Vec3i(-LANDFORM_CLEARANCE, -1, 0), water),
-                BlockPredicate.matchesBlocks(new Vec3i(0, -1, LANDFORM_CLEARANCE), water),
-                BlockPredicate.matchesBlocks(new Vec3i(0, -1, -LANDFORM_CLEARANCE), water));
+                BlockPredicate.matchesBlocks(new Vec3i(0, -3, 0), List.of(Blocks.WATER)),
+                waterOnEverySide(LANDFORM_CLEARANCE, -1));
+    }
+
+    private static BlockPredicate waterOnEverySide(int distance, int height) {
+        return BlockPredicate.allOf(waterOnSides(distance, height));
+    }
+
+    private static BlockPredicate waterOnAnySide(int distance, int height) {
+        return BlockPredicate.anyOf(waterOnSides(distance, height));
+    }
+
+    private static List<BlockPredicate> waterOnSides(int distance, int height) {
+        return Direction.Plane.HORIZONTAL.stream()
+                .map(side -> BlockPredicate.matchesBlocks(side.getNormal().multiply(distance).above(height), List.of(Blocks.WATER)))
+                .toList();
     }
 
     private static BlockPredicate volcanoFootReachesGround() {
