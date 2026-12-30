@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "extrabiomes:pirate_village",
+      "weight": 2
+    },
+    {
+      "structure": "extrabiomes:pirate_cove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 6,
+    "salt": 734912205,
+    "spread_type": "linear"
+  }
+}
