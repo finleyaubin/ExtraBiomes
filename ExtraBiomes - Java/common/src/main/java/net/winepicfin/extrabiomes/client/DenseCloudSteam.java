@@ -4,7 +4,7 @@ import dev.architectury.event.events.client.ClientTickEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -50,7 +50,7 @@ public final class DenseCloudSteam {
     }
 
     // Puffs are placed along a few swaying strands that widen as they rise, so the steam reads as wavy ribbons up to the first block in the way, where more puffs drift outward and billow under it.
-    private static void emit(ClientLevel level, RandomSource random, Plume plume) {
+    private static void emit(ClientLevel level, Random random, Plume plume) {
         double x = plume.waterSurface().getX() + 0.5;
         double z = plume.waterSurface().getZ() + 0.5;
         double bottom = plume.waterSurface().getY() + 1.0;

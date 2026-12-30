@@ -2,13 +2,14 @@ package net.winepicfin.extrabiomes.worldgen.features.brycepillars;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,17 +40,17 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
     // Decides WHERE a fin's origin column is. Coarser-feeling than its NOISE_SCALE alone suggests, because ORIGIN_SPACING_RADIUS enforces real separation between accepted origins on top of the raw threshold.
-    private static final PerlinSimplexNoise FIN_ORIGIN_NOISE = new PerlinSimplexNoise(RandomSource.create(2345L), List.of(0));
-    private static final PerlinSimplexNoise PILLAR_ROOF_NOISE = new PerlinSimplexNoise(RandomSource.create(4321L), List.of(0));
+    private static final PerlinSimplexNoise FIN_ORIGIN_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(2345L), List.of(0));
+    private static final PerlinSimplexNoise PILLAR_ROOF_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(4321L), List.of(0));
     // Reused for the fin's edge roughness (see placeFin) - same "weathered, not a razor-straight wall" role erosion played on the old cone's radius.
-    private static final PerlinSimplexNoise EROSION_NOISE = new PerlinSimplexNoise(RandomSource.create(9876L), List.of(0));
-    private static final PerlinSimplexNoise BAND_OFFSET_NOISE = new PerlinSimplexNoise(RandomSource.create(1357L), List.of(0));
-    private static final PerlinSimplexNoise WARP_NOISE_X = new PerlinSimplexNoise(RandomSource.create(2468L), List.of(0));
-    private static final PerlinSimplexNoise WARP_NOISE_Z = new PerlinSimplexNoise(RandomSource.create(8642L), List.of(0));
+    private static final PerlinSimplexNoise EROSION_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(9876L), List.of(0));
+    private static final PerlinSimplexNoise BAND_OFFSET_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(1357L), List.of(0));
+    private static final PerlinSimplexNoise WARP_NOISE_X = new PerlinSimplexNoise(new LegacyRandomSource(2468L), List.of(0));
+    private static final PerlinSimplexNoise WARP_NOISE_Z = new PerlinSimplexNoise(new LegacyRandomSource(8642L), List.of(0));
     // Sampled at several coordinate offsets (see place()) to pick one fin's orientation, length, and the per-fin seed RIDGE_NOISE uses - stable because each is keyed only on the fin's own origin (x, z).
-    private static final PerlinSimplexNoise FIN_NOISE = new PerlinSimplexNoise(RandomSource.create(1122L), List.of(0));
+    private static final PerlinSimplexNoise FIN_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(1122L), List.of(0));
     // Drives the jagged "broken teeth" crest profile along one fin's length - see computeFinColumnHeight.
-    private static final PerlinSimplexNoise RIDGE_NOISE = new PerlinSimplexNoise(RandomSource.create(7913L), List.of(0));
+    private static final PerlinSimplexNoise RIDGE_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(7913L), List.of(0));
     private static final double NOISE_SCALE = 0.25D;
     private static final double EROSION_SCALE = 0.35D;
     private static final double EROSION_SMOOTH_SCALE = 0.12D;
@@ -86,7 +87,7 @@ public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
         WorldGenLevel level = context.level();
         BrycePillarsConfiguration config = context.config();
         BlockPos origin = context.origin();
-        // Materials are chosen deterministically by absolute Y (getBandedMaterial), so this feature needs no placement RandomSource.
+        // Materials are chosen deterministically by absolute Y (getBandedMaterial), so this feature needs no placement Random.
         List<BlockState> bands = getOrBuildBands(level.getSeed(), config);
         // Normalize to the chunk's corner regardless of what x/z the placement modifiers picked - this feature scans the whole 16x16 column grid itself rather than placing at one point.
         int chunkX = origin.getX() & ~15;
@@ -308,7 +309,7 @@ public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
 
     private static List<BlockState> getOrBuildBands(long seed, BrycePillarsConfiguration config) {
         return BAND_CACHE.computeIfAbsent(new BandCacheKey(seed, config),
-                key -> generateBands(RandomSource.create(key.seed() ^ key.config().hashCode()), key.config()));
+                key -> generateBands(new Random(key.seed() ^ key.config().hashCode()), key.config()));
     }
 
     /**
@@ -321,7 +322,7 @@ public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
      * jungle_pillars' flat stone) collapses this to one repeated colour, which still runs through
      * the exact same indexing logic as the terracotta biomes.
      */
-    private static List<BlockState> generateBands(RandomSource random, BrycePillarsConfiguration config) {
+    private static List<BlockState> generateBands(Random random, BrycePillarsConfiguration config) {
         BlockState[] layers = new BlockState[BAND_LAYER_COUNT];
         Arrays.fill(layers, config.backgroundMaterial());
         List<BlockState> streakPalette = config.streakPalette();

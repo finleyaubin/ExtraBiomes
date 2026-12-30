@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.larchforest;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,7 +26,7 @@ public class SnowPatchFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
-        RandomSource random = context.random();
+        Random random = context.random();
         int radius = Mth.nextInt(random, MIN_RADIUS, MAX_RADIUS);
         boolean placedAnySnow = false;
 
@@ -41,7 +41,7 @@ public class SnowPatchFeature extends Feature<NoneFeatureConfiguration> {
         return placedAnySnow;
     }
 
-    private static boolean isOutsidePatch(int dx, int dz, int radius, RandomSource random) {
+    private static boolean isOutsidePatch(int dx, int dz, int radius, Random random) {
         int distanceSquared = dx * dx + dz * dz;
         if (distanceSquared > radius * radius) return true;
 

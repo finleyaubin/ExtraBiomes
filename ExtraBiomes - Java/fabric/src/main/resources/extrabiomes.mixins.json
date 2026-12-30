@@ -8,6 +8,7 @@
     "MobCategoryAccessor",
     "FoliagePlacerTypeAccessor",
     "MobPickResultMixin",
+    "NoiseBasedChunkGeneratorAccessor",
     "TreeDecoratorTypeAccessor",
     "TrunkPlacerTypeAccessor",
     "WoodTypeAccessor"

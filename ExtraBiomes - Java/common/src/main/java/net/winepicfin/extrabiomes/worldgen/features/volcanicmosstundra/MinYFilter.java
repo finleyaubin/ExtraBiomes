@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
@@ -46,7 +46,7 @@ public class MinYFilter extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+    public Stream<BlockPos> getPositions(PlacementContext context, Random random, BlockPos pos) {
         int y = pos.getY();
         if (y < minY) {
             return Stream.of();

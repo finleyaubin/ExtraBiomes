@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnorePr
 import net.minecraft.world.level.levelgen.structure.templatesystem.GravityProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
 
 import java.util.List;
 import java.util.Optional;
@@ -62,11 +62,11 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
     public boolean place(FeaturePlaceContext<SingleStructureConfiguration> context) {
         SingleStructureConfiguration config = context.config();
         WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+        Random random = context.random();
 
         ServerLevel serverLevel = level.getLevel();
 
-        StructureTemplateManager structureManager = serverLevel.getStructureManager();
+        StructureManager structureManager = serverLevel.getStructureManager();
         Optional<StructureTemplate> templateOpt = structureManager.get(config.structure());
         if (templateOpt.isEmpty()) {
             return false;

@@ -75,7 +75,7 @@ public class PuckooEatMossyPebbleGoal extends MoveToBlockGoal {
         } else {
             level.removeBlock(this.blockPos, false);
         }
-        level.gameEvent(GameEvent.BLOCK_CHANGE, this.blockPos, GameEvent.Context.of(this.puckoo, state));
+        level.gameEvent(this.puckoo, GameEvent.BLOCK_CHANGE, this.blockPos);
         this.puckoo.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
         this.puckoo.spawnAtLocation(new ItemStack(ModItems.PEBBLE.get()));
     }

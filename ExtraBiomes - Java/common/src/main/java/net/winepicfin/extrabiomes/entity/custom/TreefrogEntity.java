@@ -103,13 +103,13 @@ public class TreefrogEntity extends Animal {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.FROG_AMBIENT;
+        return SoundEvents.SLIME_SQUISH_SMALL;
     }
 
     @Nullable
     @Override
     protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
-        return SoundEvents.FROG_HURT;
+        return SoundEvents.SLIME_HURT_SMALL;
     }
 
     @Override

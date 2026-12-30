@@ -33,6 +33,8 @@ public class GiantTortoiseModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart leg2;
 	private final ModelPart leg3;
 
+	private final InitialPose initialPose;
+
 	public GiantTortoiseModel(ModelPart root) {
 		this.modelRoot = root;
 		this.body = root.getChild("body");
@@ -49,6 +51,7 @@ public class GiantTortoiseModel<T extends Entity> extends HierarchicalModel<T> {
 		this.leg1 = this.body.getChild("leg1");
 		this.leg2 = this.body.getChild("leg2");
 		this.leg3 = this.body.getChild("leg3");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -75,7 +78,7 @@ public class GiantTortoiseModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		boolean charging = entity instanceof GiantTortoiseEntity tortoise && tortoise.isCharging();
 
 		if (charging) {

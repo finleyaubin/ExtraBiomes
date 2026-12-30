@@ -28,7 +28,7 @@ import net.winepicfin.extrabiomes.worldgen.features.structurescatter.ModStructur
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 import net.winepicfin.extrabiomes.entity.custom.GlacierSnowGolemSpawner;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.ModVolcanicPlacementModifiers;
-import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
+import net.winepicfin.extrabiomes.worldgen.structure.ModStructureFeatures;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
@@ -61,7 +61,7 @@ public class ExtraBiomesFabric implements ModInitializer {
         ModFoliagePlacerTypes.register();
         ModTreeDecoratorTypes.register();
         ModStructureScatterFeatures.register();
-        ModStructureTypes.register();
+        ModStructureFeatures.register();
         ModVolcanicPlacementModifiers.register();
         GlacierSnowGolemSpawner.register();
         ModBrycePillarsFeatures.register();

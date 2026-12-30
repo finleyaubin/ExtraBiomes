@@ -11,7 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Block;
@@ -93,7 +93,7 @@ public class CrystalValleyGameTests {
         for (int seed = 0; seed < PLOTS; seed++) {
             BlockPos plot = origin.offset(seed * PLOT_SPACING, 0, 0);
             layGround(level, plot);
-            feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), plot);
+            feature.place(level, level.getChunkSource().getGenerator(), new Random(seed), plot);
             tallest = Math.max(tallest, heightAbove(level, plot));
         }
         return tallest;

@@ -1,12 +1,13 @@
 package net.winepicfin.extrabiomes.entity.custom;
 
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
@@ -59,7 +60,7 @@ public class WormEntity extends Animal {
     }
 
     public static boolean checkWormSpawnRules(EntityType<WormEntity> type, ServerLevelAccessor level,
-                                               MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                               MobSpawnType spawnType, BlockPos pos, Random random) {
         if (!Animal.checkAnimalSpawnRules(type, level, spawnType, pos, random)) {
             return false;
         }
@@ -79,7 +80,7 @@ public class WormEntity extends Animal {
         CommandSourceStack source = entity.createCommandSourceStack()
                 .withPermission(COMMAND_PERMISSION_LEVEL)
                 .withSuppressedOutput();
-        serverLevel.getServer().getCommands().performPrefixedCommand(source, command);
+        serverLevel.getServer().getCommands().performCommand(source, command);
     }
 
     private void summonNextLightningBoltPair() {
@@ -101,7 +102,7 @@ public class WormEntity extends Animal {
         if (peter == null) {
             return;
         }
-        peter.setCustomName(Component.literal("Peter"));
+        peter.setCustomName(new TextComponent("Peter"));
         peter.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
         peter.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null, null);
         serverLevel.addFreshEntity(peter);

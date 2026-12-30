@@ -1,7 +1,7 @@
 package net.winepicfin.extrabiomes.worldgen.features.future;
 
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -14,7 +14,7 @@ class CircuitPlanTest {
     private static final int SEEDS = 500;
 
     private static Map<CircuitPlan.Cell, CircuitPlan.Part> parts(int seed) {
-        return CircuitPlan.plan(RandomSource.create(seed)).parts();
+        return CircuitPlan.plan(new Random(seed)).parts();
     }
 
     @Test
@@ -39,7 +39,7 @@ class CircuitPlanTest {
     @Test
     void everyPinLeadsOutFromAHousingRow() {
         for (int seed = 0; seed < SEEDS; seed++) {
-            CircuitPlan plan = CircuitPlan.plan(RandomSource.create(seed));
+            CircuitPlan plan = CircuitPlan.plan(new Random(seed));
             for (Map.Entry<CircuitPlan.Cell, CircuitPlan.Part> entry : plan.parts().entrySet()) {
                 if (entry.getValue() != CircuitPlan.Part.PIN) continue;
                 CircuitPlan.Part behind = plan.parts().get(entry.getKey().step(plan.pinHeading(entry.getKey()).getOpposite()));
@@ -66,7 +66,7 @@ class CircuitPlanTest {
     @Test
     void tracesLeaveStraightFromThePinAndNeverDoubleBack() {
         for (int seed = 0; seed < SEEDS; seed++) {
-            CircuitPlan plan = CircuitPlan.plan(RandomSource.create(seed));
+            CircuitPlan plan = CircuitPlan.plan(new Random(seed));
             for (Map.Entry<CircuitPlan.Cell, CircuitPlan.Part> entry : plan.parts().entrySet()) {
                 if (entry.getValue() != CircuitPlan.Part.PIN) continue;
                 assertTraceRunsOutward(plan, entry.getKey(), "seed " + seed + " trace from " + entry.getKey());
@@ -77,7 +77,7 @@ class CircuitPlanTest {
     @Test
     void neighbouringChipsAreWiredPinToPin() {
         for (int seed = 0; seed < SEEDS; seed++) {
-            CircuitPlan plan = CircuitPlan.plan(RandomSource.create(seed));
+            CircuitPlan plan = CircuitPlan.plan(new Random(seed));
             int pinsPerSide = (int) plan.chips().get(0).stream().filter(cell -> plan.parts().get(cell) == CircuitPlan.Part.PIN).count() / 2;
             String context = "seed " + seed;
             long wiredPins = plan.parts().keySet().stream()

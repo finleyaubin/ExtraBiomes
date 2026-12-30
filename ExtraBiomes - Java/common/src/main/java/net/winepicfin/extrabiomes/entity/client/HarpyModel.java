@@ -38,6 +38,8 @@ public class HarpyModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart rightLeg;
 	private final ModelPart leftLeg;
 
+	private final InitialPose initialPose;
+
 	public HarpyModel(ModelPart root) {
 		this.modelRoot = root;
 		this.root = root.getChild("root");
@@ -65,6 +67,7 @@ public class HarpyModel<T extends Entity> extends HierarchicalModel<T> {
 		this.rightArm = this.body.getChild("rightArm");
 		this.rightLeg = this.root.getChild("rightLeg");
 		this.leftLeg = this.root.getChild("leftLeg");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -102,7 +105,7 @@ public class HarpyModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		// animation.harpy.fly
 		this.left_wing.yRot += ((((Mth.sin(((limbSwing * 15f)) * 0.017453292f) * 20f)) + 1.5f)) * 0.017453292f;
 		this.right_wing.yRot += ((((((-1f) * Mth.sin(((limbSwing * 15f)) * 0.017453292f)) * 20f)) + 1.5f)) * 0.017453292f;

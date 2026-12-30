@@ -1,5 +1,9 @@
 package net.winepicfin.extrabiomes.platform.fabric;
 
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.winepicfin.extrabiomes.fabric.mixin.NoiseBasedChunkGeneratorAccessor;
+import java.util.Random;
 import com.mojang.serialization.Codec;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.EntityType;
@@ -98,8 +102,12 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
-            net.minecraft.world.level.LevelAccessor level, net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.level.LevelAccessor level, net.minecraft.util.Random random, net.minecraft.core.BlockPos pos,
             net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> feature) {
         return feature;
+    }
+
+    public static NoiseGeneratorSettings getNoiseSettings(NoiseBasedChunkGenerator generator) {
+        return ((NoiseBasedChunkGeneratorAccessor) (Object) generator).getSettings().value();
     }
 }

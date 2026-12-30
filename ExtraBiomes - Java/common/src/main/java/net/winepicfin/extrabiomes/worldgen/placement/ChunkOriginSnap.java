@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.placement;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
@@ -16,7 +16,7 @@ public class ChunkOriginSnap extends PlacementModifier {
     public static final Codec<ChunkOriginSnap> CODEC = Codec.unit(INSTANCE);
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+    public Stream<BlockPos> getPositions(PlacementContext context, Random random, BlockPos pos) {
         return Stream.of(new BlockPos(pos.getX() & ~15, pos.getY(), pos.getZ() & ~15));
     }
 

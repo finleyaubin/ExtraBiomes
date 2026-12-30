@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.advancements;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.advancements.RequirementsStrategy;
@@ -8,8 +8,9 @@ import net.minecraft.advancements.critereon.ConsumeItemTrigger;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.LocationPredicate;
-import net.minecraft.advancements.critereon.PlayerTrigger;
+import net.minecraft.advancements.critereon.LocationTrigger;
 import net.minecraft.advancements.critereon.TameAnimalTrigger;
+import net.minecraft.advancements.critereon.TickTrigger;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -52,18 +53,18 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
     public void accept(Consumer<Advancement> saver) {
         Advancement root = Advancement.Builder.advancement()
                 .display(ModItems.WORM.get(),
-                        Component.translatable("advancements.extrabiomes.root.title"),
-                        Component.translatable("advancements.extrabiomes.root.description"),
+                        new TranslatableComponent("advancements.extrabiomes.root.title"),
+                        new TranslatableComponent("advancements.extrabiomes.root.description"),
                         new ResourceLocation(ExtraBiomes.MOD_ID, "textures/block/wood/palm/palm_log.png"),
                         FrameType.TASK, false, false, false)
-                .addCriterion("tick", new PlayerTrigger.TriggerInstance(CriteriaTriggers.TICK.getId(), EntityPredicate.Composite.ANY))
+                .addCriterion("tick", new TickTrigger.TriggerInstance(EntityPredicate.Composite.ANY))
                 .save(saver, advancementId("root"));
 
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.PUCKOO_SPAWN_EGG.get(),
-                        Component.translatable("advancements.extrabiomes.tame_puckoo.title"),
-                        Component.translatable("advancements.extrabiomes.tame_puckoo.description"),
+                        new TranslatableComponent("advancements.extrabiomes.tame_puckoo.title"),
+                        new TranslatableComponent("advancements.extrabiomes.tame_puckoo.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("tamed_puckoo", TameAnimalTrigger.TriggerInstance.tamedAnimal(
                         EntityPredicate.Builder.entity().of(ModEntities.PUCKOO.get()).build()))
@@ -72,8 +73,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.WORM.get(),
-                        Component.translatable("advancements.extrabiomes.catch_worm.title"),
-                        Component.translatable("advancements.extrabiomes.catch_worm.description"),
+                        new TranslatableComponent("advancements.extrabiomes.catch_worm.title"),
+                        new TranslatableComponent("advancements.extrabiomes.catch_worm.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("has_worm", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.WORM.get()))
                 .save(saver, advancementId("catch_worm"));
@@ -81,8 +82,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.BUCKET_OF_GOO.get(),
-                        Component.translatable("advancements.extrabiomes.goo_collector.title"),
-                        Component.translatable("advancements.extrabiomes.goo_collector.description"),
+                        new TranslatableComponent("advancements.extrabiomes.goo_collector.title"),
+                        new TranslatableComponent("advancements.extrabiomes.goo_collector.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("has_goo", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BUCKET_OF_GOO.get()))
                 .save(saver, advancementId("goo_collector"));
@@ -90,8 +91,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModBlocks.MYSTIC_PLANKS.get(),
-                        Component.translatable("advancements.extrabiomes.mystic_woodworker.title"),
-                        Component.translatable("advancements.extrabiomes.mystic_woodworker.description"),
+                        new TranslatableComponent("advancements.extrabiomes.mystic_woodworker.title"),
+                        new TranslatableComponent("advancements.extrabiomes.mystic_woodworker.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("has_mystic_planks", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.MYSTIC_PLANKS.get()))
                 .save(saver, advancementId("mystic_woodworker"));
@@ -99,8 +100,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.FROG_HELMET.get(),
-                        Component.translatable("advancements.extrabiomes.amphibious_armor.title"),
-                        Component.translatable("advancements.extrabiomes.amphibious_armor.description"),
+                        new TranslatableComponent("advancements.extrabiomes.amphibious_armor.title"),
+                        new TranslatableComponent("advancements.extrabiomes.amphibious_armor.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("has_frog_helmet", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.FROG_HELMET.get()))
                 .save(saver, advancementId("amphibious_armor"));
@@ -108,8 +109,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.COOKED_PIRANHA.get(),
-                        Component.translatable("advancements.extrabiomes.piranha_dinner.title"),
-                        Component.translatable("advancements.extrabiomes.piranha_dinner.description"),
+                        new TranslatableComponent("advancements.extrabiomes.piranha_dinner.title"),
+                        new TranslatableComponent("advancements.extrabiomes.piranha_dinner.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("ate_cooked_piranha", ConsumeItemTrigger.TriggerInstance.usedItem(ModItems.COOKED_PIRANHA.get()))
                 .save(saver, advancementId("piranha_dinner"));
@@ -118,12 +119,12 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement visitNetherlands = Advancement.Builder.advancement()
                 .parent(root)
                 .display(Items.WHEAT,
-                        Component.translatable("advancements.extrabiomes.visit_netherlands.title"),
-                        Component.translatable("advancements.extrabiomes.visit_netherlands.description"),
+                        new TranslatableComponent("advancements.extrabiomes.visit_netherlands.title"),
+                        new TranslatableComponent("advancements.extrabiomes.visit_netherlands.description"),
                         null, FrameType.GOAL, true, true, false)
-                .addCriterion("in_netherlands", PlayerTrigger.TriggerInstance.located(
+                .addCriterion("in_netherlands", LocationTrigger.TriggerInstance.located(
                         LocationPredicate.Builder.location().setBiome(ModBiomes.THE_NETHERLANDS).build()))
-                .addCriterion("in_netherlands_mutated", PlayerTrigger.TriggerInstance.located(
+                .addCriterion("in_netherlands_mutated", LocationTrigger.TriggerInstance.located(
                         LocationPredicate.Builder.location().setBiome(ModBiomes.THE_NETHERLANDS_MUTATED).build()))
                 .requirements(RequirementsStrategy.OR)
                 .save(saver, advancementId("visit_netherlands"));
@@ -131,8 +132,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(ModItems.BAIT.get(),
-                        Component.translatable("advancements.extrabiomes.bait_and_switch.title"),
-                        Component.translatable("advancements.extrabiomes.bait_and_switch.description"),
+                        new TranslatableComponent("advancements.extrabiomes.bait_and_switch.title"),
+                        new TranslatableComponent("advancements.extrabiomes.bait_and_switch.description"),
                         null, FrameType.TASK, true, true, false)
                 .addCriterion("lured_piranha_with_bait", BaitLureTrigger.TriggerInstance.luredPiranhaWithBait())
                 .save(saver, advancementId("bait_and_switch"));
@@ -140,8 +141,8 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder.advancement()
                 .parent(visitNetherlands)
                 .display(ModBlocks.NETHER_DIAMOND_ORE.get(),
-                        Component.translatable("advancements.extrabiomes.dutch_treasure.title"),
-                        Component.translatable("advancements.extrabiomes.dutch_treasure.description"),
+                        new TranslatableComponent("advancements.extrabiomes.dutch_treasure.title"),
+                        new TranslatableComponent("advancements.extrabiomes.dutch_treasure.description"),
                         null, FrameType.CHALLENGE, true, true, false)
                 .addCriterion("has_nether_diamond_ore", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.NETHER_DIAMOND_ORE.get()))
                 .save(saver, advancementId("dutch_treasure"));
@@ -150,11 +151,11 @@ public class ModAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement.Builder biomeExplorer = Advancement.Builder.advancement()
                 .parent(root)
                 .display(Items.FILLED_MAP,
-                        Component.translatable("advancements.extrabiomes.biome_explorer.title"),
-                        Component.translatable("advancements.extrabiomes.biome_explorer.description"),
+                        new TranslatableComponent("advancements.extrabiomes.biome_explorer.title"),
+                        new TranslatableComponent("advancements.extrabiomes.biome_explorer.description"),
                         null, FrameType.CHALLENGE, true, true, false);
         for (ResourceKey<Biome> biome : ALL_BIOMES) {
-            biomeExplorer.addCriterion(biome.location().getPath(), PlayerTrigger.TriggerInstance.located(
+            biomeExplorer.addCriterion(biome.location().getPath(), LocationTrigger.TriggerInstance.located(
                     LocationPredicate.Builder.location().setBiome(biome).build()));
         }
         biomeExplorer.save(saver, advancementId("biome_explorer"));

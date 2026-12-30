@@ -5,7 +5,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.LevelSimulatedReader;
@@ -64,7 +64,7 @@ public static final Codec<MysticTrunkPlacer> CODEC = RecordCodecBuilder.create((
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, RandomSource pRandom, int pFreeTreeHeight, BlockPos pPos, TreeConfiguration pConfig) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, Random pRandom, int pFreeTreeHeight, BlockPos pPos, TreeConfiguration pConfig) {
         BlockPos blockpos = pPos.below();
         setDirtAt(pLevel, pBlockSetter, pRandom, blockpos, pConfig);
         setDirtAt(pLevel, pBlockSetter, pRandom, blockpos.north(), pConfig);
@@ -144,7 +144,7 @@ public static final Codec<MysticTrunkPlacer> CODEC = RecordCodecBuilder.create((
     }
 
     /** Picks one of the two horizontal directions perpendicular to {@code pDirectionA}, so the pair forms a diagonal (e.g. NORTH+EAST). */
-    private static Direction pickDiagonalPartner(RandomSource pRandom, Direction pDirectionA) {
+    private static Direction pickDiagonalPartner(Random pRandom, Direction pDirectionA) {
         return pRandom.nextBoolean() ? pDirectionA.getClockWise() : pDirectionA.getCounterClockWise();
     }
 
@@ -165,7 +165,7 @@ public static final Codec<MysticTrunkPlacer> CODEC = RecordCodecBuilder.create((
      * the trunk to meet the branches' natural heights, so this only bites in the rare case that would
      * have pushed the trunk past the tree's overall height cap.
      */
-    private List<FoliagePlacer.FoliageAttachment> generateBranch(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, RandomSource pRandom, BlockPos pPos, TreeConfiguration pConfig, Direction pDirectionA, Direction pDirectionB, int pOffset, boolean pOffsetExtra, int pEndHeight, int pTrunkHeight, BlockPos.MutableBlockPos pPosMutable) {
+    private List<FoliagePlacer.FoliageAttachment> generateBranch(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, Random pRandom, BlockPos pPos, TreeConfiguration pConfig, Direction pDirectionA, Direction pDirectionB, int pOffset, boolean pOffsetExtra, int pEndHeight, int pTrunkHeight, BlockPos.MutableBlockPos pPosMutable) {
         List<FoliagePlacer.FoliageAttachment> attachments = new ArrayList<>();
         pPosMutable.set(pPos).move(Direction.UP, pOffset);
         int i = Math.min(pEndHeight, pTrunkHeight - 1);
@@ -235,7 +235,7 @@ public static final Codec<MysticTrunkPlacer> CODEC = RecordCodecBuilder.create((
      * A shorter, un-forking offshoot from a point partway along a main branch: a couple of logs
      * heading off perpendicular to the parent branch, capped with their own foliage attachment.
      */
-    private List<FoliagePlacer.FoliageAttachment> generateSubBranch(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, RandomSource pRandom, TreeConfiguration pConfig, BlockPos pStart, Direction pParentDirection) {
+    private List<FoliagePlacer.FoliageAttachment> generateSubBranch(LevelSimulatedReader pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, Random pRandom, TreeConfiguration pConfig, BlockPos pStart, Direction pParentDirection) {
         Direction direction = pRandom.nextBoolean() ? pParentDirection.getClockWise() : pParentDirection.getCounterClockWise();
         Function<BlockState, BlockState> propertySetter = axisSetter(direction);
         int length = 1 + pRandom.nextInt(3);

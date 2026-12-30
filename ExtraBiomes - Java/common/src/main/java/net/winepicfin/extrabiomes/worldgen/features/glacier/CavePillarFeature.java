@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.glacier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -35,7 +35,7 @@ public class CavePillarFeature extends Feature<CavePillarFeature.Configuration> 
     @Override
     public boolean place(FeaturePlaceContext<Configuration> context) {
         WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+        Random random = context.random();
         BlockPos origin = context.origin();
         Configuration config = context.config();
         BlockState state = config.state();
@@ -57,7 +57,7 @@ public class CavePillarFeature extends Feature<CavePillarFeature.Configuration> 
         return !placed.isEmpty();
     }
 
-    private void growLayer(WorldGenLevel level, RandomSource random, BlockState state, BlockPos center, int radius, int growth, Set<BlockPos> placed) {
+    private void growLayer(WorldGenLevel level, Random random, BlockState state, BlockPos center, int radius, int growth, Set<BlockPos> placed) {
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 int distance = dx * dx + dz * dz;

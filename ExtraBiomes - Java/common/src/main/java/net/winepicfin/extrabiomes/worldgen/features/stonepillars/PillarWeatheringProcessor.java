@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.stonepillars;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 
 import javax.annotation.Nullable;
 import java.util.EnumMap;
@@ -43,9 +44,9 @@ import java.util.Set;
 public final class PillarWeatheringProcessor extends StructureProcessor {
     public static final PillarWeatheringProcessor INSTANCE = new PillarWeatheringProcessor();
 
-    private static final PerlinSimplexNoise WEATHER_NOISE = new PerlinSimplexNoise(RandomSource.create(5551L), List.of(0));
-    private static final PerlinSimplexNoise VEGETATION_NOISE = new PerlinSimplexNoise(RandomSource.create(9113L), List.of(0));
-    private static final PerlinSimplexNoise SOIL_NOISE = new PerlinSimplexNoise(RandomSource.create(7331L), List.of(0));
+    private static final PerlinSimplexNoise WEATHER_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(5551L), List.of(0));
+    private static final PerlinSimplexNoise VEGETATION_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(9113L), List.of(0));
+    private static final PerlinSimplexNoise SOIL_NOISE = new PerlinSimplexNoise(new LegacyRandomSource(7331L), List.of(0));
     private static final double WEATHER_SCALE_XZ = 0.07D;
     private static final double WEATHER_SCALE_Y = 0.10D;
     // No template here is anywhere near this tall (tallest pillar variant is 106) - used only to
@@ -128,7 +129,7 @@ public final class PillarWeatheringProcessor extends StructureProcessor {
      * can't make an earlier adjacency check (e.g. "is this neighbour still stone-family") see its
      * own prior edits.
      */
-    public static void growVegetation(WorldGenLevel level, BoundingBox box, RandomSource random) {
+    public static void growVegetation(WorldGenLevel level, BoundingBox box, Random random) {
         int sy = box.maxY() - box.minY() + 1;
 
         Set<BlockPos> stonePositions = new HashSet<>();

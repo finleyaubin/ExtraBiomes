@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.glacier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -26,7 +26,7 @@ class CavernPlanTest {
     private static final ToIntFunction<BlockPos> ROCK_BELOW_START = pos -> pos.getY() < START.getY() ? STONE : SOFT;
 
     private static CavernPlan plan(int seed, ToIntFunction<BlockPos> terrain) {
-        return CavernPlan.plan(RandomSource.create(seed), START, 1, 0, START, terrain);
+        return CavernPlan.plan(new Random(seed), START, 1, 0, START, terrain);
     }
 
     @Test

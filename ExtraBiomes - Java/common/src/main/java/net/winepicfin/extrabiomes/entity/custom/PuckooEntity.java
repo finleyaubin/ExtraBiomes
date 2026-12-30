@@ -9,7 +9,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -160,7 +160,7 @@ public class PuckooEntity extends AbstractHorse {
             return super.mobInteract(player, hand);
         }
         if (this.isTamed() && player.isSecondaryUseActive()) {
-            this.openCustomInventoryScreen(player);
+            this.openInventory(player);
             return InteractionResult.sidedSuccess(this.level.isClientSide);
         }
         ItemStack stack = player.getItemInHand(hand);
@@ -186,9 +186,9 @@ public class PuckooEntity extends AbstractHorse {
         this.goalSelector.addGoal(6, new RandomStrollGoal(this, 1.0));
     }
 
-    protected void randomizeAttributes(RandomSource random) {
+    protected void randomizeAttributes(Random random) {
         // MAX_HEALTH deliberately not randomized here: Bedrock's puckoo health is a flat 6, not a range.
-        Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(generateRandomSpeed(random));
+        Objects.requireNonNull(this.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(generateRandomSpeed());
         Objects.requireNonNull(this.getAttribute(Attributes.JUMP_STRENGTH)).setBaseValue(generateBedrockJumpStrength(random::nextDouble));
     }
 
@@ -310,7 +310,7 @@ public class PuckooEntity extends AbstractHorse {
 
     @javax.annotation.Nullable
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @javax.annotation.Nullable SpawnGroupData spawnGroupData, @javax.annotation.Nullable CompoundTag tag) {
-        RandomSource random = level.getRandom();
+        Random random = level.getRandom();
         PuckooBaseVariants variant = Util.getRandom(PuckooBaseVariants.values(), random);
         this.setVariantAndMarkings(variant, Util.getRandom(PuckooKoiMarkings.values(), random));
         return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, tag);

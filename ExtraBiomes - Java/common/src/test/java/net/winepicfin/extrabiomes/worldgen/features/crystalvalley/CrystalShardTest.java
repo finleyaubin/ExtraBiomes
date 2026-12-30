@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.crystalvalley;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +20,7 @@ class CrystalShardTest {
 
     @Test
     void nothingAboveGroundIsDetachedFromTheRoot() {
-        RandomSource random = RandomSource.create(35);
+        Random random = new Random(35);
         for (int i = 0; i < 2000; i++) {
             CrystalShard shard = CrystalShard.leaning(new Vec3(0.5, GROUND_Y, 0.5), random.nextDouble() * Mth.TWO_PI,
                     Math.toRadians(random.nextDouble() * 42), Mth.nextDouble(random, 1, 22), Mth.nextDouble(random, 0.45, 2.8));

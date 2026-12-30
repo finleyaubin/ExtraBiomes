@@ -68,6 +68,8 @@ public class BaitModel<T extends BaitProjectileEntity> extends HierarchicalModel
 	private final ModelPart head35;
 	private final ModelPart body10;
 
+	private final InitialPose initialPose;
+
 	public BaitModel(ModelPart root) {
 		this.modelRoot = root;
 		this.body = root.getChild("body");
@@ -125,6 +127,7 @@ public class BaitModel<T extends BaitProjectileEntity> extends HierarchicalModel
 		this.head34 = this.head33.getChild("head34");
 		this.head35 = this.head34.getChild("head35");
 		this.body10 = this.head35.getChild("body10");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -192,7 +195,7 @@ public class BaitModel<T extends BaitProjectileEntity> extends HierarchicalModel
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		// Worms fall off one at a time as the bait is bitten down, instead of just fading the shared texture.
 		int visibleWorms = Mth.clamp(Mth.ceil(9f * entity.getHealth() / (float) entity.getMaxHealth()), 0, 9);
 		this.worm1.visible = visibleWorms >= 1;

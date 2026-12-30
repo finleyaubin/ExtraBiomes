@@ -20,6 +20,8 @@ public class PiranhaModel<T extends PiranhaEntity> extends HierarchicalModel<T> 
 	private final ModelPart tailfin;
 	private final ModelPart waist;
 
+	private final InitialPose initialPose;
+
 	public PiranhaModel(ModelPart root) {
 		this.modelRoot = root;
 		this.body = root.getChild("body");
@@ -29,6 +31,7 @@ public class PiranhaModel<T extends PiranhaEntity> extends HierarchicalModel<T> 
 		this.rightFin = this.body.getChild("rightFin");
 		this.tailfin = this.body.getChild("tailfin");
 		this.waist = this.body.getChild("waist");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -48,7 +51,7 @@ public class PiranhaModel<T extends PiranhaEntity> extends HierarchicalModel<T> 
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		// animation.piranha.swim
 		this.body.yRot += ((Mth.cos(((ageInTicks * 30f)) * 0.017453292f) * 2f)) * 0.017453292f;
 		this.head.yRot += ((Mth.cos(((ageInTicks * 30f)) * 0.017453292f) * 4f)) * 0.017453292f;

@@ -4,7 +4,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.List;
+import java.util.Random;
+import java.util.function.BiConsumer;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CaveVines;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
@@ -47,21 +50,20 @@ public class CaveVineTreeDecorator extends TreeDecorator {
     }
 
     @Override
-    public void place(TreeDecorator.Context context) {
-        RandomSource random = context.random();
-        context.logs().forEach(pos -> tryHang(context, random, pos));
-        context.leaves().forEach(pos -> tryHang(context, random, pos));
+    public void place(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> blockSetter, Random random, List<BlockPos> logs, List<BlockPos> leaves) {
+        logs.forEach(pos -> tryHang(level, blockSetter, random, pos));
+        leaves.forEach(pos -> tryHang(level, blockSetter, random, pos));
     }
 
-    private void tryHang(TreeDecorator.Context context, RandomSource random, BlockPos anchor) {
+    private void tryHang(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> blockSetter, Random random, BlockPos anchor) {
         if (random.nextFloat() >= this.probability) return;
 
         BlockPos.MutableBlockPos pos = anchor.below().mutable();
-        if (!context.level().isStateAtPosition(pos, BlockBehaviour.BlockStateBase::isAir)) return;
+        if (!level.isStateAtPosition(pos, BlockBehaviour.BlockStateBase::isAir)) return;
 
         int length = 1 + random.nextInt(this.maxLength);
         for (int i = 0; i < length; i++) {
-            if (!context.level().isStateAtPosition(pos, BlockBehaviour.BlockStateBase::isAir)) break;
+            if (!level.isStateAtPosition(pos, BlockBehaviour.BlockStateBase::isAir)) break;
 
             boolean isHead = i == length - 1;
             BlockState state;
@@ -73,7 +75,7 @@ public class CaveVineTreeDecorator extends TreeDecorator {
                 state = Blocks.CAVE_VINES_PLANT.defaultBlockState().setValue(CaveVines.BERRIES, random.nextInt(5) == 0);
             }
 
-            context.setBlock(pos, state);
+            blockSetter.accept(pos.immutable(), state);
             pos.move(Direction.DOWN);
         }
     }

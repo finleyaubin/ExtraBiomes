@@ -2,15 +2,15 @@ package net.winepicfin.extrabiomes.entity.custom;
 
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.minecraft.world.phys.AABB;
+import net.winepicfin.extrabiomes.entity.ai.AmphibiousPathNavigation;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.monster.warden.Warden;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -23,7 +23,6 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -31,7 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.winepicfin.extrabiomes.entity.ai.GiantTortoiseChargeGoal;
 
-// Ported from Bedrock extrabiomes:giant_tortoise — a slow amphibious monster that charges and melees players, golems and the warden on sight.
+// Ported from Bedrock extrabiomes:giant_tortoise — a slow amphibious monster that charges and melees players, golems on sight.
 public class GiantTortoiseEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DATA_CHARGING =
             SynchedEntityData.defineId(GiantTortoiseEntity.class, EntityDataSerializers.BOOLEAN);
@@ -57,7 +56,7 @@ public class GiantTortoiseEntity extends Monster {
 
     // Where it is the only monster it would otherwise fill the whole monster cap.
     public static boolean checkGiantTortoiseSpawnRules(EntityType<? extends Monster> type, ServerLevelAccessor level,
-                                                       MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                                       MobSpawnType spawnType, BlockPos pos, Random random) {
         return Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random)
                 && !(level.getBiome(pos).is(ModBiomes.FUNGLE_JUNGLE) && hasEnoughTortoisesNearby(level, pos));
     }
@@ -88,10 +87,9 @@ public class GiantTortoiseEntity extends Monster {
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        // Rest of Bedrock's nearest_attackable_target entity_types: irongolem, snowgolem, warden.
+        // Bedrock also targets wardens, which do not exist in 1.18.2.
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Warden.class, true));
     }
 
     // Bedrock's lightning damage_sensor multiplies damage by 2000, an instant kill on a 70-HP tortoise however it's dealt.

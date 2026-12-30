@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -129,7 +129,7 @@ public class JellyfishEntity extends WaterAnimal {
     // (see FabricModEvents/ModEventBusEvents registration) already sits directly on the sand;
     // elsewhere, keep the normal water-creature light/depth check.
     public static boolean checkJellyfishSpawnRules(EntityType<JellyfishEntity> type, ServerLevelAccessor level, MobSpawnType reason,
-                                                     BlockPos pos, RandomSource random) {
+                                                     BlockPos pos, Random random) {
         if (level.getBiome(pos).is(BiomeTags.IS_BEACH)) {
             return pos.getY() >= JellyfishTuning.BEACH_MIN_Y && pos.getY() <= JellyfishTuning.BEACH_MAX_Y
                     && random.nextFloat() < JellyfishTuning.BEACH_SPAWN_CHANCE

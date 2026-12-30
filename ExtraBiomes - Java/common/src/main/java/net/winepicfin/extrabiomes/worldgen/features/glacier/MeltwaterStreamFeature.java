@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +42,7 @@ public class MeltwaterStreamFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         ChunkGenerator generator = context.chunkGenerator();
-        RandomSource random = context.random();
+        Random random = context.random();
         BlockPos origin = context.origin();
         if (origin.getY() <= generator.getSeaLevel()) {
             return false;
@@ -69,7 +69,7 @@ public class MeltwaterStreamFeature extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
-    private static List<BlockPos> walkDownhill(WorldGenLevel level, RandomSource random, BlockPos origin) {
+    private static List<BlockPos> walkDownhill(WorldGenLevel level, Random random, BlockPos origin) {
         List<BlockPos> path = new ArrayList<>();
         Set<Long> visited = new HashSet<>();
         int x = origin.getX();
@@ -92,7 +92,7 @@ public class MeltwaterStreamFeature extends Feature<NoneFeatureConfiguration> {
         return path;
     }
 
-    private static int[] pickDownhill(WorldGenLevel level, RandomSource random, BlockPos origin, Set<Long> visited, int x, int z, int ground) {
+    private static int[] pickDownhill(WorldGenLevel level, Random random, BlockPos origin, Set<Long> visited, int x, int z, int ground) {
         List<int[]> candidates = new ArrayList<>();
         int lowest = Integer.MAX_VALUE;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
@@ -134,7 +134,7 @@ public class MeltwaterStreamFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     // The meltwater bores an open shaft down through the ice; where it meets hard rock it turns and runs sideways along the contact, and it ends in a large chamber. A single one-block stream hugs one wall throughout.
-    private static boolean digCavern(WorldGenLevel level, RandomSource random, BlockPos end, int flowX, int flowZ, BlockPos origin) {
+    private static boolean digCavern(WorldGenLevel level, Random random, BlockPos end, int flowX, int flowZ, BlockPos origin) {
         CavernPlan plan = CavernPlan.plan(random, end, flowX, flowZ, origin, pos -> hardness(level.getBlockState(pos)));
         if (touchesLava(level, plan)) {
             return false;

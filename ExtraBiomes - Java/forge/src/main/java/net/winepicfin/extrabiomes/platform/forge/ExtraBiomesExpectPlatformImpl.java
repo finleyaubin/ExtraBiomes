@@ -1,5 +1,7 @@
 package net.winepicfin.extrabiomes.platform.forge;
 
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -7,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -87,6 +89,10 @@ public class ExtraBiomesExpectPlatformImpl {
         return new ForgeSpawnEggItem(typeSupplier, backgroundColor, highlightColor, properties);
     }
 
+    public static NoiseGeneratorSettings getNoiseSettings(NoiseBasedChunkGenerator generator) {
+        return generator.settings.value();
+    }
+
     public static CreativeModeTab createCreativeModeTab(ResourceLocation id, Supplier<ItemStack> icon, Consumer<List<ItemStack>> contents) {
         return new CreativeModeTab(id.getNamespace() + "." + id.getPath()) {
             @Override
@@ -102,7 +108,7 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static Holder<? extends ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
-            LevelAccessor level, RandomSource random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
+            LevelAccessor level, Random random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
         SaplingGrowTreeEvent event = ForgeEventFactory.blockGrowFeature(level, random, pos, feature);
         return event.getResult() == Event.Result.DENY ? null : event.getFeature();
     }

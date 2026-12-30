@@ -1,11 +1,13 @@
 package net.winepicfin.extrabiomes.platform;
 
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import com.mojang.serialization.Codec;
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.entity.EntityType;
@@ -102,7 +104,13 @@ public class ExtraBiomesExpectPlatform {
         throw new AssertionError();
     }
 
-    // 1.19.2 creative tabs are subclasses, so ordering their contents needs each loader's own API.
+    // Protected in vanilla: Forge widens it with an access transformer, Fabric with a mixin accessor.
+    @ExpectPlatform
+    public static NoiseGeneratorSettings getNoiseSettings(NoiseBasedChunkGenerator generator) {
+        throw new AssertionError();
+    }
+
+    // 1.18.2 creative tabs are subclasses, so ordering their contents needs each loader's own API.
     @ExpectPlatform
     public static CreativeModeTab createCreativeModeTab(ResourceLocation id, Supplier<ItemStack> icon, Consumer<List<ItemStack>> contents) {
         throw new AssertionError();
@@ -111,7 +119,7 @@ public class ExtraBiomesExpectPlatform {
     /**
      * Whether the Create mod is loaded on this platform (Forge's ModList / Fabric's FabricLoader). Used at
      * windmill worldgen time to pick between the plain start pool and windmill_create.nbt's - see
-     * {@link net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure#findGenerationPoint}.
+     * {@link net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure}.
      * Safe to call unconditionally even when Create isn't on the runtime classpath at all - it's a pure
      * loader-registry lookup, never touches a Create class.
      */
@@ -144,7 +152,7 @@ public class ExtraBiomesExpectPlatform {
     /** Returns the huge feature to place, or null if a mod vetoed the growth (Forge's SaplingGrowTreeEvent). */
     @ExpectPlatform
     public static Holder<? extends ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
-            LevelAccessor level, RandomSource random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
+            LevelAccessor level, Random random, BlockPos pos, Holder<? extends ConfiguredFeature<?, ?>> feature) {
         throw new AssertionError();
     }
 }

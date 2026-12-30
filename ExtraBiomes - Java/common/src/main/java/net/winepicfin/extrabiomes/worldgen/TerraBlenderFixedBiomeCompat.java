@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.worldgen;
 
+import net.winepicfin.extrabiomes.platform.ExtraBiomesExpectPlatform;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -38,7 +39,7 @@ import java.util.Map;
  * {@link #applyToFixedBiomeSourceLevels(Registry)} from its own hook.
  */
 public class TerraBlenderFixedBiomeCompat {
-    // Level stems live in the world data on 1.19.2, not in the server's RegistryAccess.
+    // Level stems live in the world data on 1.18.2, not in the server's RegistryAccess.
     public static void applyToFixedBiomeSourceLevels(Registry<LevelStem> levelStemRegistry) {
         for (Map.Entry<ResourceKey<LevelStem>, LevelStem> entry : levelStemRegistry.entrySet()) {
             LevelStem stem = entry.getValue();
@@ -56,7 +57,7 @@ public class TerraBlenderFixedBiomeCompat {
                 continue;
             }
 
-            NoiseGeneratorSettings settings = noiseGenerator.generatorSettings().value();
+            NoiseGeneratorSettings settings = ExtraBiomesExpectPlatform.getNoiseSettings(noiseGenerator);
             ((IExtendedNoiseGeneratorSettings) (Object) settings).setRegionType(regionType);
         }
     }

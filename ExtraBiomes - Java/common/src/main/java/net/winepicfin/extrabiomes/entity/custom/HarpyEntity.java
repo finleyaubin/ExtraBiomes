@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.entity.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -49,7 +49,7 @@ public class HarpyEntity extends Monster implements RangedAttackMob {
     // Harpies only nest high up, not on the surface.
     public static final int MIN_SPAWN_Y = 192;
 
-    public static boolean checkHarpySpawnRules(EntityType<HarpyEntity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+    public static boolean checkHarpySpawnRules(EntityType<HarpyEntity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, Random random) {
         return pos.getY() >= MIN_SPAWN_Y && Monster.checkAnyLightMonsterSpawnRules(type, level, spawnType, pos, random);
     }
 

@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.SnowGolem;
@@ -44,7 +44,7 @@ public final class GlacierSnowGolemSpawner {
         if (nearbyGolems(level, player.blockPosition()) >= MAX_NEARBY) {
             return;
         }
-        RandomSource random = level.getRandom();
+        Random random = level.getRandom();
         for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2;
             int distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE + 1);
@@ -77,7 +77,7 @@ public final class GlacierSnowGolemSpawner {
         return level.getEntitiesOfClass(SnowGolem.class, new AABB(pos).inflate(NEARBY_RADIUS)).size();
     }
 
-    private static void spawn(ServerLevel level, BlockPos pos, RandomSource random) {
+    private static void spawn(ServerLevel level, BlockPos pos, Random random) {
         SnowGolem golem = EntityType.SNOW_GOLEM.create(level);
         if (golem == null) {
             return;

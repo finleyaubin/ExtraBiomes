@@ -1,7 +1,7 @@
 package net.winepicfin.extrabiomes.worldgen.features.glacier;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -43,7 +43,7 @@ public record CavernPlan(Set<BlockPos> cells, Set<BlockPos> water, BlockPos land
     private static final int[][] DIRECTIONS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
     // flowX/flowZ is the unit direction the surface stream was travelling when it reached start.
-    public static CavernPlan plan(RandomSource random, BlockPos start, int flowX, int flowZ, BlockPos origin, ToIntFunction<BlockPos> hardness) {
+    public static CavernPlan plan(Random random, BlockPos start, int flowX, int flowZ, BlockPos origin, ToIntFunction<BlockPos> hardness) {
         return new Planner(random, start, flowX, flowZ, origin, hardness).run();
     }
 
@@ -60,7 +60,7 @@ public record CavernPlan(Set<BlockPos> cells, Set<BlockPos> water, BlockPos land
     }
 
     private static final class Planner {
-        private final RandomSource random;
+        private final Random random;
         private final BlockPos start;
         private final int flowX;
         private final int flowZ;
@@ -83,7 +83,7 @@ public record CavernPlan(Set<BlockPos> cells, Set<BlockPos> water, BlockPos land
         private int lastStreamX;
         private int lastStreamZ;
 
-        Planner(RandomSource random, BlockPos start, int flowX, int flowZ, BlockPos origin, ToIntFunction<BlockPos> hardness) {
+        Planner(Random random, BlockPos start, int flowX, int flowZ, BlockPos origin, ToIntFunction<BlockPos> hardness) {
             this.random = random;
             this.start = start;
             this.flowX = flowX;

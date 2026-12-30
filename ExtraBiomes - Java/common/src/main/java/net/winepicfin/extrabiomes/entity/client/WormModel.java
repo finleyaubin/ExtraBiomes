@@ -20,6 +20,8 @@ public class WormModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart body2;
 	private final ModelPart Archie;
 
+	private final InitialPose initialPose;
+
 	public WormModel(ModelPart root) {
 		this.modelRoot = root;
 		this.body = root.getChild("body");
@@ -29,6 +31,7 @@ public class WormModel<T extends Entity> extends HierarchicalModel<T> {
 		this.head3 = this.head2.getChild("head3");
 		this.body2 = this.head3.getChild("body2");
 		this.Archie = this.body2.getChild("Archie");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -48,7 +51,7 @@ public class WormModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		// "Archie" easter egg: the long extra tail only shows when the worm is renamed to Archie.
 		this.Archie.visible = entity.hasCustomName() && "Archie".equals(entity.getCustomName().getString());
 		// "Ciaran" easter egg: the worm renamed to Ciaran loses its long rear segment (and the Archie tail attached to it), so it is half as long.

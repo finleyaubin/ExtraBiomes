@@ -221,16 +221,8 @@
   "advancements.extrabiomes.biome_explorer.description": "Discover every biome ExtraBiomes adds",
   "advancements.extrabiomes.bait_and_switch.title": "Bait and Switch",
   "advancements.extrabiomes.bait_and_switch.description": "Use bait to lure a Piranha away from you",
-  "entity.extrabiomes.mystic_chest_boat": "Mystic Chest Boat",
-  "item.extrabiomes.mystic_chest_boat": "Mystic Chest Boat",
-  "entity.extrabiomes.palm_chest_boat": "Palm Chest Boat",
-  "item.extrabiomes.palm_chest_boat": "Palm Chest Boat",
-  "entity.extrabiomes.sky_chest_boat": "Sky Chest Boat",
-  "item.extrabiomes.sky_chest_boat": "Sky Chest Boat",
   "entity.extrabiomes.gilded_sky_boat": "§eGilded Sky Boat§r",
   "item.extrabiomes.gilded_sky_boat": "§eGilded Sky Boat§r",
-  "entity.extrabiomes.gilded_sky_chest_boat": "§eGilded Sky Chest Boat§r",
-  "item.extrabiomes.gilded_sky_chest_boat": "§eGilded Sky Chest Boat§r",
   "block.extrabiomes.larch_log": "Larch Log",
   "block.extrabiomes.larch_door": "Larch Door",
   "item.extrabiomes.larch_door": "Larch Door",
@@ -250,7 +242,5 @@
   "block.extrabiomes.larch_leaves": "Larch Leaves",
   "block.extrabiomes.larch_sapling": "Larch Sapling",
   "entity.extrabiomes.larch_boat": "Larch Boat",
-  "item.extrabiomes.larch_boat": "Larch Boat",
-  "entity.extrabiomes.larch_chest_boat": "Larch Chest Boat",
-  "item.extrabiomes.larch_chest_boat": "Larch Chest Boat"
+  "item.extrabiomes.larch_boat": "Larch Boat"
 }

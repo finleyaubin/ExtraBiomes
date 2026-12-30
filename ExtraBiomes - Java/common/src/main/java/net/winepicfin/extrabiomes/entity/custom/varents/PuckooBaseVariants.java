@@ -11,7 +11,7 @@ public enum PuckooBaseVariants implements StringRepresentable {
     PINK(2, "pink"),
     YELLOW(3, "yellow");
 
-    public static final Codec<PuckooBaseVariants> CODEC = StringRepresentable.fromEnum(PuckooBaseVariants::values);
+    public static final Codec<PuckooBaseVariants> CODEC = StringRepresentable.fromEnum(PuckooBaseVariants::values, PuckooBaseVariants::valueOf);
     private static final IntFunction<PuckooBaseVariants> BY_ID = id -> values()[Math.floorMod(id, values().length)];
     private final int id;
     private final String name;

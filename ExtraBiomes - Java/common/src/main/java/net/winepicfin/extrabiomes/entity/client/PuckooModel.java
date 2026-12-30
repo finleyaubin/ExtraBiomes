@@ -19,12 +19,15 @@ public class PuckooModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart leg1;
 
 
+	private final InitialPose initialPose;
+
 	public PuckooModel(ModelPart root) {
 		this.Puckoo = root.getChild("Puckoo");
 		this.neck = Puckoo.getChild("neck");
 		this.head = Puckoo.getChild("neck").getChild("head");
 		this.leg0=Puckoo.getChild("leg0");
 		this.leg1=Puckoo.getChild("leg1");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -74,7 +77,7 @@ public class PuckooModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		this.applyHeadRotation(netHeadYaw,headPitch,ageInTicks);
 		this.leg0.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
 		this.leg1.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount;

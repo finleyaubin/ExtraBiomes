@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.placement;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -19,11 +19,11 @@ public class InBiomeChunkSample extends PlacementModifier {
     public static final Codec<InBiomeChunkSample> CODEC = Codec.unit(INSTANCE);
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+    public Stream<BlockPos> getPositions(PlacementContext context, Random random, BlockPos pos) {
         PlacedFeature feature = context.topFeature().orElseThrow(() -> new IllegalStateException("InBiomeChunkSample needs a placed feature"));
         for (int i = 0; i < SAMPLES; i++) {
             BlockPos sample = pos.offset(random.nextInt(16), 0, random.nextInt(16));
-            if (context.generator().getBiomeGenerationSettings(context.getLevel().getBiome(sample)).hasFeature(feature)) {
+            if (context.getLevel().getBiome(sample).value().getGenerationSettings().hasFeature(feature)) {
                 return Stream.of(sample);
             }
         }

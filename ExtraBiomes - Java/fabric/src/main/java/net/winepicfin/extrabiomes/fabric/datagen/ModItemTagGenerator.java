@@ -30,7 +30,6 @@ public class ModItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         //this.tag(ItemTags.TRIMMABLE_ARMOR).add(ModItems.FROG_HELMET.get()); does now work with the gecolib model
 
         this.tag(ItemTags.BOATS).add(ModItems.BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new));
-        this.tag(ItemTags.CHEST_BOATS).add(ModItems.CHEST_BOAT_ITEMS.stream().map(RegistrySupplier::get).toArray(net.minecraft.world.item.Item[]::new));
 
         this.tag(ItemTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get().asItem(),

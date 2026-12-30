@@ -23,12 +23,12 @@ public class ModBoatRenderer extends EntityRenderer<Boat> {
     private final ResourceLocation texture;
     private final BoatModel model;
 
-    public ModBoatRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, ResourceLocation texture, boolean chestBoat) {
+    public ModBoatRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, ResourceLocation texture) {
         super(context);
         this.shadowRadius = 0.8F;
         this.texture = texture;
         ModelPart part = context.bakeLayer(layer);
-        this.model = new BoatModel(part, chestBoat);
+        this.model = new BoatModel(part);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package net.winepicfin.extrabiomes.block;
 
-import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -38,19 +37,19 @@ public class ModBlocks {
     public static final RegistrySupplier<Block> DENSE_CLOUD_BRICK = registerBlock("dense_cloud_brick", () -> new TranslucentBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICKS).sound(SoundType.WOOL).strength(MiscBlockTuning.DENSE_CLOUD_BRICK_DESTROY_SECONDS).noOcclusion()));
     public static final RegistrySupplier<Block> DENSE_CLOUD_BRICK_SLAB = registerBlock("dense_cloud_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICK_SLAB).sound(SoundType.WOOL).strength(0.5f).noOcclusion()));
     public static final RegistrySupplier<Block> DENSE_CLOUD_BRICK_STAIRS = registerBlock("dense_cloud_brick_stairs", () -> new StairBlock(ModBlocks.DENSE_CLOUD_BRICK.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.STONE_BRICK_STAIRS).sound(SoundType.WOOL).strength(0.5f).noOcclusion()));
-    public static final RegistrySupplier<Block> NETHER_DIAMOND_ORE = registerBlock("nether_diamond_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(3, 7)));
-    public static final RegistrySupplier<Block> NETHER_COAL_ORE = registerBlock("nether_coal_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(0, 2)));
-    public static final RegistrySupplier<Block> NETHER_COPPER_ORE = registerBlock("nether_copper_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), ConstantInt.of(0)));
-    public static final RegistrySupplier<Block> NETHER_EMERALD_ORE = registerBlock("nether_emerald_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(3, 7)));
-    public static final RegistrySupplier<Block> NETHER_IRON_ORE = registerBlock("nether_iron_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), ConstantInt.of(0)));
-    public static final RegistrySupplier<Block> NETHER_LAPIS_ORE = registerBlock("nether_lapis_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
-    public static final RegistrySupplier<Block> NETHER_REDSTONE_ORE = registerBlock("nether_redstone_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(1, 5)));
-    public static final RegistrySupplier<LiquidBlock> GOO = BLOCKS.register("goo_block", () -> ExtraBiomesExpectPlatform.createGooLiquidBlock(BlockBehaviour.Properties.copy(Blocks.WATER).sound(SoundType.SLIME_BLOCK).noLootTable()));
-    public static final RegistrySupplier<PebbleBlock> PEBBLE = registerBlock("pebble_block", () -> new PebbleBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().noLootTable()));
-    public static final RegistrySupplier<MossyPebbleBlock> MOSSY_PEBBLE = registerBlock("mossy_pebble_block", () -> new MossyPebbleBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().noLootTable()));
+    public static final RegistrySupplier<Block> NETHER_DIAMOND_ORE = registerBlock("nether_diamond_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(3, 7)));
+    public static final RegistrySupplier<Block> NETHER_COAL_ORE = registerBlock("nether_coal_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(0, 2)));
+    public static final RegistrySupplier<Block> NETHER_COPPER_ORE = registerBlock("nether_copper_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(0, 0)));
+    public static final RegistrySupplier<Block> NETHER_EMERALD_ORE = registerBlock("nether_emerald_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(3, 7)));
+    public static final RegistrySupplier<Block> NETHER_IRON_ORE = registerBlock("nether_iron_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(0, 0)));
+    public static final RegistrySupplier<Block> NETHER_LAPIS_ORE = registerBlock("nether_lapis_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(2, 5)));
+    public static final RegistrySupplier<Block> NETHER_REDSTONE_ORE = registerBlock("nether_redstone_ore", () -> new OreBlock(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).strength(2f).requiresCorrectToolForDrops(), UniformInt.of(1, 5)));
+    public static final RegistrySupplier<LiquidBlock> GOO = BLOCKS.register("goo_block", () -> ExtraBiomesExpectPlatform.createGooLiquidBlock(BlockBehaviour.Properties.copy(Blocks.WATER).sound(SoundType.SLIME_BLOCK).noDrops()));
+    public static final RegistrySupplier<PebbleBlock> PEBBLE = registerBlock("pebble_block", () -> new PebbleBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().noDrops()));
+    public static final RegistrySupplier<MossyPebbleBlock> MOSSY_PEBBLE = registerBlock("mossy_pebble_block", () -> new MossyPebbleBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().noDrops()));
     public static final RegistrySupplier<Block> STICK_PILE = registerBlock("stick_pile", () -> ExtraBiomesExpectPlatform.createStickPileBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).noOcclusion().strength(StickPileTuning.DESTROY_SECONDS)));
     // Structure-only worldgen block, see FountainSpoutBlock - no BlockItem needed.
-    public static final RegistrySupplier<Block> FOUNTAIN_SPOUT = BLOCKS.register("fountain_spout", () -> new FountainSpoutBlock(BlockBehaviour.Properties.of(Material.BARRIER).noCollission().noOcclusion().noLootTable().strength(-1.0f, 3600000.0f)));
+    public static final RegistrySupplier<Block> FOUNTAIN_SPOUT = BLOCKS.register("fountain_spout", () -> new FountainSpoutBlock(BlockBehaviour.Properties.of(Material.BARRIER).noCollission().noOcclusion().noDrops().strength(-1.0f, 3600000.0f)));
 
     // Bedrock's black_sand has no gravity (engine limitation); Java copies vanilla SAND's falling behaviour instead.
     public static final RegistrySupplier<Block> BLACK_SAND = registerBlock("black_sand", () -> new FallingBlock(BlockBehaviour.Properties.copy(Blocks.SAND).color(MaterialColor.COLOR_BLACK)));

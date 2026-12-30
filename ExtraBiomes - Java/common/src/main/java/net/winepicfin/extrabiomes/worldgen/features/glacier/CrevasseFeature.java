@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.glacier;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +32,7 @@ public class CrevasseFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         ChunkGenerator generator = context.chunkGenerator();
-        RandomSource random = context.random();
+        Random random = context.random();
         BlockPos origin = context.origin();
         if (origin.getY() <= generator.getSeaLevel()) {
             return false;
@@ -86,7 +86,7 @@ public class CrevasseFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-    private static void lineWalls(WorldGenLevel level, RandomSource random, Set<BlockPos> carved) {
+    private static void lineWalls(WorldGenLevel level, Random random, Set<BlockPos> carved) {
         for (BlockPos pos : carved) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 BlockPos neighbor = pos.relative(direction);

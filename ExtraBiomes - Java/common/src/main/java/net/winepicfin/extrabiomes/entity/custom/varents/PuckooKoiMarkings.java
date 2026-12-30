@@ -11,7 +11,7 @@ public enum PuckooKoiMarkings implements StringRepresentable {
     RED(2, "red"),
     SEMI_ORANGE(3, "semi_orange");
 
-    public static final Codec<PuckooKoiMarkings> CODEC = StringRepresentable.fromEnum(PuckooKoiMarkings::values);
+    public static final Codec<PuckooKoiMarkings> CODEC = StringRepresentable.fromEnum(PuckooKoiMarkings::values, PuckooKoiMarkings::valueOf);
     private static final IntFunction<PuckooKoiMarkings> BY_ID = id -> values()[Math.floorMod(id, values().length)];
     private final int id;
     private final String name;

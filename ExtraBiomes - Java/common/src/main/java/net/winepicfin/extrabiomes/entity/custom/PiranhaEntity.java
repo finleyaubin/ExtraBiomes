@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -89,7 +89,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
     // schooling fish also use (see PiranhaTuning.LOCAL_DENSITY_LIMIT and MobSpawnCapTuning). Also
     // applies Config.weakerPiranhas' extra spawn-chance roll and hard world-wide cap when enabled.
     public static boolean checkPiranhaSpawnRules(EntityType<PiranhaEntity> type, ServerLevelAccessor level,
-                                                  MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+                                                  MobSpawnType spawnType, BlockPos pos, Random random) {
         if (!WaterAnimal.checkSurfaceWaterAnimalSpawnRules(type, level, spawnType, pos, random)) {
             return false;
         }
@@ -230,7 +230,7 @@ public class PiranhaEntity extends WaterAnimal implements Enemy {
     }
 
     // Band wins by SIZE_BAND_WEIGHTS, exact scale is uniform random within the winning band.
-    private static float rollWeightedScale(net.minecraft.util.RandomSource random) {
+    private static float rollWeightedScale(java.util.Random random) {
         int totalWeight = 0;
         for (int weight : PiranhaTuning.SIZE_BAND_WEIGHTS) {
             totalWeight += weight;

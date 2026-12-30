@@ -10,7 +10,7 @@ import net.winepicfin.extrabiomes.ExtraBiomes;
 import java.util.function.Supplier;
 
 public enum ModItemMaterials implements ArmorMaterial {
-    FROG("frog",30, new int[]{2,6,5,2}, 15, SoundEvents.FROGLIGHT_PLACE,0f,0f,()->Ingredient.of(ModItems.FROGS_LEGS.get()));
+    FROG("frog",30, new int[]{2,6,5,2}, 15, SoundEvents.SLIME_BLOCK_PLACE,0f,0f,()->Ingredient.of(ModItems.FROGS_LEGS.get()));
     private final String name;
     private final int durabilityMultiplier;
     private final int[]protectionAmount;

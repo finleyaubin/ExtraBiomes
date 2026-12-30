@@ -36,6 +36,8 @@ public class TreefrogModel<T extends TreefrogEntity> extends HierarchicalModel<T
 	private final ModelPart bottom3;
 	private final ModelPart foot3;
 
+	private final InitialPose initialPose;
+
 	public TreefrogModel(ModelPart root) {
 		this.modelRoot = root;
 		this.treefrog = root.getChild("treefrog");
@@ -57,6 +59,7 @@ public class TreefrogModel<T extends TreefrogEntity> extends HierarchicalModel<T
 		this.leglow3 = this.leg3.getChild("leglow3");
 		this.bottom3 = this.leglow3.getChild("bottom3");
 		this.foot3 = this.bottom3.getChild("foot3");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -102,7 +105,7 @@ public class TreefrogModel<T extends TreefrogEntity> extends HierarchicalModel<T
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		float partialTick = ageInTicks - entity.tickCount;
 		float swim = entity.getSwimAmount(partialTick);
 		playJump(entity.getVerticalSpeedInBlocksPerSecond(partialTick), 1f - swim);

@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.placement;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
@@ -16,7 +16,7 @@ public class LakeSafeOrigin extends PlacementFilter {
     public static final Codec<LakeSafeOrigin> CODEC = Codec.unit(INSTANCE);
 
     @Override
-    protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+    protected boolean shouldPlace(PlacementContext context, Random random, BlockPos pos) {
         return (pos.getX() & 15) <= MAX_LOCAL_COORDINATE && (pos.getZ() & 15) <= MAX_LOCAL_COORDINATE;
     }
 

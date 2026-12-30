@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -51,7 +51,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
                 Codec.intRange(0, 32).fieldOf("buds").forGetter(Configuration::buds)
         ).apply(instance, Configuration::new));
 
-        private boolean place(WorldGenLevel level, RandomSource random, BlockPos origin) {
+        private boolean place(WorldGenLevel level, Random random, BlockPos origin) {
             if (!CrystalValleyGround.canRootAt(level, origin, Mth.ceil(radius))) {
                 return false;
             }
@@ -62,7 +62,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
             return true;
         }
 
-        private void grow(WorldGenLevel level, RandomSource random, CrystalShard shard) {
+        private void grow(WorldGenLevel level, Random random, CrystalShard shard) {
             BlockPos.MutableBlockPos highest = new BlockPos(shard.base()).mutable();
             shard.forEachCell((pos, face, depthBelowFace, heightFraction) -> {
                 if (CrystalValleyGround.canGrowInto(level, pos)) {
@@ -79,7 +79,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
             }
         }
 
-        private List<CrystalShard> planShards(RandomSource random, BlockPos origin) {
+        private List<CrystalShard> planShards(Random random, BlockPos origin) {
             Vec3 foot = Vec3.atBottomCenterOf(origin);
             double length = Mth.nextInt(random, minLength, maxLength);
             List<CrystalShard> shards = new ArrayList<>();
@@ -97,7 +97,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
             return shards;
         }
 
-        private BlockState crystalAt(RandomSource random, int face, double depthBelowFace, double heightFraction) {
+        private BlockState crystalAt(Random random, int face, double depthBelowFace, double heightFraction) {
             if (depthBelowFace < 1) {
                 return faces.get(face % faces.size());
             }
@@ -105,7 +105,7 @@ public class CrystalClusterFeature extends Feature<CrystalClusterFeature.Configu
             return glows ? light : core;
         }
 
-        private void scatterBuds(WorldGenLevel level, RandomSource random, BlockPos origin) {
+        private void scatterBuds(WorldGenLevel level, Random random, BlockPos origin) {
             int reach = Mth.ceil(radius) + 3;
             for (int i = 0; i < buds; i++) {
                 BlockPos top = origin.offset(Mth.nextInt(random, -reach, reach), 2, Mth.nextInt(random, -reach, reach));

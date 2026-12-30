@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.future;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -64,7 +64,7 @@ public final class CircuitPlan {
     private CircuitPlan() {
     }
 
-    public static CircuitPlan plan(RandomSource random) {
+    public static CircuitPlan plan(Random random) {
         CircuitPlan plan = new CircuitPlan();
         Direction along = random.nextBoolean() ? Direction.EAST : Direction.SOUTH;
         Direction outward = along.getClockWise();
@@ -156,7 +156,7 @@ public final class CircuitPlan {
     }
 
     // A trace steps sideways and then resumes its outward run, so it never doubles back towards the chip.
-    private void layTrace(RandomSource random, Cell pin, Direction outward) {
+    private void layTrace(Random random, Cell pin, Direction outward) {
         if (random.nextFloat() >= TRACE_FROM_PIN_CHANCE) return;
 
         Cell current = pin;
@@ -181,19 +181,19 @@ public final class CircuitPlan {
         if (!current.equals(pin)) parts.put(current, Part.PAD);
     }
 
-    private static int nextSegmentLength(RandomSource random) {
+    private static int nextSegmentLength(Random random) {
         return Mth.nextInt(random, MIN_SEGMENT_LENGTH, MAX_SEGMENT_LENGTH);
     }
 
-    private static Direction turn(RandomSource random, Direction heading, Direction outward) {
+    private static Direction turn(Random random, Direction heading, Direction outward) {
         return heading == outward ? randomSide(random, outward) : outward;
     }
 
-    private static Direction randomSide(RandomSource random, Direction outward) {
+    private static Direction randomSide(Random random, Direction outward) {
         return random.nextBoolean() ? outward.getClockWise() : outward.getCounterClockWise();
     }
 
-    private static List<Direction> preferredHeadings(RandomSource random, Direction planned, Direction outward) {
+    private static List<Direction> preferredHeadings(Random random, Direction planned, Direction outward) {
         Direction side = randomSide(random, outward);
         return List.of(planned, outward, side, side.getOpposite());
     }

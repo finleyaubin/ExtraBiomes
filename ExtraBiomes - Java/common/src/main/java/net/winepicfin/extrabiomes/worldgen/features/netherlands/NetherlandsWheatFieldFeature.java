@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.netherlands;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -38,7 +38,7 @@ public class NetherlandsWheatFieldFeature extends Feature<NoneFeatureConfigurati
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+        Random random = context.random();
         ChunkPos chunkPos = new ChunkPos(context.origin());
         boolean placedAny = false;
 

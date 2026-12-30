@@ -14,11 +14,16 @@ public class HoppleshroomModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart modelRoot;
 	private final ModelPart leg;
 	private final ModelPart hat;
+	private float legScaleXZ = 1.0f;
+	private float legScaleY = 1.0f;
+
+	private final InitialPose initialPose;
 
 	public HoppleshroomModel(ModelPart root) {
 		this.modelRoot = root;
 		this.leg = root.getChild("leg");
 		this.hat = root.getChild("hat");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -33,21 +38,21 @@ public class HoppleshroomModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		float vspeed = (float) entity.getDeltaMovement().y;
 		float squish = (entity instanceof HoppleshroomEntity hoppleshroom) ? hoppleshroom.squish : 0f;
 
 		// animation.hoppleshroom.jump, plus a landing squash/stretch on top driven by `squish`
-		this.leg.xScale = (1f - ((0.08f * (((vspeed < 0f) ? 0f : vspeed))))) + squish * 0.3f;
-		this.leg.yScale = (1f + ((0.1f * (((vspeed < 0f) ? 0f : vspeed))))) - squish * 0.5f;
-		this.leg.zScale = (1f - ((0.08f * (((vspeed < 0f) ? 0f : vspeed))))) + squish * 0.3f;
+		this.legScaleXZ = (1f - ((0.08f * (((vspeed < 0f) ? 0f : vspeed))))) + squish * 0.3f;
+		this.legScaleY = (1f + ((0.1f * (((vspeed < 0f) ? 0f : vspeed))))) - squish * 0.5f;
 		this.hat.y += -((1f + ((0.1f * (((vspeed < 0f) ? 0f : vspeed)))))) + squish * 1.5f;
 
 	}
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-		modelRoot.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		ScaledPart.render(this.leg, this.legScaleXZ, this.legScaleY, this.legScaleXZ, poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		this.hat.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 
 	@Override

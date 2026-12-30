@@ -116,16 +116,11 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PIRANHA, PiranhaModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HARPY, HarpyModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BAIT, BaitModel::createBodyLayer);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel(false));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel(false));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel(false));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel(false));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel(false));
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel());
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel());
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel());
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel());
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel());
 
         EntityRendererRegistry.register(ModEntities.PUCKOO.get(), PuckooRenderer::new);
         EntityRendererRegistry.register(ModEntities.WORM.get(), WormRenderer::new);
@@ -141,16 +136,11 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.DIAMOND_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
         EntityRendererRegistry.register(ModEntities.NETHERITE_RAZOR_FEATHER.get(), RazorFeatherRenderer::new);
         EntityRendererRegistry.register(ModEntities.BAIT_PROJECTILE.get(), BaitRenderer::new);
-        EntityRendererRegistry.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_mystic.png"), false));
-        EntityRendererRegistry.register(ModEntities.MYSTIC_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_mystic.png"), true));
-        EntityRendererRegistry.register(ModEntities.PALM_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_palm.png"), false));
-        EntityRendererRegistry.register(ModEntities.PALM_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_palm.png"), true));
-        EntityRendererRegistry.register(ModEntities.SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_sky.png"), false));
-        EntityRendererRegistry.register(ModEntities.SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_sky.png"), true));
-        EntityRendererRegistry.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_gilded_sky.png"), false));
-        EntityRendererRegistry.register(ModEntities.LARCH_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_larch.png"), false));
-        EntityRendererRegistry.register(ModEntities.GILDED_SKY_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_gilded_sky.png"), true));
-        EntityRendererRegistry.register(ModEntities.LARCH_CHEST_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_CHEST_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/chest_boat/boat_larch.png"), true));
+        EntityRendererRegistry.register(ModEntities.MYSTIC_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.MYSTIC_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_mystic.png")));
+        EntityRendererRegistry.register(ModEntities.PALM_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.PALM_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_palm.png")));
+        EntityRendererRegistry.register(ModEntities.SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_sky.png")));
+        EntityRendererRegistry.register(ModEntities.GILDED_SKY_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.GILDED_SKY_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_gilded_sky.png")));
+        EntityRendererRegistry.register(ModEntities.LARCH_BOAT.get(), ctx -> new ModBoatRenderer(ctx, ModModelLayers.LARCH_BOAT, new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/boat/boat_larch.png")));
 
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityType == EntityType.WOLF && entityRenderer instanceof WolfRenderer wolfRenderer) {

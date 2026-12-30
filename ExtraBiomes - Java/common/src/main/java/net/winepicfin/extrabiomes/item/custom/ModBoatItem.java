@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.item.custom;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -22,10 +23,10 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-// Vanilla's own BoatItem is hardcoded to construct vanilla Boat/ChestBoat with EntityType.BOAT/
-// EntityType.CHEST_BOAT - it can't be reused for a custom EntityType, so this is a copy of its
+// Vanilla's own BoatItem is hardcoded to construct a vanilla Boat with EntityType.BOAT
+// - it can't be reused for a custom EntityType, so this is a copy of its
 // use() body with getBoat() replaced by entityType.get().create(level), which invokes whatever
-// EntityFactory that EntityType was registered with (see ModEntities.registerBoat/registerChestBoat).
+// EntityFactory that EntityType was registered with (see ModEntities.registerBoat).
 public class ModBoatItem extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
     private final Supplier<? extends EntityType<? extends Boat>> entityType;
@@ -75,7 +76,7 @@ public class ModBoatItem extends Item {
 
         if (!level.isClientSide) {
             level.addFreshEntity(boat);
-            level.gameEvent(player, GameEvent.ENTITY_PLACE, hitResult.getLocation());
+            level.gameEvent(player, GameEvent.ENTITY_PLACE, new BlockPos(hitResult.getLocation()));
             itemStack.shrink(1);
         }
 

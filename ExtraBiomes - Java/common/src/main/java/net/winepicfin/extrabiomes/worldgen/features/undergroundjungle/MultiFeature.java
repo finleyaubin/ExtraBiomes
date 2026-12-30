@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.undergroundjungle;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -27,7 +27,7 @@ public class MultiFeature extends Feature<MultiFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<MultiFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         ChunkGenerator generator = context.chunkGenerator();
-        RandomSource random = context.random();
+        Random random = context.random();
         BlockPos origin = context.origin();
 
         boolean placedAny = false;

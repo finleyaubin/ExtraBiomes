@@ -2,7 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.future;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.Util;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -40,7 +40,7 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        RandomSource random = context.random();
+        Random random = context.random();
         BlockPos origin = context.origin();
         CircuitPlan plan = CircuitPlan.plan(random);
         Optional<List<Map<CircuitPlan.Cell, BlockPos>>> chipSites = findChipSites(level, origin, plan);
@@ -74,7 +74,7 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
         return Optional.of(chipGround);
     }
 
-    private static void inlayTraces(WorldGenLevel level, RandomSource random, BlockPos origin, CircuitPlan plan) {
+    private static void inlayTraces(WorldGenLevel level, Random random, BlockPos origin, CircuitPlan plan) {
         plan.parts().forEach((cell, part) -> {
             if (part.isPartOfChip()) return;
             BlockPos ground = surfaceAt(level, origin, cell);
@@ -114,7 +114,7 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
         });
     }
 
-    private static Map<CircuitPlan.Cell, BlockState> chooseCores(RandomSource random, CircuitPlan plan) {
+    private static Map<CircuitPlan.Cell, BlockState> chooseCores(Random random, CircuitPlan plan) {
         Map<CircuitPlan.Cell, BlockState> cores = new HashMap<>();
         for (List<CircuitPlan.Cell> row : plan.coreRows()) {
             BlockState block = Util.getRandom(CORE_BLOCKS, random).defaultBlockState();
@@ -123,7 +123,7 @@ public class CircuitBoardFeature extends Feature<NoneFeatureConfiguration> {
         return cores;
     }
 
-    private static BlockState inlayFor(CircuitPlan.Part part, RandomSource random) {
+    private static BlockState inlayFor(CircuitPlan.Part part, Random random) {
         if (part == CircuitPlan.Part.TRACE) return Blocks.WAXED_CUT_COPPER.defaultBlockState();
         return random.nextFloat() < GLOWING_PAD_CHANCE
                 ? Blocks.SEA_LANTERN.defaultBlockState()

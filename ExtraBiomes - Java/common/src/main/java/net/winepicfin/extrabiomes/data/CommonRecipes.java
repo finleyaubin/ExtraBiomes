@@ -82,11 +82,11 @@ public final class CommonRecipes {
         woodRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModBlocks.SKY_LOG.get(), ModBlocks.SKY_WOOD.get(), ModBlocks.STRIPPED_SKY_LOG.get(), ModBlocks.STRIPPED_SKY_WOOD.get(), ModBlocks.SKY_STAIRS.get(), ModBlocks.SKY_SLAB.get(), ModBlocks.SKY_BUTTON.get(), ModBlocks.SKY_PRESSURE_PLATE.get(), ModBlocks.SKY_FENCE_GATE.get(), ModBlocks.SKY_FENCE.get(), ModBlocks.SKY_DOOR.get(), ModBlocks.SKY_TRAPDOOR.get(),ModBlocks.SKY_SIGN.get());
         woodRecipes(pWriter, ModBlocks.LARCH_PLANKS.get(), ModBlocks.LARCH_LOG.get(), ModBlocks.LARCH_WOOD.get(), ModBlocks.STRIPPED_LARCH_LOG.get(), ModBlocks.STRIPPED_LARCH_WOOD.get(), ModBlocks.LARCH_STAIRS.get(), ModBlocks.LARCH_SLAB.get(), ModBlocks.LARCH_BUTTON.get(), ModBlocks.LARCH_PRESSURE_PLATE.get(), ModBlocks.LARCH_FENCE_GATE.get(), ModBlocks.LARCH_FENCE.get(), ModBlocks.LARCH_DOOR.get(), ModBlocks.LARCH_TRAPDOOR.get(),ModBlocks.LARCH_SIGN.get());
         planks(pWriter, List.of(ModBlocks.GILDED_SKY_LOG.get(), ModBlocks.GILDED_SKY_WOOD.get(), ModBlocks.STRIPPED_GILDED_SKY_LOG.get(), ModBlocks.STRIPPED_GILDED_SKY_WOOD.get()), ModBlocks.GILDED_SKY_PLANKS.get());
-        boatRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModItems.MYSTIC_BOAT.get(), ModItems.MYSTIC_CHEST_BOAT.get());
-        boatRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModItems.PALM_BOAT.get(), ModItems.PALM_CHEST_BOAT.get());
-        boatRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModItems.SKY_BOAT.get(), ModItems.SKY_CHEST_BOAT.get());
-        boatRecipes(pWriter, ModBlocks.GILDED_SKY_PLANKS.get(), ModItems.GILDED_SKY_BOAT.get(), ModItems.GILDED_SKY_CHEST_BOAT.get());
-        boatRecipes(pWriter, ModBlocks.LARCH_PLANKS.get(), ModItems.LARCH_BOAT.get(), ModItems.LARCH_CHEST_BOAT.get());
+        boatRecipes(pWriter, ModBlocks.MYSTIC_PLANKS.get(), ModItems.MYSTIC_BOAT.get());
+        boatRecipes(pWriter, ModBlocks.PALM_PLANKS.get(), ModItems.PALM_BOAT.get());
+        boatRecipes(pWriter, ModBlocks.SKY_PLANKS.get(), ModItems.SKY_BOAT.get());
+        boatRecipes(pWriter, ModBlocks.GILDED_SKY_PLANKS.get(), ModItems.GILDED_SKY_BOAT.get());
+        boatRecipes(pWriter, ModBlocks.LARCH_PLANKS.get(), ModItems.LARCH_BOAT.get());
         brick(pWriter, ModBlocks.DENSE_CLOUD.get(), ModBlocks.DENSE_CLOUD_BRICK.get());
         stair(pWriter, ModBlocks.DENSE_CLOUD.get(), ModBlocks.DENSE_CLOUD_STAIRS.get());
         slab(pWriter, ModBlocks.DENSE_CLOUD.get(), ModBlocks.DENSE_CLOUD_SLAB.get());
@@ -183,20 +183,14 @@ public final class CommonRecipes {
 
     }
 
-    // Matches vanilla's own oak_boat/oak_chest_boat recipes: 5 planks shaped into a boat, then a chest onto a boat shapeless.
-    private static void boatRecipes(Consumer<FinishedRecipe> recipeOutput, Block plank, Item boat, Item chestBoat) {
+    // Matches vanilla's own oak_boat recipe.
+    private static void boatRecipes(Consumer<FinishedRecipe> recipeOutput, Block plank, Item boat) {
         ShapedRecipeBuilder.shaped(boat)
                 .pattern("& &")
                 .pattern("&&&")
                 .define('&', plank)
                 .group("boat")
                 .unlockedBy(getHasName(plank), has(plank))
-                .save(recipeOutput);
-        ShapelessRecipeBuilder.shapeless(chestBoat)
-                .requires(Items.CHEST)
-                .requires(boat)
-                .group("chest_boat")
-                .unlockedBy(getHasName(boat), has(boat))
                 .save(recipeOutput);
     }
 

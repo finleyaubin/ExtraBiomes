@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.BiConsumer;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
@@ -42,7 +42,7 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
+    protected void createFoliage(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Random random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
         BlockPos crownTop = attachment.pos();
         boolean doubleTrunk = attachment.doubleTrunk();
 
@@ -72,7 +72,7 @@ public class LarchFoliagePlacer extends FoliagePlacer {
         return 1 + Math.round((maxRadius - 1) * progressToBase);
     }
 
-    private static void hangDroopingTips(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, BlockPos centerBelowWhorl, int whorlRadius) {
+    private static void hangDroopingTips(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Random random, TreeConfiguration config, BlockPos centerBelowWhorl, int whorlRadius) {
         if (whorlRadius < MIN_DROOPING_RADIUS) return;
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
@@ -83,12 +83,12 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource random, int treeHeight, TreeConfiguration config) {
+    public int foliageHeight(Random random, int treeHeight, TreeConfiguration config) {
         return Math.max(MIN_FOLIAGE_HEIGHT, treeHeight - this.trunkHeight.sample(random));
     }
 
     @Override
-    protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk) {
+    protected boolean shouldSkipLocation(Random random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk) {
         int distanceFromTrunk = dx + dz;
         if (distanceFromTrunk > currentRadius) return true;
 

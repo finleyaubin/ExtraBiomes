@@ -61,16 +61,11 @@ public class ModEventBusClientEvents {
         event.registerLayerDefinition(ModModelLayers.PIRANHA, PiranhaModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.HARPY, HarpyModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.BAIT, BaitModel::createBodyLayer);
-        event.registerLayerDefinition(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel(false));
-        event.registerLayerDefinition(ModModelLayers.MYSTIC_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        event.registerLayerDefinition(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel(false));
-        event.registerLayerDefinition(ModModelLayers.PALM_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        event.registerLayerDefinition(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel(false));
-        event.registerLayerDefinition(ModModelLayers.SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel(false));
-        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
-        event.registerLayerDefinition(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel(false));
-        event.registerLayerDefinition(ModModelLayers.LARCH_CHEST_BOAT, () -> BoatModel.createBodyModel(true));
+        event.registerLayerDefinition(ModModelLayers.MYSTIC_BOAT, () -> BoatModel.createBodyModel());
+        event.registerLayerDefinition(ModModelLayers.PALM_BOAT, () -> BoatModel.createBodyModel());
+        event.registerLayerDefinition(ModModelLayers.SKY_BOAT, () -> BoatModel.createBodyModel());
+        event.registerLayerDefinition(ModModelLayers.GILDED_SKY_BOAT, () -> BoatModel.createBodyModel());
+        event.registerLayerDefinition(ModModelLayers.LARCH_BOAT, () -> BoatModel.createBodyModel());
     }
 
     @SubscribeEvent

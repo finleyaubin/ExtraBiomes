@@ -4,7 +4,7 @@ import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
@@ -35,7 +35,7 @@ public final class HarpySpawner {
             return;
         }
 
-        RandomSource random = level.getRandom();
+        Random random = level.getRandom();
         for (ServerPlayer player : level.players()) {
             if (!player.isSpectator() && random.nextInt(TICK_CHANCE_DENOMINATOR) == 0) {
                 attemptSpawnNear(level, player, random);
@@ -43,7 +43,7 @@ public final class HarpySpawner {
         }
     }
 
-    private static void attemptSpawnNear(ServerLevel level, ServerPlayer player, RandomSource random) {
+    private static void attemptSpawnNear(ServerLevel level, ServerPlayer player, Random random) {
         BlockPos playerPos = player.blockPosition();
         int x = playerPos.getX() + random.nextInt(SEARCH_RADIUS * 2 + 1) - SEARCH_RADIUS;
         int z = playerPos.getZ() + random.nextInt(SEARCH_RADIUS * 2 + 1) - SEARCH_RADIUS;

@@ -13,6 +13,8 @@ import net.winepicfin.extrabiomes.entity.custom.JellyfishEntity;
 
 public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 	private float grayAmount;
+	private float headScale = 1.0f;
+	private float bodyScaleY = 1.0f;
 	private final ModelPart modelRoot;
 	private final ModelPart body;
 	private final ModelPart tentacles;
@@ -35,6 +37,8 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart upper6;
 	private final ModelPart lower6;
 	private final ModelPart head;
+
+	private final InitialPose initialPose;
 
 	public JellyfishModel(ModelPart root) {
 		this.modelRoot = root;
@@ -59,6 +63,7 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 		this.upper6 = this.tentacle6.getChild("upper6");
 		this.lower6 = this.upper6.getChild("lower6");
 		this.head = this.body.getChild("head");
+		this.initialPose = new InitialPose(root());
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -96,11 +101,9 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
+		this.initialPose.restore();
 		// animation.jellyfish.swim
-		this.head.xScale = (((Mth.sin(((limbSwing * 15f)) * 0.017453292f) / 3.5f)) + 1.5f);
-		this.head.yScale = (((Mth.sin(((limbSwing * 15f)) * 0.017453292f) / 3.5f)) + 1.5f);
-		this.head.zScale = (((Mth.sin(((limbSwing * 15f)) * 0.017453292f) / 3.5f)) + 1.5f);
+		this.headScale = (((Mth.sin(((limbSwing * 15f)) * 0.017453292f) / 3.5f)) + 1.5f);
 
 		// animation.jellyfish.jiggle
 		this.upper.xRot += ((Mth.sin(((((ageInTicks / 20.0f) * 30f))) * 0.017453292f) * (-45f))) * 0.017453292f;
@@ -118,10 +121,10 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 
 		// Ported from Bedrock's scaleY/gray_amount pre_animation scripts (flatten + desaturate out of water).
 		if (entity instanceof JellyfishEntity jellyfish) {
-			this.body.yScale = jellyfish.getBodyScaleY();
+			this.bodyScaleY = jellyfish.getBodyScaleY();
 			this.grayAmount = jellyfish.getGrayAmount();
 		} else {
-			this.body.yScale = 1.0f;
+			this.bodyScaleY = 1.0f;
 			this.grayAmount = 0.0f;
 		}
 	}
@@ -132,7 +135,12 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 		float r = red + (0.5f - red) * gray;
 		float g = green + (0.5f - green) * gray;
 		float b = blue + (0.5f - blue) * gray;
-		modelRoot.render(poseStack, vertexConsumer, packedLight, packedOverlay, r, g, b, alpha);
+		poseStack.pushPose();
+		this.body.translateAndRotate(poseStack);
+		poseStack.scale(1.0f, this.bodyScaleY, 1.0f);
+		this.tentacles.render(poseStack, vertexConsumer, packedLight, packedOverlay, r, g, b, alpha);
+		ScaledPart.render(this.head, this.headScale, this.headScale, this.headScale, poseStack, vertexConsumer, packedLight, packedOverlay, r, g, b, alpha);
+		poseStack.popPose();
 	}
 
 	@Override

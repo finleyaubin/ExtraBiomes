@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,7 +51,7 @@ public class RoundedCrownFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
+    protected void createFoliage(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Random random, TreeConfiguration config, int treeHeight, FoliageAttachment attachment, int foliageHeight, int leafRadius, int offset) {
         boolean doubleTrunk = attachment.doubleTrunk();
         BlockPos base = attachment.pos().above(offset);
         int radius = leafRadius + attachment.radiusOffset() - 1;
@@ -70,7 +70,7 @@ public class RoundedCrownFoliagePlacer extends FoliagePlacer {
         placeHangingRow(level, trackingSetter, placed, random, config, base, radius - 1, -2, doubleTrunk);
     }
 
-    private void placeHangingRow(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Set<BlockPos> placed, RandomSource random, TreeConfiguration config, BlockPos base, int radius, int y, boolean doubleTrunk) {
+    private void placeHangingRow(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Set<BlockPos> placed, Random random, TreeConfiguration config, BlockPos base, int radius, int y, boolean doubleTrunk) {
         placeLeavesRow(level, foliageSetter, random, config, base, radius, y, doubleTrunk);
 
         int trunkWidening = doubleTrunk ? 1 : 0;
@@ -91,7 +91,7 @@ public class RoundedCrownFoliagePlacer extends FoliagePlacer {
         }
     }
 
-    private static boolean tryHangLeaf(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, RandomSource random, TreeConfiguration config, float chance, BlockPos origin, BlockPos pos) {
+    private static boolean tryHangLeaf(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> foliageSetter, Random random, TreeConfiguration config, float chance, BlockPos origin, BlockPos pos) {
         if (pos.distManhattan(origin) >= MAX_HANGING_DISTANCE || random.nextFloat() > chance) return false;
         boolean[] leafPlaced = {false};
         tryPlaceLeaf(level, (leafPos, state) -> {
@@ -102,12 +102,12 @@ public class RoundedCrownFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource random, int treeHeight, TreeConfiguration config) {
+    public int foliageHeight(Random random, int treeHeight, TreeConfiguration config) {
         return this.height.sample(random);
     }
 
     @Override
-    protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk) {
+    protected boolean shouldSkipLocation(Random random, int dx, int y, int dz, int currentRadius, boolean doubleTrunk) {
         if (y == -1 && (dx == currentRadius || dz == currentRadius) && random.nextFloat() < wideBottomLayerHoleChance) {
             return true;
         }
