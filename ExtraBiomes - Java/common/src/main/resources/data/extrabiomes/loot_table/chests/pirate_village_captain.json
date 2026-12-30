@@ -21,17 +21,6 @@
                 "translate": "filled_map.buried_treasure"
               },
               "target": "item_name"
-            },
-            {
-              "function": "minecraft:filtered",
-              "item_filter": {
-                "predicates": {
-                  "minecraft:map_id": {}
-                }
-              },
-              "on_fail": {
-                "function": "minecraft:discard"
-              }
             }
           ]
         }
