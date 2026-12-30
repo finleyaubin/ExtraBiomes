@@ -1,4 +1,5 @@
 {
+  "name": "extrabiomes:pirate_village/captain_arm",
   "fallback": "minecraft:empty",
   "elements": [
     {

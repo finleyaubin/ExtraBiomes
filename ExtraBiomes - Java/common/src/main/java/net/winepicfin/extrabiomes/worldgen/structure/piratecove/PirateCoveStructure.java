@@ -1,7 +1,5 @@
 package net.winepicfin.extrabiomes.worldgen.structure.piratecove;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -12,25 +10,24 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.feature.StructureFeature;
+import net.minecraft.world.level.levelgen.structure.pieces.PieceGenerator;
+import net.minecraft.world.level.levelgen.structure.pieces.PieceGeneratorSupplier;
+import java.util.Random;
 
 import java.util.Optional;
 
 /** A sea cave on the shore, its mouth turned to open water, with one of vanilla's own shipwrecks afloat inside. */
-public class PirateCoveStructure extends Structure {
-    public static final Codec<PirateCoveStructure> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            settingsCodec(instance),
-            StructureTemplatePool.CODEC.fieldOf("cave_pool").forGetter(structure -> structure.cavePool)
-    ).apply(instance, PirateCoveStructure::new));
-
+public class PirateCoveStructure extends StructureFeature<PirateCoveConfiguration> {
     // Fixed by the cave templates: the middle of the pool, one block above the water.
     private static final BlockPos CAVE_ANCHOR = new BlockPos(34, 15, 34);
     private static final Direction CAVE_MOUTH = Direction.SOUTH;
@@ -48,15 +45,18 @@ public class PirateCoveStructure extends Structure {
             new ResourceLocation("shipwreck/with_mast_degraded")
     };
 
-    private final Holder<StructureTemplatePool> cavePool;
-
-    public PirateCoveStructure(StructureSettings settings, Holder<StructureTemplatePool> cavePool) {
-        super(settings);
-        this.cavePool = cavePool;
+    public PirateCoveStructure() {
+        super(PirateCoveConfiguration.CODEC, PirateCoveStructure::createGenerator);
     }
 
     @Override
-    public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+    public GenerationStep.Decoration step() {
+        return GenerationStep.Decoration.SURFACE_STRUCTURES;
+    }
+
+    private static Optional<PieceGenerator<PirateCoveConfiguration>> createGenerator(PieceGeneratorSupplier.Context<PirateCoveConfiguration> context) {
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+        random.setLargeFeatureSeed(context.seed(), context.chunkPos().x, context.chunkPos().z);
         int seaLevel = context.chunkGenerator().getSeaLevel();
         for (int offsetX : SITES_AROUND_CHUNK) {
             for (int offsetZ : SITES_AROUND_CHUNK) {
@@ -64,9 +64,9 @@ public class PirateCoveStructure extends Structure {
                 if (!isAllowedBiome(context, centre)) {
                     continue;
                 }
-                for (Rotation rotation : Rotation.getShuffled(context.random())) {
+                for (Rotation rotation : Rotation.getShuffled(random)) {
                     if (opensOntoSeaFromShore(context, centre, rotation.rotate(CAVE_MOUTH))) {
-                        return Optional.of(new GenerationStub(centre, pieces -> addPieces(context, pieces, centre, rotation)));
+                        return Optional.of((pieces, pieceContext) -> addPieces(context, pieces, random, centre, rotation));
                     }
                 }
             }
@@ -74,12 +74,12 @@ public class PirateCoveStructure extends Structure {
         return Optional.empty();
     }
 
-    private static boolean isAllowedBiome(GenerationContext context, BlockPos pos) {
-        return context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(
-                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()), context.randomState().sampler()));
+    private static boolean isAllowedBiome(PieceGeneratorSupplier.Context<?> context, BlockPos pos) {
+        return context.validBiome().test(context.chunkGenerator().getNoiseBiome(
+                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ())));
     }
 
-    private static boolean opensOntoSeaFromShore(GenerationContext context, BlockPos centre, Direction mouth) {
+    private static boolean opensOntoSeaFromShore(PieceGeneratorSupplier.Context<PirateCoveConfiguration> context, BlockPos centre, Direction mouth) {
         int seaLevel = centre.getY();
         for (int distance : APPROACH_FROM_SEA) {
             if (groundHeight(context, centre.relative(mouth, distance)) > seaLevel - SHALLOWEST_APPROACH) {
@@ -94,7 +94,7 @@ public class PirateCoveStructure extends Structure {
         return standsOnSeabed(context, centre);
     }
 
-    private static boolean standsOnSeabed(GenerationContext context, BlockPos centre) {
+    private static boolean standsOnSeabed(PieceGeneratorSupplier.Context<PirateCoveConfiguration> context, BlockPos centre) {
         int caveBottom = centre.getY() - CAVE_ANCHOR.getY();
         for (Direction side : Direction.Plane.HORIZONTAL) {
             BlockPos edge = centre.relative(side, HEADLAND_REACH);
@@ -106,30 +106,25 @@ public class PirateCoveStructure extends Structure {
         return true;
     }
 
-    private static int groundHeight(GenerationContext context, BlockPos pos) {
-        return context.chunkGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
+    private static int groundHeight(PieceGeneratorSupplier.Context<?> context, BlockPos pos) {
+        return context.chunkGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor());
     }
 
-    private void addPieces(GenerationContext context, StructurePiecesBuilder pieces, BlockPos centre, Rotation rotation) {
-        StructureTemplateManager templates = context.structureTemplateManager();
-        pieces.addPiece(cave(templates, cavePool.value().getRandomTemplate(context.random()), centre, rotation));
+    private static void addPieces(PieceGeneratorSupplier.Context<PirateCoveConfiguration> context, StructurePiecesBuilder pieces, Random random, BlockPos centre, Rotation rotation) {
+        StructureManager templates = context.structureManager();
+        pieces.addPiece(cave(templates, context.config().cavePool().value().getRandomTemplate(random), centre, rotation));
         // After the cave, whose water and air would otherwise replace the ship.
-        pieces.addPiece(ship(templates, Util.getRandom(SHIPS, context.random()), centre, rotation));
+        pieces.addPiece(ship(templates, Util.getRandom(SHIPS, random), centre, rotation));
     }
 
-    private static StructurePiece cave(StructureTemplateManager templates, StructurePoolElement cave, BlockPos centre, Rotation rotation) {
+    private static StructurePiece cave(StructureManager templates, StructurePoolElement cave, BlockPos centre, Rotation rotation) {
         BlockPos corner = centre.subtract(StructureTemplate.transform(CAVE_ANCHOR, Mirror.NONE, rotation, BlockPos.ZERO));
         return new PoolElementStructurePiece(templates, cave, corner, cave.getGroundLevelDelta(), rotation,
                 cave.getBoundingBox(templates, corner, rotation));
     }
 
-    private static StructurePiece ship(StructureTemplateManager templates, ResourceLocation ship, BlockPos centre, Rotation rotation) {
+    private static StructurePiece ship(StructureManager templates, ResourceLocation ship, BlockPos centre, Rotation rotation) {
         BlockPos corner = centre.relative(rotation.rotate(CAVE_MOUTH), SHIP_TOWARDS_MOUTH).subtract(PirateCoveShipPiece.PIVOT).below(KEEL_BELOW_SURFACE);
         return new PirateCoveShipPiece(templates, ship, corner, rotation);
-    }
-
-    @Override
-    public StructureType<?> type() {
-        return ModStructureTypes.PIRATE_COVE.get();
     }
 }

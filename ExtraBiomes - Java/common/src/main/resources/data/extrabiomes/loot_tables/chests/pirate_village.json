@@ -299,10 +299,6 @@
           "name": "minecraft:map"
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:goat_horn"
-        },
-        {
           "type": "minecraft:empty",
           "weight": 9
         }

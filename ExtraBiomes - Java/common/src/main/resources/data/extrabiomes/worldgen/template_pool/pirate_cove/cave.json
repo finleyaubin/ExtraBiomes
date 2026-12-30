@@ -1,4 +1,5 @@
 {
+  "name": "extrabiomes:pirate_cove/cave",
   "fallback": "minecraft:empty",
   "elements": [
     {

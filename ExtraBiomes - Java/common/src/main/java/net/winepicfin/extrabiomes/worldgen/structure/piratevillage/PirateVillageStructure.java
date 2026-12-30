@@ -1,35 +1,28 @@
 package net.winepicfin.extrabiomes.worldgen.structure.piratevillage;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.QuartPos;
+import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.feature.StructureFeature;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.levelgen.structure.StructureType;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.levelgen.structure.pieces.PieceGenerator;
+import net.minecraft.world.level.levelgen.structure.pieces.PieceGeneratorSupplier;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
-import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
+import net.winepicfin.extrabiomes.worldgen.structure.JigsawPieces;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
  * A jigsaw village that only starts on a flat stretch of shore and only keeps jetties that reach water.
  * Minecraft gained these limits as pool element settings (corner_constraint) after this version.
  */
-public class PirateVillageStructure extends Structure {
-    public static final Codec<PirateVillageStructure> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            settingsCodec(instance),
-            StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-            Codec.intRange(0, 7).fieldOf("size").forGetter(structure -> structure.size),
-            Codec.intRange(1, 128).fieldOf("max_distance_from_center").forGetter(structure -> structure.maxDistanceFromCenter)
-    ).apply(instance, PirateVillageStructure::new));
-
+public class PirateVillageStructure extends StructureFeature<PirateVillageConfiguration> {
     private static final int LOWEST_PLAZA_FLOOR = 63;
     private static final int HIGHEST_PLAZA_FLOOR = 72;
     private static final int LOWEST_SHORE = 60;
@@ -38,44 +31,34 @@ public class PirateVillageStructure extends Structure {
     private static final int HIGHEST_GROUND_UNDER_WATER = 62;
     private static final String JETTY_TEMPLATE = "extrabiomes:pirate_village/jetty";
 
-    private final Holder<StructureTemplatePool> startPool;
-    private final int size;
-    private final int maxDistanceFromCenter;
-
-    public PirateVillageStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int maxDistanceFromCenter) {
-        super(settings);
-        this.startPool = startPool;
-        this.size = size;
-        this.maxDistanceFromCenter = maxDistanceFromCenter;
+    public PirateVillageStructure() {
+        super(PirateVillageConfiguration.CODEC, PirateVillageStructure::createGenerator);
     }
 
     @Override
-    public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        BlockPos start = new BlockPos(context.chunkPos().getMinBlockX(), 0, context.chunkPos().getMinBlockZ());
-        return JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start, false,
-                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), maxDistanceFromCenter)
-                // Laying the village out is costly, so the biome vanilla would reject it for is tested first.
-                .filter(village -> isAllowedBiome(context, village.position()))
-                .flatMap(village -> onShore(context, village));
+    public GenerationStep.Decoration step() {
+        return GenerationStep.Decoration.SURFACE_STRUCTURES;
     }
 
-    private static boolean isAllowedBiome(GenerationContext context, BlockPos pos) {
-        return context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(
-                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()), context.randomState().sampler()));
+    private static Optional<PieceGenerator<PirateVillageConfiguration>> createGenerator(
+            PieceGeneratorSupplier.Context<PirateVillageConfiguration> context) {
+        PirateVillageConfiguration config = context.config();
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+        random.setLargeFeatureSeed(context.seed(), context.chunkPos().x, context.chunkPos().z);
+        return JigsawPieces.createStartPiece(context, config.startPool().value(), random, Rotation.getRandom(random),
+                        0, Optional.of(Heightmap.Types.WORLD_SURFACE_WG))
+                .filter(plaza -> plazaStandsOnShore(context, plaza.getBoundingBox()))
+                .map(plaza -> {
+                    List<PoolElementStructurePiece> placed = new ArrayList<>();
+                    placed.add(plaza);
+                    JigsawPlacement.addPieces(context.registryAccess(), plaza, config.size(), PoolElementStructurePiece::new,
+                            context.chunkGenerator(), context.structureManager(), placed, random, context.heightAccessor());
+                    placed.removeIf(piece -> isDryJetty(context, piece));
+                    return (pieces, pieceContext) -> placed.forEach(pieces::addPiece);
+                });
     }
 
-    private static Optional<GenerationStub> onShore(GenerationContext context, GenerationStub village) {
-        StructurePiecesBuilder assembled = village.getPiecesBuilder();
-        var pieces = assembled.build().pieces();
-        if (!plazaStandsOnShore(context, pieces.get(0).getBoundingBox())) {
-            return Optional.empty();
-        }
-        return Optional.of(new GenerationStub(village.position(), builder -> pieces.stream()
-                .filter(piece -> !isDryJetty(context, piece))
-                .forEach(builder::addPiece)));
-    }
-
-    private static boolean plazaStandsOnShore(GenerationContext context, BoundingBox plaza) {
+    private static boolean plazaStandsOnShore(PieceGeneratorSupplier.Context<?> context, BoundingBox plaza) {
         if (plaza.minY() < LOWEST_PLAZA_FLOOR || plaza.minY() > HIGHEST_PLAZA_FLOOR) {
             return false;
         }
@@ -90,7 +73,7 @@ public class PirateVillageStructure extends Structure {
         return true;
     }
 
-    private static boolean isDryJetty(GenerationContext context, StructurePiece piece) {
+    private static boolean isDryJetty(PieceGeneratorSupplier.Context<?> context, StructurePiece piece) {
         if (!(piece instanceof PoolElementStructurePiece element) || !element.getElement().toString().contains(JETTY_TEMPLATE)) {
             return false;
         }
@@ -106,12 +89,7 @@ public class PirateVillageStructure extends Structure {
     }
 
     // The height of the highest solid block, ignoring water.
-    private static int groundLevel(GenerationContext context, int x, int z) {
-        return context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()) - 1;
-    }
-
-    @Override
-    public StructureType<?> type() {
-        return ModStructureTypes.PIRATE_VILLAGE.get();
+    private static int groundLevel(PieceGeneratorSupplier.Context<?> context, int x, int z) {
+        return context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor()) - 1;
     }
 }

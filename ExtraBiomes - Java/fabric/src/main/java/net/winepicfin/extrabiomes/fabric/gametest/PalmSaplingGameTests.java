@@ -1,11 +1,11 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,7 +28,7 @@ public class PalmSaplingGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos sapling = helper.absolutePos(BlockPos.ZERO).above(HEIGHT_ABOVE_TEST);
         // One source throughout: neighbouring small seeds all start with nearly the same roll.
-        RandomSource random = RandomSource.create(0);
+        Random random = new Random(0);
         int coconutPalms = 0;
         for (int growth = 0; growth < GROWTHS; growth++) {
             clearPlot(level, sapling);
@@ -49,8 +49,8 @@ public class PalmSaplingGameTests {
     public static void coconutPalmLeavesBuildingsAlone(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos foot = helper.absolutePos(BlockPos.ZERO).above(HEIGHT_ABOVE_TEST);
-        RandomSource random = RandomSource.create(0);
-        var palm = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(TropicalIslandFeatures.COCONUT_PALM_KEY);
+        Random random = new Random(0);
+        var palm = level.registryAccess().registryOrThrow(Registry.CONFIGURED_FEATURE_REGISTRY).getOrThrow(TropicalIslandFeatures.COCONUT_PALM_KEY);
         for (int growth = 0; growth < GROWTHS; growth++) {
             clearPlot(level, foot);
             for (BlockPos pos : wall(foot)) level.setBlock(pos, Blocks.BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);

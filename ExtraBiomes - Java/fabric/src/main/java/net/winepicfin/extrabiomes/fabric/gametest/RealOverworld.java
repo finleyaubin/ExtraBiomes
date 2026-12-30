@@ -31,6 +31,10 @@ final class RealOverworld {
         initializeTerraBlender();
     }
 
+    ChunkGenerator generator() {
+        return generator;
+    }
+
     @Nullable
     Pair<BlockPos, Holder<Biome>> findBiome(Predicate<Holder<Biome>> biome, BlockPos origin, int radius, int increment) {
         for (int y : new int[]{origin.getY(), origin.getY() - 128, origin.getY() + 128}) {
