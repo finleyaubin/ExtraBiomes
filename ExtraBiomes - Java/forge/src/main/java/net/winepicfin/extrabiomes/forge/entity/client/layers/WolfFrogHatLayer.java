@@ -1,8 +1,10 @@
 package net.winepicfin.extrabiomes.forge.entity.client.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.WolfModel;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -25,13 +27,14 @@ public class WolfFrogHatLayer extends RenderLayer<Wolf, WolfModel<Wolf>> {
         ItemStack headItem = wolf.getItemBySlot(EquipmentSlot.HEAD);
         if (headItem.getItem() != ModItems.FROG_HELMET.get() || wolf.isInvisible()) return;
 
-        GeoArmorRenderer<?> renderer = GeoArmorRenderer.getRenderer(FrogHelmetItem.class, wolf);
+        GeoArmorRenderer renderer = GeoArmorRenderer.getRenderer(FrogHelmetItem.class, wolf);
         renderer.setCurrentItem(wolf, headItem, EquipmentSlot.HEAD).applySlot(EquipmentSlot.HEAD);
 
         poseStack.pushPose();
         this.getParentModel().head.translateAndRotate(poseStack);
         poseStack.translate(0.05D, -0.6D, -0.02D);
-        renderer.renderToBuffer(poseStack, null, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        VertexConsumer vertices = buffer.getBuffer(RenderType.armorCutoutNoCull(renderer.getTextureLocation(headItem.getItem())));
+        renderer.renderToBuffer(poseStack, vertices, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         poseStack.popPose();
     }
 }
