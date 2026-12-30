@@ -38,7 +38,7 @@ public class WolfFrogHatLayer extends RenderLayer<Wolf, WolfModel<Wolf>> {
 
         poseStack.pushPose();
         ((WolfModelAccessor) this.getParentModel()).extrabiomes$getHead().translateAndRotate(poseStack);
-        poseStack.translate(0.05D, -0.6D, -0.02D);
+        poseStack.translate(0.05D, 0.19D, -0.02D);
         GeoArmorRenderer<?> renderer = GeoArmorRenderer.getRenderer(FrogHelmetItem.class);
         renderer.setCurrentItem(wolf, headItem, EquipmentSlot.HEAD, this.baseModel);
         renderer.render(poseStack, buffer, packedLight);
