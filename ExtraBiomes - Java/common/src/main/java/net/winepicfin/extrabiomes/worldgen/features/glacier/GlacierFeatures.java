@@ -59,9 +59,9 @@ import java.util.stream.Stream;
 /**
  * Port of the Bedrock "extrabiomes:glacier/*" feature set:
  * <ul>
- *     <li>glacier_ice_feature / glacier_packed_ice_feature / glacier_top_ice_feature -
+ *     <li>glacier_ice_feature / glacier_packed_ice_feature -
  *         {@code minecraft:ore_feature} entries that replace stone-family/dirt/sand blocks with
- *         ice, packed ice, and ice respectively, gated on the "glacier" biome tag.</li>
+ *         ice and packed ice respectively, gated on the "glacier" biome tag.</li>
  *     <li>select_snow_drift_feature - a {@code minecraft:weighted_random_feature} between sixteen
  *         snow_drift_N_feature entries (weights 20:10:20:20:10:20:20:20:20:10:10:10:10:10:6:3 for drifts 1-16), each a
  *         {@code minecraft:structure_template_feature}, gated on the broader "frozen" biome tag
@@ -99,8 +99,6 @@ public class GlacierFeatures {
             configuredKey("glacier_ice");
     public static final ResourceKey<Feature> GLACIER_PACKED_ICE_KEY =
             configuredKey("glacier_packed_ice");
-    public static final ResourceKey<Feature> GLACIER_TOP_ICE_KEY =
-            configuredKey("glacier_top_ice");
 
     public static final ResourceKey<Feature> HANGING_ICICLE_KEY = configuredKey("hanging_icicle");
     public static final ResourceKey<Feature> STANDING_ICICLE_KEY = configuredKey("standing_icicle");
@@ -116,8 +114,6 @@ public class GlacierFeatures {
             placedKey("glacier_ice");
     public static final ResourceKey<PlacedFeature> GLACIER_PACKED_ICE_PLACED_KEY =
             placedKey("glacier_packed_ice");
-    public static final ResourceKey<PlacedFeature> GLACIER_TOP_ICE_PLACED_KEY =
-            placedKey("glacier_top_ice");
 
     public static final ResourceKey<Feature> SELECT_SNOW_DRIFT_KEY =
             configuredKey("select_snow_drift");
@@ -268,10 +264,9 @@ public class GlacierFeatures {
                 Blocks.ICICLE.defaultBlockState().setValue(SpeleothemBlock.TIP_DIRECTION, Direction.DOWN))));
         context.register(STANDING_ICICLE_KEY, standingIcicle());
 
-        // OreConfiguration's vein-size codec caps at 64, so the packed/top ice veins (90/110 in Bedrock) are clamped.
+        // OreConfiguration's vein-size codec caps at 64, so the packed ice veins (90 in Bedrock) are clamped.
         context.register(GLACIER_ICE_KEY, new OreFeature(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F));
         context.register(GLACIER_PACKED_ICE_KEY, new OreFeature(iceTargets(Blocks.PACKED_ICE.defaultBlockState()), 64, 0.0F));
-        context.register(GLACIER_TOP_ICE_KEY, new OreFeature(iceTargets(Blocks.ICE.defaultBlockState()), 64, 0.0F));
 
         context.register(GLACIER_BLUE_ICE_KEY, new OreFeature(blueIceTargets(), 64, 0.0F));
         context.register(GLACIER_MAGMA_FISSURE_KEY, new OreFeature(magmaFissureTargets(), 6, 0.3F));
@@ -319,7 +314,7 @@ public class GlacierFeatures {
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
         HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-        // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; glacier_top_ice only spans 64..100 so it's wired at LOCAL_MODIFICATIONS instead.
+        // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; Bedrock's glacier_top_ice is a surface rule (ModSurfaceRules).
         // Vanilla's ice cave decoration, limited to the glacier's cave depths so none of it lands on the surface.
         context.register(GLACIER_LARGE_ICICLE_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(CaveFeatures.LARGE_ICICLE),
@@ -381,14 +376,6 @@ public class GlacierFeatures {
                         CountPlacement.of(70),
                         InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(100)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_TOP_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_TOP_ICE_KEY),
-                List.of(
-                        CountPlacement.of(60),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(100)),
                         BiomeFilter.biome()
                 )));
 

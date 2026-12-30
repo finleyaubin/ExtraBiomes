@@ -506,7 +506,6 @@
         "ids": [
           "glacier_ice",
           "glacier_packed_ice",
-          "glacier_top_ice",
           "glacier_blue_ice",
           "glacier_finish"
         ],

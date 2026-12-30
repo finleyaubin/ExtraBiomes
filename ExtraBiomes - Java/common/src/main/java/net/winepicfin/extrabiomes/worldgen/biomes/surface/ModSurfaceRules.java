@@ -34,6 +34,8 @@ public class ModSurfaceRules {
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
     private static final int SEA_LEVEL = 63;
+    private static final int GLACIER_ICE_BOTTOM = 60;
+    private static final int GLACIER_ICE_TOP = 101;
     // Compared against one above the surface block, as yStartCheck counts that block as one deep.
     private static final int LOWEST_ISLAND_TURF = 66;
     private static final int LOWEST_UNBROKEN_ISLAND_TURF = 68;
@@ -223,7 +225,8 @@ public class ModSurfaceRules {
                 MaterialRules.ifTrue(MaterialRules.isBiome(biomes, ModBiomes.GLACIER),
                         MaterialRules.sequence(
                                 MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), SNOW_BLOCK),
-                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(4, false, CaveSurface.FLOOR), ICE))),
+                                MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(4, false, CaveSurface.FLOOR), ICE),
+                                glacierIceBand())),
 
                 // moss_block patch is sequenced before the grass_stone sea floor so it takes priority when its noise band matches.
                 // abovePreliminarySurface() keeps grass, grass stone and moss off cave floors, which ON_FLOOR alone also matches.
@@ -320,6 +323,12 @@ public class ModSurfaceRules {
                 MaterialRules.sequence(MaterialRules.ifTrue(MaterialRules.isBiome(biomes, Biomes.JUNGLE),
                         MaterialRules.ifTrue(MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), grassOverDirt)))
         );
+    }
+
+    // A surface rule rather than ore veins: enough veins to fill this band cost far more, on the one-at-a-time feature queue.
+    private static MaterialRule glacierIceBand() {
+        return MaterialRules.ifTrue(MaterialRules.yBlockCheck(VerticalAnchor.absolute(GLACIER_ICE_BOTTOM), 0),
+                MaterialRules.ifTrue(MaterialRules.not(MaterialRules.yBlockCheck(VerticalAnchor.absolute(GLACIER_ICE_TOP + 1), 0)), ICE));
     }
 
     // yBlockCheck(anchor, 0) is true when blockY >= anchor, so this pair bounds an exact single-Y layer.
