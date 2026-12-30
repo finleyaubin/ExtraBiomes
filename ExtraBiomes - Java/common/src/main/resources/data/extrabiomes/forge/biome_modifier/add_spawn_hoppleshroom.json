@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#extrabiomes:spawns_hoppleshroom",
+  "spawners": {
+    "type": "extrabiomes:hoppleshroom",
+    "maxCount": 5,
+    "minCount": 1,
+    "weight": 35
+  }
+}

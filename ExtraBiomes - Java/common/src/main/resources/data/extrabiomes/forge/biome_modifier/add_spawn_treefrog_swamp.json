@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#extrabiomes:is_wetland",
+  "spawners": {
+    "type": "extrabiomes:treefrog",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 25
+  }
+}

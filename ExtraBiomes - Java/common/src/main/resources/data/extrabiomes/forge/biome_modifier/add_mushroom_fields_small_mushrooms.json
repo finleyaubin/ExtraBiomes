@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#extrabiomes:gets_mushroom_island_features",
+  "features": "extrabiomes:mushroom_surface_mycelium_floor",
+  "step": "local_modifications"
+}
