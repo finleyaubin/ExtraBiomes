@@ -121,8 +121,8 @@ jobs:
       # populated until this runs at least once - see gradle-build.yml's identical step.
       - name: Download Loom assets
         if: needs.prepare.outputs.forge == 'true'
-        run: ./gradlew :forge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :forge:downloadAssets'
+        timeout-minutes: 50
 
       # ./gradlew build runs :common:test, and BiomeRegistrationParityTest reads generated
       # biome JSON from src/generated/resources/ - without running runData first, those files
@@ -137,8 +137,8 @@ jobs:
 
       - name: Download NeoForge Loom assets
         if: needs.prepare.outputs.neoforge == 'true' && needs.prepare.outputs.forge == 'false'
-        run: ./gradlew :neoforge:downloadAssets
-        timeout-minutes: 10
+        run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets'
+        timeout-minutes: 50
 
       - name: Generate NeoForge data
         if: needs.prepare.outputs.neoforge == 'true' && needs.prepare.outputs.forge == 'false'
