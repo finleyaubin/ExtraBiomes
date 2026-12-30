@@ -177,6 +177,8 @@ public final class DatapackRegistries {
                 construct(TrunkPlacerType.class, MysticTrunkPlacer.CODEC));
         register(Registry.FOLIAGE_PLACER_TYPES, "larch_foliage_placer",
                 construct(FoliagePlacerType.class, LarchFoliagePlacer.CODEC));
+        register(Registry.FOLIAGE_PLACER_TYPES, "rounded_crown_foliage_placer",
+                construct(FoliagePlacerType.class, net.winepicfin.extrabiomes.worldgen.tree.custom.RoundedCrownFoliagePlacer.CODEC));
         // Registers itself on class load.
         ModCriteriaTriggers.LURED_PIRANHA_WITH_BAIT.getId();
     }
