@@ -1,12 +1,11 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -34,17 +32,18 @@ public class PirateVillageGameTests {
     private static final int FIRST_CHUNK = 200;
     private static final int CHUNKS_TO_TRY = 400;
 
-    @GameTest(structure = ExtraBiomes.MOD_ID + ":empty", maxTicks = 200)
-    public void pirateVillagePlacesWithPillagersAndLoot(GameTestHelper helper) {
+    @GameTest(template = ExtraBiomes.MOD_ID + ":empty", timeoutTicks = 200)
+    public static void pirateVillagePlacesWithPillagersAndLoot(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         StructureStart village = generateInOverworld(level, "pirate_village", FIRST_CHUNK);
-        helper.assertTrue(village != null, Component.literal("No pirate village fits any of " + CHUNKS_TO_TRY + " chunks"));
+        helper.assertTrue(village != null, "No pirate village fits any of " + CHUNKS_TO_TRY + " chunks");
 
         Set<String> templates = new HashSet<>();
-        village.getPieces().forEach(piece -> templates.add(((SinglePoolElement) ((PoolElementStructurePiece) piece).getElement())
-                .getTemplateLocation().getPath().replace("pirate_village/", "")));
+        // A pool element only exposes its template through its description.
+        village.getPieces().forEach(piece -> templates.add(((PoolElementStructurePiece) piece).getElement().toString()
+                .replaceAll(".*pirate_village/(\\w+).*", "$1")));
         for (String landmark : new String[]{"plaza", "captain_house", "tavern", "ship"}) {
-            helper.assertTrue(templates.contains(landmark), Component.literal("No " + landmark + " in " + templates));
+            helper.assertTrue(templates.contains(landmark), "No " + landmark + " in " + templates);
         }
 
         BoundingBox box = village.getBoundingBox();
@@ -52,9 +51,9 @@ public class PirateVillageGameTests {
 
         helper.runAfterDelay(20, () -> {
             var pillagers = level.getEntitiesOfClass(Pillager.class, AABB.of(box).inflate(2));
-            helper.assertTrue(pillagers.size() >= 5, Component.literal("Only " + pillagers.size() + " pillagers"));
-            helper.assertTrue(pillagers.stream().allMatch(Pillager::isPersistenceRequired), Component.literal("A pillager can despawn"));
-            helper.assertTrue(pillagers.stream().filter(Pillager::isCaptain).count() == 1, Component.literal("Expected one captain"));
+            helper.assertTrue(pillagers.size() >= 5, "Only " + pillagers.size() + " pillagers");
+            helper.assertTrue(pillagers.stream().allMatch(Pillager::isPersistenceRequired), "A pillager can despawn");
+            helper.assertTrue(pillagers.stream().filter(Pillager::isCaptain).count() == 1, "Expected one captain");
             assertLootTables(helper, box);
             helper.succeed();
         });
@@ -95,11 +94,11 @@ public class PirateVillageGameTests {
             if (level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity container && container.getLootTable() != null) {
                 ResourceKey<LootTable> table = container.getLootTable();
                 helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(table) != LootTable.EMPTY,
-                        Component.literal("Missing loot table " + table.location()));
+                        "Missing loot table " + table.location());
                 found.add(table.location().getPath());
             }
         });
         helper.assertTrue(found.equals(Set.of("chests/pirate_village", "chests/pirate_village_captain", "chests/pirate_village_barrel")),
-                Component.literal("Unexpected loot tables: " + found));
+                "Unexpected loot tables: " + found);
     }
 }
