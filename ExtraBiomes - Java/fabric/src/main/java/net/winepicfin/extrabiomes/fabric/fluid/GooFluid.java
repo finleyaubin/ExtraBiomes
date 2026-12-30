@@ -23,20 +23,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Optional;
 
 // Hand-written vanilla FlowingFluid subclass, modeled on WaterFluid (no source-conversion,
-// doesn't harden against lava like water does) - ForgeFlowingFluid (used by forge/'s ModFluids)
-// has no Fabric equivalent, this is the loader-specific replacement. Tuning values match
-// forge/.../ModFluids.GOO_PROPERTIES (slopeFindDistance(1), levelDecreasePerBlock(5)) and
-// forge/.../ModFluidTypes.GOO_FLUID_TYPE (viscosity(40) ~= a slow tick delay).
+// doesn't harden against lava like water does). Tuning matches forge/.../ModFluids.GOO_PROPERTIES.
 //
-// canDrown/canPushEntity/canSwim (Forge's FluidType.Properties) have no per-fluid vanilla
-// hook to override on Fabric - swimming, drowning and fluid-push physics are all hardcoded in
-// Entity/LivingEntity to check membership in the vanilla FluidTags.WATER tag, not a queryable
-// property. fabric/src/main/resources/data/minecraft/tags/fluid/water.json adds both Goo
-// fluids to that tag to match Forge's canDrown(true)/canPushEntity(true)/canSwim(true) as
-// closely as vanilla allows. The one property that can't be matched this way is
-// canExtinguish(false): vanilla ties fire-extinguishing to the same FluidTags.WATER check
-// (Entity.clearFire() via isInWaterRainOrBubble()), so on Fabric, unlike Forge, standing in
-// Goo also puts out fire - a known, unavoidable divergence without a mixin into that method.
+// Swimming, drowning and fluid push are hardcoded to the FluidTags.WATER tag, so both goo fluids are
+// in common's data/minecraft/tags/fluids/water.json. Goo therefore also puts out fire.
 public abstract class GooFluid extends FlowingFluid {
     public static final ResourceLocation STILL_TEXTURE = new ResourceLocation(ExtraBiomes.MOD_ID, "misc/goo_still");
     public static final ResourceLocation FLOWING_TEXTURE = new ResourceLocation(ExtraBiomes.MOD_ID, "misc/goo_flow");

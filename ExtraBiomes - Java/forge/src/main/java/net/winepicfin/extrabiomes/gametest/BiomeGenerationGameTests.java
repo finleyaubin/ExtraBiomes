@@ -22,8 +22,8 @@ import java.util.List;
 // Unlike the plain-JUnit parity tests (BiomeClimateParityTest, BiomeRegistrationParityTest), this
 // actually spins up a real dedicated server (via `./gradlew runGameTestServer`) and searches the
 // live, fully-loaded overworld chunk generator for each biome via
-// ServerLevel#findClosestBiome3d - the exact same method the vanilla `/locate biome` command
-// uses (LocateCommand, radius/increment/searchStep 15000/32/64). That's the difference in
+// ServerLevel#findNearestBiome - the exact same method the vanilla `/locate biome` command
+// uses (LocateCommand, radius/increment 15000/32). That's the difference in
 // confidence versus the JUnit checks: those assert wiring exists and constants match; this
 // asserts the actual generator picks each biome at all within a normal exploration distance,
 // which would catch e.g. a TerraBlender region/weight misconfiguration that leaves a biome
@@ -38,7 +38,7 @@ public class BiomeGenerationGameTests {
     private static final int SEARCH_RADIUS_BLOCKS = 15_000;
     private static final int SEARCH_INCREMENT_BLOCKS = 32;
 
-    // findClosestBiome3d has no early exit for a biome that's absent (or outside the search box)
+    // findNearestBiome has no early exit for a biome that's absent (or outside the search box)
     // - it walks the *entire* 15000-block radius, which alone can take 30+ seconds on a shared
     // CI runner. Running all 26 searches back-to-back inside a single synchronous method (as
     // this used to) crams that worst case into one server tick, and ServerWatchdog force-crashes

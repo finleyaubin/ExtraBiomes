@@ -64,11 +64,8 @@ import net.winepicfin.extrabiomes.fabric.fluid.ModFluids;
 
 // Fabric equivalent of forge/.../forge/ExtraBiomesForge.java's ClientModEvents inner class. See
 // that class for the Forge-side registration list this mirrors. The fluid render layer/textures
-// are the one genuinely different piece - Forge's ItemBlockRenderTypes.setRenderLayer(Fluid,...)
-// and IClientFluidTypeExtensions (see forge/.../fluid/BaseFluidType.java) have no Fabric
-// equivalent; BlockRenderLayerMap + FluidRenderHandlerRegistry are Fabric API's replacements (no
-// per-fluid fog customization equivalent exists on Fabric, so that part of BaseFluidType is
-// dropped here).
+// differ: BlockRenderLayerMap and FluidRenderHandlerRegistry stand in for Forge's FluidAttributes.
+// Forge's goo fog (GooViewHandler) has no Fabric counterpart.
 public class ExtraBiomesFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {

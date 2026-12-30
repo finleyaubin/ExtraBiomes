@@ -25,21 +25,8 @@ import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 import org.slf4j.Logger;
 
-// ModBiomeModifiers.bootstrap() only *declares* which vanilla biomes should gain this mod's
-// features/spawns - none of the existing tests actually confirm Forge's BiomeModifier registry
-// applied that at runtime. Datagen (BiomeRegistrationParityTest et al.) proves the modifier JSON
-// itself was written correctly; it says nothing about whether Forge's ModifiableBiomeInfo
-// actually folded that JSON's contents into the live biome served up by a running server - the
-// two are wired together by the game's own biome-loading pipeline, not by any code in this mod,
-// so nothing else here would have caught a break there. This was a real, previously-undetected
-// blind spot: a session diagnosed it manually (temporary logging dumping a live biome's generation
-// settings) before this test formalized that check permanently.
-//
-// Unlike BiomeGenerationGameTests (which asks "does this biome generate somewhere in the world"),
-// this asks "does this *specific* vanilla biome carry the *specific* features/spawns this mod
-// added to it" - so it inspects helper.getLevel()'s live registered Biome objects directly rather
-// than searching generated chunks. Reuses the same shared 1x1x1 empty structure template as the
-// other gametests in this package.
+// ForgeBiomeModifiers rewrites biomes at server start; only a live server shows whether its features
+// and spawns actually landed.
 @GameTestHolder(ExtraBiomes.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class BiomeModifierApplicationGameTests {

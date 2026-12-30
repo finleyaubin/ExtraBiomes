@@ -18,7 +18,7 @@ import net.winepicfin.extrabiomes.worldgen.features.boulder.BoulderFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.mushroom.MushroomFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 
-// Fabric equivalent of forge/.../worldgen/ModBiomeModifiers.java. Forge's datapack-driven
+// Fabric equivalent of forge/.../worldgen/ForgeBiomeModifiers.java. Forge's datapack-driven
 // BiomeModifier registry (ForgeBiomeModifiers.AddFeaturesBiomeModifier/AddSpawnsBiomeModifier,
 // built at datagen bootstrap time) has no Fabric equivalent - Fabric API's BiomeModifications is
 // code-driven instead, called once from the mod entrypoint, and resolves biome/feature/tag
@@ -62,7 +62,7 @@ public class FabricBiomeModifiers {
         // warnings during world generation). See ModSurfaceRules.makeRules() javadoc.
 
         // Bedrock's boulder_placer/stick_pile_placer feature_rules gate on has_biome_tag alone
-        // (boulder: plains/forest/jungle, stick_pile: forest/jungle) - see ModBiomeModifiers (forge)
+        // (boulder: plains/forest/jungle, stick_pile: forest/jungle) - see ForgeBiomeModifiers
         // for the full rationale. GETS_BOULDERS/GETS_STICK_PILES are this mod's own curated tags
         // (see ModTags.Biomes' javadoc) rather than the broad vanilla IS_FOREST/IS_JUNGLE/old
         // IS_PLAINS tags - keying off those broad tags directly pulled every third-party mod's

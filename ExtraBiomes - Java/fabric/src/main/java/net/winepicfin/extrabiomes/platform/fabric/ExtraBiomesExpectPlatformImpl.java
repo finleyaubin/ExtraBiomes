@@ -93,7 +93,7 @@ public class ExtraBiomesExpectPlatformImpl {
         return FabricItemGroupBuilder.create(id).icon(icon).appendItems(contents::accept).build();
     }
 
-    // 2026-12-30: Create compat is not built for 1.19.2.
+    // 2026-12-30: Create compat is not built for 1.18.2.
     public static boolean isCreateLoaded() {
         return false;
     }

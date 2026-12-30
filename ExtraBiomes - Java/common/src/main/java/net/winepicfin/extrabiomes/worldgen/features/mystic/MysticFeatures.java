@@ -41,7 +41,7 @@ public class MysticFeatures {
     // uses either feature, and one such combination (mystic_forest plus Biomes We've Gone's
     // coconino_meadow/temperate_grove/ebony_woods) produced a "Feature order cycle found" world-load
     // crash that reordering couldn't resolve (a multi-hop contradiction elsewhere in that huge
-    // shared graph, not a direct disagreement with any single biome - see ModBiomeModifiers'
+    // shared graph, not a direct disagreement with any single biome - see the biome modifiers'
     // ARS_ELEMENTAL comment for the same class of bug). A PlacedFeature only this mod's code ever
     // references can't be pulled into anyone else's ordering graph, so it can never be part of a
     // cross-mod cycle again. Richer palette than either vanilla feature it replaces (includes

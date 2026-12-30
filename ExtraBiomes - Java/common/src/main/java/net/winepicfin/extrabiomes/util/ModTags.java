@@ -24,7 +24,7 @@ public class ModTags {
         public static final TagKey<Biome> MYSTIC_FOREST = tag("mystic_forest");
         // Curated (hand-authored, not dynamically inherited from BiomeTags.IS_FOREST/IS_JUNGLE or the
         // old ModTags.Biomes.IS_PLAINS) membership lists for select_boulder/select_stick_pile - see
-        // ModBiomeModifiers' ADD_BOULDER/ADD_STICK_PILE. Those used to key off the broad vanilla tags
+        // ForgeBiomeModifiers. Those used to key off the broad vanilla tags
         // directly, so any third-party mod's biome carrying is_forest/is_jungle got these features
         // automatically - which repeatedly produced vanilla's "Feature order cycle found" crash once a
         // large enough modpack's cross-mod feature-ordering graph got a new shared edge stitched into
@@ -47,11 +47,11 @@ public class ModTags {
         // every biome the same relative order, whatever other mods append.
         public static final TagKey<Biome> GETS_SWAMP_HUGE_MUSHROOMS = tag("gets_swamp_huge_mushrooms");
         public static final TagKey<Biome> GETS_MUSHROOM_ISLAND_FEATURES = tag("gets_mushroom_island_features");
-        // Piranha's swamp spawn reads forge:is_swamp / c:swamp directly (see ModBiomeModifiers/
+        // Piranha's swamp spawn reads forge:is_swamp / c:swamp directly (see ForgeBiomeModifiers/
         // FabricBiomeModifiers) - those cross-loader convention tags already cover any third-party
         // mod's swamp biome, so there's no need for our own equivalent. This tag is just that
         // convention tag plus Moorlands (boggy but not a true swamp, so not worth contributing to
-        // the shared convention itself) - see ModBiomeModifiers' ADD_SPAWN_TREEFROG_SWAMP.
+        // the shared convention itself) - see ForgeBiomeModifiers.
         public static final TagKey<Biome> IS_WETLAND = tag("is_wetland");
         // Named after the spawn it gates, matching vanilla's own SPAWNS_SNOW_FOXES/SPAWNS_GOLD_RABBITS/etc
         // convention. Composed from forge:is_mushroom / c:mushroom (so a third-party mushroom biome is

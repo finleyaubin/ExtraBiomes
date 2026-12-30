@@ -62,7 +62,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).add(ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
         this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).add(ModBiomes.MOORLANDS, ModBiomes.LARCH_FOREST);
 
-        // Mob-spawn biome groupings (see ModBiomeModifiers). Piranha/Treefrog/Hoppleshroom read the
+        // Mob-spawn biome groupings (see ForgeBiomeModifiers). Piranha/Treefrog/Hoppleshroom read the
         // shared cross-loader convention tags (forge:is_swamp, forge:is_mushroom - Fabric's own
         // ModBiomeTagProvider mirrors these onto c:swamp/c:mushroom) directly rather than a
         // mod-local tag, so a third-party mod's swamp/mushroom biome is picked up automatically

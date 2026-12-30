@@ -15,7 +15,7 @@
  * along with this program; if not, write to the Free Software Foundation,
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
-// Copied from TerraBlender 1.20.1: the 2.0.x line for Minecraft 1.19.2 does not ship it.
+// Copied from TerraBlender 1.20.1: the 2.0.x line and 1.2.x lines do not ship it.
 package net.winepicfin.extrabiomes.worldgen.biomes;
 
 import com.google.common.collect.*;

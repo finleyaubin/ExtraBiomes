@@ -23,7 +23,7 @@ public final class CommonRecipes {
     private CommonRecipes() {
     }
 
-    // Vanilla's equivalents are private in 1.19.2.
+    // Vanilla's equivalents are private in 1.18.2.
     private static String getHasName(ItemLike item) {
         return "has_" + getItemName(item);
     }

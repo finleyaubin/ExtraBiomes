@@ -16,7 +16,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.BiConsumer;
 
-/** The crown shape of 1.20's cherry foliage placer, which does not exist in 1.19.2. */
+/** The crown shape of 1.20's cherry foliage placer, which does not exist in 1.18.2. */
 public class RoundedCrownFoliagePlacer extends FoliagePlacer {
     public static final Codec<RoundedCrownFoliagePlacer> CODEC = RecordCodecBuilder.create(instance ->
             foliagePlacerParts(instance).and(instance.group(

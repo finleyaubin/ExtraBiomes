@@ -16,7 +16,9 @@ public final class CarverReplaceables {
                 .addAll(vanilla)
                 // ModSurfaceRules' terracotta bands, and the Netherlands' netherrack ground.
                 .add(Blocks.WHITE_GLAZED_TERRACOTTA, Blocks.ORANGE_GLAZED_TERRACOTTA, Blocks.RED_GLAZED_TERRACOTTA,
-                        Blocks.BLACK_GLAZED_TERRACOTTA, Blocks.NETHERRACK)
+                        Blocks.BLACK_GLAZED_TERRACOTTA, Blocks.NETHERRACK,
+                        // Part of #dirt, which the 1.19 tag includes.
+                        Blocks.MOSS_BLOCK, Blocks.ROOTED_DIRT)
                 .build();
     }
 }
