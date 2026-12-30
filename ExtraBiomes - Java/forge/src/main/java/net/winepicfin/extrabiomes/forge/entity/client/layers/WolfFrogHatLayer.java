@@ -32,7 +32,7 @@ public class WolfFrogHatLayer extends RenderLayer<Wolf, WolfModel<Wolf>> {
 
         poseStack.pushPose();
         this.getParentModel().head.translateAndRotate(poseStack);
-        poseStack.translate(0.05D, -0.6D, -0.02D);
+        poseStack.translate(0.05D, 0.19D, -0.02D);
         VertexConsumer vertices = buffer.getBuffer(RenderType.armorCutoutNoCull(renderer.getTextureLocation(headItem.getItem())));
         renderer.renderToBuffer(poseStack, vertices, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         poseStack.popPose();
