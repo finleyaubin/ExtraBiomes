@@ -58,13 +58,13 @@ jobs:
         run: |
           PLATFORMS=",$(grep '^enabled_platforms=' gradle.properties | cut -d'=' -f2),"
           if [[ "$PLATFORMS" == *",neoforge,"* ]]; then
-            ./gradlew :neoforge:downloadAssets
+            "$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets
             ./gradlew :neoforge:runData
           fi
-          ./gradlew :fabric:downloadAssets
+          "$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :fabric:downloadAssets
           ./gradlew :fabric:mergeGeneratedData
         shell: bash
-        timeout-minutes: 30
+        timeout-minutes: 50
 
       - name: Sample the biome map
         env:
