@@ -1,5 +1,7 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.resources.ResourceLocation;
+import java.nio.file.Path;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.Registry;
 import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
@@ -23,6 +25,11 @@ import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagProvider<Biome> {
     public ModBiomeTagProvider(FabricDataGenerator generator) {
         super(generator, Registry.BIOME_REGISTRY, "worldgen/biome", "Biome Tags");
+    }
+
+    // Loom's remap leaves Fabric's getOutput unattached to this private vanilla method, so tags land in the wrong folder.
+    protected Path getPath(ResourceLocation id) {
+        return getOutput(id);
     }
 
     // Ports each ExtraBiomes biome's Bedrock "minecraft:tags" component onto its real vanilla
