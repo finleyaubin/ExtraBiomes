@@ -66,10 +66,10 @@ jobs:
         working-directory: "ExtraBiomes - Java"
         run: |
           chmod +x gradlew
-          ./gradlew :neoforge:downloadAssets
+          "$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :neoforge:downloadAssets
           ./gradlew :neoforge:runData
           ./gradlew :fabric:mergeGeneratedData
-        timeout-minutes: 30
+        timeout-minutes: 50
 
       - name: Restore structure and mob renders
         run: |
