@@ -129,7 +129,9 @@ public class ModSurfaceRules {
                 singleYBand(EXTRA_TERRACOTTA_LAYER_Y[5], PURPLE_TERRACOTTA),
                 singleYBand(EXTRA_TERRACOTTA_LAYER_Y[6], GREEN_TERRACOTTA));
 
-        return MaterialRules.sequence(extraTerracottaBands, glazedTerracottaBand);
+        // Every band sits at or below the first extra layer, so blocks above it skip the whole list.
+        return MaterialRules.ifTrue(MaterialRules.not(MaterialRules.yBlockCheck(VerticalAnchor.absolute(EXTRA_TERRACOTTA_LAYER_Y[0] + 1), 0)),
+                MaterialRules.sequence(extraTerracottaBands, glazedTerracottaBand));
     }
 
     /**
