@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.entity.animal.wolf.WolfVariant;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
@@ -131,6 +132,7 @@ class DatapackSchemaTest {
         CONFIGURED_FEATURE(Feature.DIRECT_CODEC, "worldgen", "feature"),
         PLACED_FEATURE(PlacedFeature.DIRECT_CODEC, "worldgen", "placed_feature"),
         NOISE(NormalNoise.DIRECT_CODEC, "worldgen", "noise"),
+        DENSITY_FUNCTION(DensityFunctions.DIRECT_CODEC, "worldgen", "density_function"),
         ADVANCEMENT(Advancement.CODEC, "advancement"),
         RECIPE(Recipe.CODEC, "recipe"),
         TAG(TagFile.CODEC, "tags"),

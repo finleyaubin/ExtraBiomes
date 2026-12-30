@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 JAVA = ROOT / "ExtraBiomes - Java"
 
 # Placeholders, blocks drawn entirely by code we don't run, and blocks from mods we don't have.
-INVISIBLE = re.compile(r"(^minecraft:(cave_|void_)?air$|structure_void$|barrier$|_sign$|^create:)")
+INVISIBLE = re.compile(r"(^minecraft:(cave_|void_)?air$|structure_void$|barrier$|_sign$|_banner$|^create:)")
 
 FACES = ("west", "east", "down", "up", "north", "south")
 FLUIDS = {
@@ -37,7 +37,7 @@ TINTS = {
     **dict.fromkeys(["oak_leaves", "jungle_leaves", "dark_oak_leaves", "acacia_leaves", "mangrove_leaves", "vine"], FOLIAGE),
     "spruce_leaves": (0x61, 0x99, 0x61), "birch_leaves": (0x80, 0xA7, 0x55), "lily_pad": (0x20, 0x80, 0x30),
     "water": WATER, "bubble_column": WATER, "water_cauldron": WATER, "redstone_wire": (0xC0, 0x10, 0x10),
-    "melon_stem": FOLIAGE, "attached_melon_stem": FOLIAGE, "larch_leaves": (0xED, 0xB4, 0x2B),
+    "leaf_litter": (0xA3, 0x75, 0x46), "melon_stem": FOLIAGE, "attached_melon_stem": FOLIAGE, "larch_leaves": (0xED, 0xB4, 0x2B),
 }
 
 
@@ -197,15 +197,62 @@ def chest(kind, props):
     return [primitive(e, {}, state, None) for e in (part(0, 10, 19, 33), part(10, 5, 0, 14))]
 
 
-def primitives(name, props):
+def entity_box(ref, texture_size, uv, lo, size):
+    """A box textured the way Minecraft unwraps the boxes of its entity models."""
+    (u, v), (w, h, d) = uv, size
+    scale_x, scale_y = 16 / texture_size[0], 16 / texture_size[1]
+    corners = {"up": (u + d, v, w, d), "down": (u + d + w, v, w, d), "east": (u, v + d, d, h), "north": (u + d, v + d, w, h),
+               "west": (u + d + w, v + d, d, h), "south": (u + 2 * d + w, v + d, w, h)}
+    uvs = {f: (x * scale_x, y * scale_y, (x + fw) * scale_x, (y + fh) * scale_y) for f, (x, y, fw, fh) in corners.items()}
+    return cube(lo, tuple(a + b for a, b in zip(lo, size)), ref, uvs)
+
+
+def skeleton_head(x, y, z):
+    return [entity_box("minecraft:entity/skeleton/skeleton", (64, 32), (0, 0), (x - 4, y, z), (8, 8, 8))]
+
+
+def piglin_head(x, y, z):
+    ref, size = "minecraft:entity/piglin/piglin", (64, 64)
+    ears = [entity_box(ref, size, uv, (x + side * 5 - 0.5, y + 1, z + 2), (1, 5, 4)) for uv, side in (((51, 6), 1), ((39, 6), -1))]
+    for ear, angle in zip(ears, (30, -30)):
+        ear["rotation"] = {"axis": "z", "angle": angle, "origin": (ear["from"][0] + 0.5, y + 6, z + 4)}
+    return [entity_box(ref, size, (0, 0), (x - 5, y, z), (10, 8, 8)),
+            entity_box(ref, size, (31, 1), (x - 2, y, z - 1), (4, 4, 1)),
+            entity_box(ref, size, (2, 4), (x - 3, y, z - 1), (1, 2, 1)),
+            entity_box(ref, size, (2, 0), (x + 2, y, z - 1), (1, 2, 1)), *ears]
+
+
+HEADS = {"skeleton_skull": skeleton_head, "skeleton_wall_skull": skeleton_head,
+         "piglin_head": piglin_head, "piglin_wall_head": piglin_head}
+
+
+def head(shape, props):
+    if "facing" in props:
+        return [primitive(e, {}, {"y": {"north": 0, "east": 90, "south": 180, "west": 270}[props["facing"]]}, None) for e in shape(8, 4, 8)]
+    return [primitive(e, {}, {"y": 22.5 * int(props.get("rotation", 0))}, None) for e in shape(8, 0, 4)]
+
+
+def decorated_pot():
+    base, side = "minecraft:entity/decorated_pot/decorated_pot_base", "minecraft:entity/decorated_pot/decorated_pot_side"
+    body = cube((1, 0, 1), (15, 16, 15), side, dict.fromkeys(FACES, (1, 0, 15, 16)))
+    body["faces"]["up"] = {"texture": base, "uv": (0, 6.5, 7, 13.5)}
+    body["faces"]["down"] = {"texture": base, "uv": (7, 6.5, 14, 13.5)}
+    return [primitive(body, {}, {}, None)]
+
+
+def primitives(name, props, under_same_fluid=False):
     name = RENAMED.get(name, name)
     if INVISIBLE.search(name):
         return []
     tint = TINTS.get(split(name)[1])
     if name in FLUIDS:
-        return [primitive(cube((0, 0, 0), (16, 14, 16), FLUIDS[name]), {}, {}, tint)]
+        return [primitive(cube((0, 0, 0), (16, 16 if under_same_fluid else 14, 16), FLUIDS[name]), {}, {}, tint)]
     if name in CHESTS:
         return chest(CHESTS[name], props)
+    if split(name)[1] in HEADS:
+        return head(HEADS[split(name)[1]], props)
+    if name == "minecraft:decorated_pot":
+        return decorated_pot()
     out = []
     for state in applied_models(name, props):
         elements, textures = model(state["model"])

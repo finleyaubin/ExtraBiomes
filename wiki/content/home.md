@@ -5,7 +5,7 @@ ExtraBiomes is a world generation mod for Minecraft, available for Java and Bedr
 ## Explore
 
 - [Biomes](Biomes): where to go and what lives there
-- [Structures](Structures): windmills, desert temples and Sky City
+- [Structures](Structures): windmills, desert temples, pirate villages, pirate coves and Sky City
 - [Features](Features): trees, boulders, volcanoes, lakes and everything else that generates
 - [Blocks](Blocks): wood types, mushrooms, sandstone, clouds and more
 - [Items](Items): food, tools, boats and more

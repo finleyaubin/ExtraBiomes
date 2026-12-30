@@ -42,5 +42,17 @@
   {"glob": "sky_city/paths/t", "name": "Sky City T-Junction", "page": "sky_city_islands"},
   {"glob": "sky_city/paths/cross", "name": "Sky City Crossroads", "page": "sky_city_islands"},
   {"glob": "sky_city/paths/roundabout", "name": "Sky City Roundabout", "page": "sky_city_islands"},
-  {"glob": "sky_city/clouds/*", "name": "Sky City Cloud", "page": "sky_city_clouds"}
+  {"glob": "sky_city/clouds/*", "name": "Sky City Cloud", "page": "sky_city_clouds"},
+  {"file": "pirate_village/plaza", "name": "Plaza", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/captain_house", "name": "Captain's House", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/tavern", "name": "Tavern", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/lookout", "name": "Lookout Tower", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/market", "name": "Market", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/ship", "name": "Wrecked Ship", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/stilt_hut", "name": "Stilt Hut", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/lean_to", "name": "Lean-to", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/parrot_hut", "name": "Parrot Hut", "page": "pirate_village", "front": "south"},
+  {"file": "pirate_village/jetty", "name": "Jetty", "page": "pirate_village", "front": "south"},
+  {"glob": "pirate_village/*_arm_*", "name": "Boardwalk", "page": "pirate_village", "front": "south"},
+  {"glob": "pirate_cove/cave_*", "name": "Cave", "page": "pirate_cove", "front": "south"}
 ]
