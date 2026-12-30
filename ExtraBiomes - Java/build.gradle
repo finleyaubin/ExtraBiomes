@@ -1,3 +1,9 @@
+import net.fabricmc.loom.api.mappings.layered.MappingContext
+import net.fabricmc.loom.api.mappings.layered.MappingLayer
+import net.fabricmc.loom.api.mappings.layered.spec.MappingsSpec
+import net.fabricmc.mappingio.MappedElementKind
+import net.fabricmc.mappingio.MappingVisitor
+
 plugins {
     id "architectury-plugin" version "${architectury_plugin_version}"
     id "dev.architectury.loom" version "${architectury_loom_version}" apply false
@@ -5,6 +11,32 @@ plugins {
 
 architectury {
     minecraft = rootProject.minecraft_version
+}
+
+// GeckoLib 3 for 1.18 has a method named exactly like the Mojang name of the vanilla method it overrides, so its Fabric jar cannot be remapped without renaming it.
+ext.geckoLibConflictFix = new MappingsSpec<MappingLayer>() {
+    @Override
+    MappingLayer createLayer(MappingContext context) {
+        return new MappingLayer() {
+            @Override
+            void visit(MappingVisitor visitor) {
+                def renderer = 'software/bernie/geckolib3/renderers/geo/GeoProjectilesRenderer'
+                visitor.visitNamespaces('intermediary', ['named'])
+                visitor.visitClass(renderer)
+                visitor.visitDstName(MappedElementKind.CLASS, 0, renderer)
+                visitor.visitElementContent(MappedElementKind.CLASS)
+                visitor.visitMethod('getTextureLocation', '(Lnet/minecraft/class_1297;)Lnet/minecraft/class_2960;')
+                visitor.visitDstName(MappedElementKind.METHOD, 0, 'getGeoTextureLocation')
+                visitor.visitElementContent(MappedElementKind.METHOD)
+                visitor.visitEnd()
+            }
+        }
+    }
+
+    @Override
+    int hashCode() {
+        return 1
+    }
 }
 
 subprojects {
@@ -16,7 +48,10 @@ subprojects {
 
     dependencies {
         minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-        mappings loom.officialMojangMappings()
+        mappings loom.layered {
+            officialMojangMappings()
+            addLayer(rootProject.ext.geckoLibConflictFix)
+        }
     }
 
     repositories {
@@ -76,7 +111,7 @@ allprojects {
         targetCompatibility = JavaVersion.VERSION_17
 
         // Pin the toolchain instead of relying on whatever JDK happens to be the
-        // caller's default (Minecraft 1.19.2/Loom requires 17) - keeps the build
+        // caller's default (Minecraft 1.18.2/Loom requires 17) - keeps the build
         // reproducible across machines regardless of the system default JDK.
         toolchain {
             languageVersion = JavaLanguageVersion.of(17)
@@ -98,7 +133,7 @@ allprojects {
     // (22+) makes Mixin fail to transform core JDK classes ("Unsupported class file major
     // version", ClassNotFoundException: java.lang.System) before any mod code loads.
     // Forcing these tasks onto the toolchain-resolved 17 launcher keeps the actual game
-    // process on the JDK Minecraft 1.19.2/Loom expects, auto-detected or auto-provisioned by
+    // process on the JDK Minecraft 1.18.2/Loom expects, auto-detected or auto-provisioned by
     // Gradle rather than hardcoded to a path on this machine.
     //
     // Scoped by task name to Loom's own run tasks rather than every JavaExec in the project:

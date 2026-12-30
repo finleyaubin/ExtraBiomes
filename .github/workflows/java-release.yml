@@ -260,7 +260,7 @@ jobs:
           name: ${{ github.ref_name }}
           version: ${{ needs.prepare.outputs.VERSION }}
           loaders: forge
-          game-versions: 1.19.2
+          game-versions: 1.18.2
           version-type: ${{ contains(github.ref_name, '-beta') && 'beta' || contains(github.ref_name, '-alpha') && 'alpha' || 'release' }}
           changelog-file: /tmp/changelog.md
           dependencies: |
@@ -307,7 +307,7 @@ jobs:
           name: ${{ github.ref_name }}
           version: ${{ needs.prepare.outputs.VERSION }}
           loaders: fabric
-          game-versions: 1.19.2
+          game-versions: 1.18.2
           version-type: ${{ contains(github.ref_name, '-beta') && 'beta' || contains(github.ref_name, '-alpha') && 'alpha' || 'release' }}
           changelog-file: /tmp/changelog.md
           dependencies: |

@@ -67,7 +67,7 @@ tasks.named("runGameTestServer") {
     dependsOn "clearGameTestWorld"
 }
 
-// 2026-12-30: Create compat is not built for 1.19.2.
+// 2026-12-30: Create compat is not built for 1.18.2.
 sourceSets.main.java.exclude "**/compat/create/**"
 
 configurations {
@@ -84,7 +84,7 @@ dependencies {
 
     // Resolved through Modrinth's Maven proxy - see common/build.gradle for why.
     modImplementation "maven.modrinth:terrablender:${terrablender_modrinth_id}"
-    modImplementation "software.bernie.geckolib:geckolib-forge-1.19:${geckolib_version}"
+    modImplementation "software.bernie.geckolib:geckolib-forge-1.18:${geckolib_version}"
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive = false }
@@ -116,7 +116,7 @@ shadowJar {
     exclude "architectury.common.json"
 
     configurations = [project.configurations.shadowCommon]
-    // Forge 1.19.2 skips a dev data pack without its own pack.mcmeta, so it must win over common's here.
+    // Forge 1.18.2 skips a dev data pack without its own pack.mcmeta, so it must win over common's here.
     filesMatching("pack.mcmeta") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
     archiveClassifier = "dev-shadow"
 }

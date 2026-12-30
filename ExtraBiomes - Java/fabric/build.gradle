@@ -64,7 +64,7 @@ tasks.register("mergeGeneratedData", Copy) {
     into project(':common').file('src/generated/resources')
 }
 
-// 2026-12-30: Create compat is not built for 1.19.2.
+// 2026-12-30: Create compat is not built for 1.18.2.
 sourceSets.main.java.exclude "**/compat/create/**"
 
 configurations {
@@ -102,7 +102,7 @@ dependencies {
 
     // GeckoLib has no Forge-style module-layer isolation problem on Fabric, so unlike the forge
     // module's hand-merged jar (see forge/build.gradle), a plain dependency is enough here.
-    modImplementation "software.bernie.geckolib:geckolib-fabric-1.19:${geckolib_fabric_version}"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-1.18:${geckolib_fabric_version}"
 
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive = false }

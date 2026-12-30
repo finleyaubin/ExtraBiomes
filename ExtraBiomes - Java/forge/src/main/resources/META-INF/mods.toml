@@ -21,6 +21,6 @@ license="GPL-3.0-only"
 [[dependencies.extrabiomes]]
     modId="terrablender"
     mandatory=true
-    versionRange="[1.0.0.59,)"
+    versionRange="[1.2.0.126,)"
     ordering="NONE"
     side="BOTH"
