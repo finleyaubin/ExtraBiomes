@@ -12,9 +12,9 @@ import net.winepicfin.extrabiomes.entity.HarpySpawner;
 @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID)
 public class HarpySpawnerHandler {
     @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.level.isClientSide()) return;
-        if (event.level instanceof ServerLevel serverLevel) {
+    public static void onWorldTick(TickEvent.WorldTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.world.isClientSide()) return;
+        if (event.world instanceof ServerLevel serverLevel) {
             HarpySpawner.tick(serverLevel);
         }
     }

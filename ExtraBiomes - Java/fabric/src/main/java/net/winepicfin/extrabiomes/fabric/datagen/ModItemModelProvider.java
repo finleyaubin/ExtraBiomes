@@ -3,9 +3,11 @@ package net.winepicfin.extrabiomes.fabric.datagen;
 import net.minecraft.core.Registry;
 import com.google.gson.JsonObject;
 import net.winepicfin.extrabiomes.commondatagen.TexturePaths;
-import net.minecraft.data.CachedOutput;
+import net.minecraft.data.HashCache;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.DataGenerator;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import java.nio.file.Path;
 import net.minecraft.data.models.model.ModelLocationUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -30,11 +32,12 @@ import java.util.Map;
 // inventory icons (separate from the in-world block-entity-rendered model), the frog helmet,
 // spawn eggs, and the black sandstone wall's item icon.
 public class ModItemModelProvider implements DataProvider {
-    private final DataGenerator.PathProvider modelPathProvider;
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private final Path assetsFolder;
     private final Map<ResourceLocation, Supplier<JsonElement>> models = new HashMap<>();
 
     public ModItemModelProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator generator) {
-        this.modelPathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "models");
+        this.assetsFolder = generator.getOutputFolder().resolve("assets");
         registerModels();
     }
 
@@ -159,10 +162,15 @@ public class ModItemModelProvider implements DataProvider {
     }
 
     @Override
-    public void run(CachedOutput cache) throws IOException {
+    public void run(HashCache cache) throws IOException {
         for (var entry : models.entrySet()) {
-            DataProvider.saveStable(cache, entry.getValue().get(), modelPathProvider.json(entry.getKey()));
+            save(cache, entry.getValue().get(), "models", entry.getKey());
         }
+    }
+
+    private void save(HashCache cache, JsonElement json, String folder, ResourceLocation id) throws IOException {
+        Path file = assetsFolder.resolve(id.getNamespace()).resolve(folder).resolve(id.getPath() + ".json");
+        DataProvider.save(GSON, cache, json, file);
     }
 
     @Override

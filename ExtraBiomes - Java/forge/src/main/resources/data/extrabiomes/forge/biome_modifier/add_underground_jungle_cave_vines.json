@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#minecraft:is_jungle",
-  "features": "extrabiomes:underground_jungle/cave_vine",
-  "step": "underground_decoration"
-}

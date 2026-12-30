@@ -73,8 +73,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pressurePlateBlock(((PressurePlateBlock) ModBlocks.MYSTIC_PRESSURE_PLATE.get()), blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
         fenceBlock(((FenceBlock) ModBlocks.MYSTIC_FENCE.get()), blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
         fenceGateBlock(((FenceGateBlock) ModBlocks.MYSTIC_FENCE_GATE.get()), blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
-        doorBlockWithRenderType(((DoorBlock) ModBlocks.MYSTIC_DOOR.get()), texLoc("mystic_door_bottom"),texLoc("mystic_door_top"),"cutout");
-        trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.MYSTIC_TRAPDOOR.get()), texLoc("mystic_trapdoor"),true,"cutout");
+        doorBlock(((DoorBlock) ModBlocks.MYSTIC_DOOR.get()), texLoc("mystic_door_bottom"),texLoc("mystic_door_top"));
+        trapdoorBlock(((TrapDoorBlock) ModBlocks.MYSTIC_TRAPDOOR.get()), texLoc("mystic_trapdoor"),true);
         signBlock(((StandingSignBlock) ModBlocks.MYSTIC_SIGN.get()),((WallSignBlock) ModBlocks.MYSTIC_WALL_SIGN.get()),blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
         // sky wood
         blockWithItem(ModBlocks.SKY_PLANKS);
@@ -94,8 +94,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pressurePlateBlock(((PressurePlateBlock) ModBlocks.SKY_PRESSURE_PLATE.get()), blockTexture(ModBlocks.SKY_PLANKS.get()));
         fenceBlock(((FenceBlock) ModBlocks.SKY_FENCE.get()), blockTexture(ModBlocks.SKY_PLANKS.get()));
         fenceGateBlock(((FenceGateBlock) ModBlocks.SKY_FENCE_GATE.get()), blockTexture(ModBlocks.SKY_PLANKS.get()));
-        doorBlockWithRenderType(((DoorBlock) ModBlocks.SKY_DOOR.get()), texLoc("sky_door_bottom"),texLoc("sky_door_top"),"cutout");
-        trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.SKY_TRAPDOOR.get()), texLoc("sky_trapdoor"),true,"cutout");
+        doorBlock(((DoorBlock) ModBlocks.SKY_DOOR.get()), texLoc("sky_door_bottom"),texLoc("sky_door_top"));
+        trapdoorBlock(((TrapDoorBlock) ModBlocks.SKY_TRAPDOOR.get()), texLoc("sky_trapdoor"),true);
         signBlock(((StandingSignBlock) ModBlocks.SKY_SIGN.get()),((WallSignBlock) ModBlocks.SKY_WALL_SIGN.get()),blockTexture(ModBlocks.SKY_PLANKS.get()));
         blockWithItem(ModBlocks.LARCH_PLANKS);
         logBlock((RotatedPillarBlock) ModBlocks.LARCH_LOG.get());
@@ -114,8 +114,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pressurePlateBlock(((PressurePlateBlock) ModBlocks.LARCH_PRESSURE_PLATE.get()), blockTexture(ModBlocks.LARCH_PLANKS.get()));
         fenceBlock(((FenceBlock) ModBlocks.LARCH_FENCE.get()), blockTexture(ModBlocks.LARCH_PLANKS.get()));
         fenceGateBlock(((FenceGateBlock) ModBlocks.LARCH_FENCE_GATE.get()), blockTexture(ModBlocks.LARCH_PLANKS.get()));
-        doorBlockWithRenderType(((DoorBlock) ModBlocks.LARCH_DOOR.get()), texLoc("larch_door_bottom"),texLoc("larch_door_top"),"cutout");
-        trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.LARCH_TRAPDOOR.get()), texLoc("larch_trapdoor"),false,"cutout");
+        doorBlock(((DoorBlock) ModBlocks.LARCH_DOOR.get()), texLoc("larch_door_bottom"),texLoc("larch_door_top"));
+        trapdoorBlock(((TrapDoorBlock) ModBlocks.LARCH_TRAPDOOR.get()), texLoc("larch_trapdoor"),false);
         signBlock(((StandingSignBlock) ModBlocks.LARCH_SIGN.get()),((WallSignBlock) ModBlocks.LARCH_WALL_SIGN.get()),blockTexture(ModBlocks.LARCH_PLANKS.get()));
         // palm wood
         blockWithItem(ModBlocks.PALM_PLANKS);
@@ -135,8 +135,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pressurePlateBlock(((PressurePlateBlock) ModBlocks.PALM_PRESSURE_PLATE.get()), blockTexture(ModBlocks.PALM_PLANKS.get()));
         fenceBlock(((FenceBlock) ModBlocks.PALM_FENCE.get()), blockTexture(ModBlocks.PALM_PLANKS.get()));
         fenceGateBlock(((FenceGateBlock) ModBlocks.PALM_FENCE_GATE.get()), blockTexture(ModBlocks.PALM_PLANKS.get()));
-        doorBlockWithRenderType(((DoorBlock) ModBlocks.PALM_DOOR.get()), texLoc("palm_door_bottom"),texLoc("palm_door_top"),"cutout");
-        trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.PALM_TRAPDOOR.get()), texLoc("palm_trapdoor"),true,"cutout");
+        doorBlock(((DoorBlock) ModBlocks.PALM_DOOR.get()), texLoc("palm_door_bottom"),texLoc("palm_door_top"));
+        trapdoorBlock(((TrapDoorBlock) ModBlocks.PALM_TRAPDOOR.get()), texLoc("palm_trapdoor"),true);
         signBlock(((StandingSignBlock) ModBlocks.PALM_SIGN.get()),((WallSignBlock) ModBlocks.PALM_WALL_SIGN.get()),blockTexture(ModBlocks.PALM_PLANKS.get()));
         // Gilded Sky wood
         blockWithItem(ModBlocks.GILDED_SKY_PLANKS);
@@ -154,8 +154,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         pressurePlateBlock(((PressurePlateBlock) ModBlocks.GILDED_SKY_PRESSURE_PLATE.get()), blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
         fenceBlock(((FenceBlock) ModBlocks.GILDED_SKY_FENCE.get()), blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
         fenceGateBlock(((FenceGateBlock) ModBlocks.GILDED_SKY_FENCE_GATE.get()), blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
-        doorBlockWithRenderType(((DoorBlock) ModBlocks.GILDED_SKY_DOOR.get()), texLoc("gilded_sky_door_bottom"),texLoc("gilded_sky_door_top"),"cutout");
-        trapdoorBlockWithRenderType(((TrapDoorBlock) ModBlocks.GILDED_SKY_TRAPDOOR.get()), texLoc("gilded_sky_trapdoor"),true,"cutout");
+        doorBlock(((DoorBlock) ModBlocks.GILDED_SKY_DOOR.get()), texLoc("gilded_sky_door_bottom"),texLoc("gilded_sky_door_top"));
+        trapdoorBlock(((TrapDoorBlock) ModBlocks.GILDED_SKY_TRAPDOOR.get()), texLoc("gilded_sky_trapdoor"),true);
         signBlock(((StandingSignBlock) ModBlocks.GILDED_SKY_SIGN.get()),((WallSignBlock) ModBlocks.GILDED_SKY_WALL_SIGN.get()),blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
         // Small Mushrooms
         saplingBlock(ModBlocks.BLACK_MUSHROOM);
@@ -191,17 +191,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
     // being cut out. Sets the render type on the block model itself (Forge's replacement for
     // the removed runtime ItemBlockRenderTypes.setRenderLayer(Block, RenderType) API).
     private void blockWithItemCutout(RegistrySupplier<Block> blockRegistryObject){
-        simpleBlockWithItem(blockRegistryObject.get(), models().cubeAll(name(blockRegistryObject.get()), blockTexture(blockRegistryObject.get())).renderType("cutout"));
+        simpleBlockWithItem(blockRegistryObject.get(), models().cubeAll(name(blockRegistryObject.get()), blockTexture(blockRegistryObject.get())));
     }
 
     // The colour comes from LarchLeavesTint: vanilla's block/leaves parent carries the tintindex that cubeAll lacks.
     private void tintedLeavesBlock(RegistrySupplier<Block> blockRegistryObject){
         Block block = blockRegistryObject.get();
-        simpleBlockWithItem(block, models().withExistingParent(name(block), mcLoc("block/leaves")).texture("all", blockTexture(block)).renderType("cutout"));
+        simpleBlockWithItem(block, models().withExistingParent(name(block), mcLoc("block/leaves")).texture("all", blockTexture(block)));
     }
     private void hugeMushroomBlock(RegistrySupplier<Block> blockRegistryObject){
         Block block = blockRegistryObject.get();
-        ModelFile cap = models().singleTexture(name(block), mcLoc("block/template_single_face"), "texture", blockTexture(block)).renderType("cutout");
+        ModelFile cap = models().singleTexture(name(block), mcLoc("block/template_single_face"), "texture", blockTexture(block));
         ModelFile inside = new ModelFile.UncheckedModelFile(mcLoc("block/mushroom_block_inside"));
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block);
         PipeBlock.PROPERTY_BY_DIRECTION.forEach((direction, property) -> {
@@ -210,11 +210,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
             builder.part().modelFile(cap).rotationX(rotationX).rotationY(rotationY).addModel().condition(property, true);
             builder.part().modelFile(inside).rotationX(rotationX).rotationY(rotationY).addModel().condition(property, false);
         });
-        simpleBlockItem(block, models().cubeAll(name(block) + "_inventory", blockTexture(block)).renderType("cutout"));
+        simpleBlockItem(block, models().cubeAll(name(block) + "_inventory", blockTexture(block)));
     }
 
     private void saplingBlock(RegistrySupplier<Block> blockRegistryObject){
-        simpleBlock(blockRegistryObject.get(),models().cross(Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get())).getPath(),blockTexture(blockRegistryObject.get())).renderType("cutout"));
+        simpleBlock(blockRegistryObject.get(),models().cross(Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get())).getPath(),blockTexture(blockRegistryObject.get())));
     }
 
     // Palm sapling has its own custom multi-blade geometry on Bedrock, not vanilla's flat

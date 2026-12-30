@@ -2,11 +2,8 @@ package net.winepicfin.extrabiomes.fabric.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.Registry;
-import java.util.List;
 import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceKey;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import net.minecraft.tags.BiomeTags;
@@ -25,7 +22,7 @@ import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 // extends the vanilla class directly, same as Forge does.
 public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagProvider<Biome> {
     public ModBiomeTagProvider(FabricDataGenerator generator) {
-        super(generator, Registry.BIOME_REGISTRY);
+        super(generator, Registry.BIOME_REGISTRY, "worldgen/biome", "Biome Tags");
     }
 
     // Ports each ExtraBiomes biome's Bedrock "minecraft:tags" component onto its real vanilla
@@ -37,7 +34,7 @@ public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagPro
     // IS_NETHER is intentionally NOT applied here.
     @Override
     protected void generateTags() {
-        this.tag(BiomeTags.IS_OVERWORLD)
+        this.tag(ModTags.Biomes.IN_OVERWORLD)
                 .add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
                         ModBiomes.CRYSTAL_VALLEY,
                         ModBiomes.DEEP_DARK_FOREST, ModBiomes.DEEP_DARK_GREEN, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE,
@@ -65,17 +62,12 @@ public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagPro
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.HAS_VILLAGE_SAVANNA).add(ModBiomes.GRAND_OASIS);
 
-        this.tag(BiomeTags.HAS_ANCIENT_CITY).add(ModBiomes.DEEP_DARK_GREEN);
         this.tag(BiomeTags.HAS_SWAMP_HUT).add(ModBiomes.SHATTERED_SWAMP, ModBiomes.MYSTIC_FOREST);
         this.tag(BiomeTags.HAS_JUNGLE_TEMPLE).add(ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.FUNGLE_JUNGLE);
         this.tag(BiomeTags.HAS_IGLOO).add(ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.GLACIER);
         this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).add(ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
         this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).add(ModBiomes.MOORLANDS, ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
-        this.tag(BiomeTags.WITHOUT_PATROL_SPAWNS).add(ModBiomes.FUNGLE_JUNGLE);
 
-        addAll(BiomeTags.SPAWNS_COLD_VARIANT_FROGS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
-        addAll(BiomeTags.SPAWNS_WARM_VARIANT_FROGS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
 
         // Mob-spawn biome groupings (see FabricBiomeModifiers). Piranha/Treefrog/Hoppleshroom read
         // the shared cross-loader convention tags (c:swamp, c:mushroom - Forge's own
@@ -83,7 +75,7 @@ public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagPro
         // mod-local tag, so a third-party mod's swamp/mushroom biome is picked up automatically
         // without needing to know ExtraBiomes exists. We also contribute our own biomes into those
         // same convention tags, the same courtesy other mods extend to us.
-        this.tag(ConventionalBiomeTags.SWAMP).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, ModBiomes.SHATTERED_SWAMP);
+        this.tag(ConventionalBiomeTags.SWAMP).add(Biomes.SWAMP, ModBiomes.SHATTERED_SWAMP);
         this.tag(ConventionalBiomeTags.MUSHROOM).add(Biomes.MUSHROOM_FIELDS);
         this.tag(ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES).addTag(ConventionalBiomeTags.MUSHROOM).add(ModBiomes.FUNGLE_JUNGLE);
         this.tag(ModTags.Biomes.GETS_SWAMP_HUGE_MUSHROOMS).add(Biomes.DARK_FOREST, ModBiomes.JUNGLE_MARSH,
@@ -99,8 +91,4 @@ public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagPro
         });
     }
 
-    private void addAll(TagKey<Biome> key, List<ResourceKey<Biome>> biomes) {
-        var tag = this.tag(key);
-        biomes.forEach(tag::add);
-    }
 }

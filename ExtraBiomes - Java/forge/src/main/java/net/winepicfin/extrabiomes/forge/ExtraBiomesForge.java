@@ -15,6 +15,8 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
+import net.winepicfin.extrabiomes.worldgen.CarverReplaceables;
 import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.client.DenseCloudSteam;
@@ -36,7 +38,6 @@ import net.winepicfin.extrabiomes.entity.client.PuckooRenderer;
 import net.winepicfin.extrabiomes.entity.client.RazorFeatherRenderer;
 import net.winepicfin.extrabiomes.entity.client.TreefrogRenderer;
 import net.winepicfin.extrabiomes.entity.client.WormRenderer;
-import net.winepicfin.extrabiomes.forge.fluid.ModFluidTypes;
 import net.winepicfin.extrabiomes.forge.fluid.ModFluids;
 import net.winepicfin.extrabiomes.item.ModItems;
 import net.winepicfin.extrabiomes.forge.util.ModVanillaCompat;
@@ -83,7 +84,6 @@ public class ExtraBiomesForge
         ModItems.register();
         ModBlocks.register();
         ModFluids.register();
-        ModFluidTypes.register(modEventBus);
         ModEntities.register();
         ModBlockEntities.register();
         ModSounds.register();
@@ -217,6 +217,8 @@ public class ExtraBiomesForge
                     SurfaceRuleManager.RuleStage.BEFORE_BEDROCK, 0, ModSurfaceRules.makeVanillaBadlandsAdditions());
             ModVanillaCompat.register();
             ModSpawnCaps.register();
+            WorldCarver.CAVE.replaceableBlocks = CarverReplaceables.withModTerrain(WorldCarver.CAVE.replaceableBlocks);
+            WorldCarver.CANYON.replaceableBlocks = CarverReplaceables.withModTerrain(WorldCarver.CANYON.replaceableBlocks);
         });
     }
 

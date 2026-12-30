@@ -2,7 +2,9 @@ package net.winepicfin.extrabiomes.fabric.worldgen;
 
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.MobCategory;
@@ -102,12 +104,16 @@ public class FabricBiomeModifiers {
                 ModEntities.JELLYFISH.get(), MobSpawnWeightTuning.JELLYFISH, 3, 8);
         BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_BEACH), MobCategory.WATER_AMBIENT,
                 ModEntities.JELLYFISH.get(), MobSpawnWeightTuning.JELLYFISH_BEACH, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OVERWORLD).and(BiomeSelectors.excludeByKey(ModBiomes.FUNGLE_JUNGLE)), MobCategory.MONSTER,
+        BiomeModifications.addSpawn(overworld().and(BiomeSelectors.excludeByKey(ModBiomes.FUNGLE_JUNGLE)), MobCategory.MONSTER,
                 ModEntities.HARPY.get(), MobSpawnWeightTuning.HARPY, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OVERWORLD), MobCategory.CREATURE,
+        BiomeModifications.addSpawn(overworld(), MobCategory.CREATURE,
                 ModEntities.WORM.get(), MobSpawnWeightTuning.WORM, 1, 3);
         BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_BEACH), MobCategory.CREATURE,
                 ModEntities.PUCKOO.get(), MobSpawnWeightTuning.PUCKOO_BEACH,
                 MobSpawnWeightTuning.PUCKOO_BEACH_MIN_GROUP, MobSpawnWeightTuning.PUCKOO_BEACH_MAX_GROUP);
+    }
+
+    private static Predicate<BiomeSelectionContext> overworld() {
+        return BiomeSelectors.foundInOverworld().or(BiomeSelectors.tag(ModTags.Biomes.IN_OVERWORLD));
     }
 }

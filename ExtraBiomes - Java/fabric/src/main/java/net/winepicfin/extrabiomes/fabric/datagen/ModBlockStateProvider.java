@@ -6,9 +6,11 @@ import com.google.gson.JsonObject;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.Direction;
 import net.winepicfin.extrabiomes.commondatagen.TexturePaths;
-import net.minecraft.data.CachedOutput;
+import net.minecraft.data.HashCache;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.DataGenerator;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import java.nio.file.Path;
 import net.minecraft.data.models.blockstates.BlockStateGenerator;
 import net.minecraft.data.models.blockstates.Condition;
 import net.minecraft.data.models.blockstates.MultiPartGenerator;
@@ -47,14 +49,13 @@ import java.util.function.Supplier;
 // MultiVariantGenerator/PropertyDispatch/Variant - see net.minecraft.data.models.{blockstates,model}) -
 // the same public building blocks BlockModelGenerators itself is written on top of.
 public class ModBlockStateProvider implements DataProvider {
-    private final DataGenerator.PathProvider blockStatePathProvider;
-    private final DataGenerator.PathProvider modelPathProvider;
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private final Path assetsFolder;
     private final Map<Block, BlockStateGenerator> blockStates = new HashMap<>();
     private final Map<ResourceLocation, Supplier<JsonElement>> models = new HashMap<>();
 
     public ModBlockStateProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator generator) {
-        this.blockStatePathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "blockstates");
-        this.modelPathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "models");
+        this.assetsFolder = generator.getOutputFolder().resolve("assets");
         registerStatesAndModels();
     }
 
@@ -501,22 +502,19 @@ public class ModBlockStateProvider implements DataProvider {
         TextureMapping tm = new TextureMapping().put(TextureSlot.BOTTOM, bottomTexture).put(TextureSlot.TOP, topTexture);
         ResourceLocation bottomName = modelOf(bottomTexture);
         ResourceLocation topName = modelOf(topTexture);
-        ResourceLocation bottomLeft = ModelTemplates.DOOR_BOTTOM_LEFT.create(suffixed(bottomName, "_left"), tm, models::put);
-        ResourceLocation bottomLeftOpen = ModelTemplates.DOOR_BOTTOM_LEFT_OPEN.create(suffixed(bottomName, "_left_open"), tm, models::put);
-        ResourceLocation bottomRight = ModelTemplates.DOOR_BOTTOM_RIGHT.create(suffixed(bottomName, "_right"), tm, models::put);
-        ResourceLocation bottomRightOpen = ModelTemplates.DOOR_BOTTOM_RIGHT_OPEN.create(suffixed(bottomName, "_right_open"), tm, models::put);
-        ResourceLocation topLeft = ModelTemplates.DOOR_TOP_LEFT.create(suffixed(topName, "_left"), tm, models::put);
-        ResourceLocation topLeftOpen = ModelTemplates.DOOR_TOP_LEFT_OPEN.create(suffixed(topName, "_left_open"), tm, models::put);
-        ResourceLocation topRight = ModelTemplates.DOOR_TOP_RIGHT.create(suffixed(topName, "_right"), tm, models::put);
-        ResourceLocation topRightOpen = ModelTemplates.DOOR_TOP_RIGHT_OPEN.create(suffixed(topName, "_right_open"), tm, models::put);
+        ResourceLocation bottom = ModelTemplates.DOOR_BOTTOM.create(bottomName, tm, models::put);
+        ResourceLocation bottomHinge = ModelTemplates.DOOR_BOTTOM_HINGE.create(suffixed(bottomName, "_hinge"), tm, models::put);
+        ResourceLocation top = ModelTemplates.DOOR_TOP.create(topName, tm, models::put);
+        ResourceLocation topHinge = ModelTemplates.DOOR_TOP_HINGE.create(suffixed(topName, "_hinge"), tm, models::put);
 
         blockStates.put(block, MultiVariantGenerator.multiVariant(block).with(
                 PropertyDispatch.properties(DoorBlock.FACING, DoorBlock.OPEN, DoorBlock.HINGE, DoorBlock.HALF)
                         .generate((facing, open, hinge, half) -> {
                             boolean right = hinge == DoorHingeSide.RIGHT;
+                            boolean mirrored = right != open;
                             ResourceLocation model = half == DoubleBlockHalf.LOWER
-                                    ? (right ? (open ? bottomRightOpen : bottomRight) : (open ? bottomLeftOpen : bottomLeft))
-                                    : (right ? (open ? topRightOpen : topRight) : (open ? topLeftOpen : topLeft));
+                                    ? (mirrored ? bottomHinge : bottom)
+                                    : (mirrored ? topHinge : top);
                             int y = (rot(facing) + (open ? (right ? 270 : 90) : 0)) % 360;
                             Variant v = Variant.variant().with(VariantProperties.MODEL, model);
                             return y != 0 ? v.with(VariantProperties.Y_ROT, yRot(y)) : v;
@@ -622,13 +620,18 @@ public class ModBlockStateProvider implements DataProvider {
     }
 
     @Override
-    public void run(CachedOutput cache) throws IOException {
+    public void run(HashCache cache) throws IOException {
         for (var entry : blockStates.entrySet()) {
-            DataProvider.saveStable(cache, entry.getValue().get(), blockStatePathProvider.json(Registry.BLOCK.getKey(entry.getKey())));
+            save(cache, entry.getValue().get(), "blockstates", Registry.BLOCK.getKey(entry.getKey()));
         }
         for (var entry : models.entrySet()) {
-            DataProvider.saveStable(cache, entry.getValue().get(), modelPathProvider.json(entry.getKey()));
+            save(cache, entry.getValue().get(), "models", entry.getKey());
         }
+    }
+
+    private void save(HashCache cache, JsonElement json, String folder, ResourceLocation id) throws IOException {
+        Path file = assetsFolder.resolve(id.getNamespace()).resolve(folder).resolve(id.getPath() + ".json");
+        DataProvider.save(GSON, cache, json, file);
     }
 
     @Override

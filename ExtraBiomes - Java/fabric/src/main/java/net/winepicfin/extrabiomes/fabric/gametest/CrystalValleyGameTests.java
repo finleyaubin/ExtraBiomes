@@ -6,25 +6,18 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import java.util.Random;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import org.slf4j.Logger;
-import terrablender.util.LevelUtils;
 
 // The Fabric GameTestServer runs a flat world, so worldgen checks rebuild the real overworld generator themselves.
 public class CrystalValleyGameTests {
@@ -41,20 +34,11 @@ public class CrystalValleyGameTests {
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty", timeoutTicks = 60000)
     public static void crystalValleyAppearsInOverworldGeneration(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        RegistryAccess registryAccess = level.registryAccess();
-        long seed = level.getSeed();
-
-        LevelStem overworld = WorldPresets.getNormalOverworld(registryAccess);
-        NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) overworld.generator();
-        LevelUtils.initializeBiomes(registryAccess, overworld.typeHolder(), LevelStem.OVERWORLD, generator, seed);
-
-        BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.registryOrThrow(Registry.NOISE_REGISTRY), seed);
         BlockPos origin = new BlockPos(0, 80, 0);
 
-        Pair<BlockPos, Holder<Biome>> found = biomeSource.findClosestBiome3d(origin, SEARCH_RADIUS_BLOCKS, 32, 128,
+        Pair<BlockPos, Holder<Biome>> found = new RealOverworld(level).findBiome(
                 holder -> holder.unwrapKey().map(key -> key.location().equals(new ResourceLocation(ExtraBiomes.MOD_ID, "crystal_valley"))).orElse(false),
-                randomState.sampler(), level);
+                origin, SEARCH_RADIUS_BLOCKS, 32);
 
         if (found == null) {
             LOGGER.error("[CrystalValleyGameTests] crystal_valley: NOT FOUND within {} blocks", SEARCH_RADIUS_BLOCKS);

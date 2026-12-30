@@ -1,20 +1,14 @@
 package net.winepicfin.extrabiomes.fabric.gametest;
 
-import net.minecraft.core.Registry;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.winepicfin.extrabiomes.gametest.shared.GameTestAssertions;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.worldgen.biomes.BiomeClimateTuning;
@@ -36,31 +30,22 @@ import java.util.List;
 // The one substantive difference from the Forge test is which level gets searched. Forge runs its
 // game tests inside a normal dedicated server, so helper.getLevel() there *is* a regular
 // TerraBlender-patched overworld. Fabric instead runs vanilla's headless GameTestServer, which
-// builds its level from WorldPresets.FLAT - a superflat FlatLevelSource whose FixedBiomeSource can
+// builds its level from the flat world preset - a superflat FlatLevelSource whose FixedBiomeSource can
 // only ever return plains, and which TerraBlender skips entirely (LevelUtils only applies to a
 // NoiseBasedChunkGenerator backed by a MultiNoiseBiomeSource). Searching helper.getLevel()
 // directly therefore reports every mod biome as missing no matter how the regions are configured.
-// So build the normal overworld generator from the world preset registry and initialize
+// So build the normal overworld generator with the default settings and initialize
 // TerraBlender against it exactly as a real server start would, then search that.
 public class BiomeGenerationGameTests {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final int SEARCH_RADIUS_BLOCKS = 15_000;
     private static final int SEARCH_INCREMENT_BLOCKS = 32;
-    private static final int SEARCH_STEP_BLOCKS = 128;
 
     @GameTest(template = ExtraBiomes.MOD_ID + ":empty", timeoutTicks = 60000)
     public static void allModBiomesAppearInOverworldGeneration(GameTestHelper helper) {
         LOGGER.info("[BiomeGenerationGameTests] allModBiomesAppearInOverworldGeneration: starting");
         ServerLevel level = helper.getLevel();
-        RegistryAccess registryAccess = level.registryAccess();
-        long seed = level.getSeed();
-
-        LevelStem overworld = WorldPresets.getNormalOverworld(registryAccess);
-        NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) overworld.generator();
-        LevelUtils.initializeBiomes(registryAccess, overworld.typeHolder(), LevelStem.OVERWORLD, generator, seed);
-
-        BiomeSource biomeSource = generator.getBiomeSource();
-        RandomState randomState = RandomState.create(generator.generatorSettings().value(), registryAccess.registryOrThrow(Registry.NOISE_REGISTRY), seed);
+        RealOverworld overworld = new RealOverworld(level);
         // Fixed coordinate, not level.getSharedSpawnPos() - see the Forge test's javadoc for why:
         // Vanilla's spawn-suitability search can converge on a different valid candidate depending
         // on chunk-completion ordering on machines with different core counts, which drifted the
@@ -70,7 +55,7 @@ public class BiomeGenerationGameTests {
 
         List<String> missing = new ArrayList<>();
         for (String expectedPath : BiomeClimateTuning.BY_BEDROCK_KEY.keySet()) {
-            Pair<BlockPos, Holder<Biome>> found = biomeSource.findClosestBiome3d(origin, SEARCH_RADIUS_BLOCKS, SEARCH_INCREMENT_BLOCKS, SEARCH_STEP_BLOCKS, holder -> matchesPath(holder, expectedPath), randomState.sampler(), level);
+            Pair<BlockPos, Holder<Biome>> found = overworld.findBiome(holder -> matchesPath(holder, expectedPath), origin, SEARCH_RADIUS_BLOCKS, SEARCH_INCREMENT_BLOCKS);
             if (found == null) {
                 missing.add(expectedPath);
                 LOGGER.error("[BiomeGenerationGameTests] {}: NOT FOUND within {} blocks", expectedPath, SEARCH_RADIUS_BLOCKS);

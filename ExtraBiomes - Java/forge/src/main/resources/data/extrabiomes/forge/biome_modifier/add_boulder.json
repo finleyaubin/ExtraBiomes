@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#extrabiomes:gets_boulders",
-  "features": "extrabiomes:boulder/select_boulder",
-  "step": "local_modifications"
-}

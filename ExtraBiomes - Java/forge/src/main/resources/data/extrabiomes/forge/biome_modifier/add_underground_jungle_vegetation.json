@@ -1,9 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#minecraft:is_jungle",
-  "features": [
-    "extrabiomes:underground_jungle/grass_floor",
-    "extrabiomes:underground_jungle/grass_floor_upper"
-  ],
-  "step": "vegetal_decoration"
-}

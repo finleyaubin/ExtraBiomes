@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#extrabiomes:lush_mesa",
-  "features": "extrabiomes:lush_grass_placed",
-  "step": "top_layer_modification"
-}

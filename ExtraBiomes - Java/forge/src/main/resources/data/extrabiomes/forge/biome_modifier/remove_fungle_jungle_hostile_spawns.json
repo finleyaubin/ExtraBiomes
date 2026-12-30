@@ -1,8 +1,0 @@
-{
-  "type": "forge:remove_spawns",
-  "biomes": "extrabiomes:fungle_jungle",
-  "entity_types": [
-    "extrabiomes:harpy",
-    "extrabiomes:piranha"
-  ]
-}

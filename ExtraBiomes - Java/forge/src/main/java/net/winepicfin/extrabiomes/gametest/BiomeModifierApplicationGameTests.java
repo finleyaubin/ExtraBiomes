@@ -127,6 +127,9 @@ public class BiomeModifierApplicationGameTests {
             }
         }
         GameTestAssertions.assertTrue(helper, present, "Expected " + expected.location() + " in " + step + " but it was missing");
+        // Placement reads this separate set, not the per-step lists.
+        PlacedFeature feature = helper.getLevel().registryAccess().registryOrThrow(Registry.PLACED_FEATURE_REGISTRY).getOrThrow(expected);
+        GameTestAssertions.assertTrue(helper, biome.getGenerationSettings().hasFeature(feature), "hasFeature is false for " + expected.location());
     }
 
     private static void assertHasSpawn(GameTestHelper helper, Biome biome, MobCategory category, EntityType<?> expected) {

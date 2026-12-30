@@ -58,6 +58,8 @@ public class ModTags {
         // covered automatically) plus Crimson/Warped Forest, which aren't part of that convention.
         public static final TagKey<Biome> SPAWNS_HOPPLESHROOM = tag("spawns_hoppleshroom");
         public static final TagKey<Biome> SPAWNS_JELLYFISH = tag("spawns_jellyfish");
+        // This mod's biomes: 1.18.2 has no minecraft:is_overworld, and Fabric has no tag to add them to.
+        public static final TagKey<Biome> IN_OVERWORLD = tag("in_overworld");
         public static TagKey<Biome> tag(String name){
            return TagKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(ExtraBiomes.MOD_ID, name));
         }

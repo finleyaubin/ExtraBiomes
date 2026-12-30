@@ -10,8 +10,9 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.ColorHandlerEvent;
+import net.minecraftforge.client.event.ParticleFactoryRegisterEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -41,8 +42,8 @@ import software.bernie.geckolib3.renderers.geo.GeoArmorRenderer;
 @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModEventBusClientEvents {
     @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        event.register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
+    public static void registerParticleProviders(ParticleFactoryRegisterEvent event) {
+        Minecraft.getInstance().particleEngine.register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
     }
 
     @SubscribeEvent
@@ -83,8 +84,8 @@ public class ModEventBusClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register(new LarchLeavesTint(), ModBlocks.LARCH_LEAVES.get());
+    public static void registerBlockColors(ColorHandlerEvent.Block event) {
+        event.getBlockColors().register(new LarchLeavesTint(), ModBlocks.LARCH_LEAVES.get());
     }
     // Vanilla's own ItemColors.createDefault() tints every spawn egg by iterating
     // SpawnEggItem.eggs() (backed by SpawnEggItem's private static BY_ID map), and
@@ -96,9 +97,9 @@ public class ModEventBusClientEvents {
     // instead of their background/highlight colors. Registering each one's ItemColor directly
     // here bypasses SpawnEggItem.eggs() entirely and fixes this regardless of that map.
     @SubscribeEvent
-    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+    public static void registerItemColors(ColorHandlerEvent.Item event) {
         net.minecraft.client.color.item.ItemColor spawnEggColor = (stack, layer) -> ((SpawnEggItem) stack.getItem()).getColor(layer);
-        event.register(spawnEggColor,
+        event.getItemColors().register(spawnEggColor,
                 ModItems.PUCKOO_SPAWN_EGG.get(),
                 ModItems.WORM_SPAWN_EGG.get(),
                 ModItems.TREEFROG_SPAWN_EGG.get(),
@@ -107,6 +108,6 @@ public class ModEventBusClientEvents {
                 ModItems.JELLYFISH_SPAWN_EGG.get(),
                 ModItems.PIRANHA_SPAWN_EGG.get(),
                 ModItems.HARPY_SPAWN_EGG.get());
-        event.register(new LarchLeavesTint(), ModBlocks.LARCH_LEAVES.get());
+        event.getItemColors().register(new LarchLeavesTint(), ModBlocks.LARCH_LEAVES.get());
     }
 }

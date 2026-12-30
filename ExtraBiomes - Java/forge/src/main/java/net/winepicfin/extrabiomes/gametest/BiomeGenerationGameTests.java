@@ -37,7 +37,6 @@ public class BiomeGenerationGameTests {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final int SEARCH_RADIUS_BLOCKS = 15_000;
     private static final int SEARCH_INCREMENT_BLOCKS = 32;
-    private static final int SEARCH_STEP_BLOCKS = 128;
 
     // findClosestBiome3d has no early exit for a biome that's absent (or outside the search box)
     // - it walks the *entire* 15000-block radius, which alone can take 30+ seconds on a shared
@@ -76,7 +75,7 @@ public class BiomeGenerationGameTests {
         GameTestSequence sequence = helper.startSequence();
         for (String expectedPath : BiomeClimateTuning.BY_BEDROCK_KEY.keySet()) {
             sequence = sequence.thenExecute(() -> {
-                Pair<BlockPos, Holder<Biome>> found = level.findClosestBiome3d(holder -> matchesPath(holder, expectedPath), origin, SEARCH_RADIUS_BLOCKS, SEARCH_INCREMENT_BLOCKS, SEARCH_STEP_BLOCKS);
+                Pair<BlockPos, Holder<Biome>> found = level.findNearestBiome(holder -> matchesPath(holder, expectedPath), origin, SEARCH_RADIUS_BLOCKS, SEARCH_INCREMENT_BLOCKS);
                 if (found == null) {
                     missing.add(expectedPath);
                     LOGGER.error("[BiomeGenerationGameTests] {}: NOT FOUND within {} blocks", expectedPath, SEARCH_RADIUS_BLOCKS);

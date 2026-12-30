@@ -1,5 +1,8 @@
 package net.winepicfin.extrabiomes.fabric;
 
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
+import net.winepicfin.extrabiomes.fabric.mixin.WorldCarverAccessor;
+import net.winepicfin.extrabiomes.worldgen.CarverReplaceables;
 import net.fabricmc.api.ModInitializer;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.advancements.ModCriteriaTriggers;
@@ -74,6 +77,10 @@ public class ExtraBiomesFabric implements ModInitializer {
         CrystalValleyFeatures.register();
 
         FabricVanillaCompat.register();
+        WorldCarverAccessor cave = (WorldCarverAccessor) WorldCarver.CAVE;
+        cave.setReplaceableBlocks(CarverReplaceables.withModTerrain(cave.getReplaceableBlocks()));
+        WorldCarverAccessor canyon = (WorldCarverAccessor) WorldCarver.CANYON;
+        canyon.setReplaceableBlocks(CarverReplaceables.withModTerrain(canyon.getReplaceableBlocks()));
         FabricModEvents.register();
         FabricBiomeModifiers.register();
         FabricSpawnCaps.register();

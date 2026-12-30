@@ -102,7 +102,7 @@ public class ExtraBiomesExpectPlatformImpl {
     }
 
     public static net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> fireGrowFeatureEvent(
-            net.minecraft.world.level.LevelAccessor level, net.minecraft.util.Random random, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.level.LevelAccessor level, java.util.Random random, net.minecraft.core.BlockPos pos,
             net.minecraft.core.Holder<? extends net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>> feature) {
         return feature;
     }

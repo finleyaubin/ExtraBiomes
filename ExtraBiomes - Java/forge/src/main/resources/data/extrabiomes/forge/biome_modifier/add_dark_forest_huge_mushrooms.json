@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#extrabiomes:gets_swamp_huge_mushrooms",
-  "features": "extrabiomes:swamp_huge_mushroom",
-  "step": "vegetal_decoration"
-}

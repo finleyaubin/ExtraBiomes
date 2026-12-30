@@ -9,8 +9,10 @@
     "FoliagePlacerTypeAccessor",
     "MobPickResultMixin",
     "NoiseBasedChunkGeneratorAccessor",
+    "SpawnPlacementsAccessor",
     "TreeDecoratorTypeAccessor",
     "TrunkPlacerTypeAccessor",
+    "WorldCarverAccessor",
     "WoodTypeAccessor"
   ],
   "client": [

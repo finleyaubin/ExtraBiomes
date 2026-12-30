@@ -33,7 +33,7 @@ public class WolfFrogHatHandler {
         if (!(event.getTarget() instanceof Wolf wolf)) return;
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
 
-        Player player = event.getEntity();
+        Player player = event.getPlayer();
         if (!wolf.isTame() || !wolf.isOwnedBy(player) || player.isShiftKeyDown()) return;
 
         ItemStack heldItem = event.getItemStack();
@@ -62,8 +62,8 @@ public class WolfFrogHatHandler {
     }
 
     @SubscribeEvent
-    public static void onWolfTick(LivingEvent.LivingTickEvent event) {
-        if (!(event.getEntity() instanceof Wolf wolf) || wolf.level.isClientSide) return;
+    public static void onWolfTick(LivingEvent.LivingUpdateEvent event) {
+        if (!(event.getEntityLiving() instanceof Wolf wolf) || wolf.level.isClientSide) return;
         if (wolf.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.FROG_HELMET.get()) return;
         if (wolf.isInWaterOrBubble()) return;
 

@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.event.level.SaplingGrowTreeEvent;
+import net.minecraftforge.event.world.SaplingGrowTreeEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.winepicfin.extrabiomes.forge.block.custom.ModLogs;
 import net.winepicfin.extrabiomes.forge.block.custom.StickPileBlock;
@@ -113,7 +113,7 @@ public class ExtraBiomesExpectPlatformImpl {
         return event.getResult() == Event.Result.DENY ? null : event.getFeature();
     }
 
-    // 2026-12-30: Create compat is not built for 1.19.2.
+    // 2026-12-30: Create compat is not built for 1.18.2.
     public static boolean isCreateLoaded() {
         return false;
     }

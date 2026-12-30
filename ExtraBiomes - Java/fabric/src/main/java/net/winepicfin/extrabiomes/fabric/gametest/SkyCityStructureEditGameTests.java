@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import net.minecraft.world.level.block.state.properties.StructureMode;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import org.slf4j.Logger;
 
@@ -36,7 +36,7 @@ public class SkyCityStructureEditGameTests {
     @GameTest(template = ExtraBiomes.MOD_ID + ":sky_city_edit_void", timeoutTicks = 60000)
     public static void layoutSkyCityBuildingsForEditing(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        StructureTemplateManager templates = level.getStructureManager();
+        StructureManager templates = level.getStructureManager();
         int buildingsRowDepth = placeRow(helper, level, templates, BUILDINGS, "buildings", 1);
         placeRow(helper, level, templates, PATHS, "paths", 1 + buildingsRowDepth + MARGIN);
         helper.succeed();
@@ -45,7 +45,7 @@ public class SkyCityStructureEditGameTests {
     // Places one row of structures side by side at a fixed z, each with its own SAVE-mode structure
     // block at its corner. Returns the row's deepest structure (its z size), so the caller can stack
     // another row behind it without the two overlapping.
-    private static int placeRow(GameTestHelper helper, ServerLevel level, StructureTemplateManager templates,
+    private static int placeRow(GameTestHelper helper, ServerLevel level, StructureManager templates,
                                  String[] names, String subfolder, int zStart) {
         int xCursor = 1;
         int maxDepth = 0;

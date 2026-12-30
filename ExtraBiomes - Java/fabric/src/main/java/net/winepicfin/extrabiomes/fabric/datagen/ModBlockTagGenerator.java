@@ -235,19 +235,6 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 this.tag(ModTagContents.conventionalTag(Registry.BLOCK_REGISTRY, "c", path)).add(blocks(blocks)));
         ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
                 this.tag(ModTagContents.farmersDelightTag(Registry.BLOCK_REGISTRY, path)).add(blocks(blocks)));
-
-        // Vanilla's #minecraft:terracotta (part of overworld_carver_replaceables) covers every
-        // plain/colored terracotta block, which is why cave carvers cut through ModSurfaceRules'
-        // regular-terracotta bands fine but leave the glazed-terracotta bands standing untouched -
-        // glazed terracotta isn't in that tag at all. Adding the four colors used there fixes it.
-        this.tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
-                Blocks.WHITE_GLAZED_TERRACOTTA,
-                Blocks.ORANGE_GLAZED_TERRACOTTA,
-                Blocks.RED_GLAZED_TERRACOTTA,
-                Blocks.BLACK_GLAZED_TERRACOTTA,
-                // The Netherlands is netherrack down to bedrock (see ModSurfaceRules).
-                Blocks.NETHERRACK
-        );
     }
 
     private static final TagKey<Block> STRIPPED_LOGS = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("c", "stripped_logs"));

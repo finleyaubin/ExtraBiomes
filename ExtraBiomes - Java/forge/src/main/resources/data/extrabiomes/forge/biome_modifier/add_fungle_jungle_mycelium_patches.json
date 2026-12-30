@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "extrabiomes:fungle_jungle",
-  "features": "extrabiomes:fungle_jungle_mycelium_patch",
-  "step": "local_modifications"
-}

@@ -1,10 +1,7 @@
 package net.winepicfin.extrabiomes.datagen;
 
-import java.util.List;
 import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
@@ -31,7 +28,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
     // IS_NETHER is intentionally NOT applied here.
     @Override
     protected void addTags() {
-        this.tag(BiomeTags.IS_OVERWORLD)
+        this.tag(Tags.Biomes.IS_OVERWORLD)
                 .add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
                         ModBiomes.CRYSTAL_VALLEY,
                         ModBiomes.DEEP_DARK_FOREST, ModBiomes.DEEP_DARK_GREEN, ModBiomes.DESERT_BRYCE, ModBiomes.FLOATING_JUNGLE,
@@ -59,24 +56,19 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.HAS_VILLAGE_SAVANNA).add(ModBiomes.GRAND_OASIS);
 
-        this.tag(BiomeTags.HAS_ANCIENT_CITY).add(ModBiomes.DEEP_DARK_GREEN);
         this.tag(BiomeTags.HAS_SWAMP_HUT).add(ModBiomes.SHATTERED_SWAMP, ModBiomes.MYSTIC_FOREST);
         this.tag(BiomeTags.HAS_JUNGLE_TEMPLE).add(ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.FUNGLE_JUNGLE);
         this.tag(BiomeTags.HAS_IGLOO).add(ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.GLACIER);
         this.tag(BiomeTags.HAS_OCEAN_RUIN_WARM).add(ModBiomes.JELLYFISH_FIELDS, ModBiomes.TROPICAL_ISLAND);
         this.tag(BiomeTags.HAS_PILLAGER_OUTPOST).add(ModBiomes.MOORLANDS, ModBiomes.LARCH_FOREST);
-        this.tag(BiomeTags.MINESHAFT_BLOCKING).add(ModBiomes.DEEP_DARK_GREEN);
-        this.tag(BiomeTags.WITHOUT_PATROL_SPAWNS).add(ModBiomes.FUNGLE_JUNGLE);
 
-        addAll(BiomeTags.SPAWNS_COLD_VARIANT_FROGS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
-        addAll(BiomeTags.SPAWNS_WARM_VARIANT_FROGS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
         // Mob-spawn biome groupings (see ModBiomeModifiers). Piranha/Treefrog/Hoppleshroom read the
         // shared cross-loader convention tags (forge:is_swamp, forge:is_mushroom - Fabric's own
         // ModBiomeTagProvider mirrors these onto c:swamp/c:mushroom) directly rather than a
         // mod-local tag, so a third-party mod's swamp/mushroom biome is picked up automatically
         // without needing to know ExtraBiomes exists. We also contribute our own biomes into those
         // same convention tags, the same courtesy other mods extend to us.
-        this.tag(Tags.Biomes.IS_SWAMP).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP, ModBiomes.SHATTERED_SWAMP);
+        this.tag(Tags.Biomes.IS_SWAMP).add(Biomes.SWAMP, ModBiomes.SHATTERED_SWAMP);
         this.tag(Tags.Biomes.IS_MUSHROOM).add(Biomes.MUSHROOM_FIELDS);
         this.tag(ModTags.Biomes.GETS_MUSHROOM_ISLAND_FEATURES).addTag(Tags.Biomes.IS_MUSHROOM).add(ModBiomes.FUNGLE_JUNGLE);
         this.tag(ModTags.Biomes.GETS_SWAMP_HUGE_MUSHROOMS).add(Biomes.DARK_FOREST, ModBiomes.JUNGLE_MARSH,
@@ -90,10 +82,5 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
             var tag = this.tag(ConventionalBiomeTagContents.tagKey("forge", loaderPath));
             ConventionalBiomeTagContents.TAGS.get(path).forEach(tag::add);
         });
-    }
-
-    private void addAll(TagKey<Biome> key, List<ResourceKey<Biome>> biomes) {
-        var tag = this.tag(key);
-        biomes.forEach(tag::add);
     }
 }

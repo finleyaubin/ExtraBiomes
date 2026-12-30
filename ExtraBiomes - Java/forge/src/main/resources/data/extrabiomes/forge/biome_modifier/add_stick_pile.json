@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#extrabiomes:gets_stick_piles",
-  "features": "extrabiomes:boulder/select_stick_pile",
-  "step": "vegetal_decoration"
-}

@@ -92,14 +92,6 @@ public final class ConventionalBiomeTagContents {
             Map.entry("is_tree/coniferous", "tree_coniferous"),
             Map.entry("is_tree/jungle", "tree_jungle"));
 
-    /** Biomes where vanilla's cold-coated frogs spawn. */
-    public static final List<ResourceKey<Biome>> COLD_VARIANT_BIOMES = List.of(DEEP_DARK_GREEN, COLD_MESA, COLD_MESA_BRYCE,
-            COLD_MESA_PLATEAU, GLACIER, SHATTERED_TAIGA_SPIKES, TAIGA_SPIKES, VOLCANIC_MOSS_TUNDRA, LARCH_FOREST);
-
-    /** Biomes where vanilla's warm-coated frogs spawn, beyond the jungle and badlands biomes already in vanilla's tag. */
-    public static final List<ResourceKey<Biome>> WARM_VARIANT_BIOMES = List.of(CHARRED_FOREST, DESERT_BRYCE, FUTURE_DESERT,
-            GRAND_OASIS, JELLYFISH_FIELDS, TROPICAL_ISLAND);
-
     public static final List<ResourceKey<Biome>> DESERT_BIOMES = List.of(DESERT_BRYCE, FUTURE_DESERT, GRAND_OASIS);
 
     public static TagKey<Biome> tagKey(String namespace, String path) {
