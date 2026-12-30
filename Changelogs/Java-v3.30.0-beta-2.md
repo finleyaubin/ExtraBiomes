@@ -3,6 +3,10 @@ The Tropical Island has been reworked, with new beaches, palms, plants and landm
 
 # Changes
 
+## Versions
+
+- ExtraBiomes now supports Minecraft 1.19.2 and 1.18.2.
+
 ## World Generation
 ### Tropical Island
 
