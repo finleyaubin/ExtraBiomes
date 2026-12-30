@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.datagen.loot;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -20,12 +20,12 @@ import java.util.function.BiConsumer;
 // extends the generic SimpleFabricLootTableProvider and implements the raw BiConsumer callback
 // directly, sidestepping EntityLootSubProvider (and its completeness check) entirely.
 public class ModEntityLootTables extends SimpleFabricLootTableProvider {
-    public ModEntityLootTables(FabricDataOutput output) {
-        super(output, LootContextParamSets.ENTITY);
+    public ModEntityLootTables(FabricDataGenerator generator) {
+        super(generator, LootContextParamSets.ENTITY);
     }
 
     @Override
-    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer) {
+    public void accept(BiConsumer<ResourceLocation, LootTable.Builder> consumer) {
         ModEntityLootTableEntries.populate((entityType, builder) -> consumer.accept(entityType.getDefaultLootTable(), builder));
     }
 }

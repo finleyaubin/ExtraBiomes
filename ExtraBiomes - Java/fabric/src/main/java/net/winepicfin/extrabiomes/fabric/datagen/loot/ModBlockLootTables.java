@@ -1,6 +1,6 @@
 package net.winepicfin.extrabiomes.fabric.datagen.loot;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.winepicfin.extrabiomes.commondatagen.loot.ModBlockLootTableEntries;
 
@@ -15,23 +15,26 @@ import net.winepicfin.extrabiomes.commondatagen.loot.ModBlockLootTableEntries;
 // Fabric API's own FabricBlockLootTableProvider is the documented fix: it overrides that same
 // completeness check to scope by FabricDataOutput#getModId() instead of the full registry.
 public class ModBlockLootTables extends FabricBlockLootTableProvider {
-    public ModBlockLootTables(FabricDataOutput output) {
-        super(output);
+    public ModBlockLootTables(FabricDataGenerator generator) {
+        super(generator);
     }
 
+    // BlockLoot keeps its own copy private.
+    private static final float[] VANILLA_LEAVES_SAPLING_CHANCES = {0.05F, 0.0625F, 0.083333336F, 0.1F};
+
     @Override
-    public void generate() {
+    protected void generateBlockLootTables() {
         ModBlockLootTableEntries.populate(
                 this::dropSelf,
                 this::add,
-                this::createSlabItemTable,
-                this::createDoorTable,
-                (leavesBlock, saplingBlock) -> createLeavesDrops(leavesBlock, saplingBlock, NORMAL_LEAVES_SAPLING_CHANCES),
-                this::createOreDrop,
-                this::createSingleItemTable,
-                this::createMushroomBlockDrop,
-                this::createCopperOreDrops,
-                this::createLapisOreDrops,
-                this::createRedstoneOreDrops);
+                ModBlockLootTables::createSlabItemTable,
+                ModBlockLootTables::createDoorTable,
+                (leavesBlock, saplingBlock) -> createLeavesDrops(leavesBlock, saplingBlock, VANILLA_LEAVES_SAPLING_CHANCES),
+                ModBlockLootTables::createOreDrop,
+                ModBlockLootTables::createSingleItemTable,
+                ModBlockLootTables::createMushroomBlockDrop,
+                ModBlockLootTables::createCopperOreDrops,
+                ModBlockLootTables::createLapisOreDrops,
+                ModBlockLootTables::createRedstoneOreDrops);
     }
 }

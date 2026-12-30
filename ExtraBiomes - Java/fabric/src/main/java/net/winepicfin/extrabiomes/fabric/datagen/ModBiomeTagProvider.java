@@ -1,20 +1,19 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.minecraft.core.Registry;
 import java.util.List;
 import net.winepicfin.extrabiomes.commondatagen.ConventionalBiomeTagContents;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceKey;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 
-import java.util.concurrent.CompletableFuture;
 
 // Fabric port of forge/datagen/ModBiomeTagProvider.java. Unlike BlockTagsProvider/ItemTagsProvider,
 // vanilla's own net.minecraft.data.tags.BiomeTagsProvider has no Forge-added ExistingFileHelper/modid
@@ -24,9 +23,9 @@ import java.util.concurrent.CompletableFuture;
 // signature. There's also no FabricTagProvider.BiomeTagProvider wrapper - Fabric API's biome
 // tag-provider convenience only covers Block/Item/Fluid/Enchantment/EntityType/GameEvent - so this
 // extends the vanilla class directly, same as Forge does.
-public class ModBiomeTagProvider extends BiomeTagsProvider {
-    public ModBiomeTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider);
+public class ModBiomeTagProvider extends FabricTagProvider.DynamicRegistryTagProvider<Biome> {
+    public ModBiomeTagProvider(FabricDataGenerator generator) {
+        super(generator, Registry.BIOME_REGISTRY);
     }
 
     // Ports each ExtraBiomes biome's Bedrock "minecraft:tags" component onto its real vanilla
@@ -37,9 +36,7 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
     // "nether_wastes" tags but is deliberately generated in the Overworld (see its own class), so
     // IS_NETHER is intentionally NOT applied here.
     @Override
-    protected void addTags(HolderLookup.Provider provider) {
-        super.addTags(provider);
-
+    protected void generateTags() {
         this.tag(BiomeTags.IS_OVERWORLD)
                 .add(ModBiomes.CHARRED_FOREST, ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
                         ModBiomes.CRYSTAL_VALLEY,
@@ -68,7 +65,6 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         this.tag(BiomeTags.HAS_VILLAGE_TAIGA).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.TAIGA_SPIKES, ModBiomes.SHATTERED_TAIGA_SPIKES);
         this.tag(BiomeTags.HAS_VILLAGE_SAVANNA).add(ModBiomes.GRAND_OASIS);
 
-        this.tag(BiomeTags.HAS_TRAIL_RUINS).add(ModBiomes.DEEP_DARK_FOREST, ModBiomes.LARCH_FOREST);
         this.tag(BiomeTags.HAS_ANCIENT_CITY).add(ModBiomes.DEEP_DARK_GREEN);
         this.tag(BiomeTags.HAS_SWAMP_HUT).add(ModBiomes.SHATTERED_SWAMP, ModBiomes.MYSTIC_FOREST);
         this.tag(BiomeTags.HAS_JUNGLE_TEMPLE).add(ModBiomes.JUNGLE_MARSH, ModBiomes.JUNGLE_PILLARS, ModBiomes.FUNGLE_JUNGLE);
@@ -80,11 +76,6 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
 
         addAll(BiomeTags.SPAWNS_COLD_VARIANT_FROGS, ConventionalBiomeTagContents.COLD_VARIANT_BIOMES);
         addAll(BiomeTags.SPAWNS_WARM_VARIANT_FROGS, ConventionalBiomeTagContents.WARM_VARIANT_BIOMES);
-        addAll(BiomeTags.SPAWNS_GOLD_RABBITS, ConventionalBiomeTagContents.DESERT_BIOMES);
-        this.tag(BiomeTags.SPAWNS_SNOW_FOXES).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
-                ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES);
-        this.tag(BiomeTags.SPAWNS_WHITE_RABBITS).add(ModBiomes.COLD_MESA, ModBiomes.COLD_MESA_BRYCE, ModBiomes.COLD_MESA_PLATEAU,
-                ModBiomes.GLACIER, ModBiomes.SHATTERED_TAIGA_SPIKES, ModBiomes.TAIGA_SPIKES);
 
         // Mob-spawn biome groupings (see FabricBiomeModifiers). Piranha/Treefrog/Hoppleshroom read
         // the shared cross-loader convention tags (c:swamp, c:mushroom - Forge's own

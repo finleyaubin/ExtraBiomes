@@ -1,25 +1,21 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.core.Registry;
 import com.google.gson.JsonObject;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.winepicfin.extrabiomes.commondatagen.TexturePaths;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.DataGenerator;
 import net.minecraft.data.models.model.ModelLocationUtils;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimMaterials;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.item.ModItems;
 
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import java.io.IOException;
 import java.util.function.Supplier;
 import com.google.gson.JsonElement;
 import java.util.HashMap;
@@ -30,15 +26,15 @@ import java.util.Map;
 // etc) already gets its item model auto-derived by ModBlockStateProvider (mirroring how Forge's own
 // simpleBlockWithItem/stairsBlock/etc block-state helpers already covered those, leaving Forge's own
 // ModItemModelProvider.registerModels() to only list genuinely standalone items). This class only
-// covers that same standalone-item subset: hand items with their own texture, sign/hanging-sign
-// inventory icons (separate from the in-world block-entity-rendered model), the trimmed frog helmet,
+// covers that same standalone-item subset: hand items with their own texture, sign
+// inventory icons (separate from the in-world block-entity-rendered model), the frog helmet,
 // spawn eggs, and the black sandstone wall's item icon.
 public class ModItemModelProvider implements DataProvider {
-    private final PackOutput.PathProvider modelPathProvider;
+    private final DataGenerator.PathProvider modelPathProvider;
     private final Map<ResourceLocation, Supplier<JsonElement>> models = new HashMap<>();
 
-    public ModItemModelProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput output) {
-        this.modelPathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models");
+    public ModItemModelProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator generator) {
+        this.modelPathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "models");
         registerModels();
     }
 
@@ -60,20 +56,15 @@ public class ModItemModelProvider implements DataProvider {
         simpleItem(ModItems.BUCKET_OF_GOO.get());
         // Boat items - see ModItems.BOAT_MODEL_ENTRIES (common) for which wood type uses which texture.
         ModItems.BOAT_MODEL_ENTRIES.forEach(entry -> boatItem(entry.item().get(), entry.texture()));
-        trimmedArmorItem(ModItems.FROG_HELMET.get());
+        simpleItem(ModItems.FROG_HELMET.get());
 
-        // Sign / hanging sign items have their own flat inventory icon, separate from the in-world
+        // Sign items have their own flat inventory icon, separate from the in-world
         // block model (which is rendered by a block entity renderer) that ModBlockStateProvider wrote.
         simpleItem(ModItems.MYSTIC_SIGN.get());
-        simpleItem(ModItems.MYSTIC_HANGING_SIGN.get());
         simpleItem(ModItems.SKY_SIGN.get());
-        simpleItem(ModItems.SKY_HANGING_SIGN.get());
         simpleItem(ModItems.PALM_SIGN.get());
-        simpleItem(ModItems.PALM_HANGING_SIGN.get());
         simpleItem(ModItems.GILDED_SKY_SIGN.get());
-        simpleItem(ModItems.GILDED_SKY_HANGING_SIGN.get());
         simpleItem(ModItems.LARCH_SIGN.get());
-        simpleItem(ModItems.LARCH_HANGING_SIGN.get());
 
         // Trapdoors delegate to their block model instead (see ModBlockStateProvider.trapdoorBlockState).
         simpleItem(ModBlocks.MYSTIC_DOOR.get().asItem());
@@ -101,7 +92,7 @@ public class ModItemModelProvider implements DataProvider {
     private void simpleItem(Item item) {
         ResourceLocation id = ModelLocationUtils.getModelLocation(item);
         // decorateItemModelLocation(path) defaults to the "minecraft" namespace, not this mod's - producing missing textures.
-        ResourceLocation texture = new ResourceLocation(ExtraBiomes.MOD_ID, TexturePaths.item(BuiltInRegistries.ITEM.getKey(item).getPath()));
+        ResourceLocation texture = new ResourceLocation(ExtraBiomes.MOD_ID, TexturePaths.item(Registry.ITEM.getKey(item).getPath()));
         models.put(id, () -> {
             JsonObject json = new JsonObject();
             json.addProperty("parent", "minecraft:item/generated");
@@ -130,7 +121,7 @@ public class ModItemModelProvider implements DataProvider {
     }
 
     private void spawnEgg(Item item) {
-        withExistingParent(BuiltInRegistries.ITEM.getKey(item).getPath(), "minecraft:item/template_spawn_egg");
+        withExistingParent(Registry.ITEM.getKey(item).getPath(), "minecraft:item/template_spawn_egg");
     }
 
     // Minimal withExistingParent-style builder: registers a model whose only content is "parent" plus
@@ -167,83 +158,11 @@ public class ModItemModelProvider implements DataProvider {
         }
     }
 
-    // Ports Forge's El_Redstoniano-credited trim-override generator for the frog helmet: one override
-    // entry per vanilla trim material, each pointing at a small generated "<item>_<trim>_trim" model
-    // (layer0 = the helmet's own texture, layer1 = that trim material's armor trim texture), keyed by
-    // the "trim_type" item-model predicate value used by vanilla's own trimmed armor items.
-    private static final LinkedHashMap<ResourceKey<TrimMaterial>, Float> TRIM_MATERIALS = new LinkedHashMap<>();
-
-    static {
-        TRIM_MATERIALS.put(TrimMaterials.QUARTZ, 0.1F);
-        TRIM_MATERIALS.put(TrimMaterials.IRON, 0.2F);
-        TRIM_MATERIALS.put(TrimMaterials.NETHERITE, 0.3F);
-        TRIM_MATERIALS.put(TrimMaterials.REDSTONE, 0.4F);
-        TRIM_MATERIALS.put(TrimMaterials.COPPER, 0.5F);
-        TRIM_MATERIALS.put(TrimMaterials.GOLD, 0.6F);
-        TRIM_MATERIALS.put(TrimMaterials.EMERALD, 0.7F);
-        TRIM_MATERIALS.put(TrimMaterials.DIAMOND, 0.8F);
-        TRIM_MATERIALS.put(TrimMaterials.LAPIS, 0.9F);
-        TRIM_MATERIALS.put(TrimMaterials.AMETHYST, 1.0F);
-    }
-
-    private void trimmedArmorItem(Item item) {
-        if (!(item instanceof ArmorItem armorItem)) return;
-        String armorType = switch (armorItem.getEquipmentSlot()) {
-            case HEAD -> "helmet";
-            case CHEST -> "chestplate";
-            case LEGS -> "leggings";
-            case FEET -> "boots";
-            default -> "";
-        };
-        String itemPath = BuiltInRegistries.ITEM.getKey(item).getPath();
-        ResourceLocation itemTexture = new ResourceLocation(ExtraBiomes.MOD_ID, TexturePaths.item(itemPath));
-
-        List<Map.Entry<ResourceKey<TrimMaterial>, Float>> entries = List.copyOf(TRIM_MATERIALS.entrySet());
-        ItemModelBuilder base = new ItemModelBuilder("minecraft:item/generated").add("layer0", itemTexture.toString());
-        ResourceLocation baseId = new ResourceLocation(ExtraBiomes.MOD_ID, "item/" + itemPath);
-
-        models.put(baseId, () -> {
-            JsonObject json = base.build().getAsJsonObject();
-            JsonObject overrides = new JsonObject();
-            // Vanilla's override list format ({"predicate": {...}, "model": "..."}) needs a raw array,
-            // built directly here since ItemModelBuilder only handles the simple parent+textures shape.
-            com.google.gson.JsonArray overrideArray = new com.google.gson.JsonArray();
-            for (Map.Entry<ResourceKey<TrimMaterial>, Float> entry : entries) {
-                String trimName = entry.getKey().location().getPath();
-                String modelName = itemPath + "_" + trimName + "_trim";
-                JsonObject override = new JsonObject();
-                JsonObject predicate = new JsonObject();
-                predicate.addProperty("trim_type", entry.getValue());
-                override.add("predicate", predicate);
-                override.addProperty("model", ExtraBiomes.MOD_ID + ":item/" + modelName);
-                overrideArray.add(override);
-            }
-            json.add("overrides", overrideArray);
-            return json;
-        });
-
-        for (Map.Entry<ResourceKey<TrimMaterial>, Float> entry : entries) {
-            String trimName = entry.getKey().location().getPath();
-            String modelName = itemPath + "_" + trimName + "_trim";
-            ResourceLocation trimModelId = new ResourceLocation(ExtraBiomes.MOD_ID, "item/" + modelName);
-            ResourceLocation trimTexture = new ResourceLocation("minecraft", "trims/items/" + armorType + "_trim_" + trimName);
-            models.put(trimModelId, () -> {
-                JsonObject json = new JsonObject();
-                json.addProperty("parent", "minecraft:item/generated");
-                JsonObject textures = new JsonObject();
-                textures.addProperty("layer0", itemTexture.toString());
-                textures.addProperty("layer1", trimTexture.toString());
-                json.add("textures", textures);
-                return json;
-            });
-        }
-    }
-
     @Override
-    public CompletableFuture<?> run(CachedOutput cache) {
-        java.util.List<CompletableFuture<?>> futures = new java.util.ArrayList<>();
-        models.forEach((id, supplier) -> futures.add(DataProvider.saveStable(cache, supplier.get(), modelPathProvider.json(id))));
-        return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+    public void run(CachedOutput cache) throws IOException {
+        for (var entry : models.entrySet()) {
+            DataProvider.saveStable(cache, entry.getValue().get(), modelPathProvider.json(entry.getKey()));
+        }
     }
 
     @Override

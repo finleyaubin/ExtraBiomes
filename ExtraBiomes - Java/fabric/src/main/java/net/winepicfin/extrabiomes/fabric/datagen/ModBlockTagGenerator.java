@@ -1,21 +1,18 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.core.Registry;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.winepicfin.extrabiomes.block.ModBlocks;
 import net.winepicfin.extrabiomes.commondatagen.ModTagContents;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 // Fabric port of forge/datagen/ModBlockTagGenerator.java. Fabric API's FabricTagProvider.BlockTagProvider
 // is the direct equivalent of Forge's net.minecraftforge.common.data.BlockTagsProvider convenience class
@@ -24,28 +21,28 @@ import java.util.concurrent.CompletableFuture;
 // equivalent wired up elsewhere in this mod, so it's dropped here rather than guessing at one.
 public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
 
-    public ModBlockTagGenerator(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider);
+    public ModBlockTagGenerator(FabricDataGenerator generator) {
+        super(generator);
     }
 
     @Override
-    protected void addTags(HolderLookup.@NotNull Provider provider) {
+    protected void generateTags() {
 
-        this.tag(BlockTags.NEEDS_STONE_TOOL).add(keys(
+        this.tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ModBlocks.NETHER_COPPER_ORE.get(),
                 ModBlocks.NETHER_IRON_ORE.get(),
                 ModBlocks.NETHER_LAPIS_ORE.get()
-        ));
+        );
 
-        this.tag(BlockTags.NEEDS_IRON_TOOL).add(keys(
+        this.tag(BlockTags.NEEDS_IRON_TOOL).add(
                 ModBlocks.NETHER_EMERALD_ORE.get(),
                 ModBlocks.NETHER_REDSTONE_ORE.get(),
                 ModBlocks.NETHER_DIAMOND_ORE.get()
-        ));
+        );
 
         this.tag(BlockTags.NEEDS_DIAMOND_TOOL);
 
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(keys(
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
                 ModBlocks.DENSE_CLOUD_BRICK.get(),
                 ModBlocks.DENSE_CLOUD_BRICK_SLAB.get(),
                 ModBlocks.DENSE_CLOUD_BRICK_STAIRS.get(),
@@ -69,9 +66,9 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.BLACK_SANDSTONE_STAIRS.get(),
                 ModBlocks.SMOOTH_BLACK_SANDSTONE_STAIRS.get(),
                 ModBlocks.BLACK_SANDSTONE_WALL.get()
-        ));
+        );
 
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(keys(
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ModBlocks.STICK_PILE.get(),
                 // mystic wood
                 ModBlocks.MYSTIC_PLANKS.get(),
@@ -84,9 +81,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.MYSTIC_DOOR.get(),
                 ModBlocks.MYSTIC_TRAPDOOR.get(),
                 ModBlocks.MYSTIC_SIGN.get(),
-                ModBlocks.MYSTIC_HANGING_SIGN.get(),
                 ModBlocks.MYSTIC_WALL_SIGN.get(),
-                ModBlocks.MYSTIC_WALL_HANGING_SIGN.get(),
                 // sky wood
                 ModBlocks.SKY_PLANKS.get(),
                 ModBlocks.SKY_STAIRS.get(),
@@ -98,9 +93,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.SKY_DOOR.get(),
                 ModBlocks.SKY_TRAPDOOR.get(),
                 ModBlocks.SKY_SIGN.get(),
-                ModBlocks.SKY_HANGING_SIGN.get(),
                 ModBlocks.SKY_WALL_SIGN.get(),
-                ModBlocks.SKY_WALL_HANGING_SIGN.get(),
                 ModBlocks.LARCH_PLANKS.get(),
                 ModBlocks.LARCH_STAIRS.get(),
                 ModBlocks.LARCH_SLAB.get(),
@@ -111,9 +104,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.LARCH_DOOR.get(),
                 ModBlocks.LARCH_TRAPDOOR.get(),
                 ModBlocks.LARCH_SIGN.get(),
-                ModBlocks.LARCH_HANGING_SIGN.get(),
                 ModBlocks.LARCH_WALL_SIGN.get(),
-                ModBlocks.LARCH_WALL_HANGING_SIGN.get(),
                 // palm wood
                 ModBlocks.PALM_PLANKS.get(),
                 ModBlocks.PALM_STAIRS.get(),
@@ -125,9 +116,7 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.PALM_DOOR.get(),
                 ModBlocks.PALM_TRAPDOOR.get(),
                 ModBlocks.PALM_SIGN.get(),
-                ModBlocks.PALM_HANGING_SIGN.get(),
                 ModBlocks.PALM_WALL_SIGN.get(),
-                ModBlocks.PALM_WALL_HANGING_SIGN.get(),
                 // Gilded_sky wood
                 ModBlocks.GILDED_SKY_PLANKS.get(),
                 ModBlocks.GILDED_SKY_STAIRS.get(),
@@ -139,32 +128,30 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.GILDED_SKY_DOOR.get(),
                 ModBlocks.GILDED_SKY_TRAPDOOR.get(),
                 ModBlocks.GILDED_SKY_SIGN.get(),
-                ModBlocks.GILDED_SKY_HANGING_SIGN.get(),
-                ModBlocks.GILDED_SKY_WALL_SIGN.get(),
-                ModBlocks.GILDED_SKY_WALL_HANGING_SIGN.get()
-        ));
-        this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(keys(
+                ModBlocks.GILDED_SKY_WALL_SIGN.get()
+        );
+        this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 ModBlocks.BLACK_SAND.get()
-        ));
-        this.tag(BlockTags.MINEABLE_WITH_HOE).add(keys(ModTagContents.LEAVES));
+        );
+        this.tag(BlockTags.MINEABLE_WITH_HOE).add(blocks(ModTagContents.LEAVES));
 
-        this.tag(BlockTags.WOODEN_FENCES).add(keys(
+        this.tag(BlockTags.WOODEN_FENCES).add(
                 ModBlocks.MYSTIC_FENCE.get(),
                 ModBlocks.SKY_FENCE.get(),
                 ModBlocks.LARCH_FENCE.get(),
                 ModBlocks.PALM_FENCE.get(),
                 ModBlocks.GILDED_SKY_FENCE.get()
-        ));
+        );
 
-        this.tag(BlockTags.FENCE_GATES).add(keys(
+        this.tag(BlockTags.FENCE_GATES).add(
                 ModBlocks.MYSTIC_FENCE_GATE.get(),
                 ModBlocks.SKY_FENCE_GATE.get(),
                 ModBlocks.LARCH_FENCE_GATE.get(),
                 ModBlocks.PALM_FENCE_GATE.get(),
                 ModBlocks.GILDED_SKY_FENCE_GATE.get()
-        ));
+        );
 
-        this.tag(BlockTags.LOGS).add(keys(
+        this.tag(BlockTags.LOGS).add(
                 ModBlocks.MYSTIC_LOG.get(),
                 ModBlocks.STRIPPED_MYSTIC_LOG.get(),
                 ModBlocks.MYSTIC_WOOD.get(),
@@ -185,8 +172,8 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.GILDED_SKY_WOOD.get(),
                 ModBlocks.STRIPPED_GILDED_SKY_LOG.get(),
                 ModBlocks.STRIPPED_GILDED_SKY_WOOD.get()
-        ));
-        this.tag(BlockTags.LOGS_THAT_BURN).add(keys(
+        );
+        this.tag(BlockTags.LOGS_THAT_BURN).add(
                 ModBlocks.MYSTIC_LOG.get(),
                 ModBlocks.STRIPPED_MYSTIC_LOG.get(),
                 ModBlocks.MYSTIC_WOOD.get(),
@@ -207,78 +194,67 @@ public class ModBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
                 ModBlocks.GILDED_SKY_WOOD.get(),
                 ModBlocks.STRIPPED_GILDED_SKY_LOG.get(),
                 ModBlocks.STRIPPED_GILDED_SKY_WOOD.get()
-        ));
-        this.tag(BlockTags.LEAVES).add(keys(
+        );
+        this.tag(BlockTags.LEAVES).add(
                 ModBlocks.MYSTIC_LEAVES.get(),
                 ModBlocks.SKY_LEAVES.get(),
                 ModBlocks.LARCH_LEAVES.get(),
                 ModBlocks.PALM_LEAVES.get()
-        ));
-        this.tag(BlockTags.PLANKS).add(keys(
+        );
+        this.tag(BlockTags.PLANKS).add(
                 ModBlocks.MYSTIC_PLANKS.get(),
                 ModBlocks.SKY_PLANKS.get(),
                 ModBlocks.LARCH_PLANKS.get(),
                 ModBlocks.PALM_PLANKS.get(),
                 ModBlocks.GILDED_SKY_PLANKS.get()
-        ));
+        );
 
-        this.tag(BlockTags.WALLS).add(keys(ModTagContents.WALLS));
-        this.tag(BlockTags.STAIRS).add(keys(ModTagContents.STONE_STAIRS));
-        this.tag(BlockTags.SLABS).add(keys(ModTagContents.STONE_SLABS));
+        this.tag(BlockTags.WALLS).add(blocks(ModTagContents.WALLS));
+        this.tag(BlockTags.STAIRS).add(blocks(ModTagContents.STONE_STAIRS));
+        this.tag(BlockTags.SLABS).add(blocks(ModTagContents.STONE_SLABS));
 
         // The vanilla stairs/slabs/doors/trapdoors/buttons/pressure_plates/signs tags already nest
         // these wooden_* tags, so filling the wooden_* ones is enough for the parent tags too.
-        this.tag(BlockTags.WOODEN_STAIRS).add(keys(ModTagContents.WOODEN_STAIRS));
-        this.tag(BlockTags.WOODEN_SLABS).add(keys(ModTagContents.WOODEN_SLABS));
-        this.tag(BlockTags.WOODEN_BUTTONS).add(keys(ModTagContents.WOODEN_BUTTONS));
-        this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(keys(ModTagContents.WOODEN_PRESSURE_PLATES));
-        this.tag(BlockTags.WOODEN_DOORS).add(keys(ModTagContents.WOODEN_DOORS));
-        this.tag(BlockTags.WOODEN_TRAPDOORS).add(keys(ModTagContents.WOODEN_TRAPDOORS));
-        this.tag(BlockTags.STANDING_SIGNS).add(keys(ModTagContents.STANDING_SIGNS));
-        this.tag(BlockTags.WALL_SIGNS).add(keys(ModTagContents.WALL_SIGNS));
-        this.tag(BlockTags.CEILING_HANGING_SIGNS).add(keys(ModTagContents.CEILING_HANGING_SIGNS));
-        this.tag(BlockTags.WALL_HANGING_SIGNS).add(keys(ModTagContents.WALL_HANGING_SIGNS));
-        this.tag(BlockTags.SAPLINGS).add(keys(ModTagContents.SAPLINGS));
-        this.tag(BlockTags.SAND).add(keys(ModTagContents.SAND));
+        this.tag(BlockTags.WOODEN_STAIRS).add(blocks(ModTagContents.WOODEN_STAIRS));
+        this.tag(BlockTags.WOODEN_SLABS).add(blocks(ModTagContents.WOODEN_SLABS));
+        this.tag(BlockTags.WOODEN_BUTTONS).add(blocks(ModTagContents.WOODEN_BUTTONS));
+        this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(blocks(ModTagContents.WOODEN_PRESSURE_PLATES));
+        this.tag(BlockTags.WOODEN_DOORS).add(blocks(ModTagContents.WOODEN_DOORS));
+        this.tag(BlockTags.WOODEN_TRAPDOORS).add(blocks(ModTagContents.WOODEN_TRAPDOORS));
+        this.tag(BlockTags.STANDING_SIGNS).add(blocks(ModTagContents.STANDING_SIGNS));
+        this.tag(BlockTags.WALL_SIGNS).add(blocks(ModTagContents.WALL_SIGNS));
+        this.tag(BlockTags.SAPLINGS).add(blocks(ModTagContents.SAPLINGS));
+        this.tag(BlockTags.SAND).add(blocks(ModTagContents.SAND));
 
-        this.tag(STRIPPED_LOGS).add(keys(ModTagContents.STRIPPED_LOGS));
-        this.tag(STRIPPED_WOODS).add(keys(ModTagContents.STRIPPED_WOODS));
-        this.tag(ORES).add(keys(ModTagContents.ORES));
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(keys(ModTagContents.HUGE_MUSHROOM_BLOCKS));
-        this.tag(BlockTags.ENDERMAN_HOLDABLE).add(keys(ModTagContents.MUSHROOMS));
+        this.tag(STRIPPED_LOGS).add(blocks(ModTagContents.STRIPPED_LOGS));
+        this.tag(STRIPPED_WOODS).add(blocks(ModTagContents.STRIPPED_WOODS));
+        this.tag(ORES).add(blocks(ModTagContents.ORES));
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(blocks(ModTagContents.HUGE_MUSHROOM_BLOCKS));
+        this.tag(BlockTags.ENDERMAN_HOLDABLE).add(blocks(ModTagContents.MUSHROOMS));
         ModTagContents.FABRIC_BLOCK_TAGS.forEach((path, blocks) ->
-                this.tag(ModTagContents.conventionalTag(Registries.BLOCK, "c", path)).add(keys(blocks)));
+                this.tag(ModTagContents.conventionalTag(Registry.BLOCK_REGISTRY, "c", path)).add(blocks(blocks)));
         ModTagContents.FARMERS_DELIGHT_BLOCK_TAGS.forEach((path, blocks) ->
-                this.tag(ModTagContents.farmersDelightTag(Registries.BLOCK, path)).add(keys(blocks)));
+                this.tag(ModTagContents.farmersDelightTag(Registry.BLOCK_REGISTRY, path)).add(blocks(blocks)));
 
         // Vanilla's #minecraft:terracotta (part of overworld_carver_replaceables) covers every
         // plain/colored terracotta block, which is why cave carvers cut through ModSurfaceRules'
         // regular-terracotta bands fine but leave the glazed-terracotta bands standing untouched -
         // glazed terracotta isn't in that tag at all. Adding the four colors used there fixes it.
-        this.tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(keys(
+        this.tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
                 Blocks.WHITE_GLAZED_TERRACOTTA,
                 Blocks.ORANGE_GLAZED_TERRACOTTA,
                 Blocks.RED_GLAZED_TERRACOTTA,
                 Blocks.BLACK_GLAZED_TERRACOTTA,
                 // The Netherlands is netherrack down to bedrock (see ModSurfaceRules).
                 Blocks.NETHERRACK
-        ));
+        );
     }
 
-    private static final TagKey<Block> STRIPPED_LOGS = TagKey.create(Registries.BLOCK, new ResourceLocation("c", "stripped_logs"));
-    private static final TagKey<Block> STRIPPED_WOODS = TagKey.create(Registries.BLOCK, new ResourceLocation("c", "stripped_woods"));
-    private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, new ResourceLocation("c", "ores"));
+    private static final TagKey<Block> STRIPPED_LOGS = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("c", "stripped_logs"));
+    private static final TagKey<Block> STRIPPED_WOODS = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("c", "stripped_woods"));
+    private static final TagKey<Block> ORES = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("c", "ores"));
 
-    private static net.minecraft.resources.ResourceKey<Block>[] keys(List<RegistrySupplier<Block>> blocks) {
-        return keys(blocks.stream().map(RegistrySupplier::get).toArray(Block[]::new));
-    }
-
-    @SafeVarargs
-    private static net.minecraft.resources.ResourceKey<Block>[] keys(Block... blocks) {
-        net.minecraft.resources.ResourceKey<Block>[] result = new net.minecraft.resources.ResourceKey[blocks.length];
-        for (int i = 0; i < blocks.length; i++) {
-            result[i] = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getResourceKey(blocks[i]).orElseThrow();
-        }
-        return result;
+    private static Block[] blocks(List<RegistrySupplier<Block>> blocks) {
+        return blocks.stream().map(RegistrySupplier::get).toArray(Block[]::new);
     }
 }

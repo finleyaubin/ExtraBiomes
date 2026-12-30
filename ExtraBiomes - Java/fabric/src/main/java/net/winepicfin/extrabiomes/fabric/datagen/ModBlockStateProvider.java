@@ -1,14 +1,14 @@
 package net.winepicfin.extrabiomes.fabric.datagen;
 
+import net.minecraft.core.Registry;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.winepicfin.extrabiomes.commondatagen.TexturePaths;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.DataGenerator;
 import net.minecraft.data.models.blockstates.BlockStateGenerator;
 import net.minecraft.data.models.blockstates.Condition;
 import net.minecraft.data.models.blockstates.MultiPartGenerator;
@@ -32,8 +32,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.concurrent.CompletableFuture;
+import java.io.IOException;
 import java.util.function.Supplier;
 
 // Fabric port of forge/datagen/ModBlockStateProvider.java. Forge's BlockStateProvider (and its
@@ -41,21 +40,21 @@ import java.util.function.Supplier;
 // Fabric equivalent, and vanilla's own net.minecraft.data.models.BlockModelGenerators - the class
 // Fabric's FabricModelProvider hands you an instance of - only exposes a handful of its per-block
 // helper methods as public (createTrivialCube/createTrivialBlock/createAxisAlignedPillarBlock/
-// createHangingSign/createGenericCube/createSimpleFlatItemModel); everything else needed here
+// createGenericCube/createSimpleFlatItemModel); everything else needed here
 // (stairs/slabs/fences/gates/doors/trapdoors/buttons/plates/walls) is package-private in that class
 // and inaccessible from mod code. So instead of fighting that, this is a standalone DataProvider built
 // directly on the *public* low-level model-gen API (ModelTemplates/TextureMapping/
 // MultiVariantGenerator/PropertyDispatch/Variant - see net.minecraft.data.models.{blockstates,model}) -
 // the same public building blocks BlockModelGenerators itself is written on top of.
 public class ModBlockStateProvider implements DataProvider {
-    private final PackOutput.PathProvider blockStatePathProvider;
-    private final PackOutput.PathProvider modelPathProvider;
+    private final DataGenerator.PathProvider blockStatePathProvider;
+    private final DataGenerator.PathProvider modelPathProvider;
     private final Map<Block, BlockStateGenerator> blockStates = new HashMap<>();
     private final Map<ResourceLocation, Supplier<JsonElement>> models = new HashMap<>();
 
-    public ModBlockStateProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataOutput output) {
-        this.blockStatePathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
-        this.modelPathProvider = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models");
+    public ModBlockStateProvider(net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator generator) {
+        this.blockStatePathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "blockstates");
+        this.modelPathProvider = generator.createPathProvider(DataGenerator.Target.RESOURCE_PACK, "models");
         registerStatesAndModels();
     }
 
@@ -107,7 +106,6 @@ public class ModBlockStateProvider implements DataProvider {
         doorBlockState(ModBlocks.MYSTIC_DOOR.get(), texLoc("mystic_door_bottom"), texLoc("mystic_door_top"));
         trapdoorBlockState(ModBlocks.MYSTIC_TRAPDOOR.get(), texLoc("mystic_trapdoor"));
         signBlockState(ModBlocks.MYSTIC_SIGN.get(), ModBlocks.MYSTIC_WALL_SIGN.get(), blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
-        hangingSignBlockState(ModBlocks.MYSTIC_HANGING_SIGN.get(), ModBlocks.MYSTIC_WALL_HANGING_SIGN.get(), blockTexture(ModBlocks.MYSTIC_PLANKS.get()));
         // sky wood
         blockWithItem(ModBlocks.SKY_PLANKS);
         logBlock(ModBlocks.SKY_LOG.get());
@@ -125,7 +123,6 @@ public class ModBlockStateProvider implements DataProvider {
         doorBlockState(ModBlocks.SKY_DOOR.get(), texLoc("sky_door_bottom"), texLoc("sky_door_top"));
         trapdoorBlockState(ModBlocks.SKY_TRAPDOOR.get(), texLoc("sky_trapdoor"));
         signBlockState(ModBlocks.SKY_SIGN.get(), ModBlocks.SKY_WALL_SIGN.get(), blockTexture(ModBlocks.SKY_PLANKS.get()));
-        hangingSignBlockState(ModBlocks.SKY_HANGING_SIGN.get(), ModBlocks.SKY_WALL_HANGING_SIGN.get(), blockTexture(ModBlocks.SKY_PLANKS.get()));
         blockWithItem(ModBlocks.LARCH_PLANKS);
         logBlock(ModBlocks.LARCH_LOG.get());
         logBlock(ModBlocks.STRIPPED_LARCH_LOG.get());
@@ -142,7 +139,6 @@ public class ModBlockStateProvider implements DataProvider {
         doorBlockState(ModBlocks.LARCH_DOOR.get(), texLoc("larch_door_bottom"), texLoc("larch_door_top"));
         nonOrientableTrapdoorBlockState(ModBlocks.LARCH_TRAPDOOR.get(), texLoc("larch_trapdoor"));
         signBlockState(ModBlocks.LARCH_SIGN.get(), ModBlocks.LARCH_WALL_SIGN.get(), blockTexture(ModBlocks.LARCH_PLANKS.get()));
-        hangingSignBlockState(ModBlocks.LARCH_HANGING_SIGN.get(), ModBlocks.LARCH_WALL_HANGING_SIGN.get(), blockTexture(ModBlocks.LARCH_PLANKS.get()));
         // palm wood
         blockWithItem(ModBlocks.PALM_PLANKS);
         logBlock(ModBlocks.PALM_LOG.get());
@@ -160,7 +156,6 @@ public class ModBlockStateProvider implements DataProvider {
         doorBlockState(ModBlocks.PALM_DOOR.get(), texLoc("palm_door_bottom"), texLoc("palm_door_top"));
         trapdoorBlockState(ModBlocks.PALM_TRAPDOOR.get(), texLoc("palm_trapdoor"));
         signBlockState(ModBlocks.PALM_SIGN.get(), ModBlocks.PALM_WALL_SIGN.get(), blockTexture(ModBlocks.PALM_PLANKS.get()));
-        hangingSignBlockState(ModBlocks.PALM_HANGING_SIGN.get(), ModBlocks.PALM_WALL_HANGING_SIGN.get(), blockTexture(ModBlocks.PALM_PLANKS.get()));
         // Gilded Sky wood
         blockWithItem(ModBlocks.GILDED_SKY_PLANKS);
         logBlock(ModBlocks.GILDED_SKY_LOG.get());
@@ -176,7 +171,6 @@ public class ModBlockStateProvider implements DataProvider {
         doorBlockState(ModBlocks.GILDED_SKY_DOOR.get(), texLoc("gilded_sky_door_bottom"), texLoc("gilded_sky_door_top"));
         trapdoorBlockState(ModBlocks.GILDED_SKY_TRAPDOOR.get(), texLoc("gilded_sky_trapdoor"));
         signBlockState(ModBlocks.GILDED_SKY_SIGN.get(), ModBlocks.GILDED_SKY_WALL_SIGN.get(), blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
-        hangingSignBlockState(ModBlocks.GILDED_SKY_HANGING_SIGN.get(), ModBlocks.GILDED_SKY_WALL_HANGING_SIGN.get(), blockTexture(ModBlocks.GILDED_SKY_PLANKS.get()));
         // Small Mushrooms
         saplingBlock(ModBlocks.BLACK_MUSHROOM.get());
         saplingBlock(ModBlocks.BLUE_MUSHROOM.get());
@@ -202,7 +196,7 @@ public class ModBlockStateProvider implements DataProvider {
     // ---- helpers -----------------------------------------------------------------------------
 
     private ResourceLocation blockTexture(Block block) {
-        return texLoc(BuiltInRegistries.BLOCK.getKey(block).getPath());
+        return texLoc(Registry.BLOCK.getKey(block).getPath());
     }
 
     private ResourceLocation modelOf(ResourceLocation texture) {
@@ -591,20 +585,6 @@ public class ModBlockStateProvider implements DataProvider {
         simpleBlockState(wallSignBlock, modelId);
     }
 
-    // No "minecraft:block/hanging_sign" parent exists; the chain/plank mesh is block-entity-rendered like regular signs.
-    private void hangingSignBlockState(Block signBlock, Block wallSignBlock, ResourceLocation texture) {
-        ResourceLocation modelId = ModelLocationUtils.getModelLocation(signBlock);
-        models.put(modelId, () -> {
-            JsonObject json = new JsonObject();
-            JsonObject textures = new JsonObject();
-            textures.addProperty("particle", texture.toString());
-            json.add("textures", textures);
-            return json;
-        });
-        simpleBlockState(signBlock, modelId);
-        simpleBlockState(wallSignBlock, modelId);
-    }
-
     // References the pre-existing static models under common/src/main/resources/assets/extrabiomes/
     // models/block/{small,medium,large}_<type>.json - same static assets Forge's pebbleBlock() helper
     // referenced via ModelFile.UncheckedModelFile rather than generating them.
@@ -642,14 +622,13 @@ public class ModBlockStateProvider implements DataProvider {
     }
 
     @Override
-    public CompletableFuture<?> run(CachedOutput cache) {
-        List<CompletableFuture<?>> futures = new ArrayList<>();
-        blockStates.forEach((block, generator) -> {
-            ResourceLocation id = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block));
-            futures.add(DataProvider.saveStable(cache, generator.get(), blockStatePathProvider.json(id)));
-        });
-        models.forEach((id, supplier) -> futures.add(DataProvider.saveStable(cache, supplier.get(), modelPathProvider.json(id))));
-        return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+    public void run(CachedOutput cache) throws IOException {
+        for (var entry : blockStates.entrySet()) {
+            DataProvider.saveStable(cache, entry.getValue().get(), blockStatePathProvider.json(Registry.BLOCK.getKey(entry.getKey())));
+        }
+        for (var entry : models.entrySet()) {
+            DataProvider.saveStable(cache, entry.getValue().get(), modelPathProvider.json(entry.getKey()));
+        }
     }
 
     @Override
