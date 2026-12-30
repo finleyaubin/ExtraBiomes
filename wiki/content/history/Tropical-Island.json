@@ -13,7 +13,8 @@
       {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "Driftwood on the beaches, small freshwater pools inland, sand islets with a palm on them, and tall sea stacks in the shallows.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
       {"date": "2026-12-28", "edition": "Java", "kind": "added", "text": "Rare volcanoes with lava in the crater.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
       {"date": "2026-12-28", "edition": "Java", "kind": "changed", "text": "Parrots and turtles are much more common on the Tropical Island.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
-      {"date": "2026-12-28", "edition": "Java", "kind": "fixed", "text": "Melons and moss carpets were meant to generate on the Tropical Island but almost never did. Melons now grow in occasional patches.", "changelog": "Java-v3.30.0-beta-2", "commit": null}
+      {"date": "2026-12-28", "edition": "Java", "kind": "fixed", "text": "Melons and moss carpets were meant to generate on the Tropical Island but almost never did. Melons now grow in occasional patches.", "changelog": "Java-v3.30.0-beta-2", "commit": null},
+      {"date": "2026-12-29", "edition": "Java", "kind": "added", "text": "Lava coasts of jagged basalt along the shore, and basalt arches in the shallows.", "changelog": "Java-v3.30.0-beta-2", "commit": null}
     ]
   }
 }

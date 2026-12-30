@@ -1184,11 +1184,11 @@
         ]
       },
       {
-        "name": "Islets and sea stacks",
+        "name": "Islets, sea stacks and arches",
         "ids": [
           "tropical/shallows_landform"
         ],
-        "text": "Small sand islets, each with a palm, and tall rocky sea stacks with green tops, standing in the shallow water around the shore.",
+        "text": "Small sand islets, each with a palm, tall rocky sea stacks with green tops, and basalt arches, standing in the shallow water around the shore.",
         "renders": [
           {
             "glob": "tropical_island/islet_*",
@@ -1197,6 +1197,23 @@
           {
             "glob": "tropical_island/sea_stack_*",
             "name": "Sea stack"
+          },
+          {
+            "file": "tropical_island/lava_arch",
+            "name": "Basalt arch"
+          }
+        ]
+      },
+      {
+        "name": "Lava coasts",
+        "ids": [
+          "tropical/lava_rock"
+        ],
+        "text": "Long stretches of low, jagged basalt along the shore, running from the beach into the sea.",
+        "renders": [
+          {
+            "glob": "tropical_island/lava_rock_*",
+            "name": "Lava rock"
           }
         ]
       }

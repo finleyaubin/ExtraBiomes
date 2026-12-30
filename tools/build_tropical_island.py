@@ -1,4 +1,4 @@
-"""Generate the Tropical Island templates: coconut palms, driftwood, sea stacks, sand islets and the volcano.
+"""Generate the Tropical Island templates: coconut palms, driftwood, sea stacks, sand islets, lava rock and the volcano.
 
 Usage:
     python tools/build_tropical_island.py
@@ -44,6 +44,7 @@ BLOCKS = {
     "basalt": ("minecraft:smooth_basalt", {}),
     "blackstone": ("minecraft:blackstone", {}),
     "tuff": ("minecraft:tuff", {}),
+    "rough_basalt": ("minecraft:basalt", {"axis": "y"}),
     "magma": ("minecraft:magma_block", {}),
     "lava": ("minecraft:lava", {"level": "0"}),
     "air": ("minecraft:air", {}),
@@ -210,6 +211,52 @@ def add_plant(cells, plant, x, y, z):
         cells.setdefault((x + px, y + py, z + pz), block)
 
 
+def lava_shelf(seed, half_length, half_width, crags):
+    """A bench of lava at the waterline with a few crags on it, each sloping up to a steep face. crags: (x, z, radius, height)."""
+    depth = SHALLOWS_ANCHOR[1]
+    heights = {}
+    for x in range(-SHALLOWS_ANCHOR[0], SHALLOWS_ANCHOR[0] + 1):
+        for z in range(-SHALLOWS_ANCHOR[2], SHALLOWS_ANCHOR[2] + 1):
+            from_middle = math.hypot(x / half_length, z / half_width) / outline(seed, math.atan2(z / half_width, x / half_length))
+            height = 0.8 if from_middle < 0.8 else -0.5 if from_middle < 1 else -0.5 - 12 * (from_middle - 1)
+            for i, (crag_x, crag_z, radius, crag_height) in enumerate(crags):
+                angle = math.atan2(z - crag_z, x - crag_x)
+                from_crag = math.hypot(x - crag_x, z - crag_z) / (radius * outline(seed + 10 + i, angle))
+                if from_crag < 1:
+                    towards_face = math.cos(angle - rand(seed, 53, i) * math.tau) * from_crag
+                    height = max(height, crag_height * (0.8 + 0.45 * towards_face) * (1 - from_crag ** 5))
+            heights[x, z] = math.floor(height + 1.6 * (smooth_noise(seed + 1, x, 0, z, 5) - 0.5))
+    return {(x, y, z): lava_rock_block(seed, x, y, z)
+            for (x, z), height in without_stray_columns(heights).items() for y in range(-depth, height + 1)}
+
+
+def without_stray_columns(heights):
+    """Lone pillars and pits read as noise, so each column joins the middle height of its neighbourhood."""
+    def middle(x, z):
+        around = sorted(heights[x + dx, z + dz] for dx in (-1, 0, 1) for dz in (-1, 0, 1) if (x + dx, z + dz) in heights)
+        return around[len(around) // 2]
+    return {(x, z): middle(x, z) for x, z in heights}
+
+
+def lava_rock_block(seed, x, y, z):
+    return "rough_basalt" if smooth_noise(seed + 3, x, y, z, 6) > 0.58 else "basalt"
+
+
+def lava_arch(seed, half_span, height, thickness):
+    """Two lava legs standing in the shallows, joined by a bridge the sea has worn through beneath."""
+    depth = SHALLOWS_ANCHOR[1]
+    cells = {}
+    for x in range(-SHALLOWS_ANCHOR[0], SHALLOWS_ANCHOR[0] + 1):
+        for y in range(-depth, height + math.ceil(thickness) + 3):
+            for z in range(-SHALLOWS_ANCHOR[2], SHALLOWS_ANCHOR[2] + 1):
+                along = math.hypot(x / half_span, max(0, y) / height)
+                off_ring = math.hypot((along - 1) * (half_span + height) / 2, z * 0.9)
+                footing = 0.35 * max(0, 3 - y)
+                if off_ring + 1.6 * (smooth_noise(seed, x, y, z, 4) - 0.5) <= thickness + footing:
+                    cells[(x, y, z)] = lava_rock_block(seed, x, y, z)
+    return cells
+
+
 def volcano(seed, base_radius, height, crater_radius, crater_depth):
     depth = VOLCANO_ANCHOR[1]
 
@@ -318,6 +365,16 @@ def all_templates():
     templates["sea_stack_1"] = (sea_stack(31, 4.0, 11), SHALLOWS_ANCHOR)
     templates["sea_stack_2"] = (sea_stack(32, 5.0, 16, (7, 2, 1, 3)), SHALLOWS_ANCHOR)
     templates["sea_stack_3"] = (sea_stack(33, 3.2, 8), SHALLOWS_ANCHOR)
+    lava_shelves = [
+        (11, 7, [(-5, 0, 4.5, 6), (2, 2, 3.5, 4)]),
+        (9, 6, [(0, -1, 5, 8)]),
+        (12, 6, [(-7, 1, 3, 3), (0, -1, 4, 5), (6, 1, 3.5, 4)]),
+        (8, 7, [(3, 1, 3.5, 4)]),
+        (12, 8, [(-4, -1, 5, 7), (4, 1, 5, 9)]),
+    ]
+    for i, spec in enumerate(lava_shelves, start=1):
+        templates[f"lava_rock_{i}"] = (lava_shelf(60 + i, *spec), SHALLOWS_ANCHOR)
+    templates["lava_arch"] = (lava_arch(71, 7, 8, 2.3), SHALLOWS_ANCHOR)
     templates["volcano"] = (volcano(41, 12.0, 22, 4.0, 4), VOLCANO_ANCHOR)
     return templates
 
