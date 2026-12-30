@@ -18,7 +18,6 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import net.minecraft.world.level.levelgen.structure.structures.ShipwreckPieces;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
@@ -49,8 +48,6 @@ public class PirateCoveStructure extends Structure {
             Identifier.withDefaultNamespace("shipwreck/with_mast"),
             Identifier.withDefaultNamespace("shipwreck/with_mast_degraded")
     };
-    // The point vanilla turns a shipwreck around.
-    private static final BlockPos SHIP_PIVOT = new BlockPos(4, 0, 15);
 
     private final Holder<StructureTemplatePool> cavePool;
 
@@ -128,11 +125,8 @@ public class PirateCoveStructure extends Structure {
     }
 
     private static StructurePiece ship(StructureTemplateManager templates, Identifier ship, BlockPos centre, Rotation rotation) {
-        BlockPos corner = centre.relative(rotation.rotate(CAVE_MOUTH), SHIP_TOWARDS_MOUTH).subtract(SHIP_PIVOT).below(KEEL_BELOW_SURFACE);
-        ShipwreckPieces.ShipwreckPiece piece = new ShipwreckPieces.ShipwreckPiece(templates, ship, corner, rotation, false);
-        // Otherwise vanilla would move the ship to the height the ground had before the cave was there.
-        piece.adjustPositionHeight(corner.getY());
-        return piece;
+        BlockPos corner = centre.relative(rotation.rotate(CAVE_MOUTH), SHIP_TOWARDS_MOUTH).subtract(PirateCoveShipPiece.PIVOT).below(KEEL_BELOW_SURFACE);
+        return new PirateCoveShipPiece(templates, ship, corner, rotation);
     }
 
     @Override
