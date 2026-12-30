@@ -14,6 +14,6 @@ public class FabricTerraBlenderFixedBiomeCompat {
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTING.register(server ->
                 net.winepicfin.extrabiomes.worldgen.TerraBlenderFixedBiomeCompat.applyToFixedBiomeSourceLevels(
-                        server.registryAccess()));
+                        server.getWorldData().worldGenSettings().dimensions()));
     }
 }

@@ -2,7 +2,6 @@ package net.winepicfin.extrabiomes.worldgen;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -32,16 +31,15 @@ import java.util.Map;
  * to serve the namespaced rules instead of vanilla's.
  * <p>
  * Loader-agnostic core: both TerraBlender's {@code IExtendedNoiseGeneratorSettings} mixin
- * interface and {@code RegistryAccess}/{@code LevelStem} are shipped/available identically on
+ * interface and {@code LevelStem} are shipped/available identically on
  * Forge and Fabric - only the "run once when the server is about to start" hook differs
  * (Forge's {@code ServerAboutToStartEvent} vs Fabric API's
  * {@code ServerLifecycleEvents.SERVER_STARTING}), so each loader module just calls
- * {@link #applyToFixedBiomeSourceLevels(RegistryAccess)} from its own hook.
+ * {@link #applyToFixedBiomeSourceLevels(Registry)} from its own hook.
  */
 public class TerraBlenderFixedBiomeCompat {
-    public static void applyToFixedBiomeSourceLevels(RegistryAccess registryAccess) {
-        Registry<LevelStem> levelStemRegistry = registryAccess.registryOrThrow(Registry.LEVEL_STEM_REGISTRY);
-
+    // Level stems live in the world data on 1.19.2, not in the server's RegistryAccess.
+    public static void applyToFixedBiomeSourceLevels(Registry<LevelStem> levelStemRegistry) {
         for (Map.Entry<ResourceKey<LevelStem>, LevelStem> entry : levelStemRegistry.entrySet()) {
             LevelStem stem = entry.getValue();
             ChunkGenerator generator = stem.generator();

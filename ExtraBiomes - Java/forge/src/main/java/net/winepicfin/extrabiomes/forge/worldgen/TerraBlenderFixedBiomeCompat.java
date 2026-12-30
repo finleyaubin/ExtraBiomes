@@ -15,6 +15,6 @@ public class TerraBlenderFixedBiomeCompat {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onServerAboutToStart(ServerAboutToStartEvent event) {
         net.winepicfin.extrabiomes.worldgen.TerraBlenderFixedBiomeCompat.applyToFixedBiomeSourceLevels(
-                event.getServer().registryAccess());
+                event.getServer().getWorldData().worldGenSettings().dimensions());
     }
 }
