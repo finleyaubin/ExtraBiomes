@@ -130,7 +130,7 @@ jobs:
       # populated until this runs at least once - see gradle-build.yml's identical step.
       - name: Download Loom assets
         run: '"$GITHUB_WORKSPACE/.github/scripts/retry.sh" ./gradlew :forge:downloadAssets'
-        timeout-minutes: 30
+        timeout-minutes: 50
 
 
       # ./gradlew build runs :common:test, and BiomeRegistrationParityTest reads generated
