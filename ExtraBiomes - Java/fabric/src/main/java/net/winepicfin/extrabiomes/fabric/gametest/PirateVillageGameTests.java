@@ -79,7 +79,7 @@ public class PirateVillageGameTests {
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, name)));
         StructureStart start = null;
         for (int i = 0; i < CHUNKS_TO_TRY && start == null; i++) {
-            StructureStart generated = structure.value().generate(structure, level.dimension(), registries, generator, generator.getBiomeSource(),
+            StructureStart generated = structure.value().generate(registries, generator, generator.getBiomeSource(),
                     randomState, level.getStructureManager(),
                     level.getSeed(), new ChunkPos(FIRST_CHUNK + i * 7, firstChunkZ), 0, level, biome -> true);
             start = generated.isValid() ? generated : null;
