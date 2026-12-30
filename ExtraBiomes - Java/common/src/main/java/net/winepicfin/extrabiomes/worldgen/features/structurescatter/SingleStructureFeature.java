@@ -171,20 +171,19 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
      * structure placement that's already sitting in this exact space.
      */
     private static boolean hasEnoughClearSpace(WorldGenLevel level, BoundingBox box, float minClearFraction) {
-        int total = 0;
-        int clear = 0;
+        int total = box.getXSpan() * box.getYSpan() * box.getZSpan();
+        int blocked = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    total++;
-                    if (level.getBlockState(pos.set(x, y, z)).isAir()) {
-                        clear++;
+                    if (!level.getBlockState(pos.set(x, y, z)).isAir() && (float) (total - ++blocked) / total < minClearFraction) {
+                        return false;
                     }
                 }
             }
         }
-        return total == 0 || (float) clear / total >= minClearFraction;
+        return true;
     }
 
     /**
