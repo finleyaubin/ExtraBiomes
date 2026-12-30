@@ -31,39 +31,44 @@
             ]
           },
           {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:water",
-            "offset": [
-              7,
-              -1,
-              0
-            ]
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:water",
-            "offset": [
-              -7,
-              -1,
-              0
-            ]
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:water",
-            "offset": [
-              0,
-              -1,
-              7
-            ]
-          },
-          {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:water",
-            "offset": [
-              0,
-              -1,
-              -7
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:water",
+                "offset": [
+                  0,
+                  -1,
+                  -7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:water",
+                "offset": [
+                  7,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:water",
+                "offset": [
+                  0,
+                  -1,
+                  7
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": "minecraft:water",
+                "offset": [
+                  -7,
+                  -1,
+                  0
+                ]
+              }
             ]
           }
         ]

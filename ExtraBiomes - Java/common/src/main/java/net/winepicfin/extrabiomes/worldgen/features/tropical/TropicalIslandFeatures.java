@@ -26,6 +26,7 @@ public class TropicalIslandFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DRIFTWOOD_KEY = configuredKey("driftwood");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRESHWATER_POOL_KEY = configuredKey("freshwater_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHALLOWS_LANDFORM_KEY = configuredKey("shallows_landform");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVA_ROCK_KEY = configuredKey("lava_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VOLCANO_KEY = configuredKey("volcano");
 
     public static final ResourceKey<PlacedFeature> BEACH_PALMS_PLACED_KEY = placedKey("beach_palms");
@@ -39,6 +40,7 @@ public class TropicalIslandFeatures {
     public static final ResourceKey<PlacedFeature> DRIFTWOOD_PLACED_KEY = placedKey("driftwood");
     public static final ResourceKey<PlacedFeature> FRESHWATER_POOL_PLACED_KEY = placedKey("freshwater_pool");
     public static final ResourceKey<PlacedFeature> SHALLOWS_LANDFORM_PLACED_KEY = placedKey("shallows_landform");
+    public static final ResourceKey<PlacedFeature> LAVA_ROCK_PLACED_KEY = placedKey("lava_rock");
     public static final ResourceKey<PlacedFeature> VOLCANO_PLACED_KEY = placedKey("volcano");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {
