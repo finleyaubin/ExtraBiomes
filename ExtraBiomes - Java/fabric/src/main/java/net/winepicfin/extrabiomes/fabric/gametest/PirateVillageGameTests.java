@@ -63,8 +63,8 @@ public class PirateVillageGameTests {
     static void build(ServerLevel level, StructureStart structure) {
         BoundingBox box = structure.getBoundingBox();
         ChunkPos.rangeClosed(new ChunkPos(box.minX() >> 4, box.minZ() >> 4), new ChunkPos(box.maxX() >> 4, box.maxZ() >> 4)).forEach(chunk -> {
-            level.setChunkForced(chunk.x(), chunk.z(), true);
-            level.getChunk(chunk.x(), chunk.z());
+            level.setChunkForced(chunk.x, chunk.z, true);
+            level.getChunk(chunk.x, chunk.z);
             structure.placeInChunk(level, level.structureManager(), level.getChunkSource().getGenerator(), level.getRandom(),
                     new BoundingBox(chunk.getMinBlockX(), level.getMinY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), level.getMaxY() + 1, chunk.getMaxBlockZ()),
                     chunk);
