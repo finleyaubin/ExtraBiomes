@@ -34,8 +34,7 @@ public class WaterLilyFixupFeature implements Feature {
 
         for (int i = 0; i < SEARCH_DEPTH; i++) {
             BlockState state = level.getBlockState(pos);
-            BlockState above = level.getBlockState(pos.above());
-            if (state.is(Blocks.WATER) && above.isAir()) {
+            if (state.is(Blocks.WATER) && level.getBlockState(pos.above()).isAir()) {
                 level.setBlock(pos.above(), Blocks.LILY_PAD.defaultBlockState(), 2);
                 return true;
             }

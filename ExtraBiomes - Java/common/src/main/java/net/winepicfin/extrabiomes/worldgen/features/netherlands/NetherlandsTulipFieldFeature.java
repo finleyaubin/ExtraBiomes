@@ -54,9 +54,9 @@ public class NetherlandsTulipFieldFeature implements Feature {
 
     private static boolean plantTulip(WorldGenLevel level, BlockPos target, Block tulip) {
         BlockPos ground = target.below();
-        if (!level.getBiome(target).is(ModBiomes.THE_NETHERLANDS)
-                || !level.getBlockState(target).isAir()
-                || !level.getBlockState(ground).is(NetherlandsTulipFeatures.TULIP_REPLACEABLE)) {
+        if (!level.getBlockState(target).isAir()
+                || !level.getBlockState(ground).is(NetherlandsTulipFeatures.TULIP_REPLACEABLE)
+                || !level.getBiome(target).is(ModBiomes.THE_NETHERLANDS)) {
             return false;
         }
         level.setBlock(ground, Blocks.GRASS_BLOCK.defaultBlockState(), 2);

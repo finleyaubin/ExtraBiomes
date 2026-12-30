@@ -26,19 +26,19 @@ record CrystalShard(Vec3 base, Vec3 axis, double length, double radius) {
         double margin = Math.max(radius, MIN_RADIUS) / HALF_SQRT_3;
         BlockPos low = BlockPos.containing(Math.min(root.x, tip.x) - margin, root.y - margin, Math.min(root.z, tip.z) - margin);
         BlockPos high = BlockPos.containing(Math.max(root.x, tip.x) + margin, tip.y + margin, Math.max(root.z, tip.z) + margin);
+        Vec3 side = axis.cross(new Vec3(1, 0, 0)).normalize();
+        Vec3 front = axis.cross(side);
         for (BlockPos pos : BlockPos.betweenClosed(low, high)) {
-            visitIfInside(pos, visitor);
+            visitIfInside(pos, side, front, visitor);
         }
     }
 
-    private void visitIfInside(BlockPos pos, CellVisitor visitor) {
+    private void visitIfInside(BlockPos pos, Vec3 side, Vec3 front, CellVisitor visitor) {
         Vec3 offset = Vec3.atCenterOf(pos).subtract(base);
         double along = offset.dot(axis);
         if (along < -CrystalValleyGround.ROOT_DEPTH) {
             return;
         }
-        Vec3 side = axis.cross(new Vec3(1, 0, 0)).normalize();
-        Vec3 front = axis.cross(side);
         double u = offset.dot(side);
         double v = offset.dot(front);
         double[] faceDistances = {Math.abs(u), Math.abs(u / 2 + v * HALF_SQRT_3), Math.abs(u / 2 - v * HALF_SQRT_3)};

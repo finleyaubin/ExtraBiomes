@@ -134,12 +134,12 @@ public final class PillarWeatheringProcessor implements StructureProcessor {
         int sy = box.maxY() - box.minY() + 1;
 
         Set<BlockPos> stonePositions = new HashSet<>();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    BlockPos p = new BlockPos(x, y, z);
-                    if (STONE_FAMILY.contains(level.getBlockState(p).getBlock())) {
-                        stonePositions.add(p);
+                    if (STONE_FAMILY.contains(level.getBlockState(cursor.set(x, y, z)).getBlock())) {
+                        stonePositions.add(cursor.immutable());
                     }
                 }
             }

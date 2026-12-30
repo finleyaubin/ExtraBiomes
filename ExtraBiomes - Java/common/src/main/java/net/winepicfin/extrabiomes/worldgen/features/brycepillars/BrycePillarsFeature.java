@@ -184,8 +184,6 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
 
         int reach = length + halfThickness + 2;
         boolean placedAny = false;
-        // erosionAt(worldX, worldZ) is a pure function of the world column, but the rotated-rectangle scan below can revisit a column's edge check more than once for a wide/short fin - cached per fin the same way the old cone cached it per pillar.
-        Map<Long, Double> edgeCache = new HashMap<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
         for (int dx = -reach; dx <= reach; dx++) {
@@ -197,8 +195,7 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
                 int worldX = originX + dx;
                 int worldZ = originZ + dz;
                 if (!isWithinWriteReach(originX, worldX) || !isWithinWriteReach(originZ, worldZ)) continue;
-                double edgeWobble = edgeCache.computeIfAbsent(packKey(worldX, worldZ), key -> erosionAt(worldX, worldZ))
-                        * config.erosionStrength() * EDGE_ROUGHNESS_FACTOR;
+                double edgeWobble = erosionAt(worldX, worldZ) * config.erosionStrength() * EDGE_ROUGHNESS_FACTOR;
                 if (Math.abs(across) > halfThickness + edgeWobble) continue;
 
                 // OCEAN_FLOOR_WG/WORLD_SURFACE_WG water skip, per column - see place()'s own copy of this check for why.
@@ -211,12 +208,13 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
 
                 int baseY = floorY;
                 BlockState anchorState = level.getBlockState(new BlockPos(worldX, baseY - 1, worldZ));
+                double bandOffset = BAND_OFFSET_NOISE.get(worldX * BAND_OFFSET_COORD_SCALE, worldZ * BAND_OFFSET_COORD_SCALE) * BAND_OFFSET_MAX;
                 for (int y = baseY; y < baseY + topHeight; y++) {
                     boolean isBaseRow = y == baseY;
                     boolean isTopRow = y == baseY + topHeight - 1;
                     BlockState material = isTopRow && config.capMaterial().isPresent()
                             ? config.capMaterial().get()
-                            : getBandedMaterial(bands, worldX, y, worldZ, isBaseRow, anchorState);
+                            : getBandedMaterial(bands, bandOffset, y, isBaseRow, anchorState);
                     pos.set(worldX, y, worldZ);
                     level.setBlock(pos, material, 2);
                     placedAny = true;
@@ -319,12 +317,11 @@ public record BrycePillarsFeature(BlockState backgroundMaterial, List<BlockState
      * terrain it's standing on, without that one row breaking the "same Y = same colour
      * everywhere" property for every row above it.
      */
-    private static BlockState getBandedMaterial(List<BlockState> bands, int x, int y, int z, boolean isBaseRow, BlockState anchorState) {
+    private static BlockState getBandedMaterial(List<BlockState> bands, double bandOffset, int y, boolean isBaseRow, BlockState anchorState) {
         if (isBaseRow && bands.contains(anchorState)) {
             return anchorState;
         }
-        double noiseValue = BAND_OFFSET_NOISE.get(x * BAND_OFFSET_COORD_SCALE, z * BAND_OFFSET_COORD_SCALE) * BAND_OFFSET_MAX;
-        int index = Math.floorMod((int) Math.round(y + noiseValue), bands.size());
+        int index = Math.floorMod((int) Math.round(y + bandOffset), bands.size());
         return bands.get(index);
     }
 
