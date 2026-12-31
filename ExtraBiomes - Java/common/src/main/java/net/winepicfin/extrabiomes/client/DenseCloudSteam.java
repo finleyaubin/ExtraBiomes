@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.block.custom.DenseCloudBudding;
 import net.winepicfin.extrabiomes.particle.ModParticles;
 
@@ -37,7 +38,7 @@ public final class DenseCloudSteam {
 
     private static void tick(ClientLevel level) {
         Player player = Minecraft.getInstance().player;
-        if (player == null || player.getY() + SCAN_RADIUS < DenseCloudBudding.MIN_ICE_Y) {
+        if (!Config.denseCloudSteam || player == null || player.getY() + SCAN_RADIUS < DenseCloudBudding.MIN_ICE_Y) {
             plumes = List.of();
             return;
         }
