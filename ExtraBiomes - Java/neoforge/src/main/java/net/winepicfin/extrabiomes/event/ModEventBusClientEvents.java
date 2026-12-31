@@ -2,6 +2,22 @@ package net.winepicfin.extrabiomes.event;
 
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackRepository;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -41,6 +57,37 @@ import net.winepicfin.extrabiomes.neoforge.entity.client.layers.WolfFrogHatLayer
 
 @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModEventBusClientEvents {
+    private static final String PANORAMA_PACK_ID = "mod/extrabiomes:resourcepacks/panoramas";
+
+    // NeoForge has no "enabled by default but removable" pack, so it is selected once and then left to the player.
+    @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID, value = Dist.CLIENT)
+    public static class PanoramaPackFirstLaunch {
+        @SubscribeEvent
+        public static void enableOnTitleScreen(ScreenEvent.Init.Post event) {
+            if (!(event.getScreen() instanceof TitleScreen)) return;
+            Path alreadyEnabled = FMLPaths.CONFIGDIR.get().resolve("extrabiomes-panoramas-enabled");
+            if (Files.exists(alreadyEnabled)) return;
+            try {
+                Files.createFile(alreadyEnabled);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+            PackRepository packs = Minecraft.getInstance().getResourcePackRepository();
+            if (packs.addPack(PANORAMA_PACK_ID)) {
+                Minecraft.getInstance().options.updateResourcePacks(packs);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void addPanoramaResourcePack(AddPackFindersEvent event) {
+        if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
+        Path root = ModList.get().getModFileById(ExtraBiomes.MOD_ID).getFile().findResource("resourcepacks", "panoramas");
+        Pack pack = Pack.readMetaAndCreate(PANORAMA_PACK_ID, Component.literal("ExtraBiomes Panoramas"), false,
+                new PathPackResources.PathResourcesSupplier(root, false), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
+        event.addRepositorySource(packs -> packs.accept(pack));
+    }
+
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(DenseCloudSteam::init);
