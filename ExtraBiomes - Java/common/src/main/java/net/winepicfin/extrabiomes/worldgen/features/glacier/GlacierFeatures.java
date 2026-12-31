@@ -38,8 +38,9 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
 import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
 import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
@@ -141,27 +142,9 @@ public class GlacierFeatures {
     // Draped drifts follow the ground column by column, so they don't need sinking to hide dips and sit directly on the surface.
     private static final int DRAPED_SNOW_DRIFT_GROUND_OFFSET = 0;
 
-    private static List<OreConfiguration.TargetBlockState> iceTargets(BlockState result) {
-        RuleTest[] sources = new RuleTest[] {
-                new BlockMatchTest(Blocks.STONE),
-                new BlockMatchTest(Blocks.DEEPSLATE),
-                new BlockMatchTest(Blocks.GRANITE),
-                new BlockMatchTest(Blocks.ANDESITE),
-                new BlockMatchTest(Blocks.DIORITE),
-                new BlockMatchTest(Blocks.DIRT),
-                new BlockMatchTest(Blocks.GRASS_BLOCK),
-                new BlockMatchTest(Blocks.SAND),
-                new BlockMatchTest(Blocks.GRAVEL),
-                new BlockMatchTest(Blocks.SANDSTONE),
-        };
-        return Arrays.stream(sources).map(test -> OreConfiguration.target(test, result)).toList();
-    }
-
-    private static List<OreConfiguration.TargetBlockState> blueIceTargets() {
-        List<OreConfiguration.TargetBlockState> targets = new ArrayList<>(iceTargets(Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.PACKED_ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        return targets;
+    // One tag test instead of a list of block tests: every ore attempt on a non-matching block walked the whole list.
+    private static List<OreConfiguration.TargetBlockState> iceTargets(String replaceableTag, Block ice) {
+        return List.of(OreConfiguration.target(new TagMatchTest(ModTags.Blocks.tag(replaceableTag)), ice.defaultBlockState()));
     }
 
     private static List<OreConfiguration.TargetBlockState> magmaFissureTargets() {
@@ -197,11 +180,11 @@ public class GlacierFeatures {
     public static void bootstrapConfigured(BootstapContext<ConfiguredFeature<?, ?>> context) {
         // OreConfiguration's vein-size codec caps at 64, so the packed ice veins (90 in Bedrock) are clamped.
         context.register(GLACIER_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F)));
+                new OreConfiguration(iceTargets("glacier_ice_replaceable", Blocks.ICE), 30, 0.0F)));
         context.register(GLACIER_PACKED_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.PACKED_ICE.defaultBlockState()), 64, 0.0F)));
+                new OreConfiguration(iceTargets("glacier_ice_replaceable", Blocks.PACKED_ICE), 64, 0.0F)));
 
-        context.register(GLACIER_BLUE_ICE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(blueIceTargets(), 64, 0.0F)));
+        context.register(GLACIER_BLUE_ICE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(iceTargets("glacier_blue_ice_replaceable", Blocks.BLUE_ICE), 64, 0.0F)));
         context.register(GLACIER_MAGMA_FISSURE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(magmaFissureTargets(), 6, 0.3F)));
         context.register(GLACIER_LAVA_POOL_KEY, pool(Blocks.LAVA, Blocks.BASALT));
         context.register(GLACIER_MELTWATER_POOL_KEY, pool(Blocks.WATER, Blocks.SMOOTH_BASALT));
