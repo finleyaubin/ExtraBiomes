@@ -29,6 +29,7 @@ import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.levelgen.DebugLevelSource;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
@@ -40,6 +41,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +50,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class GrassFloorPatchFeatureTest {
     private static final LevelHeightAccessor HEIGHT = LevelHeightAccessor.create(-64, 384);
@@ -73,13 +76,33 @@ class GrassFloorPatchFeatureTest {
         for (float edgeChance : new float[]{0.0F, 0.3F}) {
             VegetationPatchFeature vanilla = feature(VegetationPatchFeature::new);
             VegetationPatchFeature ours = feature(GrassFloorPatchFeature::new);
+            Recorder expected = new Recorder();
+            Recorder actual = new Recorder();
             for (int seed = 0; seed < 600; seed++) {
-                assertSame(vanilla, ours, config(edgeChance), seed);
+                assertSame(vanilla, ours, config(edgeChance, expected), config(edgeChance, actual), seed);
+                // Same columns handed to the vegetation, in the same order.
+                assertEquals(expected.origins, actual.origins, "vegetation, seed " + seed);
             }
+            assertFalse(expected.origins.isEmpty());
         }
     }
 
-    private static void assertSame(VegetationPatchFeature vanilla, VegetationPatchFeature ours, VegetationPatchConfiguration config, int seed) {
+    private static final class Recorder extends Feature<NoneFeatureConfiguration> {
+        private final List<BlockPos> origins = new ArrayList<>();
+
+        private Recorder() {
+            super(NoneFeatureConfiguration.CODEC);
+        }
+
+        @Override
+        public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+            origins.add(context.origin().immutable());
+            return true;
+        }
+    }
+
+    private static void assertSame(VegetationPatchFeature vanilla, VegetationPatchFeature ours,
+                                   VegetationPatchConfiguration expectedConfig, VegetationPatchConfiguration actualConfig, int seed) {
         Random layout = new Random(seed);
         // Includes both build limits, where reads outside the world answer void air.
         int y = new int[]{-64, -60, 7, 16, 40, 319}[layout.nextInt(6)];
@@ -89,9 +112,9 @@ class GrassFloorPatchFeatureTest {
         RandomSource expectedRandom = RandomSource.create(seed);
         RandomSource actualRandom = RandomSource.create(seed);
 
-        boolean placed = vanilla.place(config, level(expected), generator, expectedRandom, origin);
+        boolean placed = vanilla.place(expectedConfig, level(expected), generator, expectedRandom, origin);
 
-        assertEquals(placed, ours.place(config, level(actual), generator, actualRandom, origin), "result, seed " + seed);
+        assertEquals(placed, ours.place(actualConfig, level(actual), generator, actualRandom, origin), "result, seed " + seed);
         assertEquals(expectedRandom.nextLong(), actualRandom.nextLong(), "random, seed " + seed);
         for (ChunkPos chunk : expected.keySet()) {
             for (BlockPos pos : BlockPos.betweenClosed(chunk.getMinBlockX(), Math.max(-64, y - 16), chunk.getMinBlockZ(),
@@ -158,10 +181,9 @@ class GrassFloorPatchFeatureTest {
         return constructor.apply(VegetationPatchConfiguration.CODEC);
     }
 
-    // Vegetation chance 0 keeps the nested feature out of it; only the ground patch differs.
-    private static VegetationPatchConfiguration config(float edgeChance) {
+    private static VegetationPatchConfiguration config(float edgeChance, Recorder vegetation) {
         return new VegetationPatchConfiguration(REPLACEABLE, BlockStateProvider.simple(Blocks.GRASS_BLOCK),
-                Holder.direct(new PlacedFeature(Holder.direct(new ConfiguredFeature<>(Feature.NO_OP, NoneFeatureConfiguration.INSTANCE)), List.of())),
-                CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.0F, ConstantInt.of(4), edgeChance);
+                Holder.direct(new PlacedFeature(Holder.direct(new ConfiguredFeature<>(vegetation, NoneFeatureConfiguration.INSTANCE)), List.of())),
+                CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.4F, ConstantInt.of(4), edgeChance);
     }
 }
