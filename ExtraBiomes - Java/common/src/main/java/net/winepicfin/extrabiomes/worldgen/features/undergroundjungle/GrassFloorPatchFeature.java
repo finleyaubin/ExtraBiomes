@@ -8,6 +8,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
 
@@ -78,7 +79,11 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
                     continue;
                 }
                 pos.setWithOffset(origin, dx, 0, dz);
-                BlockState floor = findFloor(config, level.getChunk(pos.getX() >> 4, pos.getZ() >> 4), pos, inwards);
+                ChunkAccess chunk = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+                if (isOpenSky(level, config, chunk, pos)) {
+                    continue;
+                }
+                BlockState floor = findFloor(config, chunk, pos, inwards);
                 if (floor != null && floor.isFaceSturdy(level, belowPos.setWithOffset(pos, inwards), inwards.getOpposite())) {
                     int thickness = config.depth.sample(random)
                             + (config.extraBottomBlockChance > 0.0F && random.nextFloat() < config.extraBottomBlockChance ? 1 : 0);
@@ -90,6 +95,12 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
             }
         }
         return patch;
+    }
+
+    // One heightmap read instead of a column of air reads; only worth asking above sea level.
+    private boolean isOpenSky(WorldGenLevel level, VegetationPatchConfiguration config, ChunkAccess chunk, BlockPos column) {
+        return column.getY() >= level.getSeaLevel()
+                && chunk.getHeight(Heightmap.Types.WORLD_SURFACE, column.getX(), column.getZ()) < column.getY() - config.verticalRange - 1;
     }
 
     /** Moves pos where vanilla's two searches end; returns the block under it, or null if pos is not air. */
