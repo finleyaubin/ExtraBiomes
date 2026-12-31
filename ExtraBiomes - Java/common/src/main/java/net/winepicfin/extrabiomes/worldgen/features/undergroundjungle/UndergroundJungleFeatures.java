@@ -139,6 +139,8 @@ public class UndergroundJungleFeatures {
             FEATURES.register("underground_jungle_fallen_jungle_tree", () -> new FallenJungleTreeFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistrySupplier<MultiFeature> MULTI_FEATURE =
             FEATURES.register("underground_jungle_multi", () -> new MultiFeature(MultiFeatureConfiguration.CODEC));
+    public static final RegistrySupplier<GrassFloorPatchFeature> GRASS_FLOOR_FEATURE =
+            FEATURES.register("underground_jungle_grass_floor", () -> new GrassFloorPatchFeature(VegetationPatchConfiguration.CODEC));
 
     /** Must be called once from the mod's main class, e.g. {@code UndergroundJungleFeatures.register(modEventBus);}. */
     public static void register() {
@@ -252,7 +254,7 @@ public class UndergroundJungleFeatures {
         ))));
 
         // horizontal_radius 4, not Bedrock's 8: a radius-8 patch, compounded with its nested moss patch and trees, pushes writes into far chunks and gets rejected.
-        context.register(GRASS_FLOOR_KEY, new ConfiguredFeature<>(Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
+        context.register(GRASS_FLOOR_KEY, new ConfiguredFeature<>(GRASS_FLOOR_FEATURE.get(), new VegetationPatchConfiguration(
                 GRASS_FLOOR_REPLACEABLE,
                 BlockStateProvider.simple(Blocks.GRASS_BLOCK),
                 placedFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_PLACED_KEY),
@@ -266,7 +268,7 @@ public class UndergroundJungleFeatures {
         )));
 
         // vegetation_chance 0: never actually grows anything - see class docs
-        context.register(GRASS_FLOOR_UPPER_KEY, new ConfiguredFeature<>(Feature.VEGETATION_PATCH, new VegetationPatchConfiguration(
+        context.register(GRASS_FLOOR_UPPER_KEY, new ConfiguredFeature<>(GRASS_FLOOR_FEATURE.get(), new VegetationPatchConfiguration(
                 GRASS_FLOOR_UPPER_REPLACEABLE,
                 BlockStateProvider.simple(Blocks.GRASS_BLOCK),
                 placedFeatures.getOrThrow(SELECT_MOSS_OR_JUNGLE_TREE_UPPER_PLACED_KEY),
