@@ -54,7 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class GrassFloorPatchFeatureTest {
     private static final LevelHeightAccessor HEIGHT = LevelHeightAccessor.create(-64, 384);
-    private static final TagKey<Block> REPLACEABLE = TagKey.create(Registries.BLOCK, new ResourceLocation("extrabiomes", "test_replaceable"));
+    private static TagKey<Block> replaceable;
     private static Registry<Biome> biomes;
     private static ChunkGenerator generator;
 
@@ -66,8 +66,9 @@ class GrassFloorPatchFeatureTest {
         Holder.Reference<Biome> plains = registry.register(Biomes.PLAINS,
                 VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).value(), Lifecycle.stable());
         biomes = registry.freeze();
+        replaceable = TagKey.create(Registries.BLOCK, new ResourceLocation("extrabiomes", "test_replaceable"));
         generator = new DebugLevelSource(plains);
-        BuiltInRegistries.BLOCK.bindTags(Map.of(REPLACEABLE,
+        BuiltInRegistries.BLOCK.bindTags(Map.of(replaceable,
                 List.of(Blocks.STONE.builtInRegistryHolder(), Blocks.DIRT.builtInRegistryHolder())));
     }
 
@@ -105,7 +106,7 @@ class GrassFloorPatchFeatureTest {
                                    VegetationPatchConfiguration expectedConfig, VegetationPatchConfiguration actualConfig, int seed) {
         Random layout = new Random(seed);
         // Includes both build limits, where reads outside the world answer void air.
-        int y = new int[]{-64, -60, 7, 16, 40, 319}[layout.nextInt(6)];
+        int y = new int[]{-64, -60, 7, 16, 40, 70, 90, 319}[layout.nextInt(8)];
         BlockPos origin = new BlockPos(layout.nextInt(16), y, layout.nextInt(16));
         Map<ChunkPos, ProtoChunk> expected = terrain(seed, y);
         Map<ChunkPos, ProtoChunk> actual = terrain(seed, y);
@@ -128,7 +129,9 @@ class GrassFloorPatchFeatureTest {
     // Uniform rock, uniform air or a random mix, so both section shortcuts and the column scan are exercised.
     private static Map<ChunkPos, ProtoChunk> terrain(int seed, int y) {
         Random random = new Random(seed * 31L);
-        int airPercent = new int[]{0, 100, 2, 30, 70}[seed % 5];
+        int airPercent = new int[]{0, 100, 2, 30, 70, 0}[seed % 6];
+        // The last kind has a ground surface near the origin with open sky above, as above sea level.
+        boolean openSky = seed % 6 == 5;
         Block[] solids = {Blocks.STONE, Blocks.DIRT, Blocks.OAK_PLANKS, Blocks.GRASS_BLOCK};
         Map<ChunkPos, ProtoChunk> chunks = new HashMap<>();
         for (int cx = -1; cx <= 1; cx++) {
@@ -136,7 +139,8 @@ class GrassFloorPatchFeatureTest {
                 ProtoChunk chunk = new ProtoChunk(new ChunkPos(cx, cz), UpgradeData.EMPTY, HEIGHT, biomes, null);
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
-                        for (int dy = Math.max(-64, y - 24); dy <= Math.min(319, y + 24); dy++) {
+                        int surface = openSky ? y - 12 + random.nextInt(16) : HEIGHT.getMaxBuildHeight() - 1;
+                        for (int dy = Math.max(-64, y - 24); dy <= Math.min(surface, y + 24); dy++) {
                             if (random.nextInt(100) >= airPercent) {
                                 chunk.getSections()[HEIGHT.getSectionIndex(dy)].setBlockState(x, dy & 15, z,
                                         solids[random.nextInt(solids.length)].defaultBlockState(), false);
@@ -167,6 +171,7 @@ class GrassFloorPatchFeatureTest {
             }
             case "getMinBuildHeight" -> HEIGHT.getMinBuildHeight();
             case "getHeight" -> HEIGHT.getHeight();
+            case "getSeaLevel" -> 63;
             default -> InvocationHandler.invokeDefault(proxy, method, args);
         };
         return (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(),
@@ -182,7 +187,7 @@ class GrassFloorPatchFeatureTest {
     }
 
     private static VegetationPatchConfiguration config(float edgeChance, Recorder vegetation) {
-        return new VegetationPatchConfiguration(REPLACEABLE, BlockStateProvider.simple(Blocks.GRASS_BLOCK),
+        return new VegetationPatchConfiguration(replaceable, BlockStateProvider.simple(Blocks.GRASS_BLOCK),
                 Holder.direct(new PlacedFeature(Holder.direct(new ConfiguredFeature<>(vegetation, NoneFeatureConfiguration.INSTANCE)), List.of())),
                 CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.4F, ConstantInt.of(4), edgeChance);
     }
