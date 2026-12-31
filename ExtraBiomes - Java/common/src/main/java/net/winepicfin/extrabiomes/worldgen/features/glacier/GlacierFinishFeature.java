@@ -40,11 +40,18 @@ public class GlacierFinishFeature implements Feature {
                 int z = origin.getZ() + dz;
                 boolean inChunk = dx >= 0 && dx < 16 && dz >= 0 && dz < 16;
                 // This pass never creates lava or water, so one palette check per section holds for all of it.
-                boolean[] hasFluid = fluidSections.computeIfAbsent(level.getChunk(x >> 4, z >> 4), chunk -> findFluidSections(chunk, inChunk));
+                ChunkAccess chunk = level.getChunk(x >> 4, z >> 4);
+                boolean[] hasFluid = fluidSections.computeIfAbsent(chunk, found -> findFluidSections(found, inChunk));
+                LevelChunkSection[] sections = chunk.getSections();
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
                 for (int y = Math.min(top, level.getMaxY()); y >= level.getMinY(); y--) {
-                    if (!hasFluid[level.getSectionIndex(y)]) {
+                    int section = level.getSectionIndex(y);
+                    if (!hasFluid[section]) {
                         y &= ~15;
+                        continue;
+                    }
+                    // Read from the section: going through the region for every block is most of this scan's cost.
+                    if (sections[section].getBlockState(x & 15, y & 15, z & 15).getFluidState().isEmpty()) {
                         continue;
                     }
                     // Surface water is left alone: vanilla surface freezing handles ponds, and meltwater streams must keep flowing.
