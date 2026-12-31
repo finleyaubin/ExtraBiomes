@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
@@ -94,7 +95,11 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
                     continue;
                 }
                 pos.setWithOffset(origin, dx, 0, dz);
-                BlockState floor = findFloor(level.getChunk(pos.getX() >> 4, pos.getZ() >> 4), pos, inwards);
+                ChunkAccess chunk = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+                if (isOpenSky(level, chunk, pos)) {
+                    continue;
+                }
+                BlockState floor = findFloor(chunk, pos, inwards);
                 if (floor != null && floor.isFaceSturdy(level, belowPos.setWithOffset(pos, inwards), inwards.getOpposite())) {
                     int thickness = depth.sample(random)
                             + (extraBottomBlockChance > 0.0F && random.nextFloat() < extraBottomBlockChance ? 1 : 0);
@@ -106,6 +111,12 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
             }
         }
         return patch;
+    }
+
+    // One heightmap read instead of a column of air reads; only worth asking above sea level.
+    private boolean isOpenSky(WorldGenLevel level, ChunkAccess chunk, BlockPos column) {
+        return column.getY() >= level.getSeaLevel()
+                && chunk.getHeight(Heightmap.Types.WORLD_SURFACE, column.getX(), column.getZ()) < column.getY() - verticalRange - 1;
     }
 
     /** Moves pos where vanilla's two searches end; returns the block under it, or null if pos is not air. */
