@@ -72,7 +72,7 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         DenseCloudSteam.init();
-        ResourceManagerHelper.registerBuiltinResourcePack(Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "panoramas"),
+        ResourceManagerHelper.registerBuiltinResourcePack(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "panoramas"),
                 FabricLoader.getInstance().getModContainer(ExtraBiomes.MOD_ID).orElseThrow(),
                 Component.literal("ExtraBiomes Panoramas"), ResourcePackActivationType.DEFAULT_ENABLED);
         ParticleFactoryRegistry.getInstance().register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
