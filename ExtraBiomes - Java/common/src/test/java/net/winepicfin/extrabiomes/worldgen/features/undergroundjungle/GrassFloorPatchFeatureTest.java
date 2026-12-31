@@ -1,0 +1,162 @@
+package net.winepicfin.extrabiomes.worldgen.features.undergroundjungle;
+
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.IdMapper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.PalettedContainerFactory;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.Strategy;
+import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.function.Predicate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class GrassFloorPatchFeatureTest {
+    private static final LevelHeightAccessor HEIGHT = LevelHeightAccessor.create(-64, 384);
+    private static PalettedContainerFactory containers;
+
+    @BeforeAll
+    static void bootstrap() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        Holder<Biome> plains = VanillaRegistries.createWorldLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+        IdMapper<Holder<Biome>> biomes = new IdMapper<>();
+        biomes.add(plains);
+        containers = new PalettedContainerFactory(Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY),
+                Blocks.AIR.defaultBlockState(), null, plains, Strategy.createForBiomes(biomes), null, Strategy.createForBiomes(biomes), null);
+    }
+
+    @Test
+    void placesTheSameBlocksAndUsesTheSameRandomAsVanilla() {
+        for (float edgeChance : new float[]{0.0F, 0.3F}) {
+            VegetationPatchFeature vanilla = feature(VegetationPatchFeature::new, edgeChance);
+            VegetationPatchFeature ours = feature(GrassFloorPatchFeature::new, edgeChance);
+            for (int seed = 0; seed < 600; seed++) {
+                assertSame(vanilla, ours, seed);
+            }
+        }
+    }
+
+    private static void assertSame(VegetationPatchFeature vanilla, VegetationPatchFeature ours, int seed) {
+        Random layout = new Random(seed);
+        // Includes both build limits, where reads outside the world answer void air.
+        int y = new int[]{-64, -60, 7, 16, 40, 319}[layout.nextInt(6)];
+        BlockPos origin = new BlockPos(layout.nextInt(16), y, layout.nextInt(16));
+        Map<ChunkPos, ProtoChunk> expected = terrain(seed, y);
+        Map<ChunkPos, ProtoChunk> actual = terrain(seed, y);
+        RandomSource expectedRandom = RandomSource.create(seed);
+        RandomSource actualRandom = RandomSource.create(seed);
+
+        boolean placed = vanilla.place(level(expected), null, expectedRandom, origin);
+
+        assertEquals(placed, ours.place(level(actual), null, actualRandom, origin), "result, seed " + seed);
+        assertEquals(expectedRandom.nextLong(), actualRandom.nextLong(), "random, seed " + seed);
+        for (ChunkPos chunk : expected.keySet()) {
+            for (BlockPos pos : BlockPos.betweenClosed(chunk.getMinBlockX(), Math.max(-64, y - 16), chunk.getMinBlockZ(),
+                    chunk.getMaxBlockX(), Math.min(319, y + 16), chunk.getMaxBlockZ())) {
+                assertEquals(expected.get(chunk).getBlockState(pos), actual.get(chunk).getBlockState(pos),
+                        "seed " + seed + " at " + pos);
+            }
+        }
+    }
+
+    // Uniform rock, uniform air or a random mix, so both section shortcuts and the column scan are exercised.
+    private static Map<ChunkPos, ProtoChunk> terrain(int seed, int y) {
+        Random random = new Random(seed * 31L);
+        int airPercent = new int[]{0, 100, 2, 30, 70}[seed % 5];
+        Block[] solids = {Blocks.STONE, Blocks.DIRT, Blocks.OAK_PLANKS, Blocks.GRASS_BLOCK};
+        Map<ChunkPos, ProtoChunk> chunks = new HashMap<>();
+        for (int cx = -1; cx <= 1; cx++) {
+            for (int cz = -1; cz <= 1; cz++) {
+                ProtoChunk chunk = new ProtoChunk(new ChunkPos(cx, cz), UpgradeData.EMPTY, HEIGHT, containers, null);
+                for (int x = 0; x < 16; x++) {
+                    for (int z = 0; z < 16; z++) {
+                        for (int dy = Math.max(-64, y - 24); dy <= Math.min(319, y + 24); dy++) {
+                            if (random.nextInt(100) >= airPercent) {
+                                chunk.getSections()[HEIGHT.getSectionIndex(dy)].setBlockState(x, dy & 15, z,
+                                        solids[random.nextInt(solids.length)].defaultBlockState(), false);
+                            }
+                        }
+                    }
+                }
+                chunks.put(chunk.getPos(), chunk);
+            }
+        }
+        return chunks;
+    }
+
+    private static WorldGenLevel level(Map<ChunkPos, ProtoChunk> chunks) {
+        InvocationHandler handler = (proxy, method, args) -> switch (method.getName()) {
+            case "getChunk" -> chunks.get(new ChunkPos((int) args[0], (int) args[1]));
+            case "getBlockState" -> state(chunks, (BlockPos) args[0]);
+            case "isStateAtPosition" -> {
+                @SuppressWarnings("unchecked")
+                Predicate<BlockState> predicate = (Predicate<BlockState>) args[1];
+                yield predicate.test(state(chunks, (BlockPos) args[0]));
+            }
+            case "setBlock" -> {
+                BlockPos pos = (BlockPos) args[0];
+                chunks.get(ChunkPos.containing(pos)).getSections()[HEIGHT.getSectionIndex(pos.getY())]
+                        .setBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15, (BlockState) args[1], false);
+                yield true;
+            }
+            case "getMinY" -> HEIGHT.getMinY();
+            case "getHeight" -> HEIGHT.getHeight();
+            default -> InvocationHandler.invokeDefault(proxy, method, args);
+        };
+        return (WorldGenLevel) Proxy.newProxyInstance(WorldGenLevel.class.getClassLoader(),
+                new Class<?>[]{WorldGenLevel.class}, handler);
+    }
+
+    private static BlockState state(Map<ChunkPos, ProtoChunk> chunks, BlockPos pos) {
+        return chunks.get(ChunkPos.containing(pos)).getBlockState(pos);
+    }
+
+    private interface PatchConstructor<T> {
+        T create(HolderSet<Block> replaceable, Holder<BlockStateProvider> ground, Holder<PlacedFeature> vegetation,
+                 CaveSurface surface, IntProvider depth, float bottomChance,
+                 int verticalRange, float vegetationChance, IntProvider radius,
+                 float edgeChance);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static VegetationPatchFeature feature(PatchConstructor<? extends VegetationPatchFeature> constructor, float edgeChance) {
+        VegetationPatchFeature unused = new VegetationPatchFeature(HolderSet.direct(), null, null, CaveSurface.FLOOR,
+                ConstantInt.of(1), 0.0F, 5, 0.0F, ConstantInt.of(4), 0.0F);
+        // Vegetation chance 0 keeps the nested feature out of it; only the ground patch differs.
+        return constructor.create(
+                HolderSet.direct(Block::builtInRegistryHolder, Blocks.STONE, Blocks.DIRT),
+                BlockStateProvider.holderOf(Blocks.GRASS_BLOCK),
+                Holder.direct(new PlacedFeature(Holder.direct(unused), List.of())),
+                CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.0F, ConstantInt.of(4), edgeChance);
+    }
+}
