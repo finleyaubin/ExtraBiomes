@@ -8,4 +8,5 @@ The harpy is a flying mob that attacks by throwing razor feathers at you. Razor 
 - Attacks players, iron golems, snow golems and phantoms. Phantoms attack harpies back.
 - Takes no fall damage.
 - **Spawning:** only at Y 192 or higher, in any light level. Besides normal biome spawning, the mod makes its own spawn attempts on high terrain near players, keeping harpies at least 64 blocks apart.
+- **Config:** turning "harpy spawning" off stops harpies spawning on their own. Spawn eggs and the Sky City spawners still work.
 - **Sky City:** the Sky City's tower contains harpy spawners. See [Structures](Structures).

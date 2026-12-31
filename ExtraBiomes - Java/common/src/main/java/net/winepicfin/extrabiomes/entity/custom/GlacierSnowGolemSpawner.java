@@ -12,6 +12,7 @@ import net.minecraft.world.entity.animal.golem.SnowGolem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.worldgen.biomes.ModBiomes;
 
 // Vanilla swaps a MISC mob like the snow golem for a pig in any biome spawn list, so Glacier's underground golems come from this small spawner instead.
@@ -30,7 +31,7 @@ public final class GlacierSnowGolemSpawner {
     }
 
     private static void tick(ServerLevel level) {
-        if (level.dimension() != Level.OVERWORLD || level.getGameTime() % INTERVAL_TICKS != 0) {
+        if (!Config.glacierSnowGolems || level.dimension() != Level.OVERWORLD || level.getGameTime() % INTERVAL_TICKS != 0) {
             return;
         }
         for (ServerPlayer player : level.players()) {

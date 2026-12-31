@@ -192,6 +192,10 @@ dependencies {
 }
 
 processResources {
+    // A dev run only searches this loader's own output for built-in resource packs.
+    from(project(':common').file('src/main/resources')) {
+        include 'resourcepacks/**'
+    }
     inputs.property "version", project.version
     inputs.property "mod_id", mod_id
     inputs.property "mod_name", mod_name

@@ -52,6 +52,9 @@ public class FabricConfig {
         int frozenBiomeWeight = readInt(properties, "frozenBiomeWeight", Config.DEFAULT_FROZEN_BIOME_WEIGHT);
         boolean weakerPiranhas = readBoolean(properties, "weakerPiranhas", Config.DEFAULT_WEAKER_PIRANHAS);
         boolean biomeMusic = readBoolean(properties, "biomeMusic", Config.DEFAULT_BIOME_MUSIC);
+        boolean harpySpawning = readBoolean(properties, "harpySpawning", Config.DEFAULT_HARPY_SPAWNING);
+        boolean glacierSnowGolems = readBoolean(properties, "glacierSnowGolems", Config.DEFAULT_GLACIER_SNOW_GOLEMS);
+        boolean denseCloudSteam = readBoolean(properties, "denseCloudSteam", Config.DEFAULT_DENSE_CLOUD_STEAM);
 
         // Persist the real configured values, not the gametest override, so a gametest run
         // never overwrites a player's saved config with the forced test weight.
@@ -61,8 +64,11 @@ public class FabricConfig {
         properties.setProperty("frozenBiomeWeight", String.valueOf(frozenBiomeWeight));
         properties.setProperty("weakerPiranhas", String.valueOf(weakerPiranhas));
         properties.setProperty("biomeMusic", String.valueOf(biomeMusic));
+        properties.setProperty("harpySpawning", String.valueOf(harpySpawning));
+        properties.setProperty("glacierSnowGolems", String.valueOf(glacierSnowGolems));
+        properties.setProperty("denseCloudSteam", String.valueOf(denseCloudSteam));
         try (OutputStream out = Files.newOutputStream(CONFIG_PATH)) {
-            properties.store(out, "ExtraBiomes config - biomeWeight/secondaryBiomeWeight/rareBiomeWeight/frozenBiomeWeight control how frequently this mod's TerraBlender biome regions are picked (see ModTerrablender); weakerPiranhas makes piranhas deal less damage and spawn less often; biomeMusic=false plays Minecraft's own music in place of the music this mod adds to its biomes");
+            properties.store(out, "ExtraBiomes config - biomeWeight/secondaryBiomeWeight/rareBiomeWeight/frozenBiomeWeight control how frequently this mod's TerraBlender biome regions are picked (see ModTerrablender); weakerPiranhas makes piranhas deal less damage and spawn less often; biomeMusic=false plays Minecraft's own music in place of the music this mod adds to its biomes; harpySpawning, glacierSnowGolems and denseCloudSteam turn those features off when false");
         } catch (IOException e) {
             LOGGER.error("Failed to write {}", CONFIG_PATH, e);
         }
@@ -73,6 +79,9 @@ public class FabricConfig {
         Config.frozenBiomeWeight = isGametest ? GAMETEST_BIOME_WEIGHT : frozenBiomeWeight;
         Config.weakerPiranhas = weakerPiranhas;
         Config.biomeMusic = biomeMusic;
+        Config.harpySpawning = harpySpawning;
+        Config.glacierSnowGolems = glacierSnowGolems;
+        Config.denseCloudSteam = denseCloudSteam;
 
         Config.load();
     }
