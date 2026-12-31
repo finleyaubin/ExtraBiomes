@@ -305,7 +305,13 @@ public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
 
     private static List<BlockState> getOrBuildBands(long seed, BrycePillarsConfiguration config) {
         return BAND_CACHE.computeIfAbsent(new BandCacheKey(seed, config),
-                key -> generateBands(RandomSource.create(key.seed() ^ key.config().hashCode()), key.config()));
+                key -> generateBands(RandomSource.create(bandSeed(key.seed(), key.config())), key.config()));
+    }
+
+    // Block names, not config.hashCode(): block states hash by identity, which changes on every JVM start.
+    static long bandSeed(long worldSeed, BrycePillarsFeature config) {
+        String recipe = config.backgroundMaterial().toString() + config.streakPalette();
+        return worldSeed ^ recipe.hashCode();
     }
 
     /**
