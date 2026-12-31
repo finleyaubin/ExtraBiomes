@@ -130,6 +130,11 @@ allprojects {
     apply plugin: "idea"
     apply plugin: "maven-publish"
 
+    // the plugin's default 5.2.92 leaves thread pools running, so the dev client hangs on exit
+    architectury {
+        transformerVersion = rootProject.architectury_transformer_version
+    }
+
     base {
         archivesName = rootProject.archives_base_name
     }
