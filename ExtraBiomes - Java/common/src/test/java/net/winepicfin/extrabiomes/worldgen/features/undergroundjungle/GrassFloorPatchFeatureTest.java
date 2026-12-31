@@ -1,5 +1,6 @@
 package net.winepicfin.extrabiomes.worldgen.features.undergroundjungle;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -19,10 +20,13 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.Strategy;
 import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.DebugLevelSource;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
@@ -32,6 +36,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,18 +44,21 @@ import java.util.Random;
 import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class GrassFloorPatchFeatureTest {
     private static final LevelHeightAccessor HEIGHT = LevelHeightAccessor.create(-64, 384);
     private static PalettedContainerFactory containers;
+    private static ChunkGenerator generator;
 
     @BeforeAll
     static void bootstrap() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
-        Holder<Biome> plains = VanillaRegistries.createWorldLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+        Holder.Reference<Biome> plains = VanillaRegistries.createWorldLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
         IdMapper<Holder<Biome>> biomes = new IdMapper<>();
         biomes.add(plains);
+        generator = new DebugLevelSource(plains);
         containers = new PalettedContainerFactory(Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY),
                 Blocks.AIR.defaultBlockState(), null, plains, Strategy.createForBiomes(biomes), null, Strategy.createForBiomes(biomes), null);
     }
@@ -58,11 +66,31 @@ class GrassFloorPatchFeatureTest {
     @Test
     void placesTheSameBlocksAndUsesTheSameRandomAsVanilla() {
         for (float edgeChance : new float[]{0.0F, 0.3F}) {
-            VegetationPatchFeature vanilla = feature(VegetationPatchFeature::new, edgeChance);
-            VegetationPatchFeature ours = feature(GrassFloorPatchFeature::new, edgeChance);
+            Recorder expected = new Recorder();
+            Recorder actual = new Recorder();
+            VegetationPatchFeature vanilla = feature(VegetationPatchFeature::new, edgeChance, expected);
+            VegetationPatchFeature ours = feature(GrassFloorPatchFeature::new, edgeChance, actual);
             for (int seed = 0; seed < 600; seed++) {
                 assertSame(vanilla, ours, seed);
+                // Same columns handed to the vegetation, in the same order.
+                assertEquals(expected.origins, actual.origins, "vegetation, seed " + seed);
             }
+            assertFalse(expected.origins.isEmpty());
+        }
+    }
+
+    private static final class Recorder implements Feature {
+        private final List<BlockPos> origins = new ArrayList<>();
+
+        @Override
+        public MapCodec<Recorder> codec() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+            origins.add(origin.immutable());
+            return true;
         }
     }
 
@@ -76,9 +104,9 @@ class GrassFloorPatchFeatureTest {
         RandomSource expectedRandom = RandomSource.create(seed);
         RandomSource actualRandom = RandomSource.create(seed);
 
-        boolean placed = vanilla.place(level(expected), null, expectedRandom, origin);
+        boolean placed = vanilla.place(level(expected), generator, expectedRandom, origin);
 
-        assertEquals(placed, ours.place(level(actual), null, actualRandom, origin), "result, seed " + seed);
+        assertEquals(placed, ours.place(level(actual), generator, actualRandom, origin), "result, seed " + seed);
         assertEquals(expectedRandom.nextLong(), actualRandom.nextLong(), "random, seed " + seed);
         for (ChunkPos chunk : expected.keySet()) {
             for (BlockPos pos : BlockPos.betweenClosed(chunk.getMinBlockX(), Math.max(-64, y - 16), chunk.getMinBlockZ(),
@@ -149,14 +177,12 @@ class GrassFloorPatchFeatureTest {
     }
 
     @SuppressWarnings("deprecation")
-    private static VegetationPatchFeature feature(PatchConstructor<? extends VegetationPatchFeature> constructor, float edgeChance) {
-        VegetationPatchFeature unused = new VegetationPatchFeature(HolderSet.direct(), null, null, CaveSurface.FLOOR,
-                ConstantInt.of(1), 0.0F, 5, 0.0F, ConstantInt.of(4), 0.0F);
-        // Vegetation chance 0 keeps the nested feature out of it; only the ground patch differs.
+    private static VegetationPatchFeature feature(PatchConstructor<? extends VegetationPatchFeature> constructor,
+                                                  float edgeChance, Feature vegetation) {
         return constructor.create(
                 HolderSet.direct(Block::builtInRegistryHolder, Blocks.STONE, Blocks.DIRT),
                 BlockStateProvider.holderOf(Blocks.GRASS_BLOCK),
-                Holder.direct(new PlacedFeature(Holder.direct(unused), List.of())),
-                CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.0F, ConstantInt.of(4), edgeChance);
+                Holder.direct(new PlacedFeature(Holder.direct(vegetation), List.of())),
+                CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.4F, ConstantInt.of(4), edgeChance);
     }
 }
