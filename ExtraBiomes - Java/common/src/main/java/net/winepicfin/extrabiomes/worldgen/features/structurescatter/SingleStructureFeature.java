@@ -175,6 +175,8 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
         }
         if (config.weatheredVariation()) {
             settings.addProcessor(net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.INSTANCE);
+            // Pillars are all full cubes; the edge shape update makes outside vines read past the write window.
+            settings.setKnownShape(true);
         }
         if (config.followTerrain()) {
             settings.addProcessor(new GravityProcessor(Heightmap.Types.OCEAN_FLOOR_WG, config.groundOffset()));
