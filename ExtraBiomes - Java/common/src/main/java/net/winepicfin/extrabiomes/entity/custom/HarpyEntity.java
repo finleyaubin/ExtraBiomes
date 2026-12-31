@@ -26,6 +26,7 @@ import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.winepicfin.extrabiomes.Config;
 import net.winepicfin.extrabiomes.entity.custom.projectile.RazorFeatherProjectileEntity;
 import org.jetbrains.annotations.NotNull;
 
@@ -50,6 +51,8 @@ public class HarpyEntity extends Monster implements RangedAttackMob {
     public static final int MIN_SPAWN_Y = 192;
 
     public static boolean checkHarpySpawnRules(EntityType<HarpyEntity> type, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource random) {
+        boolean isWorldSpawn = spawnType == EntitySpawnReason.NATURAL || spawnType == EntitySpawnReason.CHUNK_GENERATION;
+        if (isWorldSpawn && !Config.harpySpawning) return false;
         return pos.getY() >= MIN_SPAWN_Y && Monster.checkAnyLightMonsterSpawnRules(type, level, spawnType, pos, random);
     }
 
