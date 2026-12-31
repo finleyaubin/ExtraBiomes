@@ -200,6 +200,7 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_fallen_jungle_tree", new FallenJungleTreeFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_multi", new MultiFeature(MultiFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_grass_floor", new GrassFloorPatchFeature(net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration.CODEC));
+        register(BuiltInRegistries.FEATURE, Registries.FEATURE, "memoised_sculk_patch", new net.winepicfin.extrabiomes.worldgen.features.sculk.MemoisedSculkPatchFeature());
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "basalt_bank", new BasaltBankFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "lava_flow_kickstart", new LavaFlowKickstartFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "glacier_ceiling_lavafall", new net.winepicfin.extrabiomes.worldgen.features.glacier.CeilingLavafallFeature(NoneFeatureConfiguration.CODEC));
