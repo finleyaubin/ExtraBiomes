@@ -30,6 +30,12 @@
                         "targets": ["minecraft:stony_peaks"],
                         "amount": 0.4,
                         "noise_frequency_scale": 1.2
+                    },
+                    {
+                        "dimension": "minecraft:overworld",
+                        "targets": ["minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean"],
+                        "amount": 0.15,
+                        "noise_frequency_scale": 0.3
                     }
                 ]
             },
