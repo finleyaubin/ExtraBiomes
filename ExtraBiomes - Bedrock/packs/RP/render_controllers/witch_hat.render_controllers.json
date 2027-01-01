@@ -1,0 +1,16 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.witch_hat": {
+            "geometry": "Geometry.witch_hat",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.witch_hat"
+            ]
+        }
+    }
+}

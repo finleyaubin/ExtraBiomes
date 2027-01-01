@@ -2,6 +2,7 @@
     "format_version": "1.8.0",
     "render_controllers": {
         "controller.render.treefrog": {
+            "part_visibility": [{ "witch_hat*": false }],
             "geometry": "geometry.default",
             "materials": [
                 {

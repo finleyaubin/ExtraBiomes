@@ -10,6 +10,7 @@
                 "spore": "extrabiomes:spore_dust"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/hoppleshroom",
                 "warped": "textures/entity/hoppleshroom/warped",
                 "crimson": "textures/entity/hoppleshroom/crimson",
                 "red": "textures/entity/hoppleshroom/red",
@@ -24,6 +25,7 @@
                 "yellow": "textures/entity/hoppleshroom/yellow"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.hoppleshroom",
                 "default": "geometry.hoppleshroom"
             },
             "scripts": {
@@ -38,7 +40,8 @@
                 "jumping": "animation.hoppleshroom.jump",
                 "spore": "animation.hoppleshroom.drop_spores"
             },
-            "render_controllers": ["controller.render.hoppleshroom"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.hoppleshroom"],
             "spawn_egg": {
                 "texture": "extrabiomes:hoppleshroom_spawn_egg",
                 "texture_index": 0

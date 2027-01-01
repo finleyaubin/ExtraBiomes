@@ -1,0 +1,15 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_shrubs_feature"
+        },
+        "features": [
+            [
+                "extrabiomes:tropical_island/flowering_azalea_on_shrubs_feature",
+                3
+            ],
+            ["extrabiomes:tropical_island/azalea_on_shrubs_feature", 1]
+        ]
+    }
+}

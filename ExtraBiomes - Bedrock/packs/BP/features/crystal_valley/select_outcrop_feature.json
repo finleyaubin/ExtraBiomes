@@ -1,0 +1,14 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/select_outcrop_feature"
+        },
+        "features": [
+            ["extrabiomes:crystal_valley/outcrop_1_feature", 1],
+            ["extrabiomes:crystal_valley/outcrop_2_feature", 1],
+            ["extrabiomes:crystal_valley/outcrop_3_feature", 1],
+            ["extrabiomes:crystal_valley/outcrop_4_feature", 1]
+        ]
+    }
+}

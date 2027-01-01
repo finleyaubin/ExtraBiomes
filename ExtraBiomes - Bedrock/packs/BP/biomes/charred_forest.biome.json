@@ -17,10 +17,7 @@
                 "replacements": [
                     {
                         "dimension": "minecraft:overworld",
-                        "targets": [
-                            "minecraft:pale_garden",
-                            "minecraft:birch_forest"
-                        ],
+                        "targets": ["minecraft:pale_garden", "minecraft:birch_forest"],
                         "amount": 0.15,
                         "noise_frequency_scale": 1.2
                     }
@@ -32,8 +29,8 @@
                     "foundation_material": "minecraft:stone",
                     "mid_material": "minecraft:dirt",
                     "top_material": "minecraft:dirt",
-                    "sea_floor_depth": 0,
-                    "sea_floor_material": "minecraft:stone",
+                    "sea_floor_depth": 7,
+                    "sea_floor_material": "minecraft:tuff",
                     "sea_material": "minecraft:water"
                 }
             },
@@ -47,6 +44,24 @@
                     "forest",
                     "spawns_warm_variant_farm_animals",
                     "spawns_warm_variant_frogs"
+                ]
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:blackstone"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:smooth_basalt"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
+                    }
                 ]
             }
         }

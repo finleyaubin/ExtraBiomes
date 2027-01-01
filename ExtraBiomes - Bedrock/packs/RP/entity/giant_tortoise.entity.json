@@ -1,5 +1,5 @@
 {
-    "format_version": "1.8.0",
+    "format_version": "1.10.0",
     "minecraft:client_entity": {
         "description": {
             "identifier": "extrabiomes:giant_tortoise",
@@ -7,12 +7,15 @@
                 "default": "turtle"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/giant_tortoise",
                 "default": "textures/entity/giant_tortoise"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.giant_tortoise",
                 "default": "geometry.giant_tortoise"
             },
             "scripts": {
+                "animate": ["controller_general", "controller_move"],
                 "pre_animation": [
                     "variable.timeMultiplier = query.has_rider ? 0.39972 : 1.0;",
                     "variable.backLegMultiplier = query.has_rider ? 0.5 : 3.0;",
@@ -23,21 +26,16 @@
                 "scale": "1.2"
             },
             "animations": {
+                "controller_general": "controller.animation.giant_tortoise.general",
+                "controller_move": "controller.animation.giant_tortoise.move",
                 "general": "animation.giant_tortoise.general",
                 "move": "animation.giant_tortoise.move",
                 "ground_move": "animation.giant_tortoise.ground_move",
                 "look_at_target": "animation.common.look_at_target",
                 "jumping": "animation.giant_tortoise.jumping"
             },
-            "animation_controllers": [
-                {
-                    "general": "controller.animation.giant_tortoise.general"
-                },
-                {
-                    "move": "controller.animation.giant_tortoise.move"
-                }
-            ],
-            "render_controllers": ["controller.render.giant_tortoise"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.giant_tortoise"],
             "spawn_egg": {
                 "texture": "extrabiomes:giant_tortoise_spawn_egg",
                 "texture_index": 0

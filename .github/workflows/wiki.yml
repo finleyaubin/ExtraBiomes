@@ -5,8 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/wiki.yml'
-      - 'wiki/**'
-      - 'Changelogs/**'
+      - 'docs/wiki/**'
+      - 'docs/Changelogs/**'
       - 'ExtraBiomes - Java/**'
       - 'ExtraBiomes - Bedrock/packs/**'
   workflow_dispatch:
@@ -73,18 +73,18 @@ jobs:
 
       - name: Restore structure and mob renders
         run: |
-          mkdir -p wiki/build
-          rsync --archive --exclude=.git render-cache/ wiki/build/
+          mkdir -p docs/wiki/build
+          rsync --archive --exclude=.git render-cache/ docs/wiki/build/
 
       - name: Build wiki
         run: |
-          python wiki/generator/extract.py
-          python wiki/generator/render_github.py
+          python docs/wiki/generator/extract.py
+          python docs/wiki/generator/render_github.py
 
       # One rewritten commit, so old renders don't pile up in the history.
       - name: Save structure and mob renders
         run: |
-          rsync --archive wiki/build/structure-cache wiki/build/mob-cache render-cache/
+          rsync --archive docs/wiki/build/structure-cache docs/wiki/build/mob-cache render-cache/
           git -C render-cache add --all
           if git -C render-cache diff --cached --quiet; then exit 0; fi
           git -C render-cache -c user.name='github-actions[bot]' \
@@ -108,7 +108,7 @@ jobs:
               commit --quiet --message "Update from ${GITHUB_SHA::9}"
             git -C "$2" push
           }
-          publish wiki/build/github published/wiki
-          publish wiki/build/viewer published/viewer
+          publish docs/wiki/build/github published/wiki
+          publish docs/wiki/build/viewer published/viewer
           # GitHub Pages doesn't rebuild by itself when a workflow's own token does the push.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
