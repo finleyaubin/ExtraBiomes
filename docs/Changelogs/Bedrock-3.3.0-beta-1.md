@@ -29,26 +29,25 @@ This beta ports over features from the first few java v3.30.0 betas, and adds a 
 ### Jungle Marsh
 
 - The jungle marsh has been made more common.
-## Rivers and sea floor material
-The Sea floor material for several biomes have been updated 
+### Floating jungle 
 
+Floating jungles can now generate above oceans as well as above mountains.
+
+## Rivers and sea floor material
+The Sea floor material for several biomes have been updated too give them more variation
 
 ## Structures
 
 ### Pirate Village
 <img width="100%"  alt="image" src="https://github.com/user-attachments/assets/40e081f2-1f31-44c4-92aa-d156aad60210" />
 
-- 
-
 ### Pirate Cove
 <img width="100%"  alt="image" src="https://github.com/user-attachments/assets/6bc08fef-1703-41d4-8587-151f6dec94e6" />
-
-- 
 
 ## Mobs
 
 ### Witch Hats
 <img width="100%" alt="witch_hats" src="https://github.com/user-attachments/assets/55b951a8-ae98-48cb-ac73-0ad7958fe839" />
 
-- A new Easter Egg has been added, where if any extrabiomes mob is named "maclean593" they get a witches hat
+- A new Easter Egg has been added, where if any extrabiomes mob is named "maclean593" they get a witches hat.
 - on and around Halloween all extrabiomes mobs get the witches hats.
