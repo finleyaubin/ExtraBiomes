@@ -127,7 +127,7 @@ public class CrystalValleyFeatures {
 
         context.register(BLOSSOM_TREE_KEY, new RandomSelectorFeature(
                 List.of(new WeightedPlacedFeature(placedFeatures.getOrThrow(TreePlacements.CHERRY_BEES_005), 0.5F)),
-                PlacementUtils.inlinePlaced(context.lookup(Registries.FEATURE).getOrThrow(ModConfigureFeatures.MYSTIC_SELECT_KEY))));
+                PlacementUtils.inlinePlaced(context.lookup(Registries.FEATURE).getOrThrow(ModConfigureFeatures.MYSTIC_KEY))));
 
         context.register(FLOWERS_KEY, new SimpleBlockFeature(new WeightedStateProvider(flowers())));
         context.register(SMALL_MUSHROOMS_KEY, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder()

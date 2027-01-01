@@ -239,7 +239,7 @@ public class TropicalIslandFeatures {
     }
 
     private static SingleStructureFeature coconutPalm(int shape) {
-        return SingleStructureFeature.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR);
+        return SingleStructureFeature.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR, 0);
     }
 
     private static SingleStructureFeature driftwood(String name) {
