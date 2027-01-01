@@ -26,6 +26,20 @@ alone:
    every older active version branch the repo currently maintains (check recent PR/CI activity per
    branch, not just its existence — a long-abandoned branch may be intentionally frozen).
 
+**The mod goes back to 1.18.2**, so "every older version branch" ends there, not at 1.20.1.
+1.19.2 and 1.18.2 differ a lot from the rest, so port them last, 1.19.2 first and 1.18.2 from its
+result:
+
+- Worldgen is hand-kept JSON in `common/src/main/resources/data` (no bootstrap Java), so a worldgen
+  change means editing or copying JSON.
+- GeckoLib 3, not 4, so entity renderer and animation changes need rewriting.
+- TerraBlender has no `VanillaParameterOverlayBuilder`; the mod carries its own copy.
+- Forge game tests only start when `test runall` is piped to the server console, as CI does.
+- 1.18.2 has no deep dark or frogs.
+
+Java sources live under `ExtraBiomes - Java/`, so a `git diff -- common` matches nothing and looks
+like "no changes".
+
 Write down the final commit list (with hashes, in order) and the final target-branch list before
 moving on — step 3's parallel agents all get handed this exact list verbatim, so getting it right
 once here is what keeps them from re-deriving it independently and inconsistently.
