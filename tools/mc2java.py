@@ -269,21 +269,25 @@ def convert(path, warnings, id_counter):
     def _kind(flat):
         pi = layer0[flat]
         return palette[pi]["name"] if pi is not None and pi >= 0 else None
-    frontier = [f for f in range(len(layer0)) if _kind(f) == "extrabiomes:sky_log"]
-    level = 0
-    while frontier and level < 6:
-        level += 1
-        nxt = []
-        for f in frontier:
-            x, y, z = coord(f)
-            for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
-                nx, ny, nz = x + dx, y + dy, z + dz
-                if 0 <= nx < sx and 0 <= ny < sy and 0 <= nz < sz:
-                    nf = (nx * sy + ny) * sz + nz
-                    if nf not in leaf_dist and _kind(nf) == "extrabiomes:sky_leaves":
-                        leaf_dist[nf] = level
-                        nxt.append(nf)
-        frontier = nxt
+    for wood in ("sky", "mystic"):
+        frontier = [f for f in range(len(layer0)) if _kind(f) == "extrabiomes:%s_log" % wood]
+        level = 0
+        while frontier and level < 6:
+            level += 1
+            nxt = []
+            for f in frontier:
+                x, y, z = coord(f)
+                for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                    nx, ny, nz = x + dx, y + dy, z + dz
+                    if 0 <= nx < sx and 0 <= ny < sy and 0 <= nz < sz:
+                        nf = (nx * sy + ny) * sz + nz
+                        if nf not in leaf_dist and _kind(nf) == "extrabiomes:%s_leaves" % wood:
+                            leaf_dist[nf] = level
+                            nxt.append(nf)
+            frontier = nxt
+
+    def is_cave_vine(flat):
+        return (_kind(flat) or "").startswith("minecraft:cave_vines")
 
     blocks = []
     for flat, pidx in enumerate(layer0):
@@ -310,7 +314,15 @@ def convert(path, warnings, id_counter):
             props = {"orientation": orientation}
         else:
             java_name, props = block_map.map_block(name, states, be)
-            if java_name == "extrabiomes:sky_leaves" and flat in leaf_dist:
+            if is_cave_vine(flat):
+                # Java splits a strand into its tip (cave_vines) and the rest (cave_vines_plant).
+                berries = {"berries": "true" if name.endswith("_with_berries") else "false"}
+                if coord(flat)[1] > 0 and is_cave_vine(flat - sz):
+                    java_name, props = "minecraft:cave_vines_plant", berries
+                else:
+                    age = str(states.get("growing_plant_age", 0))
+                    java_name, props = "minecraft:cave_vines", dict(berries, age=age)
+            if flat in leaf_dist:
                 props["distance"] = str(leaf_dist[flat])
             if java_name is None:
                 warnings.append("unmapped block id: %s states=%s" % (name, states))
