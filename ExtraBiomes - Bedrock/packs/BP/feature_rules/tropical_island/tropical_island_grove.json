@@ -1,0 +1,32 @@
+{
+    "format_version": "1.20.20",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island_grove",
+            "places_feature": "extrabiomes:tropical_island/grove_snap_feature"
+        },
+        "conditions": {
+            "placement_pass": "after_surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "tropical_island"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": "query.noise(variable.originx / 80, variable.originz / 80) < -0.2 ? 1 : 14",
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            },
+            "y": "(query.above_top_solid(variable.worldx, variable.worldz) >= 63 && (query.heightmap(variable.worldx, variable.worldz) > 68 || !(query.above_top_solid(variable.worldx + 5, variable.worldz + 0) < 63 || query.above_top_solid(variable.worldx + -5, variable.worldz + 0) < 63 || query.above_top_solid(variable.worldx + 0, variable.worldz + 5) < 63 || query.above_top_solid(variable.worldx + 0, variable.worldz + -5) < 63))) ? query.heightmap(variable.worldx, variable.worldz) : -64",
+            "z": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            }
+        }
+    }
+}

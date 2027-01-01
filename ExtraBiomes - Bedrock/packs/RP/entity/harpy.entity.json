@@ -8,9 +8,11 @@
                 "default": "entity_alphatest"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/harpy",
                 "default": "textures/entity/harpy"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.harpy",
                 "default": "geometry.harpy"
             },
             "scripts": {
@@ -33,7 +35,8 @@
                 "move.legs": "animation.player.move.legs",
                 "look_at_target": "animation.common.look_at_target"
             },
-            "render_controllers": ["controller.render.harpy"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.harpy"],
             "spawn_egg": {
                 "texture": "extrabiomes:harpy_spawn_egg",
                 "texture_index": 0

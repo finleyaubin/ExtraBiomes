@@ -8,9 +8,11 @@
                 "default": "turtle"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/worm",
                 "default": "textures/entity/worm"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.worm",
                 "default": "geometry.worm"
             },
             "scripts": {
@@ -19,7 +21,8 @@
             "animations": {
                 "move": "animation.worm.move"
             },
-            "render_controllers": ["controller.render.worm"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.worm"],
             "spawn_egg": {
                 "texture": "extrabiomes:worm_spawn_egg",
                 "texture_index": 0

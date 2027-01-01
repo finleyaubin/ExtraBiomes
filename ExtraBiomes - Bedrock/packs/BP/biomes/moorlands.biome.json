@@ -28,6 +28,20 @@
                         },
                         "noise_frequency_scale": 0.05,
                         "noise_range": [0.5, 0.6]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:mud"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:mossy_cobblestone"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
                     }
                 ]
             },
@@ -37,8 +51,8 @@
                     "foundation_material": "minecraft:stone",
                     "mid_material": "minecraft:stone",
                     "top_material": "minecraft:grass",
-                    "sea_floor_depth": 0,
-                    "sea_floor_material": "minecraft:stone",
+                    "sea_floor_depth": 7,
+                    "sea_floor_material": "minecraft:gravel",
                     "sea_material": "minecraft:water"
                 }
             },

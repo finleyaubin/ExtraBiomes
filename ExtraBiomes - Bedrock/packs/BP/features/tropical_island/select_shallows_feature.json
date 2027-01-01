@@ -1,0 +1,16 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_shallows_feature"
+        },
+        "features": [
+            ["extrabiomes:tropical_island/islet_1_feature", 1],
+            ["extrabiomes:tropical_island/islet_2_feature", 1],
+            ["extrabiomes:tropical_island/sea_stack_1_feature", 1],
+            ["extrabiomes:tropical_island/sea_stack_2_feature", 1],
+            ["extrabiomes:tropical_island/sea_stack_3_feature", 1],
+            ["extrabiomes:tropical_island/lava_arch_feature", 1]
+        ]
+    }
+}

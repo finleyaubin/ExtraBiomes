@@ -1,0 +1,18 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_beach_grass_feature"
+        },
+        "features": [
+            [
+                "extrabiomes:tropical_island/short_dry_grass_on_beach_grass_feature",
+                3
+            ],
+            [
+                "extrabiomes:tropical_island/tall_dry_grass_on_beach_grass_feature",
+                1
+            ]
+        ]
+    }
+}

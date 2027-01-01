@@ -28,10 +28,7 @@
                 "replacements": [
                     {
                         "dimension": "minecraft:overworld",
-                        "targets": [
-                            "minecraft:ice_plains_spikes",
-                            "minecraft:cold_taiga"
-                        ],
+                        "targets": ["minecraft:ice_plains_spikes", "minecraft:cold_taiga"],
                         "amount": 0.4,
                         "noise_frequency_scale": 0.2
                     }
@@ -52,6 +49,24 @@
                     "spawns_white_rabbits",
                     "taiga",
                     "taiga_spikes"
+                ]
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:coarse_dirt"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:stone"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
+                    }
                 ]
             }
         }

@@ -1,0 +1,42 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "extrabiomes:pirate_village/hut"
+        },
+        "elements": [
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/stilt_hut",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/lean_to",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/parrot_hut",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/jetty",
+                    "projection": "terrain_matching"
+                }
+            }
+        ]
+    }
+}

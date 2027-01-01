@@ -1,0 +1,26 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "extrabiomes:pirate_village/market_arm"
+        },
+        "elements": [
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/market_arm_short",
+                    "projection": "terrain_matching"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_village/market_arm_long",
+                    "projection": "terrain_matching"
+                }
+            }
+        ]
+    }
+}

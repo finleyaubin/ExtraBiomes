@@ -1,0 +1,15 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_flowers_feature"
+        },
+        "features": [
+            ["extrabiomes:tropical_island/pink_tulip_on_flowers_feature", 4],
+            ["extrabiomes:tropical_island/red_tulip_on_flowers_feature", 3],
+            ["extrabiomes:tropical_island/orange_tulip_on_flowers_feature", 3],
+            ["extrabiomes:tropical_island/blue_orchid_on_flowers_feature", 2],
+            ["extrabiomes:tropical_island/allium_on_flowers_feature", 1]
+        ]
+    }
+}

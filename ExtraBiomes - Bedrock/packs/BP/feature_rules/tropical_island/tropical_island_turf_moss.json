@@ -1,0 +1,33 @@
+{
+    "format_version": "1.20.20",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island_turf_moss",
+            "places_feature": "extrabiomes:tropical_island/turf_moss_feature"
+        },
+        "conditions": {
+            "placement_pass": "surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "tropical_island"
+                }
+            ]
+        },
+        "distribution": {
+            "coordinate_eval_order": "xzy",
+            "iterations": 256,
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            },
+            "y": "query.noise(variable.worldx / 24, variable.worldz / 24) > 0.4 ? query.heightmap(variable.worldx, variable.worldz)-1 : -64",
+            "z": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/islet_2_feature"
+        },
+        "structure_name": "extrabiomes:tropical_island/islet_2",
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:water",
+                    "minecraft:seagrass",
+                    "minecraft:kelp",
+                    "minecraft:sand",
+                    "minecraft:sandstone",
+                    "minecraft:gravel",
+                    "minecraft:stone",
+                    "minecraft:clay",
+                    "minecraft:dirt",
+                    "minecraft:andesite",
+                    "minecraft:diorite",
+                    "minecraft:granite"
+                ]
+            }
+        },
+        "ground_level": 9
+    }
+}

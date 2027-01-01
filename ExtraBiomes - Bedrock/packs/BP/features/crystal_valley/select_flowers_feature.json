@@ -1,0 +1,16 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/select_flowers_feature"
+        },
+        "features": [
+            ["extrabiomes:crystal_valley/allium_on_flowers_feature", 7],
+            ["extrabiomes:crystal_valley/azure_bluet_on_flowers_feature", 4],
+            ["extrabiomes:crystal_valley/cornflower_on_flowers_feature", 4],
+            ["extrabiomes:crystal_valley/lilac_on_flowers_feature", 3],
+            ["extrabiomes:crystal_valley/firefly_bush_on_flowers_feature", 1],
+            ["extrabiomes:crystal_valley/pink_petals_on_flowers_feature", 16]
+        ]
+    }
+}

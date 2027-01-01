@@ -1,5 +1,5 @@
 {
-    "format_version": "1.8.0",
+    "format_version": "1.10.0",
     "minecraft:client_entity": {
         "description": {
             "identifier": "extrabiomes:piranha",
@@ -7,30 +7,30 @@
                 "default": "cod"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/piranha",
                 "default": "textures/entity/fish/piranha",
                 "default2": "textures/entity/fish/piranha2",
                 "default3": "textures/entity/fish/piranha3"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.piranha",
                 "default": "geometry.piranha"
             },
             "scripts": {
+                "animate": ["controller_general"],
                 "pre_animation": [
                     "variable.ZRot = !query.is_in_water ? Math.cos((query.time_stamp + query.frame_alpha) * 14.32) * 90 : 0.0;",
                     "variable.AnimationAmountBlend = query.modified_distance_moved;"
                 ]
             },
             "animations": {
+                "controller_general": "controller.animation.piranha.general",
                 "flop": "animation.piranha.flop",
                 "swim": "animation.piranha.swim",
                 "bite": "animation.piranha.bite"
             },
-            "animation_controllers": [
-                {
-                    "general": "controller.animation.piranha.general"
-                }
-            ],
-            "render_controllers": ["controller.render.piranha"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.piranha"],
             "spawn_egg": {
                 "texture": "extrabiomes:piranha_spawn_egg",
                 "texture_index": 0

@@ -306,7 +306,11 @@
                             "mirror": true
                         }
                     ]
-                }
+                },
+                {"name": "witch_hat", "pivot": [-2.5, 6.03125, -6], "rotation": [-10, 0, 0], "cubes": [{"origin": [-2.5, 6.04119, -6], "size": [5.3, 1.06, 5.3], "uv": [0, 64]}], "parent": "head"},
+                {"name": "witch_hat2", "parent": "witch_hat", "pivot": [1.0775, 6.01469, -2.29], "rotation": [-3, 0, 1.5], "cubes": [{"origin": [-1.5725, 6.80969, -4.94], "size": [3.71, 2.12, 3.71], "uv": [0, 76]}]},
+                {"name": "witch_hat3", "parent": "witch_hat2", "pivot": [1.0775, 7.60469, -2.29], "rotation": [-6, 0, 3], "cubes": [{"origin": [-0.645, 8.39969, -3.88], "size": [2.12, 2.12, 2.12], "uv": [0, 87]}]},
+                {"name": "witch_hat4", "parent": "witch_hat3", "pivot": [1.0775, 9.19469, -2.29], "rotation": [-12, 0, 6], "cubes": [{"origin": [0.4, 10.37219, -2.7025], "size": [0.295, 0.825, 0.295], "inflate": 0.25, "uv": [0, 95]}]}
             ]
         }
     ]

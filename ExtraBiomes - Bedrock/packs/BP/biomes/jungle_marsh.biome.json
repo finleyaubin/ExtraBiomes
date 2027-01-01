@@ -20,7 +20,7 @@
                     "mid_material": "minecraft:dirt",
                     "top_material": "minecraft:grass",
                     "sea_floor_depth": 9,
-                    "sea_floor_material": "minecraft:dirt",
+                    "sea_floor_material": "minecraft:mud",
                     "sea_material": "minecraft:water",
                     "max_puddle_depth_below_sea_level": 6
                 }
@@ -34,8 +34,8 @@
                             "minecraft:jungle_mutated",
                             "minecraft:bamboo_jungle"
                         ],
-                        "amount": 0.5,
-                        "noise_frequency_scale": 0.5
+                        "amount": 0.6,
+                        "noise_frequency_scale": 0.4
                     }
                 ]
             },
@@ -50,6 +50,24 @@
                     "swamp",
                     "spawns_jungle_mobs",
                     "spawns_warm_variant_farm_animals"
+                ]
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:moss_block"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:clay"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
+                    }
                 ]
             }
         }

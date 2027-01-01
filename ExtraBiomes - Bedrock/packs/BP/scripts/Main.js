@@ -27,6 +27,7 @@ import "./blocks/larch_leaf_shade.js";
 import "./blocks/stairs.js"
 import { LeafDecay } from "./blocks/leaf_decay.js";
 import "./entities/worm.js";
+import "./entities/witch_hats.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry, itemComponentRegistry }) => {
   //Registers block components

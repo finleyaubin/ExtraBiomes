@@ -1,0 +1,33 @@
+{
+    "format_version": "1.20.20",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island_black_sand",
+            "places_feature": "extrabiomes:tropical_island/black_sand_feature"
+        },
+        "conditions": {
+            "placement_pass": "before_surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "tropical_island"
+                }
+            ]
+        },
+        "distribution": {
+            "coordinate_eval_order": "xzy",
+            "iterations": 256,
+            "scatter_chance": 100,
+            "x": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            },
+            "y": "(query.noise(variable.worldx / 12, variable.worldz / 12) > 0.25 && math.random(0, 1) < 0.7 && query.heightmap(variable.worldx, variable.worldz)-1 < 66) ? query.heightmap(variable.worldx, variable.worldz)-1 : -64",
+            "z": {
+                "distribution": "fixed_grid",
+                "extent": [0, 15]
+            }
+        }
+    }
+}

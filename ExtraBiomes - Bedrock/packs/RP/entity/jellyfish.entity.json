@@ -8,10 +8,12 @@
                 "default": "entity_alphablend"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/jellyfish",
                 "pink": "textures/entity/fish/jellyfish",
                 "purple": "textures/entity/fish/jellyfish1"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.jellyfish",
                 "default": "geometry.jellyfish"
             },
             "scripts": {
@@ -25,7 +27,8 @@
                 "swim": "animation.jellyfish.swim",
                 "jiggle": "animation.jellyfish.jiggle"
             },
-            "render_controllers": ["controller.render.jellyfish"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.jellyfish"],
             "spawn_egg": {
                 "texture": "extrabiomes:jellyfish_spawn_egg",
                 "texture_index": 0

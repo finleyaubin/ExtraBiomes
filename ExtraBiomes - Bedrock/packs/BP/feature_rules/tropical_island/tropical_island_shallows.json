@@ -1,0 +1,32 @@
+{
+    "format_version": "1.20.20",
+    "minecraft:feature_rules": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island_shallows",
+            "places_feature": "extrabiomes:tropical_island/select_shallows_feature"
+        },
+        "conditions": {
+            "placement_pass": "surface_pass",
+            "minecraft:biome_filter": [
+                {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "tropical_island"
+                }
+            ]
+        },
+        "distribution": {
+            "iterations": 1,
+            "scatter_chance": 50,
+            "x": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            },
+            "y": "(query.above_top_solid(variable.worldx + 7, variable.worldz + 0) < 63 && query.above_top_solid(variable.worldx + -7, variable.worldz + 0) < 63 && query.above_top_solid(variable.worldx + 0, variable.worldz + 7) < 63 && query.above_top_solid(variable.worldx + 0, variable.worldz + -7) < 63) ? 63 : -64",
+            "z": {
+                "distribution": "uniform",
+                "extent": [0, 16]
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/select_water_bed_feature"
+        },
+        "features": [
+            ["extrabiomes:crystal_valley/seagrass_in_water_feature", 6],
+            [
+                "extrabiomes:crystal_valley/medium_amethyst_bud_in_water_feature",
+                1
+            ],
+            ["extrabiomes:crystal_valley/amethyst_cluster_in_water_feature", 1]
+        ]
+    }
+}

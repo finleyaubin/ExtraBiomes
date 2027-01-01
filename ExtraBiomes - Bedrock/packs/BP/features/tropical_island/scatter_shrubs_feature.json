@@ -1,0 +1,23 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:scatter_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/scatter_shrubs_feature"
+        },
+        "iterations": 6,
+        "x": {
+            "distribution": "gaussian",
+            "extent": [-6, 6]
+        },
+        "y": {
+            "distribution": "gaussian",
+            "extent": [-4, 4]
+        },
+        "z": {
+            "distribution": "gaussian",
+            "extent": [-6, 6]
+        },
+        "coordinate_eval_order": "zyx",
+        "places_feature": "extrabiomes:tropical_island/select_shrubs_feature"
+    }
+}

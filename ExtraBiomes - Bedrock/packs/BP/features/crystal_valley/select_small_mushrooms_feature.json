@@ -1,0 +1,26 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/select_small_mushrooms_feature"
+        },
+        "features": [
+            [
+                "extrabiomes:crystal_valley/purple_mushroom_placed_on_small_mushrooms_feature",
+                3
+            ],
+            [
+                "extrabiomes:crystal_valley/blue_mushroom_placed_on_small_mushrooms_feature",
+                3
+            ],
+            [
+                "extrabiomes:crystal_valley/cyan_mushroom_placed_on_small_mushrooms_feature",
+                2
+            ],
+            [
+                "extrabiomes:crystal_valley/white_mushroom_placed_on_small_mushrooms_feature",
+                1
+            ]
+        ]
+    }
+}

@@ -1,47 +1,70 @@
 {
-    "format_version": "1.12.0",
-    "minecraft:geometry": [
-        {
-            "description": {
-                "identifier": "geometry.hoppleshroom",
-                "texture_width": 64,
-                "texture_height": 64,
-                "visible_bounds_width": 2,
-                "visible_bounds_height": 2.5,
-                "visible_bounds_offset": [0, 0.75, 0]
-            },
-            "bones": [
-                {
-                    "name": "leg",
-                    "pivot": [0, 8, 0],
-                    "cubes": [
-                        {
-                            "origin": [-3.5, 0, -3.5],
-                            "size": [7, 8, 7],
-                            "uv": [0, 15]
-                        }
-                    ]
-                },
-                {
-                    "name": "hat",
-                    "pivot": [0, 7, 0],
-                    "cubes": [
-                        {
-                            "origin": [-5.5, 7, -5.5],
-                            "size": [11, 4, 11],
-                            "uv": [0, 0]
-                        },
-                        {
-                            "origin": [-3.5, 11, -3.5],
-                            "size": [7, 3, 7],
-                            "uv": [21, 23]
-                        }
-                    ],
-                    "locators": {
-                        "spore": [0, 0, 0]
-                    }
-                }
-            ]
-        }
-    ]
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.hoppleshroom",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "leg",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{"origin": [-3.5, 0, -3.5], "size": [7, 8, 7], "uv": [0, 15]}
+					]
+				},
+				{
+					"name": "hat",
+					"pivot": [0, 7, 0],
+					"cubes": [
+						{"origin": [-5.5, 7, -5.5], "size": [11, 4, 11], "uv": [0, 0]},
+						{"origin": [-3.5, 11, -3.5], "size": [7, 3, 7], "uv": [21, 23]}
+					],
+					"locators": {
+						"spore": [0, 0, 0]
+					}
+				},
+				{
+					"name": "witch_hat",
+					"parent": "hat",
+					"pivot": [-7, 11.03125, -7],
+					"cubes": [
+						{"origin": [-7, 11.05806, -7], "size": [14.3, 2.86, 14.3], "uv": [0, 64]}
+					]
+				},
+				{
+					"name": "witch_hat2",
+					"parent": "witch_hat",
+					"pivot": [2.6525, 10.98656, 3.01],
+					"rotation": [-3, 0, 1.5],
+					"cubes": [
+						{"origin": [-4.4975, 13.13156, -4.14], "size": [10.01, 5.72, 10.01], "uv": [0, 76]}
+					]
+				},
+				{
+					"name": "witch_hat3",
+					"parent": "witch_hat2",
+					"pivot": [2.6525, 15.27656, 3.01],
+					"rotation": [-6, 0, 3],
+					"cubes": [
+						{"origin": [-1.995, 17.42156, -1.28], "size": [5.72, 5.72, 5.72], "uv": [0, 87]}
+					]
+				},
+				{
+					"name": "witch_hat4",
+					"parent": "witch_hat3",
+					"pivot": [2.6525, 19.56656, 3.01],
+					"rotation": [-12, 0, 6],
+					"cubes": [
+						{"origin": [0.4, 22.31906, 1.4725], "size": [1.645, 3.075, 1.645], "inflate": 0.25, "uv": [0, 95]}
+					]
+				}
+			]
+		}
+	]
 }

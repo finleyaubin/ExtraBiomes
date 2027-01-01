@@ -50,6 +50,24 @@
                     "spawns_jungle_mobs",
                     "spawns_warm_variant_farm_animals"
                 ]
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:mossy_cobblestone"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:moss_block"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
+                    }
+                ]
             }
         }
     }

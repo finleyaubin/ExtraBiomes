@@ -12,8 +12,7 @@
             "part_visibility": [
                 {
                     "Archie": "q.get_name == 'Archie'"
-                }
-            ]
+                }, { "witch_hat*": false }]
         }
     }
 }

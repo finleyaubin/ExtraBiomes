@@ -1,0 +1,13 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_freshwater_pool_feature"
+        },
+        "features": [
+            ["extrabiomes:tropical_island/freshwater_pool_3_feature", 1],
+            ["extrabiomes:tropical_island/freshwater_pool_4_feature", 1],
+            ["extrabiomes:tropical_island/freshwater_pool_5_feature", 1]
+        ]
+    }
+}

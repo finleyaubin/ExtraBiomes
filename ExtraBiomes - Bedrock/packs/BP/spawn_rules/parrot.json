@@ -28,6 +28,27 @@
                 },
                 "minecraft:spawns_on_surface": {},
                 "minecraft:spawns_underground": {}
+            },
+            {
+                "minecraft:spawns_on_block_filter": "minecraft:grass",
+                "minecraft:brightness_filter": {
+                    "min": 7,
+                    "max": 15,
+                    "adjust_for_weather": false
+                },
+                "minecraft:weight": {
+                    "default": 40
+                },
+                "minecraft:herd": {
+                    "min_size": 1,
+                    "max_size": 2
+                },
+                "minecraft:biome_filter": {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "tropical_island"
+                },
+                "minecraft:spawns_on_surface": {}
             }
         ]
     }

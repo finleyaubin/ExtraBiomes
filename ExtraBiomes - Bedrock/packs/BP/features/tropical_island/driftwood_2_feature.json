@@ -1,0 +1,26 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/driftwood_2_feature"
+        },
+        "structure_name": "extrabiomes:tropical_island/driftwood_2",
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:short_grass",
+                    "minecraft:tall_grass",
+                    "minecraft:fern",
+                    "minecraft:large_fern",
+                    "minecraft:moss_carpet",
+                    "minecraft:short_dry_grass",
+                    "minecraft:tall_dry_grass",
+                    "minecraft:bush"
+                ]
+            }
+        }
+    }
+}

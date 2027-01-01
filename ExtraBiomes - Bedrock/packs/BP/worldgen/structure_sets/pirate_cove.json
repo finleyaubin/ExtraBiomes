@@ -1,0 +1,21 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:structure_set": {
+        "description": {
+            "identifier": "extrabiomes:pirate_cove"
+        },
+        "placement": {
+            "type": "minecraft:random_spread",
+            "spacing": 16,
+            "separation": 7,
+            "salt": 734912206,
+            "spread_type": "linear"
+        },
+        "structures": [
+            {
+                "structure": "extrabiomes:pirate_cove",
+                "weight": 1
+            }
+        ]
+    }
+}

@@ -11,15 +11,15 @@
                 "temperature": 1
             },
             "minecraft:overworld_height": {
-                "noise_params": [-0.05, 0.2]
+                "noise_params": [0.125, 0.3]
             },
             "minecraft:replace_biomes": {
                 "replacements": [
                     {
                         "dimension": "minecraft:overworld",
-                        "targets": ["minecraft:beach"],
+                        "targets": ["minecraft:beach", "minecraft:savanna", "minecraft:jungle_edge"],
                         "amount": 0.3,
-                        "noise_frequency_scale": 1.2
+                        "noise_frequency_scale": 0.2
                     }
                 ]
             },
@@ -27,12 +27,26 @@
                 "builder": {
                     "type": "minecraft:overworld",
                     "foundation_material": "minecraft:stone",
-                    "mid_material": "minecraft:sand",
+                    "mid_material": "minecraft:stone",
                     "top_material": "minecraft:sand",
                     "sea_floor_depth": 0,
                     "sea_floor_material": "minecraft:stone",
                     "sea_material": "minecraft:water"
                 }
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": { "mid_material": "minecraft:mossy_cobblestone" },
+                        "noise_frequency_scale": 0.08,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": { "mid_material": "minecraft:andesite" },
+                        "noise_frequency_scale": 0.08,
+                        "noise_range": [-1, -0.2]
+                    }
+                ]
             },
             "minecraft:tags": {
                 "tags": [
@@ -40,9 +54,9 @@
                     "beach",
                     "caves",
                     "monster",
-                    "ocean",
                     "overworld",
                     "tropical_island",
+                    "tropical_island_dry",
                     "warm",
                     "spawns_warm_variant_farm_animals",
                     "spawns_warm_variant_frogs"

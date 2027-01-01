@@ -1,0 +1,28 @@
+{
+    "format_version": "1.21.110",
+    "minecraft:client_biome": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley"
+        },
+        "components": {
+            "minecraft:water_appearance": {
+                "surface_color": "#7E5FA8"
+            },
+            "minecraft:foliage_appearance": {
+                "color": "#9CC160"
+            },
+            "minecraft:grass_appearance": {
+                "color": "#55BDB0"
+            },
+            "minecraft:sky_color": {
+                "sky_color": "#8FA0FF"
+            },
+            "minecraft:fog_appearance": {
+                "fog_identifier": "extrabiomes:crystal_valley_fog"
+            },
+            "minecraft:biome_music": {
+                "music_definition": "extrabiomes_crystal_valley"
+            }
+        }
+    }
+}

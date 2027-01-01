@@ -1,8 +1,11 @@
 {
-    "format_version": "1.17.100",
+    "format_version": "1.20.0",
     "minecraft:entity": {
         "description": {
             "identifier": "extrabiomes:giant_tortoise",
+            "properties": {
+                "extrabiomes:witch_hat": { "type": "bool", "default": false, "client_sync": true }
+            },
             "is_spawnable": true,
             "is_summonable": true,
             "is_experimental": false

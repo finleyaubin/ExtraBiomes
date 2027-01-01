@@ -32,6 +32,20 @@
                         },
                         "noise_frequency_scale": 0.05,
                         "noise_range": [0.4, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:coarse_dirt"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:mossy_cobblestone"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
                     }
                 ]
             },
@@ -39,14 +53,25 @@
                 "replacements": [
                     {
                         "dimension": "minecraft:overworld",
-                        "targets": ["minecraft:grove"],
-                        "amount": 0.5,
-                        "noise_frequency_scale": 0.2
+                        "targets": ["minecraft:taiga"],
+                        "amount": 0.4,
+                        "noise_frequency_scale": 0.1
                     }
                 ]
             },
             "minecraft:tags": {
-                "tags": ["animal", "cold", "larch_forest", "monster", "overworld", "taiga", "spawns_cold_variant_farm_animals", "spawns_cold_variant_frogs", "has_structure_trail_ruins", "has_structure_abandoned_camp"]
+                "tags": [
+                    "animal",
+                    "cold",
+                    "larch_forest",
+                    "monster",
+                    "overworld",
+                    "taiga",
+                    "spawns_cold_variant_farm_animals",
+                    "spawns_cold_variant_frogs",
+                    "has_structure_trail_ruins",
+                    "has_structure_abandoned_camp"
+                ]
             }
         }
     }
