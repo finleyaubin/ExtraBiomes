@@ -9,5 +9,5 @@ import java.util.Optional;
 // abstract class overriding getConfiguredFeature) - single-feature growers like this one just
 // build a TreeGrower instance directly, matching vanilla's own AZALEA/BIRCH growers' shape.
 public class MysticTreeGrower {
-    public static final TreeGrower GROWER = new TreeGrower("mystic", Optional.empty(), Optional.of(ModConfigureFeatures.MYSTIC_SELECT_KEY), Optional.empty());
+    public static final TreeGrower GROWER = new TreeGrower("mystic", Optional.empty(), Optional.of(ModConfigureFeatures.MYSTIC_SAPLING_KEY), Optional.empty());
 }
