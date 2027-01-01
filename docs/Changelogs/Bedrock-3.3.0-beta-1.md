@@ -48,6 +48,7 @@ The Sea floor material for several biomes have been updated
 ## Mobs
 
 ### Witch Hats
+<img width="100%" alt="witch_hats" src="https://github.com/user-attachments/assets/55b951a8-ae98-48cb-ac73-0ad7958fe839" />
 
 - A new Easter Egg has been added, where if any extrabiomes mob is named "maclean593" they get a witches hat
 - on and around Halloween all extrabiomes mobs get the witches hats.
