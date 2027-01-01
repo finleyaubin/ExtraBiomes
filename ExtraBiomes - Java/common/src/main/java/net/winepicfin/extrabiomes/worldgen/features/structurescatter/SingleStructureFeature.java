@@ -2,6 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.structurescatter;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -23,8 +24,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Reusable Feature that places a single converted (Bedrock -> Java) .nbt structure template
@@ -86,7 +89,8 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
                 // own explicit water fill) would overwrite whatever's already there instead of leaving it untouched.
                 .addProcessor(new BlockIgnoreProcessor(List.of(Blocks.STRUCTURE_VOID)));
         if (config.onlyReplaceAir()) {
-            settings.addProcessor(OnlyReplaceAirProcessor.INSTANCE);
+            // Anchored ones are grown from saplings and push plants aside; scattered pebbles leave them be.
+            settings.addProcessor(config.anchor().isPresent() ? OnlyReplaceAirProcessor.ALSO_PLANTS : OnlyReplaceAirProcessor.INSTANCE);
         }
         if (config.weatheredVariation()) {
             settings.addProcessor(net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.INSTANCE);
@@ -157,12 +161,40 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
             return false;
         }
 
+        List<BlockPos> logsAlreadyThere = config.rootDepth() > 0 ? baseLayerLogs(level, structureBox) : List.of();
+
         boolean placed = template.placeInWorld(level, origin, anchor, settings, random, Block.UPDATE_CLIENTS);
         // Real exterior faces are only knowable once the structure is actually in the world - see PillarWeatheringProcessor's javadoc for why this can't be done as a processBlock transform.
         if (placed && config.weatheredVariation()) {
             net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.growVegetation(level, structureBox, random);
         }
+        if (placed && config.rootDepth() > 0) {
+            List<BlockPos> treeLogs = baseLayerLogs(level, structureBox);
+            treeLogs.removeAll(logsAlreadyThere);
+            treeLogs.forEach(log -> extendLogDown(level, log, config.rootDepth(), config.onlyReplaceAir()));
+        }
         return placed;
+    }
+
+    private static List<BlockPos> baseLayerLogs(WorldGenLevel level, BoundingBox box) {
+        return BlockPos.betweenClosedStream(box.minX(), box.minY(), box.minZ(), box.maxX(), box.minY(), box.maxZ())
+                .filter(pos -> level.getBlockState(pos).is(BlockTags.LOGS))
+                .map(BlockPos::immutable)
+                .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    private static void extendLogDown(WorldGenLevel level, BlockPos base, int maxDepth, boolean onlyReplaceable) {
+        BlockState log = level.getBlockState(base);
+        BlockPos.MutableBlockPos below = base.mutable().move(Direction.DOWN);
+        for (int depth = 0; depth < maxDepth; depth++) {
+            BlockState state = level.getBlockState(below);
+            // A sapling may stand over a player's build, so it only fills what a block could be placed into.
+            if (state.isCollisionShapeFullBlock(level, below) || (onlyReplaceable && !OnlyReplaceAirProcessor.isAirOrPlant(state))) {
+                return;
+            }
+            level.setBlock(below, log, Block.UPDATE_CLIENTS);
+            below.move(Direction.DOWN);
+        }
     }
 
     /**

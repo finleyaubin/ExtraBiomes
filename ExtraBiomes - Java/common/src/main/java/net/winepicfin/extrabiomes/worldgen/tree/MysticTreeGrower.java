@@ -8,6 +8,6 @@ import net.winepicfin.extrabiomes.worldgen.ModConfigureFeatures;
 public class MysticTreeGrower extends ModTreeGrower {
     @Override
     protected ResourceKey<ConfiguredFeature<?, ?>> treeKey(Random random) {
-        return ModConfigureFeatures.MYSTIC_SELECT_KEY;
+        return ModConfigureFeatures.MYSTIC_SAPLING_KEY;
     }
 }
