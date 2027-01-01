@@ -247,7 +247,7 @@ public class TropicalIslandFeatures {
     }
 
     private static ConfiguredFeature<?, ?> coconutPalm(int shape) {
-        return singleStructure(SingleStructureConfiguration.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR));
+        return singleStructure(SingleStructureConfiguration.onlyReplacingAir(templateId("coconut_palm_" + shape), PALM_ANCHOR, 0));
     }
 
     private static ConfiguredFeature<?, ?> driftwood(String name) {

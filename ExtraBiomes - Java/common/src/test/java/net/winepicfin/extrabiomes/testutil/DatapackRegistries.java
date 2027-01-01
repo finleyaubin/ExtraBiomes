@@ -36,8 +36,6 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -70,9 +68,7 @@ import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.RiverNois
 import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.MysticTrunkPlacer;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -90,8 +86,7 @@ import java.util.regex.Pattern;
 // the raw JSON straight out of a ResourceManager, resolving Holder/tag cross-references between
 // files as it goes.
 //
-// This mod's own custom registry entries (Block/Item/Feature/PlacementModifierType/StructureType/
-// TreeDecoratorType/TrunkPlacerType ids that configured_feature/placed_feature/biome JSON
+// This mod's own custom registry entries (Block/Item/Feature/PlacementModifierType/StructureType ids that configured_feature/placed_feature/biome JSON
 // reference) are normally added via Architectury's DeferredRegister from each platform module's
 // mod entrypoint (fabric/ExtraBiomesFabric, neoforge/ExtraBiomesForge) - not available here, since
 // DeferredRegister needs a real platform's RegistrarManager (throws the same unimplemented-
@@ -105,8 +100,8 @@ import java.util.regex.Pattern;
 // Block/Item ids are discovered dynamically (scanModIdReferences(), matching every
 // "extrabiomes:..." string the datapack JSON itself references) rather than hand-listed, so new
 // blocks/items need no update here - only their id needs to exist, not a specific Block/Item
-// subclass or behavior. The custom Feature/PlacementModifierType/StructureType/TreeDecoratorType/
-// TrunkPlacerType entries can't be discovered the same way: their JSON "config" bodies need the
+// subclass or behavior. The custom Feature/PlacementModifierType/StructureType
+// entries can't be discovered the same way: their JSON "config" bodies need the
 // real Java class's real Codec to validate (a placeholder object's codec would happily accept any
 // shape, defeating the point), so that short, rarely-changing list stays explicit below - adding a
 // new one of *those* is a deliberate code change anyway.
@@ -232,16 +227,6 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_village", (StructureType<PirateVillageStructure>) () -> PirateVillageStructure.CODEC);
         BuiltInRegistries.STRUCTURE_TYPE.freeze();
 
-        setFrozen(BuiltInRegistries.TREE_DECORATOR_TYPE, false);
-        register(BuiltInRegistries.TREE_DECORATOR_TYPE, Registries.TREE_DECORATOR_TYPE, "cave_vine_tree_decorator",
-                newTreeDecoratorType(CaveVineTreeDecorator.CODEC));
-        BuiltInRegistries.TREE_DECORATOR_TYPE.freeze();
-
-        setFrozen(BuiltInRegistries.TRUNK_PLACER_TYPE, false);
-        register(BuiltInRegistries.TRUNK_PLACER_TYPE, Registries.TRUNK_PLACER_TYPE, "mystic_trunk_placer",
-                newTrunkPlacerType(MysticTrunkPlacer.CODEC));
-        BuiltInRegistries.TRUNK_PLACER_TYPE.freeze();
-
         setFrozen(BuiltInRegistries.FOLIAGE_PLACER_TYPE, false);
         register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, Registries.FOLIAGE_PLACER_TYPE, "larch_foliage_placer",
                 newFoliagePlacerType(LarchFoliagePlacer.CODEC));
@@ -252,38 +237,12 @@ public final class DatapackRegistries {
         BuiltInRegistries.TRIGGER_TYPES.freeze();
     }
 
-    // TreeDecoratorType/TrunkPlacerType's constructors are private in vanilla - real mods reach
-    // them via an access-transformed/mixin-widened platform call
-    // (ExtraBiomesExpectPlatform.createTreeDecoratorType/createTrunkPlacerType), which itself needs
-    // a real platform module. Reflection reaches the same private constructor directly.
-    @SuppressWarnings("unchecked")
-    private static <P extends net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator> TreeDecoratorType<P> newTreeDecoratorType(MapCodec<P> codec) {
-        try {
-            Constructor<TreeDecoratorType> ctor = TreeDecoratorType.class.getDeclaredConstructor(MapCodec.class);
-            ctor.setAccessible(true);
-            return (TreeDecoratorType<P>) ctor.newInstance(codec);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
     @SuppressWarnings("unchecked")
     private static <P extends net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer> FoliagePlacerType<P> newFoliagePlacerType(MapCodec<P> codec) {
         try {
             Constructor<FoliagePlacerType> ctor = FoliagePlacerType.class.getDeclaredConstructor(MapCodec.class);
             ctor.setAccessible(true);
             return (FoliagePlacerType<P>) ctor.newInstance(codec);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <P extends net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer> TrunkPlacerType<P> newTrunkPlacerType(MapCodec<P> codec) {
-        try {
-            Constructor<TrunkPlacerType> ctor = TrunkPlacerType.class.getDeclaredConstructor(MapCodec.class);
-            ctor.setAccessible(true);
-            return (TrunkPlacerType<P>) ctor.newInstance(codec);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException(e);
         }
