@@ -2,7 +2,7 @@
   "type": "minecraft:random_selector",
   "config": {
     "default": {
-      "feature": "extrabiomes:mystic_select",
+      "feature": "extrabiomes:mystic",
       "placement": []
     },
     "features": [

@@ -18,19 +18,13 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.winepicfin.extrabiomes.fabric.fluid.ModFluids;
-import net.winepicfin.extrabiomes.fabric.mixin.TreeDecoratorTypeAccessor;
-import net.winepicfin.extrabiomes.fabric.mixin.TrunkPlacerTypeAccessor;
 import net.winepicfin.extrabiomes.fabric.mixin.FoliagePlacerTypeAccessor;
 import net.winepicfin.extrabiomes.fabric.mixin.WoodTypeAccessor;
 import net.winepicfin.extrabiomes.item.custom.ExtraBiomesSpawnEggItem;
@@ -52,14 +46,6 @@ public class ExtraBiomesExpectPlatformImpl {
 
     public static WoodType registerWoodType(WoodType woodType) {
         return WoodTypeAccessor.invokeRegister(woodType);
-    }
-
-    public static <P extends TreeDecorator> TreeDecoratorType<P> createTreeDecoratorType(Codec<P> codec) {
-        return TreeDecoratorTypeAccessor.invokeNew(codec);
-    }
-
-    public static <P extends TrunkPlacer> TrunkPlacerType<P> createTrunkPlacerType(Codec<P> codec) {
-        return TrunkPlacerTypeAccessor.invokeNew(codec);
     }
 
     public static <P extends FoliagePlacer> FoliagePlacerType<P> createFoliagePlacerType(Codec<P> codec) {

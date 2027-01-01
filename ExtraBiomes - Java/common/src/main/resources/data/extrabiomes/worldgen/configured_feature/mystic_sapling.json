@@ -1,0 +1,13 @@
+{
+  "type": "extrabiomes:single_structure",
+  "config": {
+    "anchor": [
+      7,
+      0,
+      8
+    ],
+    "only_replace_air": true,
+    "root_depth": 8,
+    "structure": "extrabiomes:tree/mystic_tree"
+  }
+}
