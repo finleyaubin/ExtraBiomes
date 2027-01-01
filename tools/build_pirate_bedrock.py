@@ -6,6 +6,7 @@ Usage:
 The committed Java templates are the source of truth (they carry hand edits), so nothing is regenerated from code.
 Re-runnable: overwrites its own output.
 """
+import collections
 import glob
 import json
 import os
@@ -22,6 +23,7 @@ BP = os.path.join(ROOT, "ExtraBiomes - Bedrock", "packs", "BP")
 
 # Java PirateCoveStructure puts the pool one block above the water, 15 blocks up its template.
 COVE_BOTTOM_Y = 63 - 15
+WATER_SURFACE_Y = 63 - 1 - COVE_BOTTOM_Y
 # PirateCoveStructure's ship corner inside a cave template: anchor + 2 towards the mouth - ship pivot - 4 down.
 SHIP_CORNER = (30, 11, 21)
 SHIPS = ("with_mast", "with_mast_degraded")
@@ -30,6 +32,13 @@ PALETTE_STEP = 3
 SHIP_LOOT = {"supply_chest": "shipwrecksupply", "map_chest": "shipwreck", "treasure_chest": "shipwrecktreasure"}
 # Bedrock has no spectral arrow.
 MISSING_ITEMS = {"minecraft:spectral_arrow"}
+# The village stands on posts: long enough to reach a warm ocean's floor, and buried where it is on land.
+POST_LENGTH = 24
+DECK_RAISE = 1
+POST_SPACING = 4
+# Where each stilted building's floor is; the decks and jetty have theirs at the very bottom.
+BUILDING_FLOOR = 4
+DECKS = ("plaza", "jetty", "_arm_long", "_arm_short")
 MINECRAFT_JAR = os.path.expanduser("~/.gradle/caches/fabric-loom/26.4.1/minecraft-merged.jar")
 
 
@@ -38,12 +47,68 @@ def read(*path):
         return json.load(f)
 
 
+def block_name(structure, block):
+    kind = structure["palette"][block["state"]]
+    return kind.get("id", kind.get("Name"))
+
+
+def spaced_edge(cells):
+    """The (x, z) cells at both sides of every few rows, so posts don't merge into a wall."""
+    first, last = min(z for _, z in cells), max(z for _, z in cells)
+    edge = {}
+    for z in {z for _, z in cells if (z - first) % POST_SPACING == 0 or z == last}:
+        row = [x for x, row_z in cells if row_z == z]
+        for x in (min(row), max(row)):
+            edge[(x, z)] = None
+    return list(edge)
+
+
+def common_log(structure, blocks):
+    logs = collections.Counter(b["state"] for b in blocks if b and block_name(structure, b).endswith("_log"))
+    return logs.most_common(1)[0][0] if logs else None
+
+
+def add_stilts(name, structure):
+    """Raises a village piece by POST_LENGTH and fills that space with nothing but posts."""
+    blocks = {tuple(b["pos"]): b for b in structure["blocks"]}
+    is_deck = name.endswith(DECKS)
+    floor = 0 if is_deck else BUILDING_FLOOR
+    # Air under the floor would cut a hole in the sea.
+    blocks = {pos: b for pos, b in blocks.items() if pos[1] >= floor or block_name(structure, b) != "minecraft:air"}
+    footing = [(x, z) for (x, y, z), b in blocks.items()
+               if y == 0 and block_name(structure, b) not in ("minecraft:air", "minecraft:jigsaw")]
+    palette = list(structure["palette"])
+    posts = {}
+    # The ship is a hull resting on mud, which would stretch into pillars.
+    if name != "ship":
+        if is_deck or name == "captain_house":
+            footing = spaced_edge(footing)
+        post = None if is_deck else common_log(structure, [blocks.get((x, y, z)) for x, z in footing for y in range(floor)])
+        if post is None:
+            palette.append({"id": f"{NAMESPACE}:palm_log", "properties": {"axis": "y"}})
+            post = len(palette) - 1
+        posts = {column: post for column in footing}
+        # The old stone footing would show as a band partway down the post.
+        for x, z in posts:
+            for y in range(floor):
+                if (x, y, z) in blocks:
+                    blocks[(x, y, z)] = {"pos": [x, y, z], "state": post}
+    raised = [{**b, "pos": [x, y + POST_LENGTH, z]} for (x, y, z), b in blocks.items()]
+    raised += [{"pos": [x, y, z], "state": state} for (x, z), state in posts.items() for y in range(POST_LENGTH)]
+    width, height, depth = structure["size"]
+    entities = [{**e, "pos": [e["pos"][0], e["pos"][1] + POST_LENGTH, e["pos"][2]],
+                 "blockPos": [e["blockPos"][0], e["blockPos"][1] + POST_LENGTH, e["blockPos"][2]]}
+                for e in structure["entities"]]
+    return {**structure, "palette": palette, "blocks": raised, "entities": entities,
+            "size": [width, height + POST_LENGTH, depth]}
+
+
 def convert_templates(folder):
     out = os.path.join(BP, "structures", NAMESPACE, folder)
     os.makedirs(out, exist_ok=True)
     for source in sorted(glob.glob(os.path.join(DATA, "structure", folder, "*.nbt"))):
         name = os.path.splitext(os.path.basename(source))[0]
-        save(os.path.join(out, f"{name}.mcstructure"), java2mc.convert(source))
+        save(os.path.join(out, f"{name}.mcstructure"), java2mc.convert_structure(add_stilts(name, java2mc.load(source))))
 
 
 def vanilla_shipwreck(name):
@@ -84,6 +149,16 @@ def add_ship(cave, ship, wood):
     return {**cave, "palette": cave["palette"] + palette + drowned, "blocks": list(merged.values())}
 
 
+def stir_surface(cave):
+    """Bedrock draws no surface on still water a structure places until something updates it; flowing water updates itself."""
+    flowing = len(cave["palette"])
+    blocks = [{**block, "state": flowing}
+              if block["pos"][1] == WATER_SURFACE_Y and is_water(cave["palette"][block["state"]]) else block
+              for block in cave["blocks"]]
+    palette = cave["palette"] + [{"id": "minecraft:flowing_water", "properties": {"level": "0"}}]
+    return {**cave, "palette": palette, "blocks": blocks}
+
+
 def build_cove():
     out = os.path.join(BP, "structures", NAMESPACE, "pirate_cove")
     os.makedirs(out, exist_ok=True)
@@ -95,7 +170,7 @@ def build_cove():
         for ship_number, (ship_name, ship) in enumerate(ships.items()):
             name = f"{os.path.splitext(os.path.basename(source))[0]}_{ship_name}"
             wood = (cave_number * len(ships) + ship_number) * PALETTE_STEP
-            save(os.path.join(out, f"{name}.mcstructure"), java2mc.convert_structure(add_ship(cave, ship, wood)))
+            save(os.path.join(out, f"{name}.mcstructure"), java2mc.convert_structure(stir_surface(add_ship(cave, ship, wood))))
             elements.append({"weight": 1, "element": {"element_type": "minecraft:single_pool_element",
                                                       "location": f"{NAMESPACE}/pirate_cove/{name}", "projection": "rigid"}})
     write_json(os.path.join(BP, "worldgen", "template_pools", "pirate_cove"), "cave", {
@@ -155,14 +230,15 @@ def build_pools(structure):
         elements = [{"weight": e["weight"], "element": {
             "element_type": "minecraft:single_pool_element",
             "location": e["element"]["location"].replace(":", "/"),
-            "projection": e["element"]["projection"]}} for e in pool["elements"]]
+            # Terrain matching would drop the jetty away from the raised deck.
+            "projection": "rigid"}} for e in pool["elements"]]
         write_json(os.path.join(BP, "worldgen", "template_pools", structure), name, {
             "format_version": "1.26.10",
             "minecraft:template_pool": {"description": {"identifier": f"{NAMESPACE}:{structure}/{name}"},
                                         "elements": elements}})
 
 
-def build_jigsaw(name, variant, start_pool, heightmap, start_height, adaptation, depth):
+def build_jigsaw(name, start_pool, heightmap, start_height, adaptation, depth):
     write_json(os.path.join(BP, "worldgen", "structures"), name, {
         "format_version": "1.26.10",
         "minecraft:jigsaw": {
@@ -175,21 +251,18 @@ def build_jigsaw(name, variant, start_pool, heightmap, start_height, adaptation,
             "terrain_adaptation": adaptation,
             "start_pool": f"{NAMESPACE}:{start_pool}",
             "max_distance_from_center": 80,
-            "biome_filters": [{"test": "has_biome_tag", "value": f"tropical_island_{variant}"}],
+            "biome_filters": [{"test": "has_biome_tag", "value": "tropical_island"}],
         }})
 
 
-def build_structure_sets():
-    """One set each: Java shares one, but here they spawn in different biomes."""
+def build_structure_set():
     java = read("worldgen", "structure_set", "pirate_village.json")
     # Rarer than Java's, as Bedrock's island covers more ground. Separation must stay under half the spacing or the set is dropped.
     placement = {**java["placement"], "spacing": 16, "separation": 7}
-    for offset, name in enumerate(("pirate_village", "pirate_cove")):
-        write_json(os.path.join(BP, "worldgen", "structure_sets"), name, {
-            "format_version": "1.21.100",
-            "minecraft:structure_set": {"description": {"identifier": f"{NAMESPACE}:{name}"},
-                                        "placement": {**placement, "salt": placement["salt"] + offset},
-                                        "structures": [{"structure": f"{NAMESPACE}:{name}", "weight": 1}]}})
+    write_json(os.path.join(BP, "worldgen", "structure_sets"), "pirate_village", {
+        "format_version": "1.21.100",
+        "minecraft:structure_set": {"description": {"identifier": f"{NAMESPACE}:pirate_village"},
+                                    "placement": placement, "structures": java["structures"]}})
 
 
 def main():
@@ -198,9 +271,10 @@ def main():
     build_cove()
     build_loot_tables()
     village = read("worldgen", "structure", "pirate_village.json")
-    build_jigsaw("pirate_village", "dry", "pirate_village/start", "world_surface", 0, village["terrain_adaptation"], village["size"])
-    build_jigsaw("pirate_cove", "wet", "pirate_cove/cave", "none", COVE_BOTTOM_Y, "none", 1)
-    build_structure_sets()
+    # Any terrain adaptation would shape the ground around the posts.
+    build_jigsaw("pirate_village", "pirate_village/start", "world_surface", DECK_RAISE - POST_LENGTH, "none", village["size"])
+    build_jigsaw("pirate_cove", "pirate_cove/cave", "none", COVE_BOTTOM_Y, "none", 1)
+    build_structure_set()
 
 
 if __name__ == "__main__":

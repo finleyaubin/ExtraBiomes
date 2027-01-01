@@ -10,7 +10,7 @@
                 "element": {
                     "element_type": "minecraft:single_pool_element",
                     "location": "extrabiomes/pirate_village/tavern_arm_short",
-                    "projection": "terrain_matching"
+                    "projection": "rigid"
                 }
             },
             {
@@ -18,7 +18,7 @@
                 "element": {
                     "element_type": "minecraft:single_pool_element",
                     "location": "extrabiomes/pirate_village/tavern_arm_long",
-                    "projection": "terrain_matching"
+                    "projection": "rigid"
                 }
             }
         ]

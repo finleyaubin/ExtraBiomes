@@ -10,17 +10,17 @@
         "start_height": {
             "type": "constant",
             "value": {
-                "absolute": 0
+                "absolute": -23
             }
         },
         "max_depth": 2,
-        "terrain_adaptation": "beard_thin",
+        "terrain_adaptation": "none",
         "start_pool": "extrabiomes:pirate_village/start",
         "max_distance_from_center": 80,
         "biome_filters": [
             {
                 "test": "has_biome_tag",
-                "value": "tropical_island_dry"
+                "value": "tropical_island"
             }
         ]
     }

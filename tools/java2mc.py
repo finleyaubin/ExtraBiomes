@@ -130,7 +130,9 @@ def map_block(name, props):
         return name, {"redstone_signal": T_int(int(props.get("power", "0")))}
 
     if name == "minecraft:lever":
-        return name, {"lever_direction": T_str(props["facing"]),
+        axis = "north_south" if props["facing"] in ("north", "south") else "east_west"
+        mount = {"floor": "up_" + axis, "ceiling": "down_" + axis}
+        return name, {"lever_direction": T_str(mount.get(props["face"], props["facing"])),
                       "open_bit": T_byte(_bool(props.get("powered", "false")))}
 
     if name == "minecraft:repeater":
@@ -157,10 +159,9 @@ def map_block(name, props):
                       "minecraft:vertical_half": T_str("top" if top else "bottom")}
 
     if name.endswith("_stairs"):
-        # Bedrock has no `shape` state - it derives corner geometry from neighbours,
-        # so Java's outer_left/outer_right are dropped here rather than mapped.
         return STAIR_NAMES.get(name, name), {"weirdo_direction": T_int(STAIR_FACING_WEIRDO[props["facing"]]),
-                      "upside_down_bit": T_byte(1 if props.get("half") == "top" else 0)}
+                      "upside_down_bit": T_byte(1 if props.get("half") == "top" else 0),
+                      "minecraft:corner": T_str(props.get("shape", "straight").replace("straight", "none"))}
 
     if name.endswith("_wall"):
         states = {"wall_post_bit": T_byte(_bool(props.get("up", "false")))}
@@ -176,6 +177,9 @@ def map_block(name, props):
 
     if name == "minecraft:lantern":
         return name, {"hanging": T_byte(_bool(props.get("hanging", "false")))}
+
+    if name == "minecraft:flowing_water":
+        return name, {"liquid_depth": T_int(int(props.get("level", "0")))}
 
     if name == "minecraft:water":
         return name, {"liquid_depth": T_int(int(props.get("level", "0")))}
@@ -209,6 +213,10 @@ def map_block(name, props):
     raise ValueError("unmapped block: %s %s" % (name, props))
 
 
+def _connections(prefix, props):
+    return {prefix + side: T_byte(_bool(props.get(side, "false"))) for side in ("north", "south", "east", "west")}
+
+
 def _open(props):
     return T_byte(_bool(props.get("open", "false")))
 
@@ -218,8 +226,8 @@ def _map_palm(name, props):
     if block in ("palm_log", "stripped_palm_log"):
         return name, {"minecraft:block_face": T_str(AXIS_BLOCK_FACE[props.get("axis", "y")])}
     if block == "palm_fence":
-        return name, {"extrabiomes:" + side: T_byte(_bool(props.get(side, "false")))
-                      for side in ("north", "south", "east", "west")}
+        # Until on_placed is set the block draws its inventory preview.
+        return name, {"extrabiomes:on_placed": T_byte(1), **_connections("extrabiomes:", props)}
     facing = MIRRORED.get(props.get("facing", "north"))
     if block == "palm_slab":
         half = props.get("type", "bottom")
@@ -253,17 +261,18 @@ def _map_vanilla_decoration(name, props):
             return name[:-len("_slab")] + "_double_slab", {"minecraft:vertical_half": T_str("bottom")}
         return name, {"minecraft:vertical_half": T_str(half)}
     if block.endswith("_trapdoor"):
-        return name, {"direction": T_int(STAIR_FACING_WEIRDO[facing]), "open_bit": _open(props),
+        # Bedrock never added the wood name to its oak trapdoor and door.
+        return "minecraft:trapdoor" if block == "oak_trapdoor" else name, {"direction": T_int(STAIR_FACING_WEIRDO[facing]), "open_bit": _open(props),
                       "upside_down_bit": T_byte(props.get("half") == "top")}
     if block.endswith("_door"):
-        return name, {"minecraft:cardinal_direction": T_str(CLOCKWISE[facing]), "open_bit": _open(props),
+        return "minecraft:wooden_door" if block == "oak_door" else name, {"minecraft:cardinal_direction": T_str(CLOCKWISE[facing]), "open_bit": _open(props),
                       "door_hinge_bit": T_byte(props.get("hinge") == "right"),
                       "upper_block_bit": T_byte(props.get("half") == "upper")}
     if block.endswith("_fence_gate"):
         return name, {"minecraft:cardinal_direction": T_str(facing), "open_bit": _open(props),
                       "in_wall_bit": T_byte(_bool(props.get("in_wall", "false")))}
     if block.endswith("_fence") or block.endswith("_glass_pane") or block in ("glass_pane", "iron_bars"):
-        return (name, {}) if not name.startswith("extrabiomes:") else None
+        return (name, _connections("minecraft:connection_", props)) if not name.startswith("extrabiomes:") else None
     if block.endswith("_coral"):
         return name, {}
     if block.endswith("_coral_fan"):

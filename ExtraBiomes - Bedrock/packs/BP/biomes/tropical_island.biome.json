@@ -17,7 +17,7 @@
                 "replacements": [
                     {
                         "dimension": "minecraft:overworld",
-                        "targets": ["minecraft:beach", "minecraft:savanna", "minecraft:jungle_edge"],
+                        "targets": ["minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:beach", "minecraft:savanna", "minecraft:jungle_edge"],
                         "amount": 0.3,
                         "noise_frequency_scale": 0.2
                     }
@@ -55,8 +55,8 @@
                     "caves",
                     "monster",
                     "overworld",
+                    "ocean",
                     "tropical_island",
-                    "tropical_island_dry",
                     "warm",
                     "spawns_warm_variant_farm_animals",
                     "spawns_warm_variant_frogs"
