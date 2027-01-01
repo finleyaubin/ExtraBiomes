@@ -2,8 +2,15 @@ package net.winepicfin.extrabiomes.worldgen.features.structurescatter;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.AttachedStemBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -12,22 +19,34 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.material.Fluids;
 
 import javax.annotation.Nullable;
+import java.util.function.Predicate;
 
 // Runtime-only like PreserveBedrockProcessor: STRUCTURE_PROCESSOR is frozen before mod init, so codec() is never invoked.
 public final class OnlyReplaceAirProcessor implements StructureProcessor {
-    public static final OnlyReplaceAirProcessor INSTANCE = new OnlyReplaceAirProcessor();
+    public static final OnlyReplaceAirProcessor INSTANCE = new OnlyReplaceAirProcessor(BlockState::isAir);
+    public static final OnlyReplaceAirProcessor ALSO_PLANTS = new OnlyReplaceAirProcessor(OnlyReplaceAirProcessor::isAirOrPlant);
 
-    private OnlyReplaceAirProcessor() {
+    private final Predicate<BlockState> replaceable;
+
+    private OnlyReplaceAirProcessor(Predicate<BlockState> replaceable) {
+        this.replaceable = replaceable;
+    }
+
+    static boolean isAirOrPlant(BlockState state) {
+        return state.canBeReplaced() || state.is(BlockTags.REPLACEABLE_BY_TREES) || isWildPlant(state.getBlock());
+    }
+
+    private static boolean isWildPlant(Block block) {
+        boolean planted = block instanceof CropBlock || block instanceof StemBlock
+                || block instanceof AttachedStemBlock || block instanceof SaplingBlock;
+        return block instanceof VegetationBlock && !planted;
     }
 
     @Nullable
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, BlockPos originalPos, StructureTemplate.StructureBlockInfo relativeBlockInfo, StructurePlaceSettings settings) {
         BlockState existing = level.getBlockState(relativeBlockInfo.pos());
-        if (existing.isAir()) {
-            return relativeBlockInfo;
-        }
-        if (!(existing.getBlock() instanceof LiquidBlock)) {
+        if (!replaceable.test(existing) && !(existing.getBlock() instanceof LiquidBlock)) {
             return null;
         }
         BlockState state = relativeBlockInfo.state();
@@ -39,6 +58,6 @@ public final class OnlyReplaceAirProcessor implements StructureProcessor {
 
     @Override
     public MapCodec<OnlyReplaceAirProcessor> codec() {
-        return MapCodec.unit(INSTANCE);
+        return MapCodec.unit(this);
     }
 }

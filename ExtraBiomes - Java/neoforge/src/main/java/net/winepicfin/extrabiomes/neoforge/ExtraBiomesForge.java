@@ -58,10 +58,8 @@ import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.ModVolcan
 import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillarsFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.ModFoliagePlacerTypes;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
 import net.winepicfin.extrabiomes.worldgen.features.larchforest.LarchForestFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.future.FutureDesertFeatures;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import org.slf4j.Logger;
 import terrablender.api.MaterialRuleManager;
 
@@ -94,9 +92,7 @@ public class ExtraBiomesForge
         ModSounds.register();
         ModParticles.register();
         ModCriteriaTriggers.register();
-        ModTrunkPlacerTypes.register();
         ModFoliagePlacerTypes.register();
-        ModTreeDecoratorTypes.register();
         ModStructureScatterFeatures.register();
         ModStructureTypes.register();
         ModVolcanicPlacementModifiers.register();

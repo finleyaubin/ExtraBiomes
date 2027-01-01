@@ -1,32 +1,25 @@
 package net.winepicfin.extrabiomes.worldgen;
 
-import com.google.common.collect.ImmutableList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BlockStateProviders;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.util.valueproviders.WeightedListInt;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.BlockReplacement;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.OreFeature;
-import net.minecraft.world.level.levelgen.feature.RandomSelectorFeature;
 import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
-import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.SpruceFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -35,52 +28,35 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.block.ModBlocks;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
+import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureFeature;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.MysticTrunkPlacer;
 
 import java.util.List;
+import java.util.Optional;
 
 public class ModConfigureFeatures {
     public static final ResourceKey<Feature> MYSTIC_KEY = registerKey("mystic");
-    public static final ResourceKey<Feature> MYSTIC_LARGE_KEY = registerKey("mystic_large");
-    public static final ResourceKey<Feature> MYSTIC_SELECT_KEY = registerKey("mystic_select");
+    public static final ResourceKey<Feature> MYSTIC_SAPLING_KEY = registerKey("mystic_sapling");
     public static final ResourceKey<Feature> SKY_KEY = registerKey("sky");
     public static final ResourceKey<Feature> CHARRED_KEY = registerKey("charred");
     public static final ResourceKey<Feature> LARCH_KEY = registerKey("larch");
     public static final ResourceKey<Feature> LUSH_GRASS_KEY = registerKey("lush_grass");
     public static final ResourceKey<Feature> GRAND_OASIS_DEAD_BUSH_KEY = registerKey("grand_oasis_dead_bush");
 
+    // Keeps trees from growing through each other, as Bedrock's block allowlist does.
+    private static final float MYSTIC_MIN_CLEAR_FRACTION = 0.9F;
+
+    private static final int MYSTIC_ROOT_DEPTH = 8;
+
     public static void bootstrap(BootstrapContext<Feature> context){
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         Holder<BlockStateProvider> belowTrunk = context.lookup(Registries.BLOCK_STATE_PROVIDER).getOrThrow(BlockStateProviders.SOIL_BENEATH_TREE);
-        // In-game render showed radius 5 giving every attachment (main top + both branch tips) a
-        // full-size canopy blob that overlapped its neighbours, fusing into one flat continuous mass
-        // instead of a domed crown with separate branch tufts like the Bedrock structure. Shrinking
-        // the per-attachment radius and pushing branch_horizontal_length out past that radius keeps
-        // the branch tufts visually distinct from the main crown, matching the reference screenshot.
-        context.register(MYSTIC_KEY, new TreeFeature.Builder(
-                BlockStateProvider.of(ModBlocks.MYSTIC_LOG.get()),
-                new MysticTrunkPlacer(9, 5, 0, new WeightedListInt(WeightedList.<IntProvider>builder().add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 1).add(ConstantInt.of(3), 1).build()), UniformInt.of(4, 8), UniformInt.of(-5, -3), UniformInt.of(-1, 1)),
-                BlockStateProvider.of(ModBlocks.MYSTIC_LEAVES.get()),
-                new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(5), 0.25F, 0.5F, 0.16666667F, 0.33333334F),
-                new TwoLayersFeatureSize(1,0,2), belowTrunk).decorators(ImmutableList.of(new CaveVineTreeDecorator(0.25F, 5))).build()
-        );
-        // Rare "elder" variant reviving the scale of Bedrock's unused Large_mystic_tree.mcstructure
-        // (never referenced by any Bedrock feature, so not something to shape-match exactly - just a
-        // nod to its existence as an occasional taller/wider tree among the normal MYSTIC_KEY ones).
-        context.register(MYSTIC_LARGE_KEY, new TreeFeature.Builder(
-                BlockStateProvider.of(ModBlocks.MYSTIC_LOG.get()),
-                new MysticTrunkPlacer(15, 6, 0, new WeightedListInt(WeightedList.<IntProvider>builder().add(ConstantInt.of(1), 1).add(ConstantInt.of(2), 1).add(ConstantInt.of(3), 1).build()), UniformInt.of(6, 10), UniformInt.of(-6, -4), UniformInt.of(-1, 1)),
-                BlockStateProvider.of(ModBlocks.MYSTIC_LEAVES.get()),
-                new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(6), 0.25F, 0.5F, 0.16666667F, 0.33333334F),
-                new TwoLayersFeatureSize(1,0,2), belowTrunk).decorators(ImmutableList.of(new CaveVineTreeDecorator(0.25F, 5))).build()
-        );
-        HolderGetter<Feature> configuredFeatureLookup = context.lookup(Registries.FEATURE);
-        context.register(MYSTIC_SELECT_KEY, new RandomSelectorFeature(
-                List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(configuredFeatureLookup.getOrThrow(MYSTIC_LARGE_KEY)), 0.08F)),
-                PlacementUtils.inlinePlaced(configuredFeatureLookup.getOrThrow(MYSTIC_KEY))
-        ));
+        // Bedrock's single hand-built tree; the anchor is the middle of its trunk.
+        Identifier mysticTree = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "tree/mystic_tree");
+        BlockPos mysticTrunk = new BlockPos(7, 0, 8);
+        context.register(MYSTIC_KEY, new SingleStructureFeature(mysticTree, Optional.empty(), 0, false, Optional.of(mysticTrunk),
+                MYSTIC_MIN_CLEAR_FRACTION, false, List.of(), 0.0F, false, false, false, false, MYSTIC_ROOT_DEPTH));
+        context.register(MYSTIC_SAPLING_KEY, SingleStructureFeature.onlyReplacingAir(mysticTree, mysticTrunk, MYSTIC_ROOT_DEPTH));
         // sky_tree.mcstructure has a conical/tapered silhouette that SpruceFoliagePlacer matches far better than the round BlobFoliagePlacer this used before.
         context.register(SKY_KEY, new TreeFeature.Builder(
                 BlockStateProvider.of(ModBlocks.SKY_LOG.get()),
