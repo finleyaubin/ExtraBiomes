@@ -413,9 +413,20 @@ def _banner_color(dye):
 def _structure_entity(entity):
     identifier = entity["nbt"]["id"]
     position = [Tag(TAG_FLOAT, value) for value in entity["pos"]]
-    return T_comp({"identifier": T_str(identifier), "Pos": T_list(position, TAG_FLOAT),
-                   "Rotation": T_list([Tag(TAG_FLOAT, 0.0), Tag(TAG_FLOAT, 0.0)], TAG_FLOAT),
-                   "Persistent": T_byte(1), "definitions": T_list([T_str("+" + identifier)], TAG_STRING)})
+    definitions = ["+" + identifier]
+    saved = {"identifier": T_str(identifier), "Pos": T_list(position, TAG_FLOAT),
+             "Rotation": T_list([Tag(TAG_FLOAT, 0.0), Tag(TAG_FLOAT, 0.0)], TAG_FLOAT),
+             "Persistent": T_byte(1)}
+    # A mob loaded from a structure never runs its spawn event, which is what arms a pillager.
+    if identifier == "minecraft:pillager":
+        definitions.append("+minecraft:ranged_attack")
+        saved["Mainhand"] = T_list([_held_item("minecraft:crossbow")], TAG_COMPOUND)
+    saved["definitions"] = T_list([T_str(d) for d in definitions], TAG_STRING)
+    return T_comp(saved)
+
+
+def _held_item(name):
+    return T_comp({"Name": T_str(name), "Count": T_byte(1), "Damage": Tag(TAG_SHORT, 0), "WasPickedUp": T_byte(0)})
 
 
 def _py(tag):

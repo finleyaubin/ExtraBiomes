@@ -1,19 +1,19 @@
 package net.winepicfin.extrabiomes.entity.client;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.client.state.TreefrogRenderState;
 import net.winepicfin.extrabiomes.entity.custom.TreefrogEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class TreefrogRenderer extends MobRenderer<TreefrogEntity, TreefrogRenderState, TreefrogModel<TreefrogRenderState>> {
+public class TreefrogRenderer extends WitchHatMobRenderer<TreefrogEntity, TreefrogRenderState, TreefrogModel<TreefrogRenderState>> {
     // The client shows a mob's position a few ticks late, so the stroke is held back to match its surge.
     private static final float POSITION_LAG_TICKS = 3f;
 
     public TreefrogRenderer(EntityRendererProvider.Context context) {
-        super(context, new TreefrogModel<>(context.bakeLayer(ModModelLayers.TREEFROG)), 0.25f);
+        super(context, new TreefrogModel<>(context.bakeLayer(ModModelLayers.TREEFROG)), 0.25f,
+                WitchHatShapes.treefrog(), "body", "head");
     }
 
     @Override

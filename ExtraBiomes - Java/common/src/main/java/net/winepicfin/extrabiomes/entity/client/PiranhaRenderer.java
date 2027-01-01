@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.entity.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -11,7 +10,7 @@ import net.winepicfin.extrabiomes.entity.client.state.PiranhaRenderState;
 import net.winepicfin.extrabiomes.entity.custom.PiranhaEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class PiranhaRenderer extends MobRenderer<PiranhaEntity, PiranhaRenderState, PiranhaModel<PiranhaRenderState>> {
+public class PiranhaRenderer extends WitchHatMobRenderer<PiranhaEntity, PiranhaRenderState, PiranhaModel<PiranhaRenderState>> {
     private static final Identifier[] TEXTURES = {
             Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/fish/piranha.png"),
             Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/fish/piranha2.png"),
@@ -19,7 +18,8 @@ public class PiranhaRenderer extends MobRenderer<PiranhaEntity, PiranhaRenderSta
     };
 
     public PiranhaRenderer(EntityRendererProvider.Context context) {
-        super(context, new PiranhaModel<>(context.bakeLayer(ModModelLayers.PIRANHA)), 0.2f);
+        super(context, new PiranhaModel<>(context.bakeLayer(ModModelLayers.PIRANHA)), 0.2f,
+                WitchHatShapes.piranha(), "body", "head");
     }
 
     @Override
