@@ -101,7 +101,8 @@ public class FloatingJungleFeatures {
                 List.of(
                         RarityFilter.onAverageOnceEvery(24),
                         InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG),
+                        // The sea floor, so a tree at sea stands in the water rather than on it.
+                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR_WG),
                         BiomeFilter.biome()
                 )));
     }

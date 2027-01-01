@@ -251,9 +251,7 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
     }
 
     /**
-     * Fraction of {@code box} that's currently air (covers regular air, cave air, and void air -
-     * see {@link net.minecraft.world.level.block.state.BlockState#isAir}). Anything already
-     * non-air here is either natural terrain the structure is expected to partially embed into
+     * Fraction of {@code box} that's currently air or water. Anything else already here is either natural terrain the structure is expected to partially embed into
      * (its own base/floor row) or - the case this exists to catch - solid blocks from a previous
      * structure placement that's already sitting in this exact space.
      */
@@ -264,13 +262,17 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    if (!level.getBlockState(pos.set(x, y, z)).isAir() && (float) (total - ++blocked) / total < minClearFraction) {
+                    if (!isOpenSpace(level.getBlockState(pos.set(x, y, z))) && (float) (total - ++blocked) / total < minClearFraction) {
                         return false;
                     }
                 }
             }
         }
         return true;
+    }
+
+    private static boolean isOpenSpace(BlockState state) {
+        return state.isAir() || state.is(Blocks.WATER);
     }
 
     /**

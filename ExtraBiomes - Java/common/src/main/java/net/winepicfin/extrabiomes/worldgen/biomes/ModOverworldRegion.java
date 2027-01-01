@@ -167,6 +167,16 @@ public class ModOverworldRegion extends Region {
                 .weirdness(ParameterUtils.Weirdness.PEAK_VARIANT)
                 .build().forEach(point -> builder.add(point, ModBiomes.FLOATING_JUNGLE));
 
+        // Patches of floating islands over the lukewarm and warm seas; humidity keeps them to part of that water.
+        new ParameterUtils.ParameterPointListBuilder()
+                .temperature(ParameterUtils.Temperature.span(ParameterUtils.Temperature.WARM, ParameterUtils.Temperature.HOT))
+                .humidity(ParameterUtils.Humidity.span(ParameterUtils.Humidity.WET, ParameterUtils.Humidity.HUMID))
+                .continentalness(ParameterUtils.Continentalness.span(ParameterUtils.Continentalness.DEEP_OCEAN, ParameterUtils.Continentalness.OCEAN))
+                .erosion(ParameterUtils.Erosion.FULL_RANGE)
+                .depth(ParameterUtils.Depth.FULL_RANGE)
+                .weirdness(ParameterUtils.Weirdness.FULL_RANGE)
+                .build().forEach(point -> builder.add(point, ModBiomes.FLOATING_JUNGLE));
+
         // Fungle Jungle - bedrock temp=0.95, downfall=0.9, mushroom_island tag (replace_biomes amount 0.4). Beta 11: erosion widened EROSION_0-2 -> EROSION_0-3 (it was ~20% of its Bedrock-intended share). Capped to NEAR_INLAND rather than the wider INLAND alias (INLAND=[-0.11,0.55] is not a synonym for NEAR_INLAND=[-0.11,0.03]).
         new ParameterUtils.ParameterPointListBuilder()
                 .temperature(ParameterUtils.Temperature.WARM)
@@ -243,7 +253,7 @@ public class ModOverworldRegion extends Region {
     }
 
     // Runs after build(), so TerraBlender's gap filling sees unchanged boxes. Splits the river band back to vanilla
-    // (Moorlands and Larch Forest are left whole so they stay vast; Jellyfish Fields is ocean), then ranks every point.
+    // (Moorlands and Larch Forest are left whole so they stay vast; the sea has no rivers), then ranks every point.
     static void mapWithSharedBiomes(List<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> points,
                                        Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         Climate.Parameter valley = ParameterUtils.Weirdness.VALLEY.parameter();
@@ -255,7 +265,7 @@ public class ModOverworldRegion extends Region {
             Climate.Parameter weirdness = point.weirdness();
             boolean coversRivers = weirdness.min() < valley.min() && weirdness.max() > valley.max()
                     && biome != DEFERRED_PLACEHOLDER && biome != ModBiomes.MOORLANDS && biome != ModBiomes.LARCH_FOREST
-                    && biome != ModBiomes.JELLYFISH_FIELDS;
+                    && point.continentalness().max() > ParameterUtils.Continentalness.OCEAN.parameter().max();
             if (!coversRivers) {
                 mapper.accept(ranked(point, weirdness, point.offset(), biome));
                 continue;
