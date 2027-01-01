@@ -43,7 +43,7 @@ public class ModPlacedFeatures{
         // extrabiomes:goo (unburied is the only ground constraint) so trees can grow straight out of
         // the swamp's goo pools - vanilla's treePlacement() hardcodes max_water_depth 0, which would
         // block that entirely, so this mirrors it with a shallow allowance instead.
-        register(context, MYSTIC_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.MYSTIC_SELECT_KEY), treePlacementWithWaterDepth(PlacementUtils.countExtra(3, 0.1f,2), ModBlocks.MYSTIC_SAPLING.get(), 3));
+        register(context, MYSTIC_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.MYSTIC_KEY), treePlacementWithWaterDepth(PlacementUtils.countExtra(6, 0.1f,2), ModBlocks.MYSTIC_SAPLING.get(), 3));
         // Own placed feature so density can be tuned separately from other palms; thinned again (2,0.5,1 -> 1,0.25,1) since the oasis still read as forest-dense rather than a scattered handful of palms.
         register(context, GRAND_OASIS_PALM_PLACED_KEY,configuredFeatures.getOrThrow(PalmTreeFeatures.SELECT_PALM_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(1, 0.25f,1), ModBlocks.PALM_SAPLING.get()));
         register(context, SKY_PLACED_KEY,configuredFeatures.getOrThrow(ModConfigureFeatures.SKY_KEY), VegetationPlacements.treePlacement(PlacementUtils.countExtra(3, 0.1f,2), ModBlocks.SKY_SAPLING.get()));
