@@ -19,17 +19,17 @@ This beta ports over features from the first few java v3.30.0 betas, and adds a 
 - the new volcano structure now generates
 - island vegetation and floor material has been updated.
 - small ponds now generate inland.
-- the pirate cove now generates her
+- the pirate cove now generates here.
 
 
 ### Larch Forest
-
 - The larch forest has been made to generate in the same area's as vanilla taiga biomes which should make them larger and more common.
 
 ### Jungle Marsh
 
 - The jungle marsh has been made more common.
 ### Floating jungle 
+<img width="100%" alt="Floating Jungle above water" src="https://github.com/user-attachments/assets/a2a03642-f6dd-4a20-88d0-3b2b5e3b760c" />
 
 Floating jungles can now generate above oceans as well as above mountains.
 
