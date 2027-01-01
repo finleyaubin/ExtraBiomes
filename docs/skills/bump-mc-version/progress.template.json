@@ -1,0 +1,35 @@
+{
+  "title": "ExtraBiomes MC version bump",
+  "current_step": "not started",
+  "updated": "",
+  "roadmap": [
+    {"version": "1.20.1", "status": "done", "note": "Forge only, pre-multiloader"},
+    {"version": "1.20.2", "status": "done", "note": "Architectury multiloader + NeoForge added (Milestone B)"},
+    {"version": "1.20.4", "status": "done", "note": "Forge dropped (Fabric+NeoForge only)"},
+    {"version": "1.20.6", "status": "pending", "note": "item-component rewrite — expect real mapping breakage, skip 1.20.5"},
+    {"version": "1.21.1", "status": "pending", "note": "skip bare 1.21 (Fabric/NeoForge treat 1.21+1.21.1 as one API generation)"},
+    {"version": "1.21.3", "status": "pending", "note": "registry-key + rendering rework — skip 1.21.2"},
+    {"version": "1.21.4", "status": "pending", "note": "The Garden Awakens"},
+    {"version": "1.21.5", "status": "pending", "note": "Spring to Life"},
+    {"version": "1.21.8", "status": "pending", "note": "tag-API module removals — skip 1.21.6/1.21.7"},
+    {"version": "1.21.10", "status": "pending", "note": "skip 1.21.9"},
+    {"version": "1.21.11", "status": "pending", "note": "Mounts of Mayhem — last 1.x.y-numbered release"},
+    {"version": "26.1", "status": "pending", "note": "Tiny Takeover — first calendar-versioned (YY.N) release"},
+    {"version": "26.2", "status": "pending", "note": "Chaos Cubed — latest stable as of 2026-08-29"},
+    {"version": "26.3", "status": "pending", "note": "in snapshots — wait for stable before targeting"}
+  ],
+  "items": [
+    {"id": "0", "label": "Branch: on the new version branch, clean", "status": "pending"},
+    {"id": "1", "label": "Research real versions", "status": "pending"},
+    {"id": "2", "label": "Apply gradle.properties pins, verify dependency resolution", "status": "pending"},
+    {"id": "3a", "label": "common: fix mapping deltas, compileJava + test green", "status": "pending"},
+    {"id": "3b", "label": "forge: compileJava green", "status": "pending"},
+    {"id": "3c", "label": "fabric: compileJava green", "status": "pending"},
+    {"id": "4", "label": "Milestone-A gate (common:test, runData, gametests, build)", "status": "pending"},
+    {"id": "6", "label": "neoforge port (if in scope)", "status": "pending"},
+    {"id": "7", "label": "GameTest verification per loader", "status": "pending"},
+    {"id": "8", "label": "CI: update gradle-build.yml", "status": "pending"},
+    {"id": "9", "label": "Release: push version branch, PR into main", "status": "pending"},
+    {"id": "10", "label": "Joint playtest: launch clients", "status": "pending"}
+  ]
+}

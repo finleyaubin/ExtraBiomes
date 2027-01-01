@@ -139,7 +139,7 @@ platforms, not a shared source of truth.
 
 ## 3. Cross-cutting notes
 
-- **`Changelogs/`** at the repo root tracks per-version release notes for both platforms; a CI
+- **`docs/Changelogs/`** tracks per-version release notes for both platforms; a CI
   hyperedge (`java_release` workflow) reads a changelog file as the source of truth for release
   versioning.
 - **CI** (`.github/workflows`) runs a seed-pinned GameTest pipeline with `runData` isolation and a

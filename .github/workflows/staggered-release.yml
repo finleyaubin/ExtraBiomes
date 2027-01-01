@@ -89,8 +89,8 @@ jobs:
           # Every remaining branch is checked before the first tag, so a gap shows up now rather than days in.
           ready=true
           for branch in "${pending[@]}"; do
-            git cat-file -e "origin/$branch:Changelogs/Java-v$VERSION.md" 2>/dev/null \
-              || { echo "::error::$branch has no Changelogs/Java-v$VERSION.md"; ready=false; }
+            git cat-file -e "origin/$branch:docs/Changelogs/Java-v$VERSION.md" 2>/dev/null \
+              || { echo "::error::$branch has no docs/Changelogs/Java-v$VERSION.md"; ready=false; }
             grep -qxF "mod_version=$VERSION" <(git show "origin/$branch:ExtraBiomes - Java/gradle.properties") \
               || { echo "::error::$branch has a different mod_version in gradle.properties"; ready=false; }
           done

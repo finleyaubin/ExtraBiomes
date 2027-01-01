@@ -24,7 +24,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 // Dev tool, not a real test: grows examples of trees and other features with the real generators and saves
-// them as .nbt for the wiki to render. No-op unless EXTRABIOMES_EXAMPLES_OUT is set (see wiki/README.md).
+// them as .nbt for the wiki to render. No-op unless EXTRABIOMES_EXAMPLES_OUT is set (see docs/wiki/README.md).
 public class TreeExampleGameTests {
     private static final int EXAMPLES_PER_TREE = 3;
     private static final List<String> TREES = List.of(

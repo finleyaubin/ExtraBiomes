@@ -46,7 +46,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="Changelogs/Bedrock-${{ steps.version.outputs.VERSION }}.md"
+          FILE="docs/Changelogs/Bedrock-${{ steps.version.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else

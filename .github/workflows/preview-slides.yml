@@ -43,9 +43,9 @@ jobs:
               exit 1
             fi
           fi
-          FILE="Changelogs/$EDITION-v$VERSION.md"
+          FILE="docs/Changelogs/$EDITION-v$VERSION.md"
           # Bedrock's release workflow strips the leading v from the tag, so its files have none.
-          [ -f "$FILE" ] || FILE="Changelogs/$EDITION-$VERSION.md"
+          [ -f "$FILE" ] || FILE="docs/Changelogs/$EDITION-$VERSION.md"
           if [ ! -f "$FILE" ]; then
             echo "::error::No changelog found for $EDITION $VERSION (looked for $FILE)"
             exit 1
