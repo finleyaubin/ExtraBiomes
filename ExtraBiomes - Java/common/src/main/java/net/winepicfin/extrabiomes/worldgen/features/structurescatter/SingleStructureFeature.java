@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -27,8 +28,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Reusable Feature that places a single converted (Bedrock -> Java) .nbt structure template
@@ -41,71 +44,71 @@ import java.util.Optional;
  * own converted .nbt and its own {@link SingleStructureConfiguration}. See
  * {@link OasisPuddleFeature} for a complete worked example.
  */
-public record SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean centered, Optional<BlockPos> anchor, float minClearFraction, boolean requireGroundedFloor, List<Block> requiredFloorBlocks, float minSubmergedFraction, boolean embedInStone, boolean weatheredVariation, boolean followTerrain, boolean onlyReplaceAir) implements Feature {
+public record SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean centered, Optional<BlockPos> anchor, float minClearFraction, boolean requireGroundedFloor, List<Block> requiredFloorBlocks, float minSubmergedFraction, boolean embedInStone, boolean weatheredVariation, boolean followTerrain, boolean onlyReplaceAir, int rootDepth) implements Feature {
 
     public SingleStructureFeature(Identifier structure) {
-        this(structure, Optional.empty(), 0, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, Optional.empty(), 0, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     public SingleStructureFeature(Identifier structure, Rotation fixedRotation) {
-        this(structure, Optional.of(fixedRotation), 0, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, Optional.of(fixedRotation), 0, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     public SingleStructureFeature(Identifier structure, int groundOffset) {
-        this(structure, Optional.empty(), groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, Optional.empty(), groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     // Jellycoral-style use: random rotation + a required submerged (water/waterlogged) fraction,
     // for templates that no longer bundle their own explicit water fill.
     public SingleStructureFeature(Identifier structure, int groundOffset, float minSubmergedFraction) {
-        this(structure, Optional.empty(), groundOffset, false, Optional.empty(), 0.0F, false, List.of(), minSubmergedFraction, false, false, false, false);
+        this(structure, Optional.empty(), groundOffset, false, Optional.empty(), 0.0F, false, List.of(), minSubmergedFraction, false, false, false, false, 0);
     }
 
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset) {
-        this(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean centered) {
-        this(structure, rotation, groundOffset, centered, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, rotation, groundOffset, centered, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     // Mushroom-style use: fixed/random rotation + centered + a required clear-space fraction.
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean centered, float minClearFraction) {
-        this(structure, rotation, groundOffset, centered, Optional.empty(), minClearFraction, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, rotation, groundOffset, centered, Optional.empty(), minClearFraction, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     // Stick-pile-style use: fixed/random rotation + a required clear-space fraction + a required solid floor.
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, float minClearFraction, boolean requireGroundedFloor) {
-        this(structure, rotation, groundOffset, false, Optional.empty(), minClearFraction, requireGroundedFloor, List.of(), 0.0F, false, false, false, false);
+        this(structure, rotation, groundOffset, false, Optional.empty(), minClearFraction, requireGroundedFloor, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     // Oasis-puddle-style use: required solid floor restricted to a specific set of blocks.
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean requireGroundedFloor, List<Block> requiredFloorBlocks) {
-        this(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, false, false, false, false);
+        this(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, false, false, false, false, 0);
     }
 
     // Stone-pillar-style use: required solid floor restricted to a specific set of blocks, sunk into real stone rather than anchored to the dirt/grass surface, with noise-based weathering/vegetation.
     public SingleStructureFeature(Identifier structure, Optional<Rotation> rotation, int groundOffset, boolean requireGroundedFloor, List<Block> requiredFloorBlocks, boolean embedInStone, boolean weatheredVariation) {
-        this(structure, rotation, groundOffset, true, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, embedInStone, weatheredVariation, false, false);
+        this(structure, rotation, groundOffset, true, Optional.empty(), 0.0F, requireGroundedFloor, requiredFloorBlocks, 0.0F, embedInStone, weatheredVariation, false, false, 0);
     }
 
     // Snow-drift-style use: low, wide template draped over the terrain column by column.
     public SingleStructureFeature(Identifier structure, int groundOffset, boolean centered, boolean followTerrain) {
-        this(structure, Optional.empty(), groundOffset, centered, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, followTerrain, false);
+        this(structure, Optional.empty(), groundOffset, centered, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, followTerrain, false, 0);
     }
 
     // Pebble-style use: never overwrites anything but air (trunks, redstone, levers, ...).
     public static SingleStructureFeature onlyReplacingAir(Identifier structure, Optional<Rotation> rotation, int groundOffset) {
-        return new SingleStructureFeature(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, true);
+        return new SingleStructureFeature(structure, rotation, groundOffset, false, Optional.empty(), 0.0F, false, List.of(), 0.0F, false, false, false, true, 0);
     }
 
     // Sapling-grown trees: never overwrite whatever a player has built beside them.
-    public static SingleStructureFeature onlyReplacingAir(Identifier structure, BlockPos anchor) {
-        return new SingleStructureFeature(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, true);
+    public static SingleStructureFeature onlyReplacingAir(Identifier structure, BlockPos anchor, int rootDepth) {
+        return new SingleStructureFeature(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, true, rootDepth);
     }
 
     public SingleStructureFeature(Identifier structure, BlockPos anchor) {
-        this(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, false);
+        this(structure, Optional.empty(), 0, false, Optional.of(anchor), 0.0F, false, List.of(), 0.0F, false, false, false, false, 0);
     }
 
     public static final MapCodec<SingleStructureFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -121,7 +124,8 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
             Codec.BOOL.optionalFieldOf("embed_in_stone", false).forGetter(SingleStructureFeature::embedInStone),
             Codec.BOOL.optionalFieldOf("weathered_variation", false).forGetter(SingleStructureFeature::weatheredVariation),
             Codec.BOOL.optionalFieldOf("follow_terrain", false).forGetter(SingleStructureFeature::followTerrain),
-            Codec.BOOL.optionalFieldOf("only_replace_air", false).forGetter(SingleStructureFeature::onlyReplaceAir)
+            Codec.BOOL.optionalFieldOf("only_replace_air", false).forGetter(SingleStructureFeature::onlyReplaceAir),
+            Codec.INT.optionalFieldOf("root_depth", 0).forGetter(SingleStructureFeature::rootDepth)
     ).apply(instance, SingleStructureFeature::new));
 
     @Override
@@ -171,7 +175,8 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
                 // own explicit water fill) would overwrite whatever's already there instead of leaving it untouched.
                 .addProcessor(new BlockIgnoreProcessor(List.of(Blocks.STRUCTURE_VOID)));
         if (config.onlyReplaceAir()) {
-            settings.addProcessor(OnlyReplaceAirProcessor.INSTANCE);
+            // Anchored ones are grown from saplings and push plants aside; scattered pebbles leave them be.
+            settings.addProcessor(config.anchor().isPresent() ? OnlyReplaceAirProcessor.ALSO_PLANTS : OnlyReplaceAirProcessor.INSTANCE);
         }
         if (config.weatheredVariation()) {
             settings.addProcessor(net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.INSTANCE);
@@ -242,12 +247,40 @@ public record SingleStructureFeature(Identifier structure, Optional<Rotation> ro
             return false;
         }
 
+        List<BlockPos> logsAlreadyThere = config.rootDepth() > 0 ? baseLayerLogs(level, structureBox) : List.of();
+
         boolean placed = template.placeInWorld(level, origin, anchor, settings, random, Block.UPDATE_CLIENTS);
         // Real exterior faces are only knowable once the structure is actually in the world - see PillarWeatheringProcessor's javadoc for why this can't be done as a processBlock transform.
         if (placed && config.weatheredVariation()) {
             net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.growVegetation(level, structureBox, random);
         }
+        if (placed && config.rootDepth() > 0) {
+            List<BlockPos> treeLogs = baseLayerLogs(level, structureBox);
+            treeLogs.removeAll(logsAlreadyThere);
+            treeLogs.forEach(log -> extendLogDown(level, log, config.rootDepth(), config.onlyReplaceAir()));
+        }
         return placed;
+    }
+
+    private static List<BlockPos> baseLayerLogs(WorldGenLevel level, BoundingBox box) {
+        return BlockPos.betweenClosedStream(box.minX(), box.minY(), box.minZ(), box.maxX(), box.minY(), box.maxZ())
+                .filter(pos -> level.getBlockState(pos).is(BlockTags.LOGS))
+                .map(BlockPos::immutable)
+                .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    private static void extendLogDown(WorldGenLevel level, BlockPos base, int maxDepth, boolean onlyReplaceable) {
+        BlockState log = level.getBlockState(base);
+        BlockPos.MutableBlockPos below = base.mutable().move(Direction.DOWN);
+        for (int depth = 0; depth < maxDepth; depth++) {
+            BlockState state = level.getBlockState(below);
+            // A sapling may stand over a player's build, so it only fills what a block could be placed into.
+            if (state.isCollisionShapeFullBlock(level, below) || (onlyReplaceable && !OnlyReplaceAirProcessor.isAirOrPlant(state))) {
+                return;
+            }
+            level.setBlock(below, log, Block.UPDATE_CLIENTS);
+            below.move(Direction.DOWN);
+        }
     }
 
     /**
