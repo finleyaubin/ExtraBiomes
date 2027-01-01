@@ -8,6 +8,7 @@
             "is_experimental": false,
             "runtime_identifier": "minecraft:sheep",
             "properties": {
+                "extrabiomes:witch_hat": { "type": "bool", "default": false, "client_sync": true },
                 "extrabiomes:gender": {
                     "type": "enum",
                     "values": ["male", "female"],

@@ -1,0 +1,12 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/black_sand_feature"
+        },
+        "places_block": "extrabiomes:black_sand",
+        "enforce_survivability_rules": false,
+        "enforce_placement_rules": false,
+        "may_replace": ["minecraft:sand"]
+    }
+}

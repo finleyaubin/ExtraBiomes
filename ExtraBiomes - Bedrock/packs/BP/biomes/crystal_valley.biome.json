@@ -1,0 +1,109 @@
+{
+    "format_version": "1.21.110",
+    "minecraft:biome": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley"
+        },
+        "components": {
+            "minecraft:climate": {
+                "downfall": 0.7,
+                "snow_accumulation": [0, 0.125],
+                "temperature": 0.8
+            },
+            "minecraft:overworld_height": {
+                "noise_type": "default"
+            },
+            "minecraft:replace_biomes": {
+                "replacements": [
+                    {
+                        "dimension": "minecraft:overworld",
+                        "targets": ["minecraft:forest", "minecraft:plains"],
+                        "amount": 0.07,
+                        "noise_frequency_scale": 0.4
+                    }
+                ]
+            },
+            "minecraft:surface_builder": {
+                "builder": {
+                    "type": "minecraft:overworld",
+                    "foundation_material": "minecraft:stone",
+                    "mid_material": "minecraft:dirt",
+                    "top_material": "minecraft:grass_block",
+                    "sea_floor_depth": 7,
+                    "sea_floor_material": "minecraft:tuff",
+                    "sea_material": "minecraft:water"
+                }
+            },
+            "minecraft:surface_material_adjustments": {
+                "adjustments": [
+                    {
+                        "materials": {
+                            "top_material": "minecraft:tuff"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.22, 0.4]
+                    },
+                    {
+                        "materials": {
+                            "mid_material": "minecraft:tuff"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.22, 0.4]
+                    },
+                    {
+                        "materials": {
+                            "top_material": "minecraft:calcite"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.4, 0.7]
+                    },
+                    {
+                        "materials": {
+                            "mid_material": "minecraft:calcite"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.4, 0.7]
+                    },
+                    {
+                        "materials": {
+                            "top_material": "minecraft:amethyst_block"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.7, 1]
+                    },
+                    {
+                        "materials": {
+                            "mid_material": "minecraft:amethyst_block"
+                        },
+                        "noise_frequency_scale": 0.03,
+                        "noise_range": [0.7, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:amethyst_block"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-0.04, 0.04]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:calcite"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [0.2, 1]
+                    },
+                    {
+                        "materials": {
+                            "sea_floor_material": "minecraft:clay"
+                        },
+                        "noise_frequency_scale": 0.0625,
+                        "noise_range": [-1, -0.3]
+                    }
+                ]
+            },
+            "minecraft:tags": {
+                "tags": ["animal", "monster", "overworld", "crystal_valley", "rare"]
+            }
+        }
+    }
+}

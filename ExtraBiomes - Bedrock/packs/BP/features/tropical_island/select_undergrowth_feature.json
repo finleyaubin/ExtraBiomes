@@ -1,0 +1,22 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_undergrowth_feature"
+        },
+        "features": [
+            [
+                "extrabiomes:tropical_island/short_grass_on_undergrowth_feature",
+                8
+            ],
+            ["extrabiomes:tropical_island/fern_on_undergrowth_feature", 6],
+            ["extrabiomes:tropical_island/tall_grass_on_undergrowth_feature", 2],
+            ["extrabiomes:tropical_island/large_fern_on_undergrowth_feature", 3],
+            [
+                "extrabiomes:tropical_island/moss_carpet_on_undergrowth_feature",
+                2
+            ],
+            ["extrabiomes:tropical_island/bush_on_undergrowth_feature", 2]
+        ]
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "format_version": "1.26.10",
+    "minecraft:template_pool": {
+        "description": {
+            "identifier": "extrabiomes:pirate_cove/cave"
+        },
+        "elements": [
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_1_with_mast",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_1_with_mast_degraded",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_2_with_mast",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_2_with_mast_degraded",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_3_with_mast",
+                    "projection": "rigid"
+                }
+            },
+            {
+                "weight": 1,
+                "element": {
+                    "element_type": "minecraft:single_pool_element",
+                    "location": "extrabiomes/pirate_cove/cave_3_with_mast_degraded",
+                    "projection": "rigid"
+                }
+            }
+        ]
+    }
+}

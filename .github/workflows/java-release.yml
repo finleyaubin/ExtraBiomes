@@ -57,7 +57,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ steps.version.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ steps.version.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -185,7 +185,7 @@ jobs:
 
       - &changelog
         name: Load changelog
-        run: cp "../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md" /tmp/changelog.md
+        run: cp "../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md" /tmp/changelog.md
 
       - name: Download release jars
         uses: actions/download-artifact@v8
@@ -257,7 +257,7 @@ jobs:
 
       - name: Load changelog
         if: needs.prepare.outputs[matrix.loader] == 'true'
-        run: cp "../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md" /tmp/changelog.md
+        run: cp "../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md" /tmp/changelog.md
 
       - name: Download release jars
         if: needs.prepare.outputs[matrix.loader] == 'true'

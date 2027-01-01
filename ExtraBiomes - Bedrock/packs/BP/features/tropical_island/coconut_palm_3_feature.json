@@ -1,0 +1,28 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/coconut_palm_3_feature"
+        },
+        "structure_name": "extrabiomes:tropical_island/coconut_palm_3",
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:short_grass",
+                    "minecraft:tall_grass",
+                    "minecraft:fern",
+                    "minecraft:large_fern",
+                    "minecraft:moss_carpet",
+                    "minecraft:short_dry_grass",
+                    "minecraft:tall_dry_grass",
+                    "minecraft:bush",
+                    "extrabiomes:palm_leaves",
+                    "minecraft:jungle_leaves"
+                ]
+            }
+        }
+    }
+}

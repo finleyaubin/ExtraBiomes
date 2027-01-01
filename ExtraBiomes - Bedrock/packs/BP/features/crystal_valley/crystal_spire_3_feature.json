@@ -1,0 +1,38 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:structure_template_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/crystal_spire_3_feature"
+        },
+        "structure_name": "extrabiomes:crystal_valley/crystal_spire_3",
+        "facing_direction": "random",
+        "rotate_around_center": true,
+        "constraints": {
+            "block_intersection": {
+                "block_allowlist": [
+                    "minecraft:air",
+                    "minecraft:water",
+                    "minecraft:short_grass",
+                    "minecraft:tall_grass",
+                    "minecraft:fern",
+                    "minecraft:large_fern",
+                    "minecraft:bush",
+                    "minecraft:pink_petals",
+                    "minecraft:grass_block",
+                    "minecraft:dirt",
+                    "minecraft:stone",
+                    "minecraft:calcite",
+                    "minecraft:smooth_basalt",
+                    "minecraft:tuff",
+                    "minecraft:amethyst_block",
+                    "minecraft:gravel",
+                    "minecraft:clay",
+                    "minecraft:andesite",
+                    "minecraft:diorite",
+                    "minecraft:granite"
+                ]
+            }
+        },
+        "ground_level": 4
+    }
+}

@@ -16,8 +16,7 @@
             "part_visibility": [
                 {
                     "whiskers": "q.property('extrabiomes:gender')=='male'"
-                }
-            ],
+                }, { "witch_hat*": false }],
             "materials": [
                 {
                     "*": "material.default"
@@ -26,6 +25,7 @@
             "textures": ["Array.base[q.skin_id]"]
         },
         "controller.render.puckoo.koi": {
+            "part_visibility": [{ "witch_hat*": false }],
             "arrays": {
                 "textures": {
                     "Array.koi": [
@@ -45,6 +45,7 @@
             "textures": ["Array.koi[q.variant]"]
         },
         "controller.render.puckoo.saddled": {
+            "part_visibility": [{ "witch_hat*": false }],
             "geometry": "geometry.default",
             "materials": [
                 {
