@@ -1,0 +1,16 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/select_crystal_spire_feature"
+        },
+        "features": [
+            ["extrabiomes:crystal_valley/crystal_spire_1_feature", 1],
+            ["extrabiomes:crystal_valley/crystal_spire_2_feature", 1],
+            ["extrabiomes:crystal_valley/crystal_spire_3_feature", 1],
+            ["extrabiomes:crystal_valley/crystal_spire_4_feature", 1],
+            ["extrabiomes:crystal_valley/crystal_spire_5_feature", 1],
+            ["extrabiomes:crystal_valley/crystal_spire_6_feature", 1]
+        ]
+    }
+}

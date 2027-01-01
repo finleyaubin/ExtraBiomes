@@ -8,6 +8,7 @@
                 "default": "goat"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/puckoo",
                 "base0": "textures/entity/puckoo/puckoo base", //the nameing here got confusing after I deleted a few lol
                 "base1": "textures/entity/puckoo/puckoo base2",
                 "base2": "textures/entity/puckoo/puckoo base3",
@@ -19,6 +20,7 @@
                 "saddled": "textures/entity/puckoo/saddle"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.puckoo",
                 "default": "geometry.puckoo"
             },
             "scripts": {
@@ -43,6 +45,7 @@
                 "setup": "animation.puckoo.setup"
             },
             "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },
                 { "controller.render.puckoo.saddled": "q.is_saddled" },
                 "controller.render.puckoo.koi",
                 "controller.render.puckoo.base"

@@ -2,6 +2,7 @@
     "format_version": "1.8.0",
     "render_controllers": {
         "controller.render.hoppleshroom": {
+            "part_visibility": [{ "witch_hat*": false }],
             "arrays": {
                 "textures": {
                     "array.skins": [

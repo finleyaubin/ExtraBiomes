@@ -76,9 +76,11 @@ class FeatureWriter:
         return self.feature(name, "minecraft:weighted_random_feature", "1.14.0",
                             {"features": [[member, weight] for member, weight in weighted]})
 
-    def snap_feature(self, name, target, surface):
-        return self.feature(name, "minecraft:snap_to_surface_feature", "1.20.30",
-                            {"feature_to_snap": target, "vertical_search_range": self.snap_range, "surface": surface})
+    def snap_feature(self, name, target, surface, underwater=False):
+        body = {"feature_to_snap": target, "vertical_search_range": self.snap_range, "surface": surface}
+        if underwater:
+            body["allow_underwater_placement"] = True
+        return self.feature(name, "minecraft:snap_to_surface_feature", "1.20.30", body)
 
     def scatter_feature(self, name, target, iterations, spread):
         gaussian = {"distribution": "gaussian", "extent": [-spread, spread]}
@@ -102,12 +104,27 @@ class FeatureWriter:
             body["may_attach_to"] = {"bottom": attach_bottom}
         return self.feature(name, "minecraft:single_block_feature", "1.17.0", body)
 
+    def any_of(self, name, features):
+        return self.select_feature(f"select_{name}_feature", [(feature, 1) for feature in features])
+
+    def plant_patch(self, name, blocks, ground, per_patch, spread, patches_per_chunk=1, scatter_chance=100):
+        """blocks is a list of (block, weight)."""
+        members = [(self.single_block_feature(f"{block.split(':')[1]}_on_{name}_feature", block, attach_bottom=ground), weight)
+                   for block, weight in blocks]
+        placed = members[0][0] if len(members) == 1 else self.select_feature(f"select_{name}_feature", members)
+        self.feature_rule(name, self.scatter_feature(f"scatter_{name}_feature", placed, per_patch, spread), "after_surface_pass",
+                          patches_per_chunk, "query.heightmap(variable.worldx, variable.worldz)", scatter_chance=scatter_chance)
+
     def feature_rule(self, name, places, pass_name, iterations, y, scatter_chance=100, every_column=False):
         """every_column visits each of the chunk's 256 columns once instead of scattering `iterations` random ones."""
         rule_name = f"{self.biome_tag}_{name}"
-        horizontal = {"distribution": "fixed_grid" if every_column else "uniform", "extent": [0, 16]}
+        horizontal = {"distribution": "uniform", "extent": [0, 16]}
+        order = {}
         if every_column:
             iterations = 16 * 16
+            horizontal = {"distribution": "fixed_grid", "extent": [0, 15]}
+            # y reads the column's x and z, so both must be picked first.
+            order = {"coordinate_eval_order": "xzy"}
         write_json(self.rule_dir, rule_name, {
             "format_version": "1.20.20",
             "minecraft:feature_rules": {
@@ -117,6 +134,7 @@ class FeatureWriter:
                     "minecraft:biome_filter": [{"test": "has_biome_tag", "operator": "==", "value": self.biome_tag}],
                 },
                 "distribution": {
+                    **order,
                     "iterations": iterations,
                     "scatter_chance": scatter_chance,
                     "x": horizontal,

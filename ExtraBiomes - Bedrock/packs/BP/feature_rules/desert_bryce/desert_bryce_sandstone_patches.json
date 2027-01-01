@@ -16,16 +16,17 @@
             ]
         },
         "distribution": {
+            "coordinate_eval_order": "xzy",
             "iterations": 256,
             "scatter_chance": 100,
             "x": {
                 "distribution": "fixed_grid",
-                "extent": [0, 16]
+                "extent": [0, 15]
             },
             "y": "query.above_top_solid(variable.worldx, variable.worldz) - ((query.noise(variable.worldx / 16, variable.worldz / 16) >= 0.3 && query.noise(variable.worldx / 16, variable.worldz / 16) < 0.6) ? 1 : 0)",
             "z": {
                 "distribution": "fixed_grid",
-                "extent": [0, 16]
+                "extent": [0, 15]
             }
         }
     }

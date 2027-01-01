@@ -1,0 +1,14 @@
+{
+    "format_version": "1.14.0",
+    "minecraft:weighted_random_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/select_grove_feature"
+        },
+        "features": [
+            ["extrabiomes:tropical_island/select_coconut_palm_feature", 30],
+            ["extrabiomes:tree/select_palm_tree_feature", 20],
+            ["minecraft:jungle_tree_with_cocoa_feature", 25],
+            ["minecraft:jungle_bush_feature", 25]
+        ]
+    }
+}

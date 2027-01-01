@@ -1,0 +1,177 @@
+{
+    "format_version": "1.12.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.witch_hat.worm",
+                "texture_width": 64,
+                "texture_height": 128,
+                "visible_bounds_width": 6,
+                "visible_bounds_height": 6,
+                "visible_bounds_offset": [0, 1, 0]
+            },
+            "bones": [
+                {
+                    "name": "body",
+                    "pivot": [0, 0, 0]
+                },
+                {
+                    "name": "head",
+                    "parent": "body",
+                    "pivot": [0, 0, 0]
+                },
+                {
+                    "name": "witch_hat",
+                    "pivot": [-2, 1.03125, -4],
+                    "cubes": [
+                        {
+                            "origin": [-2, 1.03725, -4],
+                            "size": [3.2, 0.64, 3.2],
+                            "uv": {
+                                "north": {
+                                    "uv": [10, 74],
+                                    "uv_size": [10, 2]
+                                },
+                                "south": {
+                                    "uv": [30, 74],
+                                    "uv_size": [10, 2]
+                                },
+                                "east": {
+                                    "uv": [0, 74],
+                                    "uv_size": [10, 2]
+                                },
+                                "west": {
+                                    "uv": [20, 74],
+                                    "uv_size": [10, 2]
+                                },
+                                "up": {
+                                    "uv": [20, 74],
+                                    "uv_size": [-10, -10]
+                                },
+                                "down": {
+                                    "uv": [30, 64],
+                                    "uv_size": [-10, 10]
+                                }
+                            }
+                        }
+                    ],
+                    "parent": "head"
+                },
+                {
+                    "name": "witch_hat2",
+                    "parent": "witch_hat",
+                    "pivot": [0.16, 1.02125, -1.76],
+                    "rotation": [-3, 0, 1.5],
+                    "cubes": [
+                        {
+                            "origin": [-1.44, 1.50125, -3.36],
+                            "size": [2.24, 1.28, 2.24],
+                            "uv": {
+                                "north": {
+                                    "uv": [7, 83],
+                                    "uv_size": [7, 4]
+                                },
+                                "south": {
+                                    "uv": [21, 83],
+                                    "uv_size": [7, 4]
+                                },
+                                "east": {
+                                    "uv": [0, 83],
+                                    "uv_size": [7, 4]
+                                },
+                                "west": {
+                                    "uv": [14, 83],
+                                    "uv_size": [7, 4]
+                                },
+                                "up": {
+                                    "uv": [14, 83],
+                                    "uv_size": [-7, -7]
+                                },
+                                "down": {
+                                    "uv": [21, 76],
+                                    "uv_size": [-7, 7]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "witch_hat3",
+                    "parent": "witch_hat2",
+                    "pivot": [0.16, 1.98125, -1.76],
+                    "rotation": [-6, 0, 3],
+                    "cubes": [
+                        {
+                            "origin": [-0.88, 2.46125, -2.72],
+                            "size": [1.28, 1.28, 1.28],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 91],
+                                    "uv_size": [4, 4]
+                                },
+                                "south": {
+                                    "uv": [12, 91],
+                                    "uv_size": [4, 4]
+                                },
+                                "east": {
+                                    "uv": [0, 91],
+                                    "uv_size": [4, 4]
+                                },
+                                "west": {
+                                    "uv": [8, 91],
+                                    "uv_size": [4, 4]
+                                },
+                                "up": {
+                                    "uv": [8, 91],
+                                    "uv_size": [-4, -4]
+                                },
+                                "down": {
+                                    "uv": [12, 87],
+                                    "uv_size": [-4, 4]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "witch_hat4",
+                    "parent": "witch_hat3",
+                    "pivot": [0.16, 2.94125, -1.76],
+                    "rotation": [-12, 0, 6],
+                    "cubes": [
+                        {
+                            "origin": [-0.4, 3.50125, -2.16],
+                            "size": [0.48, 0.8, 0.48],
+                            "uv": {
+                                "north": {
+                                    "uv": [1, 96],
+                                    "uv_size": [1, 2]
+                                },
+                                "south": {
+                                    "uv": [3, 96],
+                                    "uv_size": [1, 2]
+                                },
+                                "east": {
+                                    "uv": [0, 96],
+                                    "uv_size": [1, 2]
+                                },
+                                "west": {
+                                    "uv": [2, 96],
+                                    "uv_size": [1, 2]
+                                },
+                                "up": {
+                                    "uv": [2, 96],
+                                    "uv_size": [-1, -1]
+                                },
+                                "down": {
+                                    "uv": [3, 95],
+                                    "uv_size": [-1, 1]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

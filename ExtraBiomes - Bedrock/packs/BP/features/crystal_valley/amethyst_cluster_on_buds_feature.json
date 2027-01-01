@@ -1,0 +1,28 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "extrabiomes:crystal_valley/amethyst_cluster_on_buds_feature"
+        },
+        "places_block": "minecraft:amethyst_cluster",
+        "enforce_survivability_rules": true,
+        "enforce_placement_rules": true,
+        "may_replace": ["minecraft:air"],
+        "may_attach_to": {
+            "bottom": [
+                "minecraft:grass_block",
+                "minecraft:dirt",
+                "minecraft:stone",
+                "minecraft:calcite",
+                "minecraft:smooth_basalt",
+                "minecraft:tuff",
+                "minecraft:amethyst_block",
+                "minecraft:gravel",
+                "minecraft:clay",
+                "minecraft:andesite",
+                "minecraft:diorite",
+                "minecraft:granite"
+            ]
+        }
+    }
+}

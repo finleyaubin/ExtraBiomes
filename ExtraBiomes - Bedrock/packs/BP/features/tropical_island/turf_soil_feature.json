@@ -1,0 +1,12 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:single_block_feature": {
+        "description": {
+            "identifier": "extrabiomes:tropical_island/turf_soil_feature"
+        },
+        "places_block": "minecraft:dirt",
+        "enforce_survivability_rules": false,
+        "enforce_placement_rules": false,
+        "may_replace": ["minecraft:stone", "minecraft:mossy_cobblestone", "minecraft:andesite"]
+    }
+}

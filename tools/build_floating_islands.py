@@ -694,6 +694,7 @@ def write_bedrock_features():
         "minecraft:dirt_with_roots", "minecraft:mud", "minecraft:sand", "minecraft:gravel", "minecraft:stone",
         "minecraft:andesite", "minecraft:diorite", "minecraft:granite", "minecraft:tuff", "minecraft:calcite",
         "minecraft:deepslate", "minecraft:snow", "minecraft:snow_layer", "minecraft:moss_block", "minecraft:water",
+        "minecraft:clay", "minecraft:sandstone", "minecraft:seagrass", "minecraft:kelp",
         "minecraft:log", "minecraft:jungle_log", "minecraft:oak_log", "minecraft:jungle_leaves", "minecraft:oak_leaves",
         "minecraft:vine", "minecraft:short_grass", "minecraft:tallgrass", "minecraft:fern", "minecraft:large_fern",
         "minecraft:double_plant", "minecraft:bamboo", "minecraft:bamboo_sapling", "minecraft:cocoa",

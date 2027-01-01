@@ -221,7 +221,11 @@
                             "uv": [0, 0]
                         }
                     ]
-                }
+                },
+                {"name": "witch_hat", "pivot": [-2, 1.03125, -4], "cubes": [{"origin": [-2, 1.03725, -4], "size": [3.2, 0.64, 3.2], "uv": [0, 64]}], "parent": "head"},
+                {"name": "witch_hat2", "parent": "witch_hat", "pivot": [0.16, 1.02125, -1.76], "rotation": [-3, 0, 1.5], "cubes": [{"origin": [-1.44, 1.50125, -3.36], "size": [2.24, 1.28, 2.24], "uv": [0, 76]}]},
+                {"name": "witch_hat3", "parent": "witch_hat2", "pivot": [0.16, 1.98125, -1.76], "rotation": [-6, 0, 3], "cubes": [{"origin": [-0.88, 2.46125, -2.72], "size": [1.28, 1.28, 1.28], "uv": [0, 87]}]},
+                {"name": "witch_hat4", "parent": "witch_hat3", "pivot": [0.16, 2.94125, -1.76], "rotation": [-12, 0, 6], "cubes": [{"origin": [-0.15, 3.75125, -1.91], "size": [-0.02, 0.3, -0.02], "inflate": 0.25, "uv": [0, 95]}]}
             ]
         }
     ]

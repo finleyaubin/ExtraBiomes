@@ -1,0 +1,30 @@
+{
+ "entries": {
+  "_page": [
+   {
+    "date": "2026-12-26",
+    "edition": "Java",
+    "kind": "added",
+    "text": "The Crystal Valley was added as a new biome in 3.30.0 Beta 1, a rare valley of teal grass along inland rivers.",
+    "changelog": "Java-v3.30.0-beta-1",
+    "commit": "da36def48"
+   },
+   {
+    "date": "2026-12-27",
+    "edition": "Java",
+    "kind": "added",
+    "text": "Giant crystals of amethyst, stained glass and white quartz, geode-like rock patches and calcite and tuff obelisks generate here.",
+    "changelog": "Java-v3.30.0-beta-1",
+    "commit": null
+   },
+   {
+    "date": "2026-12-27",
+    "edition": "Java",
+    "kind": "added",
+    "text": "It has its own background music, \"Crystal Cave\" by cynicmusic, which the biomeMusic option turns off.",
+    "changelog": "Java-v3.30.0-beta-1",
+    "commit": null
+   }
+  ]
+ }
+}

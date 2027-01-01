@@ -1,0 +1,7 @@
+{
+    "extrabiomes_crystal_valley": {
+        "event_name": "music.extrabiomes.crystal_valley",
+        "min_delay": 600,
+        "max_delay": 1200
+    }
+}

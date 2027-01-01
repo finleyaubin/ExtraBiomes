@@ -1,6 +1,14 @@
 import { shadeLarchLeavesInBox } from "../larch_leaf_shade.js";
 
 const LARCH_STRUCTURE_SIZE = { x: 5, y: 20, z: 5 };
+// Printed by tools/build_tropical_island_bedrock.py: each template's corner relative to its trunk.
+const COCONUT_PALM_OFFSETS = [[-1, -3], [0, -5], [0, -2], [-2, -4], [-1, -2]];
+
+function growCoconutPalm(block, dimension) {
+  const variant = Math.floor(Math.random() * COCONUT_PALM_OFFSETS.length);
+  const [x, z] = COCONUT_PALM_OFFSETS[variant];
+  dimension.runCommand(`structure load extrabiomes:tropical_island/coconut_palm_${variant + 1} ${block.location.x + x} ${block.location.y} ${block.location.z + z}`);
+}
 
 //if the player is holding bone meal, it has a chance to grow a large sapling structure of that type with the base replacing where the sapling was
 /** @type {import("@minecraft/server").BlockCustomComponent} */
@@ -33,6 +41,10 @@ export const SaplingGrowComponent = {
       // 25% chance: to also grow a tree
       switch (type) {
         case "palm":
+          if (Math.random() < 0.5) {
+            growCoconutPalm(block, dimension);
+            break;
+          }
           const weight=Math.random()
           if(weight<0.15){
             dimension.runCommand(`structure load extrabiomes:palm_tree_1 ${block.location.x - 5} ${block.location.y} ${block.location.z - 2}`);

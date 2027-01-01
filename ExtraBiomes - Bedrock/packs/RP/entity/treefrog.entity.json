@@ -7,9 +7,11 @@
                 "default": "entity_alphablend"
             },
             "textures": {
+                "witch_hat": "textures/entity/witch_hats/treefrog",
                 "default": "textures/entity/treefrog"
             },
             "geometry": {
+                "witch_hat": "geometry.witch_hat.treefrog",
                 "default": "geometry.treefrog"
             },
             "scripts": {
@@ -18,7 +20,8 @@
             "animations": {
                 "jumping": "animation.treefrog.jump"
             },
-            "render_controllers": ["controller.render.treefrog"],
+            "render_controllers": [
+                { "controller.render.witch_hat": "q.property('extrabiomes:witch_hat') || q.get_name == 'maclean593'" },"controller.render.treefrog"],
             "spawn_egg": {
                 "texture": "extrabiomes:treefrog_spawn_egg",
                 "texture_index": 0

@@ -1,6 +1,10 @@
 {
     "format_version": "1.14.0",
     "sound_definitions": {
+        "music.extrabiomes.crystal_valley": {
+            "category": "music",
+            "sounds": [{ "name": "sounds/music/game/crystal_cave", "stream": true }]
+        },
         "mob.treefrog.idle": {
             "category": "neutral",
             "sounds": ["sounds/mob/frog/idle"]
