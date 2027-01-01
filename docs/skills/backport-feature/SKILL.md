@@ -10,6 +10,8 @@ session. Optimized around the two failure modes that actually cost time last tim
 identical rediscovery work across every branch instead of once, and bursting past the session's
 rate limit by launching everything at once with no pacing.
 
+The mod now goes back to 1.18.2; see step 0 for what differs on the oldest branches.
+
 Each step lives in its own file under `steps/`. Read one step's `README.md` only when you're about
 to work on it, for the same context-budget reason as `bump-mc-version`.
 
