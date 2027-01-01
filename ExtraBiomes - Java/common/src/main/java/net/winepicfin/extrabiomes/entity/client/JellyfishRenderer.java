@@ -2,7 +2,6 @@ package net.winepicfin.extrabiomes.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
@@ -13,14 +12,15 @@ import net.winepicfin.extrabiomes.entity.custom.JellyfishEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class JellyfishRenderer extends MobRenderer<JellyfishEntity, JellyfishRenderState, JellyfishModel<JellyfishRenderState>> {
+public class JellyfishRenderer extends WitchHatMobRenderer<JellyfishEntity, JellyfishRenderState, JellyfishModel<JellyfishRenderState>> {
     private static final Identifier[] TEXTURES = {
             Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/fish/jellyfish.png"),
             Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/fish/jellyfish1.png"),
     };
 
     public JellyfishRenderer(EntityRendererProvider.Context context) {
-        super(context, new JellyfishModel<>(context.bakeLayer(ModModelLayers.JELLYFISH)), 0.4f);
+        super(context, new JellyfishModel<>(context.bakeLayer(ModModelLayers.JELLYFISH)), 0.4f,
+                WitchHatShapes.jellyfish(), "body", "head");
     }
 
     @Override
