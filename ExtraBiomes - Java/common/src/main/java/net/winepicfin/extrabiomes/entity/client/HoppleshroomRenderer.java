@@ -1,7 +1,6 @@
 package net.winepicfin.extrabiomes.entity.client;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -9,7 +8,7 @@ import net.winepicfin.extrabiomes.entity.client.state.HoppleshroomRenderState;
 import net.winepicfin.extrabiomes.entity.custom.HoppleshroomEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class HoppleshroomRenderer extends MobRenderer<HoppleshroomEntity, HoppleshroomRenderState, HoppleshroomModel<HoppleshroomRenderState>> {
+public class HoppleshroomRenderer extends WitchHatMobRenderer<HoppleshroomEntity, HoppleshroomRenderState, HoppleshroomModel<HoppleshroomRenderState>> {
     // Index order must stay stable — it maps to the variant int stored on the entity.
     private static final String[] COLOURS = {
             "black", "blue", "brown", "crimson", "cyan", "green",
@@ -25,7 +24,8 @@ public class HoppleshroomRenderer extends MobRenderer<HoppleshroomEntity, Hopple
     }
 
     public HoppleshroomRenderer(EntityRendererProvider.Context context) {
-        super(context, new HoppleshroomModel<>(context.bakeLayer(ModModelLayers.HOPPLESHROOM)), 0.3f);
+        super(context, new HoppleshroomModel<>(context.bakeLayer(ModModelLayers.HOPPLESHROOM)), 0.3f,
+                WitchHatShapes.hoppleshroom(), "hat");
     }
 
     @Override
