@@ -12,6 +12,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.entity.client.JellyfishModel;
 import net.winepicfin.extrabiomes.entity.WitchHatSeason;
 import org.jetbrains.annotations.NotNull;
 
@@ -52,7 +53,12 @@ public class WitchHatLayer<T extends LivingEntity, M extends HierarchicalModel<T
             return;
         }
         poseStack.pushPose();
-        wearingParts.forEach(part -> part.translateAndRotate(poseStack));
+        for (ModelPart part : wearingParts) {
+            part.translateAndRotate(poseStack);
+            if (getParentModel() instanceof JellyfishModel<?> jellyfish) {
+                jellyfish.scaleWornPart(part, poseStack);
+            }
+        }
         hat.render(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))), packedLight,
                 LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
         poseStack.popPose();
