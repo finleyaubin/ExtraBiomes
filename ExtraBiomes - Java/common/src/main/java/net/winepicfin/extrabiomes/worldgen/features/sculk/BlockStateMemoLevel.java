@@ -21,7 +21,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.attribute.EnvironmentAttributeReader;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -237,11 +236,6 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     @Override
     public int getMinY() {
         return real.getMinY();
-    }
-
-    @Override
-    public EnvironmentAttributeReader environmentAttributes() {
-        return real.environmentAttributes();
     }
 
     @Override
