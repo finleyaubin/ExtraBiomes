@@ -11,7 +11,7 @@ on:
       - '**Bedrock**'
     paths:
       - '.github/workflows/**'
-      - 'Changelogs/**'
+      - 'docs/Changelogs/**'
       - '**.md'
   pull_request:
     branches-ignore:
@@ -19,7 +19,7 @@ on:
       - '**Bedrock**'
     paths:
       - '.github/workflows/**'
-      - 'Changelogs/**'
+      - 'docs/Changelogs/**'
       - '**.md'
 
 permissions:
