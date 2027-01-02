@@ -57,23 +57,6 @@ import net.winepicfin.extrabiomes.neoforge.entity.client.layers.WolfFrogHatLayer
 
 @EventBusSubscriber(modid = ExtraBiomes.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModEventBusClientEvents {
-    // NeoForge has no "enabled by default but removable" pack, so it is selected once and then left to the player.
-    @SubscribeEvent
-    public static void enablePanoramaPackOnFirstLaunch(ScreenEvent.Init.Post event) {
-        if (!(event.getScreen() instanceof TitleScreen)) return;
-        Path alreadyEnabled = FMLPaths.CONFIGDIR.get().resolve("extrabiomes-panoramas-enabled");
-        if (Files.exists(alreadyEnabled)) return;
-        try {
-            Files.createFile(alreadyEnabled);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        PackRepository packs = Minecraft.getInstance().getResourcePackRepository();
-        if (packs.addPack("mod/extrabiomes:resourcepacks/panoramas")) {
-            Minecraft.getInstance().options.updateResourcePacks(packs);
-        }
-    }
-
     @SubscribeEvent
     public static void addPanoramaResourcePack(AddPackFindersEvent event) {
         event.addPackFinders(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "resourcepacks/panoramas"),
@@ -138,6 +121,26 @@ public class ModEventBusClientEvents {
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         if (ModFluidTypes.GOO_FLUID_TYPE.get() instanceof BaseFluidType gooFluidType) {
             event.registerFluidType(gooFluidType, gooFluidType);
+        }
+    }
+
+    @EventBusSubscriber(modid = ExtraBiomes.MOD_ID, value = Dist.CLIENT)
+    public static class PanoramaPackFirstLaunch {
+        // NeoForge has no "enabled by default but removable" pack, so it is selected once and then left to the player.
+        @SubscribeEvent
+        public static void enablePanoramaPackOnFirstLaunch(ScreenEvent.Init.Post event) {
+            if (!(event.getScreen() instanceof TitleScreen)) return;
+            Path alreadyEnabled = FMLPaths.CONFIGDIR.get().resolve("extrabiomes-panoramas-enabled");
+            if (Files.exists(alreadyEnabled)) return;
+            try {
+                Files.createFile(alreadyEnabled);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
+            PackRepository packs = Minecraft.getInstance().getResourcePackRepository();
+            if (packs.addPack("mod/extrabiomes:resourcepacks/panoramas")) {
+                Minecraft.getInstance().options.updateResourcePacks(packs);
+            }
         }
     }
 
