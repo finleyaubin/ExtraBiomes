@@ -50,6 +50,7 @@ public class ModConfigureFeatures {
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context){
         // Bedrock's single hand-built tree; the anchor is the middle of its trunk.
+        Identifier mysticTree = Identifier.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "tree/mystic_tree");
         BlockPos mysticTrunk = new BlockPos(7, 0, 8);
         register(context, MYSTIC_KEY, ModStructureScatterFeatures.SINGLE_STRUCTURE.get(), new SingleStructureConfiguration(mysticTree, Optional.empty(), 0, false, Optional.of(mysticTrunk),
                 MYSTIC_MIN_CLEAR_FRACTION, false, List.of(), 0.0F, false, false, false, false, MYSTIC_ROOT_DEPTH));

@@ -100,7 +100,7 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
     // One heightmap read instead of a column of air reads; only worth asking above sea level.
     private boolean isOpenSky(WorldGenLevel level, VegetationPatchConfiguration config, ChunkAccess chunk, BlockPos column) {
         return column.getY() >= level.getSeaLevel()
-                && chunk.getHeight(Heightmap.Types.WORLD_SURFACE, column.getX(), column.getZ()) < column.getY() - config.verticalRange() - 1;
+                && chunk.getHeight(Heightmap.Types.WORLD_SURFACE, column.getX(), column.getZ()) < column.getY() - config.verticalRange - 1;
     }
 
     /** Moves pos where vanilla's two searches end; returns the block under it, or null if pos is not air. */
