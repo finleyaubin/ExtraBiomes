@@ -3,6 +3,7 @@ package net.winepicfin.extrabiomes.entity.client.layers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -48,7 +49,7 @@ public class WitchHatLayer<S extends WitchHatRenderState, M extends EntityModel<
         }
         poseStack.pushPose();
         wearingParts.forEach(part -> part.translateAndRotate(poseStack));
-        collector.submitModelPart(hat, poseStack, RenderType.entityCutout(hatTexture(state)), light,
+        collector.submitModelPart(hat, poseStack, RenderType.entityCutoutNoCull(hatTexture(state)), light,
                 LivingEntityRenderer.getOverlayCoords(state, 0.0F), null, false, false, -1, null, state.outlineColor);
         poseStack.popPose();
     }
