@@ -67,10 +67,11 @@ public record CavePillarFeature(BlockState state, boolean hanging, int minHeight
     }
 
     private boolean crowded(WorldGenLevel level, BlockPos origin, int growth) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -SPACING; dx <= SPACING; dx++) {
             for (int dz = -SPACING; dz <= SPACING; dz++) {
                 for (int depth = 0; depth < SPACING_DEPTH; depth++) {
-                    if (level.getBlockState(origin.offset(dx, depth * growth, dz)).is(state.getBlock())) {
+                    if (level.getBlockState(pos.setWithOffset(origin, dx, depth * growth, dz)).is(state.getBlock())) {
                         return true;
                     }
                 }
