@@ -24,8 +24,6 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraft.world.level.material.Material;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -36,9 +34,7 @@ import net.winepicfin.extrabiomes.worldgen.structure.SurfaceJigsawFeature;
 import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.MysticTrunkPlacer;
 
 import java.io.File;
 import java.io.IOException;
@@ -131,6 +127,8 @@ public final class DatapackRegistries {
                 new net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.FallenJungleTreeFeature(NoneFeatureConfiguration.CODEC));
         register(Registry.FEATURE, "underground_jungle_multi",
                 new net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeature(net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeatureConfiguration.CODEC));
+        register(Registry.FEATURE, "underground_jungle_grass_floor",
+                new net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.GrassFloorPatchFeature(net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration.CODEC));
         register(Registry.FEATURE, "snow_patch",
                 new net.winepicfin.extrabiomes.worldgen.features.larchforest.SnowPatchFeature(NoneFeatureConfiguration.CODEC));
         register(Registry.FEATURE, "netherlands_wheat_field",
@@ -175,14 +173,8 @@ public final class DatapackRegistries {
         register(Registry.STRUCTURE_FEATURE, "windmill", new WindmillStructure());
         register(Registry.STRUCTURE_FEATURE, "pirate_village", new PirateVillageStructure());
         register(Registry.STRUCTURE_FEATURE, "pirate_cove", new PirateCoveStructure());
-        register(Registry.TREE_DECORATOR_TYPES, "cave_vine_tree_decorator",
-                construct(TreeDecoratorType.class, CaveVineTreeDecorator.CODEC));
-        register(Registry.TRUNK_PLACER_TYPES, "mystic_trunk_placer",
-                construct(TrunkPlacerType.class, MysticTrunkPlacer.CODEC));
         register(Registry.FOLIAGE_PLACER_TYPES, "larch_foliage_placer",
                 construct(FoliagePlacerType.class, LarchFoliagePlacer.CODEC));
-        register(Registry.FOLIAGE_PLACER_TYPES, "rounded_crown_foliage_placer",
-                construct(FoliagePlacerType.class, net.winepicfin.extrabiomes.worldgen.tree.custom.RoundedCrownFoliagePlacer.CODEC));
         // Registers itself on class load.
         ModCriteriaTriggers.LURED_PIRANHA_WITH_BAIT.getId();
     }

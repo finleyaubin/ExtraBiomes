@@ -8,8 +8,7 @@ import net.winepicfin.extrabiomes.ExtraBiomes;
 
 public class ModConfigureFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MYSTIC_KEY = registerKey("mystic");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MYSTIC_LARGE_KEY = registerKey("mystic_large");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MYSTIC_SELECT_KEY = registerKey("mystic_select");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MYSTIC_SAPLING_KEY = registerKey("mystic_sapling");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKY_KEY = registerKey("sky");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHARRED_KEY = registerKey("charred");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LARCH_KEY = registerKey("larch");

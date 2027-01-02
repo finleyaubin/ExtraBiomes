@@ -143,6 +143,15 @@ public class JellyfishModel<T extends Entity> extends HierarchicalModel<T> {
 		poseStack.popPose();
 	}
 
+	// ModelPart has no scale fields before 1.19, so layers that follow a part have to repeat renderToBuffer's scaling.
+	public void scaleWornPart(ModelPart part, PoseStack poseStack) {
+		if (part == this.body) {
+			poseStack.scale(1.0f, this.bodyScaleY, 1.0f);
+		} else if (part == this.head) {
+			poseStack.scale(this.headScale, this.headScale, this.headScale);
+		}
+	}
+
 	@Override
 	public ModelPart root() {
 		return this.modelRoot;

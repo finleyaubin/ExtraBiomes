@@ -36,8 +36,7 @@
     [
       "minecraft:amethyst_geode",
       "extrabiomes:glacier_moraine",
-      "extrabiomes:glacier_erratic",
-      "extrabiomes:glacier_top_ice"
+      "extrabiomes:glacier_erratic"
     ],
     [
       "minecraft:monster_room",

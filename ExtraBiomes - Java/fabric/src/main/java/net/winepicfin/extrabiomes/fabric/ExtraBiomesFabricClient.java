@@ -1,6 +1,8 @@
 package net.winepicfin.extrabiomes.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -72,6 +74,9 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
         DenseCloudSteam.init();
         GeckoLib.initialize();
         GeoArmorRenderer.registerArmorRenderer(new FrogHelmetRenderer(), ModItems.FROG_HELMET.get());
+        ResourceManagerHelper.registerBuiltinResourcePack(new ResourceLocation(ExtraBiomes.MOD_ID, "panoramas"),
+                FabricLoader.getInstance().getModContainer(ExtraBiomes.MOD_ID).orElseThrow(),
+                "ExtraBiomes Panoramas", ResourcePackActivationType.DEFAULT_ENABLED);
         ParticleFactoryRegistry.getInstance().register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
         // No Fabric equivalent of Forge's Sheets.addWoodType is needed here: Fabric API's
         // WoodTypeRegistry-backed registration (see platform/fabric/ExtraBiomesExpectPlatformImpl)

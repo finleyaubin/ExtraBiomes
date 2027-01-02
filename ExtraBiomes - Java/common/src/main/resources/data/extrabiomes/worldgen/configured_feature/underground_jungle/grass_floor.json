@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:vegetation_patch",
+  "type": "extrabiomes:underground_jungle_grass_floor",
   "config": {
     "depth": 1,
     "extra_bottom_block_chance": 0.0,

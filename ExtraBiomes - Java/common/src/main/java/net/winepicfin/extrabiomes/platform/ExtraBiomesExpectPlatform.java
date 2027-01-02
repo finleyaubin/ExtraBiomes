@@ -22,12 +22,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.List;
@@ -38,8 +34,8 @@ import java.util.function.Supplier;
  * Hooks for the handful of common-module registrations that need a genuinely Forge-patched
  * class to compile: custom Block subclasses overriding Forge-only extension methods (moved to
  * forge/ as ModLogs/StickPileBlock), and vanilla registries whose constructor/registration
- * method Forge's access transformer widens from private (WoodType.register, TreeDecoratorType,
- * TrunkPlacerType) - common's compile classpath resolves plain vanilla Minecraft, so neither is
+ * method Forge's access transformer widens from private (WoodType.register,
+ * FoliagePlacerType) - common's compile classpath resolves plain vanilla Minecraft, so neither is
  * visible there directly. See forge/.../platform/ExtraBiomesExpectPlatformImpl for the real
  * implementations.
  */
@@ -56,16 +52,6 @@ public class ExtraBiomesExpectPlatform {
 
     @ExpectPlatform
     public static WoodType registerWoodType(WoodType woodType) {
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
-    public static <P extends TreeDecorator> TreeDecoratorType<P> createTreeDecoratorType(Codec<P> codec) {
-        throw new AssertionError();
-    }
-
-    @ExpectPlatform
-    public static <P extends TrunkPlacer> TrunkPlacerType<P> createTrunkPlacerType(Codec<P> codec) {
         throw new AssertionError();
     }
 
