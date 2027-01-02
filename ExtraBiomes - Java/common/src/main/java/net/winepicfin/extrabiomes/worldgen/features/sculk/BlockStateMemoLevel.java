@@ -19,11 +19,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.blockscan.BlockMatcher;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkSource;
@@ -204,8 +204,8 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     }
 
     @Override
-    public Holder<Biome> getUncachedBiome(int a0, int a1, int a2) {
-        return real.getUncachedBiome(a0, a1, a2);
+    public Holder<Biome> getUncachedNoiseBiome(int a0, int a1, int a2) {
+        return real.getUncachedNoiseBiome(a0, a1, a2);
     }
 
     @Override
@@ -219,8 +219,8 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     }
 
     @Override
-    public BlockMatcher findBlocksIn(BlockPos a0, BlockPos a1) {
-        return real.findBlocksIn(a0, a1);
+    public BiomeManager getBiomeManager() {
+        return real.getBiomeManager();
     }
 
     @Override
@@ -236,11 +236,6 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     @Override
     public FeatureFlagSet enabledFeatures() {
         return real.enabledFeatures();
-    }
-
-    @Override
-    public boolean anyHeightMatches(Heightmap.Types a0, int a1, int a2, int a3, int a4, int a5, int a6) {
-        return real.anyHeightMatches(a0, a1, a2, a3, a4, a5, a6);
     }
 
     @Override

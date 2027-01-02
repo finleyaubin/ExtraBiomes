@@ -309,7 +309,7 @@ public class BrycePillarsFeature extends Feature<BrycePillarsConfiguration> {
     }
 
     // Block names, not config.hashCode(): block states hash by identity, which changes on every JVM start.
-    static long bandSeed(long worldSeed, BrycePillarsFeature config) {
+    static long bandSeed(long worldSeed, BrycePillarsConfiguration config) {
         String recipe = config.backgroundMaterial().toString() + config.streakPalette();
         return worldSeed ^ recipe.hashCode();
     }

@@ -14,7 +14,7 @@ class BrycePillarsBandSeedTest {
     void bandSeedDependsOnlyOnWorldSeedAndBlockNames() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
-        BrycePillarsFeature config = new BrycePillarsFeature(
+        BrycePillarsConfiguration config = new BrycePillarsConfiguration(
                 Blocks.TERRACOTTA.defaultBlockState(), List.of(Blocks.TUFF.defaultBlockState()));
 
         long expected = 42L ^ "Block{minecraft:terracotta}[Block{minecraft:tuff}]".hashCode();

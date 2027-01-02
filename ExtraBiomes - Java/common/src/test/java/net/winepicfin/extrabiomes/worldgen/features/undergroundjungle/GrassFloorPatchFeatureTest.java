@@ -5,14 +5,11 @@ import net.minecraft.core.BlockPos;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Lifecycle;
 import net.minecraft.core.Holder;
-import net.minecraft.core.MappedRegistry;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.IdMapper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.server.Bootstrap;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.ChunkPos;
@@ -24,7 +21,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.PalettedContainerFactory;
 import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.Strategy;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.levelgen.DebugLevelSource;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -54,21 +53,19 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class GrassFloorPatchFeatureTest {
     private static final LevelHeightAccessor HEIGHT = LevelHeightAccessor.create(-64, 384);
-    private static final TagKey<Block> REPLACEABLE = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("extrabiomes", "test_replaceable"));
-    private static Registry<Biome> biomes;
+    private static PalettedContainerFactory containers;
     private static ChunkGenerator generator;
 
     @BeforeAll
     static void bootstrap() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
-        MappedRegistry<Biome> registry = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
-        Holder.Reference<Biome> plains = registry.register(Biomes.PLAINS,
-                VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).value(), net.minecraft.core.RegistrationInfo.BUILT_IN);
-        biomes = registry.freeze();
+        Holder.Reference<Biome> plains = VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+        IdMapper<Holder<Biome>> biomes = new IdMapper<>();
+        biomes.add(plains);
         generator = new DebugLevelSource(plains);
-        BuiltInRegistries.BLOCK.bindTags(Map.of(REPLACEABLE,
-                List.of(Blocks.STONE.builtInRegistryHolder(), Blocks.DIRT.builtInRegistryHolder())));
+        containers = new PalettedContainerFactory(Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY),
+                Blocks.AIR.defaultBlockState(), null, Strategy.createForBiomes(biomes), plains, null);
     }
 
     @Test
@@ -135,7 +132,7 @@ class GrassFloorPatchFeatureTest {
         Map<ChunkPos, ProtoChunk> chunks = new HashMap<>();
         for (int cx = -1; cx <= 1; cx++) {
             for (int cz = -1; cz <= 1; cz++) {
-                ProtoChunk chunk = new ProtoChunk(new ChunkPos(cx, cz), UpgradeData.EMPTY, HEIGHT, biomes, null);
+                ProtoChunk chunk = new ProtoChunk(new ChunkPos(cx, cz), UpgradeData.EMPTY, HEIGHT, containers, null);
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
                         int surface = openSky ? y - 12 + random.nextInt(16) : HEIGHT.getMaxY();
@@ -164,11 +161,11 @@ class GrassFloorPatchFeatureTest {
             }
             case "setBlock" -> {
                 BlockPos pos = (BlockPos) args[0];
-                chunks.get(new ChunkPos(pos)).getSections()[HEIGHT.getSectionIndex(pos.getY())]
+                chunks.get(ChunkPos.containing(pos)).getSections()[HEIGHT.getSectionIndex(pos.getY())]
                         .setBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15, (BlockState) args[1], false);
                 yield true;
             }
-            case "getMinBuildHeight" -> HEIGHT.getMinBuildHeight();
+            case "getMinY" -> HEIGHT.getMinY();
             case "getHeight" -> HEIGHT.getHeight();
             case "getSeaLevel" -> 63;
             default -> InvocationHandler.invokeDefault(proxy, method, args);
@@ -178,7 +175,7 @@ class GrassFloorPatchFeatureTest {
     }
 
     private static BlockState state(Map<ChunkPos, ProtoChunk> chunks, BlockPos pos) {
-        return chunks.get(new ChunkPos(pos)).getBlockState(pos);
+        return chunks.get(ChunkPos.containing(pos)).getBlockState(pos);
     }
 
     private static VegetationPatchFeature feature(Function<Codec<VegetationPatchConfiguration>, VegetationPatchFeature> constructor) {
@@ -186,7 +183,7 @@ class GrassFloorPatchFeatureTest {
     }
 
     private static VegetationPatchConfiguration config(float edgeChance, Recorder vegetation) {
-        return new VegetationPatchConfiguration(REPLACEABLE, BlockStateProvider.simple(Blocks.GRASS_BLOCK),
+        return new VegetationPatchConfiguration(HolderSet.direct(Block::builtInRegistryHolder, Blocks.STONE, Blocks.DIRT), BlockStateProvider.simple(Blocks.GRASS_BLOCK),
                 Holder.direct(new PlacedFeature(Holder.direct(new ConfiguredFeature<>(vegetation, NoneFeatureConfiguration.INSTANCE)), List.of())),
                 CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.4F, ConstantInt.of(4), edgeChance);
     }

@@ -39,7 +39,6 @@ class MemoisedSculkPatchTest {
         List<BiConsumer<WorldGenLevel, BlockPos>> writes = List.of(
                 (level, at) -> level.setBlock(at, sculk, 2),
                 (level, at) -> level.setBlock(at, sculk, 2, 512),
-                (level, at) -> level.setBlockAndUpdate(at, sculk),
                 (level, at) -> level.removeBlock(at, false),
                 (level, at) -> level.destroyBlock(at, false),
                 (level, at) -> level.destroyBlock(at, false, null),

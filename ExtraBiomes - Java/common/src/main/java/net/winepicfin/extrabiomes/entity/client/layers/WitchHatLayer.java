@@ -50,7 +50,7 @@ public class WitchHatLayer<S extends WitchHatRenderState, M extends EntityModel<
         poseStack.pushPose();
         wearingParts.forEach(part -> part.translateAndRotate(poseStack));
         collector.submitModelPart(hat, poseStack, RenderTypes.entityCutout(hatTexture(state)), light,
-                LivingEntityRenderer.getOverlayCoords(state, 0.0F), null, -1, state.outlineColor);
+                LivingEntityRenderer.getOverlayCoords(state, 0.0F), null, -1, null, state.outlineColor);
         poseStack.popPose();
     }
 }
