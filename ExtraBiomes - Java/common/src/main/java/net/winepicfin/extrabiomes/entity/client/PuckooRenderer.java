@@ -3,7 +3,6 @@ package net.winepicfin.extrabiomes.entity.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.client.layers.PuckooBaseModelLayers;
@@ -12,9 +11,10 @@ import net.winepicfin.extrabiomes.entity.client.layers.PuckooSaddleLayer;
 import net.winepicfin.extrabiomes.entity.custom.PuckooEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class PuckooRenderer extends MobRenderer<PuckooEntity, PuckooModel<PuckooEntity>> {
+public class PuckooRenderer extends WitchHatMobRenderer<PuckooEntity, PuckooModel<PuckooEntity>> {
     public PuckooRenderer(EntityRendererProvider.Context pContext) {
-        super(pContext, new PuckooModel<>(pContext.bakeLayer(PuckooBaseModelLayers.PUCKOO_BASE_LAYER)),0.5f);
+        super(pContext, new PuckooModel<>(pContext.bakeLayer(PuckooBaseModelLayers.PUCKOO_BASE_LAYER)), 0.5f,
+                WitchHatShapes.puckoo(), "neck", "head");
         this.addLayer(new PuckooKoiLayer(this));
         this.addLayer(new PuckooSaddleLayer(this));
     }
