@@ -3,7 +3,7 @@ package net.winepicfin.extrabiomes.worldgen.features.undergroundjungle;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -23,7 +23,7 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
     }
 
     @Override
-    protected Set<BlockPos> placeGroundPatch(WorldGenLevel level, VegetationPatchConfiguration config, RandomSource random, BlockPos origin,
+    protected Set<BlockPos> placeGroundPatch(WorldGenLevel level, VegetationPatchConfiguration config, Random random, BlockPos origin,
                                              Predicate<BlockState> replaceable, int xRadius, int zRadius) {
         if (!canHaveFloor(level, config, origin, xRadius, zRadius)) {
             skipEdgeRolls(config, random, xRadius, zRadius);
@@ -33,7 +33,7 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
     }
 
     // Vanilla rolls once per edge column whatever the terrain, so skipping the scan must still roll.
-    private void skipEdgeRolls(VegetationPatchConfiguration config, RandomSource random, int xRadius, int zRadius) {
+    private void skipEdgeRolls(VegetationPatchConfiguration config, Random random, int xRadius, int zRadius) {
         if (config.extraEdgeColumnChance != 0.0F) {
             for (int edge = 4 * (xRadius + zRadius - 1); edge > 0; edge--) {
                 random.nextFloat();
@@ -64,7 +64,7 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
         return false;
     }
 
-    private Set<BlockPos> scanColumns(WorldGenLevel level, VegetationPatchConfiguration config, RandomSource random, BlockPos origin,
+    private Set<BlockPos> scanColumns(WorldGenLevel level, VegetationPatchConfiguration config, Random random, BlockPos origin,
                                       Predicate<BlockState> replaceable, int xRadius, int zRadius) {
         BlockPos.MutableBlockPos pos = origin.mutable();
         BlockPos.MutableBlockPos belowPos = pos.mutable();
@@ -126,7 +126,7 @@ public class GrassFloorPatchFeature extends VegetationPatchFeature {
         return null;
     }
 
-    private boolean coverGround(WorldGenLevel level, VegetationPatchConfiguration config, Predicate<BlockState> replaceable, RandomSource random,
+    private boolean coverGround(WorldGenLevel level, VegetationPatchConfiguration config, Predicate<BlockState> replaceable, Random random,
                                 BlockPos.MutableBlockPos belowPos, int thickness) {
         for (int i = 0; i < thickness; i++) {
             BlockState stateToPlace = config.groundState.getState(random, belowPos);

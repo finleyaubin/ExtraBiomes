@@ -6,11 +6,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.PathPackResources;
+import net.minecraftforge.resource.PathResourcePack;
 import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -63,7 +61,7 @@ public class ModEventBusClientEvents {
     @Mod.EventBusSubscriber(modid = ExtraBiomes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static class PanoramaPackFirstLaunch {
         @SubscribeEvent
-        public static void enableOnTitleScreen(ScreenEvent.Init.Post event) {
+        public static void enableOnTitleScreen(ScreenEvent.InitScreenEvent.Post event) {
             if (!(event.getScreen() instanceof TitleScreen)) return;
             Path alreadyEnabled = FMLPaths.CONFIGDIR.get().resolve("extrabiomes-panoramas-enabled");
             if (Files.exists(alreadyEnabled)) return;
@@ -72,9 +70,12 @@ public class ModEventBusClientEvents {
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
-            PackRepository packs = Minecraft.getInstance().getResourcePackRepository();
-            if (packs.addPack(PANORAMA_PACK_ID)) {
-                Minecraft.getInstance().options.updateResourcePacks(packs);
+            Minecraft minecraft = Minecraft.getInstance();
+            if (!minecraft.options.resourcePacks.contains(PANORAMA_PACK_ID)) {
+                minecraft.options.resourcePacks.add(PANORAMA_PACK_ID);
+                minecraft.options.save();
+                minecraft.options.loadSelectedResourcePacks(minecraft.getResourcePackRepository());
+                minecraft.reloadResourcePacks();
             }
         }
     }
@@ -83,9 +84,8 @@ public class ModEventBusClientEvents {
     public static void addPanoramaResourcePack(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.CLIENT_RESOURCES) return;
         Path root = ModList.get().getModFileById(ExtraBiomes.MOD_ID).getFile().findResource("resourcepacks", "panoramas");
-        Pack pack = Pack.readMetaAndCreate(PANORAMA_PACK_ID, Component.literal("ExtraBiomes Panoramas"), false,
-                id -> new PathPackResources(id, root, false), PackType.CLIENT_RESOURCES, Pack.Position.TOP, PackSource.BUILT_IN);
-        event.addRepositorySource(packs -> packs.accept(pack));
+        event.addRepositorySource((packs, constructor) -> packs.accept(Pack.create(PANORAMA_PACK_ID, false,
+                () -> new PathResourcePack("ExtraBiomes Panoramas", root), constructor, Pack.Position.TOP, PackSource.BUILT_IN)));
     }
 
     @SubscribeEvent
