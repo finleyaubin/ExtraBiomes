@@ -9,7 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.server.Bootstrap;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagLoader;
 import net.minecraft.util.RandomSource;
@@ -68,7 +68,7 @@ class GrassFloorPatchFeatureTest {
         biomes.add(plains);
         containers = new PalettedContainerFactory(Strategy.createForBlockStates(Block.BLOCK_STATE_REGISTRY),
                 Blocks.AIR.defaultBlockState(), null, Strategy.createForBiomes(biomes), plains, null);
-        replaceable = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("extrabiomes", "test_replaceable"));
+        replaceable = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("extrabiomes", "test_replaceable"));
         generator = new DebugLevelSource(plains);
         BuiltInRegistries.BLOCK.prepareTagReload(new TagLoader.LoadResult<>(Registries.BLOCK, Map.of(replaceable,
                 List.of(Blocks.STONE.builtInRegistryHolder(), Blocks.DIRT.builtInRegistryHolder())))).apply();
