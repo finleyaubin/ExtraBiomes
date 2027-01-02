@@ -2,6 +2,7 @@ package net.winepicfin.extrabiomes.worldgen.features.structurescatter;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -23,8 +24,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Reusable Feature that places a single converted (Bedrock -> Java) .nbt structure template
@@ -86,10 +89,13 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
                 // own explicit water fill) would overwrite whatever's already there instead of leaving it untouched.
                 .addProcessor(new BlockIgnoreProcessor(List.of(Blocks.STRUCTURE_VOID)));
         if (config.onlyReplaceAir()) {
-            settings.addProcessor(OnlyReplaceAirProcessor.INSTANCE);
+            // Anchored ones are grown from saplings and push plants aside; scattered pebbles leave them be.
+            settings.addProcessor(config.anchor().isPresent() ? OnlyReplaceAirProcessor.ALSO_PLANTS : OnlyReplaceAirProcessor.INSTANCE);
         }
         if (config.weatheredVariation()) {
             settings.addProcessor(net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.INSTANCE);
+            // Pillars are all full cubes; the edge shape update makes outside vines read past the write window.
+            settings.setKnownShape(true);
         }
         if (config.followTerrain()) {
             settings.addProcessor(new GravityProcessor(Heightmap.Types.OCEAN_FLOOR_WG, config.groundOffset()));
@@ -113,6 +119,11 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
 
         // Must precede any terrain reads: the footprint scan below would otherwise read chunks outside the safe window.
         if (!fitsWithinSafeWriteArea(structureBox, context.origin())) {
+            return false;
+        }
+
+        // Checked at the un-offset heightmap origin so a negative groundOffset doesn't probe underground.
+        if (config.requireGroundedFloor() && !hasSolidFloor(level, structureBox, context.origin().getY() - 1, config.requiredFloorBlocks())) {
             return false;
         }
 
@@ -150,41 +161,65 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
             return false;
         }
 
-        // Checked at the un-offset heightmap origin so a negative groundOffset doesn't probe underground.
-        if (config.requireGroundedFloor() && !hasSolidFloor(level, structureBox, context.origin().getY() - 1, config.requiredFloorBlocks())) {
-            return false;
-        }
+        List<BlockPos> logsAlreadyThere = config.rootDepth() > 0 ? baseLayerLogs(level, structureBox) : List.of();
 
         boolean placed = template.placeInWorld(level, origin, anchor, settings, random, Block.UPDATE_CLIENTS);
         // Real exterior faces are only knowable once the structure is actually in the world - see PillarWeatheringProcessor's javadoc for why this can't be done as a processBlock transform.
         if (placed && config.weatheredVariation()) {
             net.winepicfin.extrabiomes.worldgen.features.stonepillars.PillarWeatheringProcessor.growVegetation(level, structureBox, random);
         }
+        if (placed && config.rootDepth() > 0) {
+            List<BlockPos> treeLogs = baseLayerLogs(level, structureBox);
+            treeLogs.removeAll(logsAlreadyThere);
+            treeLogs.forEach(log -> extendLogDown(level, log, config.rootDepth(), config.onlyReplaceAir()));
+        }
         return placed;
     }
 
+    private static List<BlockPos> baseLayerLogs(WorldGenLevel level, BoundingBox box) {
+        return BlockPos.betweenClosedStream(box.minX(), box.minY(), box.minZ(), box.maxX(), box.minY(), box.maxZ())
+                .filter(pos -> level.getBlockState(pos).is(BlockTags.LOGS))
+                .map(BlockPos::immutable)
+                .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    private static void extendLogDown(WorldGenLevel level, BlockPos base, int maxDepth, boolean onlyReplaceable) {
+        BlockState log = level.getBlockState(base);
+        BlockPos.MutableBlockPos below = base.mutable().move(Direction.DOWN);
+        for (int depth = 0; depth < maxDepth; depth++) {
+            BlockState state = level.getBlockState(below);
+            // A sapling may stand over a player's build, so it only fills what a block could be placed into.
+            if (state.isCollisionShapeFullBlock(level, below) || (onlyReplaceable && !OnlyReplaceAirProcessor.isAirOrPlant(state))) {
+                return;
+            }
+            level.setBlock(below, log, Block.UPDATE_CLIENTS);
+            below.move(Direction.DOWN);
+        }
+    }
+
     /**
-     * Fraction of {@code box} that's currently air (covers regular air, cave air, and void air -
-     * see {@link net.minecraft.world.level.block.state.BlockState#isAir}). Anything already
-     * non-air here is either natural terrain the structure is expected to partially embed into
+     * Fraction of {@code box} that's currently air or water. Anything else already here is either natural terrain the structure is expected to partially embed into
      * (its own base/floor row) or - the case this exists to catch - solid blocks from a previous
      * structure placement that's already sitting in this exact space.
      */
     private static boolean hasEnoughClearSpace(WorldGenLevel level, BoundingBox box, float minClearFraction) {
-        int total = 0;
-        int clear = 0;
+        int total = box.getXSpan() * box.getYSpan() * box.getZSpan();
+        int blocked = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    total++;
-                    if (level.getBlockState(pos.set(x, y, z)).isAir()) {
-                        clear++;
+                    if (!isOpenSpace(level.getBlockState(pos.set(x, y, z))) && (float) (total - ++blocked) / total < minClearFraction) {
+                        return false;
                     }
                 }
             }
         }
-        return total == 0 || (float) clear / total >= minClearFraction;
+        return true;
+    }
+
+    private static boolean isOpenSpace(BlockState state) {
+        return state.isAir() || state.is(Blocks.WATER);
     }
 
     /**
@@ -194,20 +229,20 @@ public class SingleStructureFeature extends Feature<SingleStructureConfiguration
      * water without needing an adjacent explicit water block.
      */
     private static boolean isSubmergedEnough(WorldGenLevel level, BoundingBox box, float minSubmergedFraction) {
-        int total = 0;
-        int submerged = 0;
+        int total = box.getXSpan() * box.getYSpan() * box.getZSpan();
+        int dry = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
-                    total++;
-                    if (level.getFluidState(pos.set(x, y, z)).is(net.minecraft.tags.FluidTags.WATER)) {
-                        submerged++;
+                    if (!level.getFluidState(pos.set(x, y, z)).is(net.minecraft.tags.FluidTags.WATER)
+                            && (float) (total - ++dry) / total < minSubmergedFraction) {
+                        return false;
                     }
                 }
             }
         }
-        return total == 0 || (float) submerged / total >= minSubmergedFraction;
+        return true;
     }
 
     /**
