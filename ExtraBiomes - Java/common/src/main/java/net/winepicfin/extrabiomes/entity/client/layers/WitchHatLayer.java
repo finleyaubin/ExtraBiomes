@@ -53,7 +53,7 @@ public class WitchHatLayer<T extends LivingEntity, M extends HierarchicalModel<T
         }
         poseStack.pushPose();
         wearingParts.forEach(part -> part.translateAndRotate(poseStack));
-        hat.render(poseStack, bufferSource.getBuffer(RenderType.entityCutout(getTextureLocation(entity))), packedLight,
+        hat.render(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))), packedLight,
                 LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
         poseStack.popPose();
     }
