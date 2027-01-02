@@ -1,5 +1,9 @@
 package net.winepicfin.extrabiomes.fabric;
 
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.minecraft.network.chat.Component;
+import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
@@ -68,6 +72,9 @@ public class ExtraBiomesFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         DenseCloudSteam.init();
+        ResourceManagerHelper.registerBuiltinResourcePack(ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "panoramas"),
+                FabricLoader.getInstance().getModContainer(ExtraBiomes.MOD_ID).orElseThrow(),
+                Component.literal("ExtraBiomes Panoramas"), ResourcePackActivationType.DEFAULT_ENABLED);
         ParticleFactoryRegistry.getInstance().register(ModParticles.STEAM.get(), SteamParticle.Provider::new);
         // No Fabric equivalent of Forge's Sheets.addWoodType is needed here: Fabric API's
         // WoodTypeRegistry-backed registration (see platform/fabric/ExtraBiomesExpectPlatformImpl)

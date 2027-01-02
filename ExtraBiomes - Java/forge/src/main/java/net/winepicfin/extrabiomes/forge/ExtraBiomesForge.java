@@ -50,8 +50,6 @@ import net.winepicfin.extrabiomes.worldgen.structure.windmill.ModStructureTypes;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.ModVolcanicPlacementModifiers;
 import net.winepicfin.extrabiomes.worldgen.features.brycepillars.ModBrycePillarsFeatures;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.UndergroundJungleFeatures;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTrunkPlacerTypes;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.ModTreeDecoratorTypes;
 import org.slf4j.Logger;
 import terrablender.api.SurfaceRuleManager;
 
@@ -86,8 +84,6 @@ public class ExtraBiomesForge
         ModBlockEntities.register();
         ModSounds.register();
         ModCriteriaTriggers.register();
-        ModTrunkPlacerTypes.register();
-        ModTreeDecoratorTypes.register();
         ModStructureScatterFeatures.register();
         ModStructureTypes.register();
         ModVolcanicPlacementModifiers.register();

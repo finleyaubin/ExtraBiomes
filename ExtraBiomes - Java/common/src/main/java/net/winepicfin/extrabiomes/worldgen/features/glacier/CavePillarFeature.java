@@ -76,10 +76,11 @@ public class CavePillarFeature extends Feature<CavePillarFeature.Configuration> 
     }
 
     private boolean crowded(WorldGenLevel level, BlockState state, BlockPos origin, int growth) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -SPACING; dx <= SPACING; dx++) {
             for (int dz = -SPACING; dz <= SPACING; dz++) {
                 for (int depth = 0; depth < SPACING_DEPTH; depth++) {
-                    if (level.getBlockState(origin.offset(dx, depth * growth, dz)).is(state.getBlock())) {
+                    if (level.getBlockState(pos.setWithOffset(origin, dx, depth * growth, dz)).is(state.getBlock())) {
                         return true;
                     }
                 }
