@@ -47,10 +47,10 @@ public class DoubleTallGrassFeature implements Feature {
     private static boolean plantTallGrass(WorldGenLevel level, BlockPos lower) {
         BlockPos upper = lower.above();
         BlockState lowerState = level.getBlockState(lower);
-        if (!level.getBiome(lower).is(ModBiomes.MOORLANDS)
-                || !(lowerState.isAir() || lowerState.is(Blocks.SHORT_GRASS))
+        if (!(lowerState.isAir() || lowerState.is(Blocks.SHORT_GRASS))
                 || !level.getBlockState(upper).isAir()
-                || !level.getBlockState(lower.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) {
+                || !level.getBlockState(lower.below()).is(BlockTags.SUBSTRATE_OVERWORLD)
+                || !level.getBiome(lower).is(ModBiomes.MOORLANDS)) {
             return false;
         }
         level.setBlock(lower, Blocks.TALL_GRASS.defaultBlockState().setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER), 2);
