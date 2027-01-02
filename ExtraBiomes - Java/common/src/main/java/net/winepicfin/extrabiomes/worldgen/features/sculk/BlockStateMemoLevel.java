@@ -139,7 +139,7 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     }
 
     @Override
-    public void playSound(Entity a0, BlockPos a1, SoundEvent a2, SoundSource a3, float a4, float a5) {
+    public void playSound(Player a0, BlockPos a1, SoundEvent a2, SoundSource a3, float a4, float a5) {
         real.playSound(a0, a1, a2, a3, a4, a5);
     }
 
@@ -159,7 +159,7 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     }
 
     @Override
-    public void levelEvent(Entity a0, int a1, BlockPos a2, int a3) {
+    public void levelEvent(Player a0, int a1, BlockPos a2, int a3) {
         real.levelEvent(a0, a1, a2, a3);
     }
 

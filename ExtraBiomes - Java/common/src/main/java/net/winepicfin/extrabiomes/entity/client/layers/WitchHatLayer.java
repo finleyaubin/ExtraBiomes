@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -37,7 +36,7 @@ public class WitchHatLayer<S extends WitchHatRenderState, M extends EntityModel<
         return parts;
     }
 
-    private static ResourceLocation hatTexture(EntityRenderState state) {
+    private static ResourceLocation hatTexture(WitchHatRenderState state) {
         String mobId = BuiltInRegistries.ENTITY_TYPE.getKey(state.entityType).getPath();
         return ResourceLocation.fromNamespaceAndPath(ExtraBiomes.MOD_ID, "textures/entity/witch_hats/" + mobId + ".png");
     }

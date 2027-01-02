@@ -23,5 +23,6 @@ public abstract class WitchHatMobRenderer<T extends Mob, S extends WitchHatRende
     public void extractRenderState(T entity, S state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.wearsWitchHat = WitchHatSeason.wearsWitchHat(entity.getName().getString(), LocalDate.now());
+        state.entityType = entity.getType();
     }
 }
