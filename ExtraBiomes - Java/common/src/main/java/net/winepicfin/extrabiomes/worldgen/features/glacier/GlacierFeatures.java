@@ -22,15 +22,11 @@ public class GlacierFeatures {
             configuredKey("glacier_ice");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIER_PACKED_ICE_KEY =
             configuredKey("glacier_packed_ice");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIER_TOP_ICE_KEY =
-            configuredKey("glacier_top_ice");
 
     public static final ResourceKey<PlacedFeature> GLACIER_ICE_PLACED_KEY =
             placedKey("glacier_ice");
     public static final ResourceKey<PlacedFeature> GLACIER_PACKED_ICE_PLACED_KEY =
             placedKey("glacier_packed_ice");
-    public static final ResourceKey<PlacedFeature> GLACIER_TOP_ICE_PLACED_KEY =
-            placedKey("glacier_top_ice");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SELECT_SNOW_DRIFT_KEY =
             configuredKey("select_snow_drift");

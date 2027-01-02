@@ -113,6 +113,8 @@ public class UndergroundJungleFeatures {
             FEATURES.register("underground_jungle_fallen_jungle_tree", () -> new FallenJungleTreeFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistrySupplier<MultiFeature> MULTI_FEATURE =
             FEATURES.register("underground_jungle_multi", () -> new MultiFeature(MultiFeatureConfiguration.CODEC));
+    public static final RegistrySupplier<GrassFloorPatchFeature> GRASS_FLOOR_FEATURE =
+            FEATURES.register("underground_jungle_grass_floor", () -> new GrassFloorPatchFeature(VegetationPatchConfiguration.CODEC));
 
     /** Must be called once from the mod's main class, e.g. {@code UndergroundJungleFeatures.register(modEventBus);}. */
     public static void register() {

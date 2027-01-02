@@ -14,6 +14,7 @@ import net.winepicfin.extrabiomes.worldgen.features.glacier.ErraticFeature;
 import net.winepicfin.extrabiomes.worldgen.features.glacier.GlacierFinishFeature;
 import net.winepicfin.extrabiomes.worldgen.features.glacier.IceEncasedLootFeature;
 import net.winepicfin.extrabiomes.worldgen.features.glacier.MeltwaterStreamFeature;
+import net.winepicfin.extrabiomes.worldgen.features.sculk.MemoisedSculkPatchFeature;
 import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
 import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
 import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
@@ -48,6 +49,8 @@ public class ModVolcanicPlacementModifiers {
 
     public static final RegistrySupplier<CavePillarFeature> GLACIER_CAVE_PILLAR = FEATURES.register("glacier_cave_pillar", () -> new CavePillarFeature(CavePillarFeature.Configuration.CODEC));
     public static final RegistrySupplier<ErraticFeature> GLACIER_ERRATIC = FEATURES.register("glacier_erratic", () -> new ErraticFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final RegistrySupplier<MemoisedSculkPatchFeature> MEMOISED_SCULK_PATCH = FEATURES.register("memoised_sculk_patch", MemoisedSculkPatchFeature::new);
 
     public static void register() {
         MODIFIERS.register();
