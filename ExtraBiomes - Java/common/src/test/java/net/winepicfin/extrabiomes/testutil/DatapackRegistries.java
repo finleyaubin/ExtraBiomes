@@ -80,8 +80,7 @@ import java.util.regex.Pattern;
 // the raw JSON straight out of a ResourceManager, resolving Holder/tag cross-references between
 // files as it goes.
 //
-// This mod's own custom registry entries (Block/Item/Feature/PlacementModifierType/StructureType/
-// TreeDecoratorType/TrunkPlacerType ids that configured_feature/placed_feature/biome JSON
+// This mod's own custom registry entries (Block/Item/Feature/PlacementModifierType/StructureType ids that configured_feature/placed_feature/biome JSON
 // reference) are normally added via Architectury's DeferredRegister from each platform module's
 // mod entrypoint (fabric/ExtraBiomesFabric, neoforge/ExtraBiomesForge) - not available here, since
 // DeferredRegister needs a real platform's RegistrarManager (throws the same unimplemented-
@@ -95,8 +94,8 @@ import java.util.regex.Pattern;
 // Block/Item ids are discovered dynamically (scanModIdReferences(), matching every
 // "extrabiomes:..." string the datapack JSON itself references) rather than hand-listed, so new
 // blocks/items need no update here - only their id needs to exist, not a specific Block/Item
-// subclass or behavior. The custom Feature/PlacementModifierType/StructureType/TreeDecoratorType/
-// TrunkPlacerType entries can't be discovered the same way: their JSON "config" bodies need the
+// subclass or behavior. The custom Feature/PlacementModifierType/StructureType
+// entries can't be discovered the same way: their JSON "config" bodies need the
 // real Java class's real Codec to validate (a placeholder object's codec would happily accept any
 // shape, defeating the point), so that short, rarely-changing list stays explicit below - adding a
 // new one of *those* is a deliberate code change anyway.
