@@ -50,6 +50,7 @@ import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStruc
 import net.winepicfin.extrabiomes.worldgen.features.structurescatter.SingleStructureFeature;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.CaveVineFeature;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.FallenJungleTreeFeature;
+import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.GrassFloorPatchFeature;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeature;
 import net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeatureConfiguration;
 import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.BasaltBankFeature;
@@ -61,9 +62,7 @@ import net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.RiverNois
 import net.winepicfin.extrabiomes.worldgen.structure.piratecove.PirateCoveStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.piratevillage.PirateVillageStructure;
 import net.winepicfin.extrabiomes.worldgen.structure.windmill.WindmillStructure;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.CaveVineTreeDecorator;
 import net.winepicfin.extrabiomes.worldgen.tree.custom.LarchFoliagePlacer;
-import net.winepicfin.extrabiomes.worldgen.tree.custom.MysticTrunkPlacer;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -192,6 +191,8 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_cave_vine", new CaveVineFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_fallen_jungle_tree", new FallenJungleTreeFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_multi", new MultiFeature(MultiFeatureConfiguration.CODEC));
+        register(BuiltInRegistries.FEATURE, Registries.FEATURE, "underground_jungle_grass_floor", new GrassFloorPatchFeature(net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration.CODEC));
+        register(BuiltInRegistries.FEATURE, Registries.FEATURE, "memoised_sculk_patch", new net.winepicfin.extrabiomes.worldgen.features.sculk.MemoisedSculkPatchFeature());
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "basalt_bank", new BasaltBankFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "lava_flow_kickstart", new net.winepicfin.extrabiomes.worldgen.features.volcanicmosstundra.LavaFlowKickstartFeature(NoneFeatureConfiguration.CODEC));
         register(BuiltInRegistries.FEATURE, Registries.FEATURE, "glacier_ceiling_lavafall", new net.winepicfin.extrabiomes.worldgen.features.glacier.CeilingLavafallFeature(NoneFeatureConfiguration.CODEC));
@@ -222,16 +223,6 @@ public final class DatapackRegistries {
         register(BuiltInRegistries.STRUCTURE_TYPE, Registries.STRUCTURE_TYPE, "pirate_village", (StructureType<PirateVillageStructure>) () -> PirateVillageStructure.CODEC);
         BuiltInRegistries.STRUCTURE_TYPE.freeze();
 
-        setFrozen(BuiltInRegistries.TREE_DECORATOR_TYPE, false);
-        register(BuiltInRegistries.TREE_DECORATOR_TYPE, Registries.TREE_DECORATOR_TYPE, "cave_vine_tree_decorator",
-                newTreeDecoratorType(CaveVineTreeDecorator.CODEC));
-        BuiltInRegistries.TREE_DECORATOR_TYPE.freeze();
-
-        setFrozen(BuiltInRegistries.TRUNK_PLACER_TYPE, false);
-        register(BuiltInRegistries.TRUNK_PLACER_TYPE, Registries.TRUNK_PLACER_TYPE, "mystic_trunk_placer",
-                newTrunkPlacerType(MysticTrunkPlacer.CODEC));
-        BuiltInRegistries.TRUNK_PLACER_TYPE.freeze();
-
         setFrozen(BuiltInRegistries.FOLIAGE_PLACER_TYPE, false);
         register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, Registries.FOLIAGE_PLACER_TYPE, "larch_foliage_placer",
                 newFoliagePlacerType(LarchFoliagePlacer.CODEC));
@@ -240,32 +231,6 @@ public final class DatapackRegistries {
         setFrozen(BuiltInRegistries.TRIGGER_TYPES, false);
         register(BuiltInRegistries.TRIGGER_TYPES, Registries.TRIGGER_TYPE, "lured_piranha_with_bait", new BaitLureTrigger());
         BuiltInRegistries.TRIGGER_TYPES.freeze();
-    }
-
-    // TreeDecoratorType/TrunkPlacerType's constructors are private in vanilla - real mods reach
-    // them via an access-transformed/mixin-widened platform call
-    // (ExtraBiomesExpectPlatform.createTreeDecoratorType/createTrunkPlacerType), which itself needs
-    // a real platform module. Reflection reaches the same private constructor directly.
-    @SuppressWarnings("unchecked")
-    private static <P extends net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator> TreeDecoratorType<P> newTreeDecoratorType(MapCodec<P> codec) {
-        try {
-            Constructor<TreeDecoratorType> ctor = TreeDecoratorType.class.getDeclaredConstructor(MapCodec.class);
-            ctor.setAccessible(true);
-            return (TreeDecoratorType<P>) ctor.newInstance(codec);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <P extends net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer> TrunkPlacerType<P> newTrunkPlacerType(MapCodec<P> codec) {
-        try {
-            Constructor<TrunkPlacerType> ctor = TrunkPlacerType.class.getDeclaredConstructor(MapCodec.class);
-            ctor.setAccessible(true);
-            return (TrunkPlacerType<P>) ctor.newInstance(codec);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
     }
 
     @SuppressWarnings("unchecked")

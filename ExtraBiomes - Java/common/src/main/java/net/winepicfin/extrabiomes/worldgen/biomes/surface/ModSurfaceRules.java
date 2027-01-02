@@ -30,6 +30,8 @@ public class ModSurfaceRules {
     private static final int TOP_DEPTH = 3;
     private static final int FOUNDATION_DEPTH = 10;
     private static final int SEA_LEVEL = 63;
+    private static final int GLACIER_ICE_BOTTOM = 60;
+    private static final int GLACIER_ICE_TOP = 101;
     // Compared against one above the surface block, as yStartCheck counts that block as one deep.
     private static final int LOWEST_ISLAND_TURF = 66;
     private static final int LOWEST_UNBROKEN_ISLAND_TURF = 68;
@@ -125,7 +127,9 @@ public class ModSurfaceRules {
                 singleYBand(EXTRA_TERRACOTTA_LAYER_Y[5], PURPLE_TERRACOTTA),
                 singleYBand(EXTRA_TERRACOTTA_LAYER_Y[6], GREEN_TERRACOTTA));
 
-        return SurfaceRules.sequence(extraTerracottaBands, glazedTerracottaBand);
+        // Every band sits at or below the first extra layer, so blocks above it skip the whole list.
+        return SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(EXTRA_TERRACOTTA_LAYER_Y[0] + 1), 0)),
+                SurfaceRules.sequence(extraTerracottaBands, glazedTerracottaBand));
     }
 
     /**
@@ -217,7 +221,8 @@ public class ModSurfaceRules {
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(ModBiomes.GLACIER),
                         SurfaceRules.sequence(
                                 SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), SNOW_BLOCK),
-                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(4, false, CaveSurface.FLOOR), ICE))),
+                                SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(4, false, CaveSurface.FLOOR), ICE),
+                                glacierIceBand())),
 
                 // moss_block patch is sequenced before the grass_stone sea floor so it takes priority when its noise band matches.
                 // abovePreliminarySurface() keeps grass, grass stone and moss off cave floors, which ON_FLOOR alone also matches.
@@ -314,6 +319,12 @@ public class ModSurfaceRules {
                 SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.isBiome(Biomes.JUNGLE),
                         SurfaceRules.ifTrue(SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR), grassOverDirt)))
         );
+    }
+
+    // A surface rule rather than ore veins: enough veins to fill this band cost far more, on the one-at-a-time feature queue.
+    private static SurfaceRules.RuleSource glacierIceBand() {
+        return SurfaceRules.ifTrue(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(GLACIER_ICE_BOTTOM), 0),
+                SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.yBlockCheck(VerticalAnchor.absolute(GLACIER_ICE_TOP + 1), 0)), ICE));
     }
 
     // yBlockCheck(anchor, 0) is true when blockY >= anchor, so this pair bounds an exact single-Y layer.

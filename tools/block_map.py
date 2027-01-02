@@ -432,6 +432,13 @@ def map_block(name, states, be=None):
             face = FACING_DIRECTION.get(int(states.get("extrabiomes:direction", 0)), "down")
         return "extrabiomes:palm_log", {"axis": BLOCK_FACE_AXIS.get(face, "y")}
 
+    # The structure's extrabiomes:direction state no longer exists on Bedrock, so its logs all stand upright.
+    if name == "extrabiomes:mystic_log":
+        return "extrabiomes:mystic_log", {"axis": BLOCK_FACE_AXIS.get(states.get("minecraft:block_face", "up"), "y")}
+
+    if name == "extrabiomes:mystic_leaves":
+        return "extrabiomes:mystic_leaves", {"distance": "7", "persistent": "false", "waterlogged": "false"}
+
     if name == "extrabiomes:palm_leaves":
         return "extrabiomes:palm_leaves", {
             "distance": "7",
