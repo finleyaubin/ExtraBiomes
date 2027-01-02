@@ -25,7 +25,7 @@
 
 ## Mobs
 - Puckoo: doubled beach spawn weight - noticeably more common along the shore.
-- Jellyfish: no longer take drowning damage if stranded out of water. (Upstream also washes beach spawns up onto dry sand; that needs a spawn-placement API this branch's Minecraft version doesn't have yet, so jellyfish still spawn in water here.)
+- Jellyfish: beach spawns now wash up on the sand instead of appearing in the water, and no longer take drowning damage while stranded there.
 - Worm: shift-right-clicking a worm now picks it up as an item, matching the Bedrock addon. A renamed worm keeps its name across the item/entity round-trip.
 
 ## Compatibility

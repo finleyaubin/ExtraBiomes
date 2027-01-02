@@ -60,7 +60,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ steps.version.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ steps.version.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -204,7 +204,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -262,7 +262,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -321,7 +321,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -372,7 +372,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
@@ -423,7 +423,7 @@ jobs:
       - name: Load changelog
         id: changelog
         run: |
-          FILE="../Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
+          FILE="../docs/Changelogs/Java-v${{ needs.prepare.outputs.VERSION }}.md"
           if [ -f "$FILE" ]; then
             cp "$FILE" /tmp/changelog.md
           else
