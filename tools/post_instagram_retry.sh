@@ -19,8 +19,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
 case "$EDITION" in
-  Bedrock) CHANGELOG="Changelogs/Bedrock-${VERSION}.md"; TAG="Bedrock-V${VERSION}" ;;
-  Java) CHANGELOG="Changelogs/Java-v${VERSION}.md"; TAG="Java-v${VERSION}" ;;
+  Bedrock) CHANGELOG="docs/Changelogs/Bedrock-${VERSION}.md"; TAG="Bedrock-V${VERSION}" ;;
+  Java) CHANGELOG="docs/Changelogs/Java-v${VERSION}.md"; TAG="Java-v${VERSION}" ;;
   *) echo "edition must be Bedrock or Java" >&2; exit 1 ;;
 esac
 [ -f "$CHANGELOG" ] || { echo "No changelog at $CHANGELOG" >&2; exit 1; }

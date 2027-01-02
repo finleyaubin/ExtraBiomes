@@ -1,16 +1,16 @@
 package net.winepicfin.extrabiomes.entity.client;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.winepicfin.extrabiomes.ExtraBiomes;
 import net.winepicfin.extrabiomes.entity.client.state.WormRenderState;
 import net.winepicfin.extrabiomes.entity.custom.WormEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class WormRenderer extends MobRenderer<WormEntity, WormRenderState, WormModel<WormRenderState>> {
+public class WormRenderer extends WitchHatMobRenderer<WormEntity, WormRenderState, WormModel<WormRenderState>> {
     public WormRenderer(EntityRendererProvider.Context context) {
-        super(context, new WormModel<>(context.bakeLayer(ModModelLayers.WORM)), 0.1f);
+        super(context, new WormModel<>(context.bakeLayer(ModModelLayers.WORM)), 0.1f,
+                WitchHatShapes.worm(), "body", "head");
     }
 
     @Override

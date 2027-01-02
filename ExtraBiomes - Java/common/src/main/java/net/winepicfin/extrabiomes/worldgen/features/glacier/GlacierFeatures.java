@@ -38,8 +38,9 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.winepicfin.extrabiomes.ExtraBiomes;
+import net.winepicfin.extrabiomes.util.ModTags;
 import net.winepicfin.extrabiomes.worldgen.placement.ChunkOriginSnap;
 import net.winepicfin.extrabiomes.worldgen.placement.InBiomeChunkSample;
 import net.winepicfin.extrabiomes.worldgen.placement.LakeSafeOrigin;
@@ -55,9 +56,9 @@ import java.util.stream.Stream;
 /**
  * Port of the Bedrock "extrabiomes:glacier/*" feature set:
  * <ul>
- *     <li>glacier_ice_feature / glacier_packed_ice_feature / glacier_top_ice_feature -
+ *     <li>glacier_ice_feature / glacier_packed_ice_feature -
  *         {@code minecraft:ore_feature} entries that replace stone-family/dirt/sand blocks with
- *         ice, packed ice, and ice respectively, gated on the "glacier" biome tag.</li>
+ *         ice and packed ice respectively, gated on the "glacier" biome tag.</li>
  *     <li>select_snow_drift_feature - a {@code minecraft:weighted_random_feature} between sixteen
  *         snow_drift_N_feature entries (weights 20:10:20:20:10:20:20:20:20:10:10:10:10:10:6:3 for drifts 1-16), each a
  *         {@code minecraft:structure_template_feature}, gated on the broader "frozen" biome tag
@@ -95,15 +96,11 @@ public class GlacierFeatures {
             configuredKey("glacier_ice");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIER_PACKED_ICE_KEY =
             configuredKey("glacier_packed_ice");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIER_TOP_ICE_KEY =
-            configuredKey("glacier_top_ice");
 
     public static final ResourceKey<PlacedFeature> GLACIER_ICE_PLACED_KEY =
             placedKey("glacier_ice");
     public static final ResourceKey<PlacedFeature> GLACIER_PACKED_ICE_PLACED_KEY =
             placedKey("glacier_packed_ice");
-    public static final ResourceKey<PlacedFeature> GLACIER_TOP_ICE_PLACED_KEY =
-            placedKey("glacier_top_ice");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SELECT_SNOW_DRIFT_KEY =
             configuredKey("select_snow_drift");
@@ -145,27 +142,9 @@ public class GlacierFeatures {
     // Draped drifts follow the ground column by column, so they don't need sinking to hide dips and sit directly on the surface.
     private static final int DRAPED_SNOW_DRIFT_GROUND_OFFSET = 0;
 
-    private static List<OreConfiguration.TargetBlockState> iceTargets(BlockState result) {
-        RuleTest[] sources = new RuleTest[] {
-                new BlockMatchTest(Blocks.STONE),
-                new BlockMatchTest(Blocks.GRANITE),
-                new BlockMatchTest(Blocks.ANDESITE),
-                new BlockMatchTest(Blocks.DIORITE),
-                new BlockMatchTest(Blocks.DIRT),
-                new BlockMatchTest(Blocks.GRASS_BLOCK),
-                new BlockMatchTest(Blocks.SAND),
-                new BlockMatchTest(Blocks.GRAVEL),
-                new BlockMatchTest(Blocks.SANDSTONE),
-                new BlockMatchTest(Blocks.DEEPSLATE),
-        };
-        return Arrays.stream(sources).map(test -> OreConfiguration.target(test, result)).toList();
-    }
-
-    private static List<OreConfiguration.TargetBlockState> blueIceTargets() {
-        List<OreConfiguration.TargetBlockState> targets = new ArrayList<>(iceTargets(Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.PACKED_ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        targets.add(OreConfiguration.target(new BlockMatchTest(Blocks.ICE), Blocks.BLUE_ICE.defaultBlockState()));
-        return targets;
+    // One tag test instead of a list of block tests: every ore attempt on a non-matching block walked the whole list.
+    private static List<OreConfiguration.TargetBlockState> iceTargets(String replaceableTag, Block ice) {
+        return List.of(OreConfiguration.target(new TagMatchTest(ModTags.Blocks.tag(replaceableTag)), ice.defaultBlockState()));
     }
 
     private static List<OreConfiguration.TargetBlockState> magmaFissureTargets() {
@@ -199,15 +178,14 @@ public class GlacierFeatures {
     }
 
     public static void bootstrapConfigured(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-        // OreConfiguration's vein-size codec caps at 64, so the packed/top ice veins (90/110 in Bedrock) are clamped.
+        // OreConfiguration's vein-size codec caps at 64, so the packed ice veins (90 in Bedrock) are clamped.
         context.register(GLACIER_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.ICE.defaultBlockState()), 30, 0.0F)));
+                new OreConfiguration(iceTargets("glacier_ice_replaceable", Blocks.ICE), 30, 0.0F)));
         context.register(GLACIER_PACKED_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.PACKED_ICE.defaultBlockState()), 64, 0.0F)));
-        context.register(GLACIER_TOP_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
-                new OreConfiguration(iceTargets(Blocks.ICE.defaultBlockState()), 64, 0.0F)));
+                new OreConfiguration(iceTargets("glacier_ice_replaceable", Blocks.PACKED_ICE), 64, 0.0F)));
 
-        context.register(GLACIER_BLUE_ICE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(blueIceTargets(), 64, 0.0F)));
+        context.register(GLACIER_BLUE_ICE_KEY, new ConfiguredFeature<>(Feature.ORE,
+                new OreConfiguration(iceTargets("glacier_blue_ice_replaceable", Blocks.BLUE_ICE), 64, 0.0F)));
         context.register(GLACIER_MAGMA_FISSURE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(magmaFissureTargets(), 6, 0.3F)));
         context.register(GLACIER_LAVA_POOL_KEY, pool(Blocks.LAVA, Blocks.BASALT));
         context.register(GLACIER_MELTWATER_POOL_KEY, pool(Blocks.WATER, Blocks.SMOOTH_BASALT));
@@ -253,7 +231,7 @@ public class GlacierFeatures {
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
-        // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; glacier_top_ice only spans 64..100 so it's wired at LOCAL_MODIFICATIONS instead.
+        // glacier_ice/glacier_packed_ice span the full underground range (-64..100) so they're wired at UNDERGROUND_ORES in the biome; Bedrock's glacier_top_ice is a surface rule (ModSurfaceRules).
         context.register(GLACIER_ICE_PLACED_KEY, new PlacedFeature(
                 configuredFeatures.getOrThrow(GLACIER_ICE_KEY),
                 List.of(
@@ -268,14 +246,6 @@ public class GlacierFeatures {
                         CountPlacement.of(70),
                         InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(100)),
-                        BiomeFilter.biome()
-                )));
-        context.register(GLACIER_TOP_ICE_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(GLACIER_TOP_ICE_KEY),
-                List.of(
-                        CountPlacement.of(60),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.absolute(64), VerticalAnchor.absolute(100)),
                         BiomeFilter.biome()
                 )));
 
