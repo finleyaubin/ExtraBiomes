@@ -129,8 +129,6 @@ public final class DatapackRegistries {
                 new net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeature(net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.MultiFeatureConfiguration.CODEC));
         register(Registry.FEATURE, "underground_jungle_grass_floor",
                 new net.winepicfin.extrabiomes.worldgen.features.undergroundjungle.GrassFloorPatchFeature(net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration.CODEC));
-        register(Registry.FEATURE, "memoised_sculk_patch",
-                new net.winepicfin.extrabiomes.worldgen.features.sculk.MemoisedSculkPatchFeature());
         register(Registry.FEATURE, "snow_patch",
                 new net.winepicfin.extrabiomes.worldgen.features.larchforest.SnowPatchFeature(NoneFeatureConfiguration.CODEC));
         register(Registry.FEATURE, "netherlands_wheat_field",
