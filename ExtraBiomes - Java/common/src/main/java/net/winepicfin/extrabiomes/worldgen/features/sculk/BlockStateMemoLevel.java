@@ -23,7 +23,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -236,11 +235,6 @@ final class BlockStateMemoLevel implements WorldGenLevel {
     @Override
     public int getMinBuildHeight() {
         return real.getMinBuildHeight();
-    }
-
-    @Override
-    public FeatureFlagSet enabledFeatures() {
-        return real.enabledFeatures();
     }
 
     @Override

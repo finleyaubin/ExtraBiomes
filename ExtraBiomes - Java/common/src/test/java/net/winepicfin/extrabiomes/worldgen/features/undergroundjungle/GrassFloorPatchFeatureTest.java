@@ -7,9 +7,7 @@ import com.mojang.serialization.Lifecycle;
 import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.data.BuiltinRegistries;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -62,13 +60,13 @@ class GrassFloorPatchFeatureTest {
     static void bootstrap() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
-        MappedRegistry<Biome> registry = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
-        Holder.Reference<Biome> plains = registry.register(Biomes.PLAINS,
-                VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).value(), Lifecycle.stable());
+        MappedRegistry<Biome> registry = new MappedRegistry<>(Registry.BIOME_REGISTRY, Lifecycle.stable(), null);
+        registry.register(Biomes.PLAINS,
+                BuiltinRegistries.BIOME.getOrThrow(Biomes.PLAINS), Lifecycle.stable());
         biomes = registry.freeze();
-        replaceable = TagKey.create(Registries.BLOCK, new ResourceLocation("extrabiomes", "test_replaceable"));
-        generator = new DebugLevelSource(plains);
-        BuiltInRegistries.BLOCK.bindTags(Map.of(replaceable,
+        replaceable = TagKey.create(Registry.BLOCK_REGISTRY, new ResourceLocation("extrabiomes", "test_replaceable"));
+        generator = new DebugLevelSource(BuiltinRegistries.STRUCTURE_SETS, biomes);
+        Registry.BLOCK.bindTags(Map.of(replaceable,
                 List.of(Blocks.STONE.builtInRegistryHolder(), Blocks.DIRT.builtInRegistryHolder())));
     }
 

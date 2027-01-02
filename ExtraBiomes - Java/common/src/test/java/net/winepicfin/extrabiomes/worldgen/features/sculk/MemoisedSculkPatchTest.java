@@ -2,12 +2,15 @@ package net.winepicfin.extrabiomes.worldgen.features.sculk;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
+import net.minecraft.data.worldgen.features.CaveFeatures;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -15,9 +18,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -65,25 +66,16 @@ class MemoisedSculkPatchTest {
         blocks.forEach((at, state) -> assertEquals(state, memo.getBlockState(at)));
     }
 
-    // The override replaces a vanilla file, so a version bump that changes vanilla's numbers must fail here.
+    // The override replaces a vanilla feature, so a version bump that changes vanilla's numbers must fail here.
     @Test
     void overrideMatchesVanillaApartFromTheFeatureType() throws IOException {
-        List<String> copies = Collections.list(getClass().getClassLoader()
-                        .getResources("data/minecraft/worldgen/configured_feature/sculk_patch_deep_dark.json"))
-                .stream().map(MemoisedSculkPatchTest::read).toList();
-        assertEquals(2, copies.size(), "expected vanilla's file and ours");
-        List<JsonElement> normalised = copies.stream()
-                .map(json -> JsonParser.parseString(json.replace("extrabiomes:memoised_sculk_patch", "minecraft:sculk_patch")))
-                .toList();
-
-        assertEquals(normalised.get(0), normalised.get(1));
-    }
-
-    private static String read(URL url) {
-        try (InputStream in = url.openStream()) {
-            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
-            throw new java.io.UncheckedIOException(e);
+        JsonElement vanilla = ConfiguredFeature.DIRECT_CODEC
+                .encodeStart(JsonOps.INSTANCE, CaveFeatures.SCULK_PATCH_DEEP_DARK.value())
+                .result().orElseThrow();
+        try (InputStream in = getClass().getClassLoader()
+                .getResourceAsStream("data/minecraft/worldgen/configured_feature/sculk_patch_deep_dark.json")) {
+            String ours = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            assertEquals(vanilla, JsonParser.parseString(ours.replace("extrabiomes:memoised_sculk_patch", "minecraft:sculk_patch")));
         }
     }
 

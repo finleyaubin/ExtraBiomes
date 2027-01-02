@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.winepicfin.extrabiomes.ExtraBiomes;
@@ -41,7 +41,7 @@ public class WitchHatLayer<T extends LivingEntity, M extends HierarchicalModel<T
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(T entity) {
-        String mobId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
+        String mobId = Registry.ENTITY_TYPE.getKey(entity.getType()).getPath();
         return new ResourceLocation(ExtraBiomes.MOD_ID, "textures/entity/witch_hats/" + mobId + ".png");
     }
 

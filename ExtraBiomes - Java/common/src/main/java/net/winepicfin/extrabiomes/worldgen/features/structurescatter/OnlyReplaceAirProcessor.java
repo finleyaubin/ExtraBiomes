@@ -33,7 +33,7 @@ public final class OnlyReplaceAirProcessor extends StructureProcessor {
     }
 
     static boolean isAirOrPlant(BlockState state) {
-        return state.getMaterial().isReplaceable() || state.is(BlockTags.REPLACEABLE_BY_TREES) || isWildPlant(state.getBlock());
+        return state.getMaterial().isReplaceable() || state.is(BlockTags.LEAVES) || isWildPlant(state.getBlock());
     }
 
     private static boolean isWildPlant(Block block) {
